@@ -1,0 +1,93 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+# Least-privilege default: this workflow only checks out code, runs mvnw, and spins up docker
+# compose locally - it never needs to write to the repo, packages, or PRs, so GITHUB_TOKEN gets
+# read-only access instead of the (broader) default permissions.
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & test (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # One entry per backend/<service> Maven module. Reduced from the original 9 e-commerce
+        # services to these 2 by the ticketing-platform rearchitecture - see docs/architecture.md.
+        service:
+          - user-service
+          - ticketing-platform
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+          cache-dependency-path: backend/${{ matrix.service }}/pom.xml
+
+      - name: Build and test
+        working-directory: backend/${{ matrix.service }}
+        run: chmod +x mvnw && ./mvnw -B clean verify
+
+      - name: Upload surefire reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports-${{ matrix.service }}
+          path: backend/${{ matrix.service }}/target/surefire-reports/
+          if-no-files-found: ignore
+
+  docker-compose-smoke-test:
+    name: docker compose smoke test
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create .env from the example (compose requires the DB passwords)
+        run: cp .env.example .env
+
+      - name: Build both app jars (the Dockerfiles only COPY target/*.jar)
+        run: |
+          (cd backend/user-service && chmod +x mvnw && ./mvnw -B -DskipTests package)
+          (cd backend/ticketing-platform && chmod +x mvnw && ./mvnw -B -DskipTests package)
+
+      - name: Build and start the full stack
+        run: docker compose up -d --build
+
+      - name: Wait for every container to report healthy
+        run: |
+          # docker-compose.yml defines a real curl-based /actuator/health healthcheck on both
+          # Spring Boot app containers too (base image eclipse-temurin:21-jre-jammy, which has
+          # curl/wget/bash) - so every container in the stack, DB and app alike, can be waited on
+          # the same way instead of DB containers via docker inspect and app containers via a
+          # separate manual curl-polling loop against /api-docs.
+          timeout 300 bash -c '
+            until [ "$(docker inspect -f "{{.State.Health.Status}}" $(docker compose ps -aq) | sort -u | tr "\n" " ")" = "healthy " ]; do
+              echo "Waiting for all containers to become healthy..."
+              docker compose ps
+              sleep 5
+            done
+          '
+
+      - name: Show final container status
+        if: always()
+        run: docker compose ps
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs --tail=200
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
