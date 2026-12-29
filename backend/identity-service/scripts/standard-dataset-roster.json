@@ -1,0 +1,1217 @@
+[
+ {
+  "fullName": "Ngô Quốc Dũng",
+  "email": "ngoquocdung@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lý Đức Thành",
+  "email": "lyducthanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Phương My",
+  "email": "hoangphuongmy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trần Ngọc Oanh",
+  "email": "tranngocoanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Võ Gia Khánh",
+  "email": "vogiakhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Nguyễn Gia Hiếu",
+  "email": "nguyengiahieu@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lý Thanh Tâm",
+  "email": "lythanhtam@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phan Mai Chi",
+  "email": "phanmaichi@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Bùi Ngọc Hoa",
+  "email": "buingochoa@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đỗ Ngọc Thảo",
+  "email": "dongocthao@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Thị Chi",
+  "email": "hoangthichi@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trương Anh Phúc",
+  "email": "truonganhphuc@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Vũ Minh Khánh",
+  "email": "vuminhkhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đỗ Đức Hiếu",
+  "email": "doduchieu@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trần Thị Thủy",
+  "email": "tranthithuy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Thu Vy",
+  "email": "lethuvy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Thị Oanh",
+  "email": "hoangthioanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Minh Khánh",
+  "email": "hoangminhkhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phạm Xuân Huy",
+  "email": "phamxuanhuy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Hữu Khánh",
+  "email": "danghuukhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Thị Chi",
+  "email": "dangthichi@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Ngô Thanh Sơn",
+  "email": "ngothanhson@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Nguyễn Công Sơn",
+  "email": "nguyencongson@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Vũ Anh Nam",
+  "email": "vuanhnam@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phạm Khánh Chi",
+  "email": "phamkhanhchi@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Xuân Lộc",
+  "email": "lexuanloc@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Ngô Thanh Việt",
+  "email": "ngothanhviet@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Ngọc Linh",
+  "email": "lengoclinh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Dương Khánh Lan",
+  "email": "duongkhanhlan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đỗ Gia Tâm",
+  "email": "dogiatam@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phan Bảo Hạnh",
+  "email": "phanbaohanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Phương Nga",
+  "email": "lephuongnga@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Ngô Ngọc Hương",
+  "email": "ngongochuong@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Anh Tâm",
+  "email": "hoanganhtam@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Võ Ngọc Anh",
+  "email": "vongocanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Nguyễn Thanh Thủy",
+  "email": "nguyenthanhthuy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trương Văn Hùng",
+  "email": "truongvanhung@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Đức Nam",
+  "email": "hoangducnam@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Đức Hiếu",
+  "email": "hoangduchieu@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đinh Anh Việt",
+  "email": "dinhanhviet@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đỗ Anh Trung",
+  "email": "doanhtrung@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Vũ Hồng Hà",
+  "email": "vuhongha@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Dương Minh Việt",
+  "email": "duongminhviet@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Ngô Anh Quân",
+  "email": "ngoanhquan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đinh Thanh Quân",
+  "email": "dinhthanhquan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trần Hữu Việt",
+  "email": "tranhuuviet@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phạm Bảo Trang",
+  "email": "phambaotrang@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phan Công Đạt",
+  "email": "phancongdat@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Xuân Trung",
+  "email": "lexuantrung@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Thị Trang",
+  "email": "lethitrang@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Anh Huy",
+  "email": "danganhhuy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Nguyễn Văn Khánh",
+  "email": "nguyenvankhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Vũ Mai Thảo",
+  "email": "vumaithao@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Công Phúc",
+  "email": "dangcongphuc@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Võ Văn Đạt",
+  "email": "vovandat@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Hữu Quân",
+  "email": "danghuuquan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phạm Hồng Mai",
+  "email": "phamhongmai@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trần Ngọc Vy",
+  "email": "tranngocvy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trương Hữu Hiếu",
+  "email": "truonghuuhieu@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Thu Hạnh",
+  "email": "hoangthuhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Bùi Bảo Mai",
+  "email": "buibaomai@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Quốc Khoa",
+  "email": "lequockhoa@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Văn Khánh",
+  "email": "dangvankhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Vũ Thu Vy",
+  "email": "vuthuvy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phan Quốc Việt",
+  "email": "phanquocviet@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Võ Hồng Oanh",
+  "email": "vohongoanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Trần Văn Long",
+  "email": "tranvanlong@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Vũ Văn Đạt",
+  "email": "vuvandat@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Lý Anh Quân",
+  "email": "lyanhquan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Hoàng Công Lộc",
+  "email": "hoangcongloc@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Phạm Thanh Yến",
+  "email": "phamthanhyen@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Bùi Văn Tâm",
+  "email": "buivantam@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Đinh Thanh Kiên",
+  "email": "dinhthanhkien@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Lý Thu Nga",
+  "email": "lythunga@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Bùi Phương Hà",
+  "email": "buiphuongha@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Ngô Thanh Hạnh",
+  "email": "ngothanhhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Lý Đức Hiếu",
+  "email": "lyduchieu@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Lê Khánh Nga",
+  "email": "lekhanhnga@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Hoàng Xuân Hiếu",
+  "email": "hoangxuanhieu@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Đỗ Đức Khoa",
+  "email": "doduckhoa@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Lý Thanh Hiếu",
+  "email": "lythanhhieu@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Trương Mai Yến",
+  "email": "truongmaiyen@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Võ Quốc Nam",
+  "email": "voquocnam@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phạm Diệu Lan",
+  "email": "phamdieulan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Dương Thanh Anh",
+  "email": "duongthanhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Võ Khánh Nga",
+  "email": "vokhanhnga@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Thanh Kiên",
+  "email": "dangthanhkien@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Dương Thu My",
+  "email": "duongthumy@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Nguyễn Anh Khoa",
+  "email": "nguyenanhkhoa@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Thị Lan",
+  "email": "hoangthilan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đinh Văn Quân",
+  "email": "dinhvanquan@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Đỗ Thanh Hạnh",
+  "email": "dothanhhanh@mail.local",
+  "roleSet": "USER",
+  "roles": [
+   "USER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Đỗ Khánh Nga",
+  "email": "nga.do@hanoilive.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trần Minh Trung",
+  "email": "trung.tran@techconnect.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Ngô Xuân Sơn",
+  "email": "son.ngo@peaksports.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Dương Hồng Ngân",
+  "email": "ngan.duong@saigonarts.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Công Quân",
+  "email": "quan.dang@greenstage.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Hoàng Hữu Hùng",
+  "email": "hung.hoang@centralculture.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Dương Thanh Việt",
+  "email": "viet.duong@hanoilive.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Dương Minh Sơn",
+  "email": "son.duong@techconnect.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Nguyễn Minh Kiên",
+  "email": "kien.nguyen@peaksports.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đặng Khánh Vy",
+  "email": "vy.dang@saigonarts.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đỗ Phương Trang",
+  "email": "trang.do@greenstage.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lý Quốc Huy",
+  "email": "huy.ly@centralculture.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phạm Quốc Khánh",
+  "email": "khanh.pham@hanoilive.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Hoàng Gia Sơn",
+  "email": "son.hoang@techconnect.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Phạm Mai Hương",
+  "email": "huong.pham@peaksports.local",
+  "roleSet": "USER_ORGANIZER",
+  "roles": [
+   "USER",
+   "ORGANIZER"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phan Thanh Trung",
+  "email": "trung.phan@reliableticket.local",
+  "roleSet": "USER_ADMIN",
+  "roles": [
+   "USER",
+   "ADMIN"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lê Xuân Tâm",
+  "email": "tam.le@reliableticket.local",
+  "roleSet": "USER_ADMIN",
+  "roles": [
+   "USER",
+   "ADMIN"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Ngô Quốc Lộc",
+  "email": "loc.ngo@reliableticket.local",
+  "roleSet": "USER_ADMIN",
+  "roles": [
+   "USER",
+   "ADMIN"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phạm Anh Thành",
+  "email": "thanh.pham@reliableticket.local",
+  "roleSet": "USER_ADMIN",
+  "roles": [
+   "USER",
+   "ADMIN"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đỗ Mai Hoa",
+  "email": "hoa.do@reliableticket.local",
+  "roleSet": "USER_ADMIN",
+  "roles": [
+   "USER",
+   "ADMIN"
+  ],
+  "status": "LOCKED",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Ngô Phương Lan",
+  "email": "lan.ngo@saigonarts.local",
+  "roleSet": "ORGANIZER",
+  "roles": [
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Trần Anh Dũng",
+  "email": "dung.tran@greenstage.local",
+  "roleSet": "ORGANIZER",
+  "roles": [
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Lý Thu Quỳnh",
+  "email": "quynh.ly@centralculture.local",
+  "roleSet": "ORGANIZER",
+  "roles": [
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": false
+ },
+ {
+  "fullName": "Vũ Hữu Dũng",
+  "email": "dung.vu@reliableticket.local",
+  "roleSet": "ADMIN",
+  "roles": [
+   "ADMIN"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Võ Hữu Nam",
+  "email": "nam.vo@reliableticket.local",
+  "roleSet": "ADMIN_ORGANIZER",
+  "roles": [
+   "ADMIN",
+   "ORGANIZER"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Phan Xuân Việt",
+  "email": "viet.phan@reliableticket.local",
+  "roleSet": "USER_ORGANIZER_ADMIN",
+  "roles": [
+   "USER",
+   "ORGANIZER",
+   "ADMIN"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ },
+ {
+  "fullName": "Đinh Quốc Nam",
+  "email": "nam.dinh@reliableticket.local",
+  "roleSet": "USER_ORGANIZER_ADMIN",
+  "roles": [
+   "USER",
+   "ORGANIZER",
+   "ADMIN"
+  ],
+  "status": "ACTIVE",
+  "emailVerified": true
+ }
+]
