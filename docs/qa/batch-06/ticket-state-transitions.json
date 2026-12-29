@@ -1,0 +1,98 @@
+{
+  "schema": "batch06-ticket-state-transitions/1",
+  "head": "d153b0879ef43242f79aa9d8b2abab7faad57d75",
+  "statuses": {
+    "RESERVED": "quota held, awaiting payment; no QR",
+    "ISSUED": "only status eligible for admission; QR signed",
+    "CANCELLED": "terminal, never paid ticket",
+    "VOID": "terminal, invalidated, no refund implied",
+    "REFUNDED": "terminal, refund applied",
+    "TRANSFERRED": "terminal, superseded by a new ISSUED ticket"
+  },
+  "not_ticket_statuses": {
+    "checked_in/used": "derived from checkin_records(outcome=ACCEPTED) count vs tickets.max_entries; not a ticket status",
+    "refund_protected": "payment_requests.refund_state in CLAIMED/SUBMITTING/UNCONFIRMED + voided_tickets hold reason 'refund pending'; ticket row stays ISSUED",
+    "offline_uncertain": "no representation (D-15 guard computed from checkin_devices)"
+  },
+  "transitions": [
+    {
+      "frm": "(none)",
+      "to": "RESERVED",
+      "actor": "buyer/guest/waitlist",
+      "trigger": "reserve",
+      "guards": "B04",
+      "code": "ReserveTicketApplicationService",
+      "impl": "IMPLEMENTED",
+      "canon": "PD-01/02"
+    },
+    {
+      "frm": "RESERVED",
+      "to": "ISSUED",
+      "actor": "system",
+      "trigger": "payment completed / recovery sweep",
+      "guards": "payment allows issuing; event not CANCELLED unless already ISSUED",
+      "code": "ConfirmReservationApplicationService:49",
+      "impl": "IMPLEMENTED",
+      "canon": "FR-TKT-01"
+    },
+    {
+      "frm": "RESERVED",
+      "to": "CANCELLED",
+      "actor": "system/buyer",
+      "trigger": "payment failed, expiry, buyer cancel, refund-before-issue",
+      "guards": "no protecting payment",
+      "code": "CancelReservationApplicationService",
+      "impl": "IMPLEMENTED (B04)",
+      "canon": "FR-TKT-02"
+    },
+    {
+      "frm": "ISSUED",
+      "to": "TRANSFERRED",
+      "actor": "owner",
+      "trigger": "POST /api/ticket/{id}/transfer",
+      "guards": "owner; no active refund claim; transfer_count<2; to!=owner; now<startsAt-60m (DEFECT: <=); NOT checked: event CANCELLED; unused via voidIfUnused",
+      "code": "TransferTicketApplicationService:60",
+      "impl": "PARTIAL (F6-01,F6-02)",
+      "canon": "PD-06"
+    },
+    {
+      "frm": "ISSUED",
+      "to": "VOID",
+      "actor": "organizer(owner of event)/ADMIN",
+      "trigger": "PATCH /api/ticket/{id}/status",
+      "guards": "ticket-local table only; NOT checked: used, refund claim",
+      "code": "VoidTicketApplicationService:43",
+      "impl": "PARTIAL (F6-04)",
+      "canon": "FR-TKT-06"
+    },
+    {
+      "frm": "ISSUED",
+      "to": "REFUNDED",
+      "actor": "system (provider-confirmed refund)",
+      "trigger": "RefundReservationApplicationService",
+      "guards": "payment REFUNDED",
+      "code": "RefundReservationApplicationService:52",
+      "impl": "IMPLEMENTED",
+      "canon": "PD-12"
+    },
+    {
+      "frm": "ISSUED",
+      "to": "REFUNDED",
+      "actor": "organizer/ADMIN",
+      "trigger": "PATCH status=REFUNDED",
+      "guards": "NONE on money",
+      "code": "VoidTicketApplicationService:43",
+      "impl": "DEFECT (F6-03)",
+      "canon": "AC-TKT-06-03 forbids"
+    }
+  ],
+  "illegal_by_table": [
+    "any transition out of CANCELLED, VOID, REFUNDED, TRANSFERRED",
+    "RESERVED->VOID/REFUNDED/TRANSFERRED (RESERVED->REFUNDED handled as cancel first)",
+    "ISSUED->CANCELLED",
+    "ISSUED->RESERVED",
+    "*->RESERVED"
+  ],
+  "enforcement": "TicketStatus.canTransitionTo (catalog/domain/model/TicketStatus.java) used by Void and Refund services; Transfer sets TRANSFERRED directly after its own ISSUED check; DB CHECK chk_tickets_status limits values only, not transitions.",
+  "proposed_new_states": "NONE (no new state without approved decision). Usability is a computed projection, not a status."
+}

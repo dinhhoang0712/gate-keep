@@ -1,0 +1,149 @@
+﻿test_case_id,requirement_id,acceptance_criterion_ids,execution_status,evidence,evidence_path
+TC-EVT-01-01,FR-EVT-01,AC-EVT-01-01,PASS,CanonicalEventApiIT#TC_EVT_01_01_createDraftIsOwnedByCallerAndHiddenFromAnonymous,evidence/canonical-api-it-summary.json
+TC-EVT-01-02,FR-EVT-01,AC-EVT-01-02,PASS,CanonicalEventApiIT#TC_EVT_01_02_invalidDatesAreRejectedWithoutWriting,evidence/canonical-api-it-summary.json
+TC-EVT-01-03,FR-EVT-01,AC-EVT-01-03,PASS,CanonicalEventApiIT#TC_EVT_01_03_roleAndOwnerComeFromTheTokenNotTheBody,evidence/canonical-api-it-summary.json
+TC-EVT-01-S1,FR-EVT-01,AC-EVT-01-01,PASS,CanonicalEventApiIT#TC_EVT_01_S1_statusDefaultsToPublishedAndCategoryToOther,evidence/canonical-api-it-summary.json
+TC-EVT-01-S2,FR-EVT-01,AC-EVT-01-02,PASS,CanonicalEventApiIT#TC_EVT_01_S2_lengthLimitsCountUnicodeCodePoints,evidence/canonical-api-it-summary.json
+TC-EVT-01-S3,FR-EVT-01,AC-EVT-01-02,PASS,CanonicalEventApiIT#TC_EVT_01_S3_statusAndJsonErrorsAreUniform400,evidence/canonical-api-it-summary.json
+TC-EVT-01-S4,FR-EVT-01,AC-EVT-01-03,PASS,CanonicalEventApiIT#TC_EVT_01_S4_anonymousCreateIs401,evidence/canonical-api-it-summary.json
+TC-EVT-02-01,FR-EVT-02,AC-EVT-02-01,PASS,CanonicalEventApiIT#TC_EVT_02_01_publishDraftMakesItPublic,evidence/canonical-api-it-summary.json
+TC-EVT-02-02,FR-EVT-02,AC-EVT-02-02,PASS,CanonicalEventApiIT#TC_EVT_02_02_anotherOrganizerCannotPublish,evidence/canonical-api-it-summary.json
+TC-EVT-02-03,FR-EVT-02,AC-EVT-02-03,PASS,CanonicalEventApiIT#TC_EVT_02_03_cancelledAndCompletedCannotBePublished,evidence/canonical-api-it-summary.json
+TC-EVT-02-S1,FR-EVT-02,AC-EVT-02-03,PASS,CanonicalEventApiIT#TC_EVT_02_S1_expiredDraftCannotBePublishedAtTheBoundary,evidence/canonical-api-it-summary.json
+TC-EVT-02-S2,FR-EVT-02,AC-EVT-02-01,PASS,CanonicalEventApiIT#TC_EVT_02_S2_publishIsIdempotentAdminMayPublishAndNoTypesIsAllowed,evidence/canonical-api-it-summary.json
+TC-EVT-03-01,FR-EVT-03,AC-EVT-03-01,PASS,CanonicalEventApiIT#TC_EVT_03_01_cancelRecordsMetadataAndHidesTheEvent; EventLifecyclePostgresIT#nothingNewCanBeSoldOrIssuedForACancelledEvent (reserve refused after cancel),evidence/canonical-api-it-summary.json
+TC-EVT-03-02,FR-EVT-03,AC-EVT-03-02,PASS,CanonicalEventApiIT#TC_EVT_03_02_anotherOrganizerCannotCancel,evidence/canonical-api-it-summary.json
+TC-EVT-03-03,FR-EVT-03,AC-EVT-03-03,PASS,CanonicalEventApiIT#TC_EVT_03_03_secondCancelKeepsOriginalMetadataAndPublishAfterIs409,evidence/canonical-api-it-summary.json
+TC-EVT-03-S1,FR-EVT-03,AC-EVT-03-03,PASS,CanonicalEventApiIT#TC_EVT_03_S1_cancelLeavesTicketsPaymentsAndCountersUntouched,evidence/canonical-api-it-summary.json
+TC-EVT-03-S2,FR-EVT-03,AC-EVT-03-01,PASS,CanonicalEventApiIT#TC_EVT_03_S2_reasonIsRequiredAndLimitedTo500CodePoints,evidence/canonical-api-it-summary.json
+TC-EVT-03-S3,FR-EVT-03,AC-EVT-03-01,PASS,CanonicalEventApiIT#TC_EVT_03_S3_expiredEventsCannotBeCancelled,evidence/canonical-api-it-summary.json
+TC-EVT-03-S4,FR-EVT-03,AC-EVT-03-01,PASS,CanonicalEventApiIT#TC_EVT_03_S4_adminCancelIsAttributedButNotExposed,evidence/canonical-api-it-summary.json
+TC-EVT-03-S5,FR-EVT-03,AC-EVT-03-02,PASS,CanonicalEventApiIT#TC_EVT_03_S5_retryAfterCancelRespectsOwnershipAndKeepsMetadata,evidence/canonical-api-it-summary.json
+TC-EVT-04-01,FR-EVT-04,AC-EVT-04-01,PASS,CanonicalEventApiIT#TC_EVT_04_01_pagingReturnsUniquePublishedEventsAndExactTotals,evidence/canonical-api-it-summary.json
+TC-EVT-04-02,FR-EVT-04,AC-EVT-04-02,PASS,CanonicalEventApiIT#TC_EVT_04_02_anonymousDetailOfDraftAndCancelledIs404WithoutPii,evidence/canonical-api-it-summary.json
+TC-EVT-04-03,FR-EVT-04,AC-EVT-04-03,PASS,CanonicalEventApiIT#TC_EVT_04_03_publicVisibilityEndsExactlyAtEndsAt,evidence/canonical-api-it-summary.json
+TC-EVT-04-S1,FR-EVT-04,AC-EVT-04-01,PASS,EventApiContractTest#publicListKeepsTheLegacyArrayWithoutPagingParameters,evidence/backend-test-summary.json
+TC-EVT-04-S2,FR-EVT-04,AC-EVT-04-01,PASS,CanonicalEventApiIT#TC_EVT_04_S2_pagingParametersAreClampedOrRejected,evidence/canonical-api-it-summary.json
+TC-EVT-04-S3,FR-EVT-04,AC-EVT-04-01,PASS,CanonicalEventApiIT#TC_EVT_04_S3_searchTreatsWildcardsLiterallyIgnoresCaseTrimsAndMatchesVenue,evidence/canonical-api-it-summary.json
+TC-EVT-04-S4,FR-EVT-04,AC-EVT-04-01,PASS,CanonicalEventApiIT#TC_EVT_04_S4_filterTotalsMatchDataAndOrderIsStableAcrossPages,evidence/canonical-api-it-summary.json
+TC-EVT-04-S5,FR-EVT-04,AC-EVT-04-02,PASS,CanonicalEventApiIT#TC_EVT_04_S5_draftIsVisibleToItsOwnerOnly,evidence/canonical-api-it-summary.json
+TC-EVT-04-S6,FR-EVT-04,AC-EVT-04-02,PASS,CanonicalEventApiIT#TC_EVT_04_S6_publicResponseShapeHasNoOrganizerOrCancelActor,evidence/canonical-api-it-summary.json
+TC-EVT-04-S7,FR-EVT-04,AC-EVT-04-03,PASS,CanonicalEventApiIT#TC_EVT_04_S7_anEndedEventCannotBeReservedAndLeavesNoTicketRows,evidence/canonical-api-it-summary.json
+TC-EVT-05-01,FR-EVT-05,AC-EVT-05-01,PASS,CanonicalEventApiIT#TC_EVT_05_01_organizerSeesOnlyOwnEventsInAnyStatus,evidence/canonical-api-it-summary.json
+TC-EVT-05-02,FR-EVT-05,AC-EVT-05-02,PASS,CanonicalEventApiIT#TC_EVT_05_02_buyerCannotListManagedEvents,evidence/canonical-api-it-summary.json
+TC-EVT-05-03,FR-EVT-05,AC-EVT-05-03,PASS,CanonicalEventApiIT#TC_EVT_05_03_adminSeesAllAndOrganizerCannotTouchAnotherOrganizersEvent,evidence/canonical-api-it-summary.json
+TC-EVT-05-S1,FR-EVT-05,AC-EVT-05-01,PASS,CanonicalEventApiIT#TC_EVT_05_S1_manageListOrdersByStartsAtDescThenIdDesc,evidence/canonical-api-it-summary.json
+TC-EVT-05-S2,FR-EVT-05,AC-EVT-05-01,PASS,EventApiContractTest#managementListSendsFiltersToTheServiceAndReturnsAPage (array when no paging/filter is covered by the same suite),evidence/backend-test-summary.json
+TC-EVT-05-S3,FR-EVT-05,AC-EVT-05-01,PASS,CanonicalEventApiIT#TC_EVT_05_S3_statusAndTextFilterApplyBeforePaging,evidence/canonical-api-it-summary.json
+TC-EVT-05-S4,FR-EVT-05,AC-EVT-05-02,PASS,CanonicalEventApiIT#TC_EVT_05_S4_anonymousManageListIs401,evidence/canonical-api-it-summary.json
+TC-EVT-05-S5,FR-EVT-05,AC-EVT-05-03,PASS,CanonicalEventApiIT#TC_EVT_05_S5_mixedCaseOrganizerIdStillMatchesTheOwner,evidence/canonical-api-it-summary.json
+TC-EVT-06-01,FR-EVT-06,AC-EVT-06-01,PASS,CanonicalEventApiIT#TC_EVT_06_01_patchOfNameOnlyChangesTheName,evidence/canonical-api-it-summary.json
+TC-EVT-06-02,FR-EVT-06,AC-EVT-06-02,PASS,CanonicalEventApiIT#TC_EVT_06_02_foreignUpdateIs404AndNonPositiveWindowIs400,evidence/canonical-api-it-summary.json
+TC-EVT-06-03,FR-EVT-06,AC-EVT-06-03,PASS,CanonicalEventApiIT#TC_EVT_06_03_datesAreLockedWhileHistoryExistsButOtherFieldsEdit,evidence/canonical-api-it-summary.json
+TC-EVT-06-S1,FR-EVT-06,AC-EVT-06-03,PASS,CanonicalEventApiIT#TC_EVT_06_S1_resendingTheSameInstantInAnyFormatIsNotADateChange,evidence/canonical-api-it-summary.json
+TC-EVT-06-S2,FR-EVT-06,AC-EVT-06-03,PASS,CanonicalEventApiIT#TC_EVT_06_S2_anyHistoricalTicketStateLocksTheDates,evidence/canonical-api-it-summary.json
+TC-EVT-06-S3,FR-EVT-06,AC-EVT-06-01,PASS,CanonicalEventApiIT#TC_EVT_06_S3_terminalOrExpiredEventsRejectEveryPatch,evidence/canonical-api-it-summary.json
+TC-EVT-06-S4,FR-EVT-06,AC-EVT-06-02,PASS,CanonicalEventApiIT#TC_EVT_06_S4_noSeparatePastLimitForStartsAtOnPatch,evidence/canonical-api-it-summary.json
+TC-EVT-06-S5,FR-EVT-06,AC-EVT-06-02,PASS,CanonicalEventApiIT#TC_EVT_06_S5_shorteningEndsAtBelowSalesEndIsRejected,evidence/canonical-api-it-summary.json
+TC-EVT-06-S6,FR-EVT-06,AC-EVT-06-01,PASS,CanonicalEventApiIT#TC_EVT_06_S6_legacyLongNameOnlyFailsWhenTheNameItselfChanges,evidence/canonical-api-it-summary.json
+TC-EVT-07-01,FR-EVT-07,AC-EVT-07-01,PASS,CanonicalEventApiIT#TC_EVT_07_01_salesScheduleIsStoredExactly,evidence/canonical-api-it-summary.json
+TC-EVT-07-02,FR-EVT-07,AC-EVT-07-02,PASS,CanonicalEventApiIT#TC_EVT_07_02_invalidSalesScheduleIsRejectedAndKeepsTheOldOne,evidence/canonical-api-it-summary.json
+TC-EVT-07-03,FR-EVT-07,AC-EVT-07-03,PARTIAL,CanonicalEventApiIT#TC_EVT_07_03_changingTheScheduleLeavesExistingHoldsUntouched: Schedule change keeps existing holds (asserted); reserve at 09:59/10:00/12:00 and paying an old hold in TTL belong to BATCH-04 (reservation) - EventLifecyclePostgresIT / ReservationPaymentFlowIT cover the gate only,evidence/backend-test-summary.json; evidence/playwright-batch03-summary.json
+TC-EVT-07-S1,FR-EVT-07,AC-EVT-07-02,PASS,CanonicalEventApiIT#TC_EVT_07_S1_clearSalesScheduleSemantics,evidence/canonical-api-it-summary.json
+TC-EVT-07-S2,FR-EVT-07,AC-EVT-07-02,PASS,CanonicalEventApiIT#TC_EVT_07_S2_databaseRejectsAnInvalidSalesWindow,evidence/canonical-api-it-summary.json
+TC-EVT-07-S3,FR-EVT-07,AC-EVT-07-02,PASS,CanonicalEventApiIT#TC_EVT_07_S3_endsAtCannotDropBelowTheSalesClose,evidence/canonical-api-it-summary.json
+TC-EVT-08-01,FR-EVT-08,AC-EVT-08-01,PASS,CanonicalEventApiIT#TC_EVT_08_01_categoryFilterIsServerSideAndPaged,evidence/canonical-api-it-summary.json
+TC-EVT-08-02,FR-EVT-08,AC-EVT-08-02,PASS,CanonicalEventApiIT#TC_EVT_08_02_unknownOrLowercaseCategoryIs400OnCreateFilterAndPatch,evidence/canonical-api-it-summary.json
+TC-EVT-08-03,FR-EVT-08,AC-EVT-08-03,PASS,"CanonicalEventApiIT#TC_EVT_08_03_changingTheFilterRequestsPageZeroFromTheServer; frontend/tests/batch03-web.live.spec.mjs ""catalog URL state (QA01)"" (page reset to 1 on filter change, server-side filtering, no client filtering) - 6/6 executed",evidence/canonical-api-it-summary.json
+TC-EVT-08-S1,FR-EVT-08,AC-EVT-08-01,PASS,CanonicalEventApiIT#TC_EVT_08_S1_categoryDefaultsToOtherAndCanBeChanged,evidence/canonical-api-it-summary.json
+TC-EVT-08-S2,FR-EVT-08,AC-EVT-08-01,PASS,CanonicalEventApiIT#TC_EVT_08_S2_manageCategoryFilterKeepsOwnershipScope,evidence/canonical-api-it-summary.json
+TC-EVT-09-01,FR-EVT-09,AC-EVT-09-01,PASS,CanonicalEventImageIT#TC_EVT_09_01_uploadedImageIsServedWithSafeHeadersAndUsableAsBanner; upload answers 201 + Location (canonical); the stored/served rendition is a normalised JPEG under ADR-B03-10 (accepted by the Technical Lead; expectation delta in docs/qa/batch-03/expectation-deltas.md); content validated by decoding,evidence/canonical-api-it-summary.json
+TC-EVT-09-02,FR-EVT-09,AC-EVT-09-02,PASS,"CanonicalEventImageIT#TC_EVT_09_02_uploadLimitsAndDisguisedFilesAreEnforced; live 5 MiB+1 -> 413 at the production limit (batch03-web.live.spec.mjs ""security of the image endpoints"")",evidence/canonical-api-it-summary.json
+TC-EVT-09-03,FR-EVT-09,AC-EVT-09-03,PASS,CanonicalEventImageIT#TC_EVT_09_03_buyerCannotUploadAndUnsafeSchemesAreNotStored,evidence/canonical-api-it-summary.json
+TC-EVT-09-S1,FR-EVT-09,AC-EVT-09-03,PASS,CanonicalEventApiIT#TC_EVT_09_S1_unsafeBannerUrlsAreRejected,evidence/canonical-api-it-summary.json
+TC-EVT-09-S2,FR-EVT-09,AC-EVT-09-01,PASS,CanonicalEventApiIT#TC_EVT_09_S2_httpsAndAppImagePathsAreAccepted,evidence/canonical-api-it-summary.json
+TC-EVT-09-S3,FR-EVT-09,AC-EVT-09-03,PASS,CanonicalEventApiIT#TC_EVT_09_S3_legacyHttpBannerIsHiddenButNeverRewrittenInTheDatabase,evidence/canonical-api-it-summary.json
+TC-EVT-09-S4,FR-EVT-09,AC-EVT-09-03,PASS,CanonicalEventImageIT#TC_EVT_09_S4_localHttpBannerIsAcceptedOnlyWhenTheFlagIsOn,evidence/canonical-api-it-summary.json
+TC-EVT-09-S5,FR-EVT-09,AC-EVT-09-02,PASS,CanonicalEventApiIT#TC_EVT_09_S5_savingAnHttpsBannerPerformsNoOutboundRequest,evidence/canonical-api-it-summary.json
+TC-EVT-09-S6,FR-EVT-09,AC-EVT-09-02,PASS,CanonicalEventImageIT#TC_EVT_09_S6_anonymousUploadIs401AndUnknownImageIs404,evidence/canonical-api-it-summary.json
+TC-TYP-01-01,FR-TYP-01,AC-TYP-01-01,PASS,CanonicalEventApiIT#TC_TYP_01_01_ticketTypeIsCreatedWithCountersAtZero,evidence/canonical-api-it-summary.json
+TC-TYP-01-02,FR-TYP-01,AC-TYP-01-02,PASS,CanonicalEventApiIT#TC_TYP_01_02_invalidTicketTypeInputIsRejectedWithoutClamping,evidence/canonical-api-it-summary.json
+TC-TYP-01-03,FR-TYP-01,AC-TYP-01-03,PASS,CanonicalEventApiIT#TC_TYP_01_03_foreignOrganizerCannotCreateTypes,evidence/canonical-api-it-summary.json
+TC-TYP-01-S1,FR-TYP-01,AC-TYP-01-02,PASS,CanonicalEventApiIT#TC_TYP_01_S1_missingPriceIs400,evidence/canonical-api-it-summary.json
+TC-TYP-01-S2,FR-TYP-01,AC-TYP-01-02,PASS,CanonicalEventApiIT#TC_TYP_01_S2_zeroPriceIsFreeAndNegativeIsRejected,evidence/canonical-api-it-summary.json
+TC-TYP-01-S3,FR-TYP-01,AC-TYP-01-02,PASS,CanonicalEventApiIT#TC_TYP_01_S3_priceUpperBoundIsFloorOfMaxSafeIntegerOverTen,evidence/canonical-api-it-summary.json
+TC-TYP-01-S4,FR-TYP-01,AC-TYP-01-02,PASS,CanonicalEventApiIT#TC_TYP_01_S4_nameLimitIs120CodePointsAndBlankIsRejected,evidence/canonical-api-it-summary.json
+TC-TYP-01-S5,FR-TYP-01,AC-TYP-01-01,PASS,CanonicalEventApiIT#TC_TYP_01_S5_entriesAndBundleDefaultToOne,evidence/canonical-api-it-summary.json
+TC-TYP-01-S6,FR-TYP-01,AC-TYP-01-02,PASS,CanonicalEventApiIT#TC_TYP_01_S6_ticketTypesCannotBeAddedToTerminalOrExpiredEvents,evidence/canonical-api-it-summary.json
+TC-TYP-01-S7,FR-TYP-01,AC-TYP-01-03,PASS,CanonicalEventApiIT#TC_TYP_01_S7_buyerIs403AndAnonymousIs401,evidence/canonical-api-it-summary.json
+TC-TYP-01-S8,FR-TYP-01,AC-TYP-01-02,PASS,CanonicalEventApiIT#TC_TYP_01_S8_databaseRejectsEachNewCheckConstraint,evidence/canonical-api-it-summary.json
+TC-CONC-01,CROSS,AC-EVT-06-03,PASS,CanonicalConcurrencyIT#TC_CONC_01_dateChangeVersusReservationFollowsOneOfTheTwoSerialOrders; plus EventAdmissionContentionIT (admission gate),evidence/canonical-api-it-summary.json
+TC-CONC-02,CROSS,AC-EVT-03-01,PASS,EventLifecyclePostgresIT#cancelRacingManyReservationsNeverAdmitsASaleAfterCancellationAndNeverDeadlocks; EventAdmissionContentionIT,evidence/backend-test-summary.json
+TC-CONC-03,CROSS,AC-EVT-03-01,PASS,CanonicalEventApiIT#TC_CONC_03_concurrentCancelAndRenameNeverResurrectTheEvent,evidence/canonical-api-it-summary.json
+TC-CONC-04,CROSS,AC-TYP-01-02,PASS,EventAdmissionContentionIT#cancelRacingTicketTypeCreationCreatesNoTypeAfterTheCancellation,evidence/backend-test-summary.json
+TC-CONC-05,CROSS,AC-EVT-03-01,PASS,EventAdmissionContentionIT#cancelRacingGuestIssuanceAdmitsNoGuestAfterTheCancellation,evidence/backend-test-summary.json
+TC-CONC-06,CROSS,AC-EVT-03-01,PASS,EventLifecyclePostgresIT#joiningTheWaitlistRacingACancellationNeverCreatesAnEntryAfterTheCancellation,evidence/backend-test-summary.json
+TC-CONC-07,CROSS,AC-EVT-03-03,PASS,"docs/qa/batch-03/concurrency-matrix.md: CanonicalConcurrencyMatrixIT (M1 edit x cancel, M2 edit x edit, M3 buyer-cancel x event-cancel, M4 transfer x cancel, M5 transfer x transfer, M6 rollback releases locks; 25 racing rounds each) + EventAdmissionContentionIT (cancel x reserve/guest/type/payment/fulfilment, rollback releases the gate) + EventLifecyclePostgresIT (cancel x reserve, queued SHARE/NKU, waitlist x cancel, edit lock x type creation) + CanonicalConcurrencyIT (date change x reserve/guest) + CanonicalLateIpnIT (IPN x cancel). Real PostgreSQL 16. No deadlock observed in the tested scenarios; no universal deadlock-freedom claim",evidence/canonical-api-it-summary.json
+TC-CONC-08,CROSS,AC-EVT-06-03,PASS,CanonicalConcurrencyIT#TC_CONC_08_dateChangeVersusGuestInvitationFollowsOneOfTheTwoSerialOrders,evidence/canonical-api-it-summary.json
+TC-CONC-09,CROSS,AC-EVT-03-03,PASS,EventAdmissionContentionIT#cancelRacingFulfilmentNeverIssuesAfterCancellationAndKeepsEveryCaptureAsAnObligation,evidence/backend-test-summary.json
+TC-CONC-10,CROSS,AC-EVT-03-03,PASS,EventAdmissionContentionIT#concurrentRepeatedCancellationsAllSucceedAndKeepOneSetOfMetadata,evidence/backend-test-summary.json
+TC-CONC-11,CROSS,AC-EVT-03-01,DEFERRED,"Transfer-specific comprehensive coverage is DEFERRED_APPROVED to BATCH-06 (Technical Lead, conditional). Condition met: the actual transfer lock path was inspected (L2 reservation -> ticket FOR UPDATE; no events lock, docs/design/batch-03/04-Transaction-and-Lock-Graph.md) so the Event Admission Gate introduces no lock-order inversion, and a focused regression ran on PostgreSQL: CanonicalConcurrencyMatrixIT#M4 (transfer x cancel, 25 rounds) and #M5 (transfer x transfer). Obligation retained for BATCH-06",docs/design/batch-03/13-Batch04-Locking-Delta.md
+TC-CONC-12,CROSS,AC-EVT-06-03,PASS,EventLifecyclePostgresIT#laterSharedRequestQueuesBehindAWaitingCancelAndNothingDeadlocks; EventAdmissionContentionIT#sharedGateCancelsUnderSustainedTrafficWithinTheEngineeringTargets,evidence/backend-test-summary.json
+TC-AUTH-01,CROSS,AC-EVT-01-03;AC-EVT-05-03,PASS,EventAuthorityRoutesTest#aRevokedOrganizerOrAdminCannotUseTheManagementRoutes,evidence/backend-test-summary.json
+TC-AUTH-02,CROSS,AC-EVT-01-03,PASS,EventAuthorityRoutesTest#aLockedAccountCannotUseTheManagementRoutes,evidence/backend-test-summary.json
+TC-AUTH-03,CROSS,AC-EVT-01-03,PASS,EventAuthorityRoutesTest#managementRoutesFailClosedWhenIdentityIsUnavailable,evidence/backend-test-summary.json
+TC-AUTH-04,CROSS,AC-EVT-04-02,PASS,EventAuthorityRoutesTest#aRevokedOwnerCanNoLongerReadTheirDraft; #anActiveOwnerReadsTheirDraftAndTheCancelledDetail,evidence/backend-test-summary.json
+TC-AUTH-05,CROSS,AC-EVT-05-02,PASS,EventAuthorityRoutesTest#everyRoleBearingSecurityConfigRouteIsCoveredByTheCurrentAuthorityFilter,evidence/backend-test-summary.json
+TC-AUTH-06,CROSS,AC-EVT-05-02;AC-EVT-09-03,PASS,CanonicalEventApiIT#TC_AUTH_06_revokedLockedOrUnreachableIdentityNeverReachesManagementRoutesOrWritesImages,evidence/canonical-api-it-summary.json
+TC-AUTH-07,CROSS,AC-EVT-04-02,PASS,CanonicalEventApiIT#TC_AUTH_07_draftAndCancelledReadsFollowTheCurrentAuthorityOfTheOwner,evidence/canonical-api-it-summary.json
+TC-DB-01,CROSS,AC-EVT-08-02,PASS,MigrationV14GuardIT#aCompatibleLegacyDatasetMigratesAndOnlyNullCategoriesAreBackfilled; main DB V13->V14->V15 applied (evidence/migration),evidence/backend-test-summary.json
+TC-DB-02,CROSS,AC-EVT-08-01,PASS,MigrationV14GuardIT#aCompatibleLegacyDatasetMigratesAndOnlyNullCategoriesAreBackfilled,evidence/backend-test-summary.json
+TC-DB-03,CROSS,AC-EVT-08-02,PASS,MigrationV14GuardIT#anUnsupportedCategoryStopsTheMigration,evidence/backend-test-summary.json
+TC-DB-04,CROSS,AC-EVT-02-03,PASS,MigrationV14GuardIT#anUnsupportedEventStatusStopsTheMigrationWithoutChangingAnything,evidence/backend-test-summary.json
+TC-DB-05,CROSS,AC-EVT-03-03,PASS,CanonicalEventApiIT#TC_DB_05_legacyCancelledEventKeepsNullMetadataAndStaysWritable,evidence/canonical-api-it-summary.json
+TC-DB-06,CROSS,AC-TYP-01-02,PASS,MigrationV14GuardIT#aNegativeLegacyPriceStopsTheMigrationAndIsNeverRewritten; #anEmptyValidityWindowStopsTheMigrationAndIsNeverRewritten,evidence/backend-test-summary.json
+TC-DB-07,CROSS,AC-EVT-05-01,PASS,CanonicalEventApiIT#TC_DB_07_mixedCaseOrganizerIdIsNotRewrittenAndStillMatches,evidence/canonical-api-it-summary.json
+TC-DB-08,CROSS,AC-TYP-01-02,PASS,EventLifecyclePostgresIT#v14ColumnsAndConstraintsExistAndRejectInvalidRows; evidence/migration/migration-verification.json,evidence/backend-test-summary.json
+TC-DB-09,CROSS,AC-TYP-01-02;AC-EVT-07-02,PASS,EventLifecyclePostgresIT#v14ColumnsAndConstraintsExistAndRejectInvalidRows,evidence/backend-test-summary.json
+TC-DB-10,CROSS,AC-EVT-06-03,PASS,CanonicalEventApiIT#TC_DB_10_timestampsRoundTripAtMicrosecondPrecision,evidence/canonical-api-it-summary.json
+TC-DB-11,CROSS,AC-EVT-09-03,PASS,CanonicalEventApiIT#TC_DB_11_longTextAndLegacyBannerSurviveByteForByte,evidence/canonical-api-it-summary.json
+TC-DB-12,CROSS,AC-EVT-08-02,PASS,MigrationV14GuardIT#aCompatibleLegacyDatasetMigratesAndOnlyNullCategoriesAreBackfilled and MigrationV15StorageIT (legacy dataset migrated on an isolated PostgreSQL container); pre-seed backup restored into a temporary database and compared by value (evidence/dataset/idempotency-and-preservation.md),evidence/backend-test-summary.json
+TC-MON-01,CROSS,AC-TYP-01-01;AC-TYP-01-02,PASS,"frontend/tests/eventManagement.test.mjs + eventPresentation.test.mjs (npm run test:unit 26/26) ""toCents accepts whole VND and rejects lossy or unsafe input""",evidence/frontend-verification.json
+TC-MON-02,CROSS,AC-TYP-01-02,PASS,"CanonicalEventApiIT#TC_TYP_01_S3_priceUpperBoundIsFloorOfMaxSafeIntegerOverTen; frontend/tests/eventManagement.test.mjs + eventPresentation.test.mjs (npm run test:unit 26/26) ""toCents honours the API limit""",evidence/canonical-api-it-summary.json
+TC-MON-03,CROSS,AC-TYP-01-01,PASS,CanonicalEventApiIT#TC_TYP_01_S2_zeroPriceIsFreeAndNegativeIsRejected; LifecycleIT#aFullyDiscountedBundleOrderCompletesWithoutAProviderAndIssuesEveryTicket; EventLifecyclePostgresIT#aFreeReservationOfACancelledEventIsReleasedAndNeverTurnedIntoARefund,evidence/backend-test-summary.json
+TC-MON-04,CROSS,AC-TYP-01-01,PASS,"VnpayGatewayTest (vnp_Amount = amount_cents, 5000000 for 5,000,000 cents); VnpayPaymentFlowIT (executed)",evidence/backend-test-summary.json
+TC-MON-05,CROSS,AC-TYP-01-01,PASS,"frontend unit eventPresentation.test.mjs (formatCents/formatVnd exact, fractional and highest valid price) + batch03-web.live.spec.mjs ""TC-MON-05 money is shown exactly..."" (event detail: free/50.000đ/10,5đ/9.007.199.254.740,99đ; checkout totals 31,5 ₫ and 9.007.199.254.740,99 ₫; free checkout) + screen18.spec.mjs (Admin payment cents->VND 2.200.000). Catalog cards show no money by design. No unimplemented BATCH-05 screen was invented",evidence/playwright-batch03-summary.json
+TC-MON-06,CROSS,AC-TYP-01-01,DEFERRED,"Canonical text: allocation PD-16 [5001,5001,5000,5000] is owned and accepted by BATCH-04 (registered here only); cross-batch dependency, never PASS in BATCH-03",docs/design/batch-03/13-Batch04-Locking-Delta.md
+TC-WEB-01,CROSS,AC-EVT-04-01;AC-EVT-08-03,PASS,"batch03-web.live.spec.mjs ""catalog URL state (QA01)"" (page/q/category in the URL, back/forward, refresh, share, reset to page 1) + ""error state with retry""",evidence/playwright-batch03-summary.json
+TC-WEB-02,CROSS,AC-EVT-04-01,PASS,"batch03-web.live.spec.mjs search + ""TC-WEB-02/03 loading state"" + empty result (URL state) + ""error state with retry""",evidence/playwright-batch03-summary.json
+TC-WEB-03,CROSS,AC-EVT-04-02;AC-EVT-04-03,PASS,"batch03-web.live.spec.mjs ""TC-WEB-02/03 ... ended or cancelled events are 404 pages without a purchase action"" + ""DRAFT and CANCELLED events are not exposed""",evidence/playwright-batch03-summary.json
+TC-WEB-04,CROSS,AC-EVT-05-01,PASS,"batch03-web.live.spec.mjs ""organizer sees only owned events with server-side filtering and pagination"" (real totals; no count badges)",evidence/playwright-batch03-summary.json
+TC-WEB-05,CROSS,AC-EVT-05-01,PASS,"batch03-web.live.spec.mjs organizer/admin status, category and text filters executed by the server, back to page 0",evidence/playwright-batch03-summary.json
+TC-WEB-06,CROSS,AC-EVT-01-01;AC-EVT-01-02,PASS,"batch03-web.live.spec.mjs ""TC-WEB-06 create form defaults and PD-18 limits""",evidence/playwright-batch03-summary.json
+TC-WEB-07,CROSS,AC-EVT-06-03;AC-EVT-06-01,PASS,"batch03-web.live.spec.mjs ""TC-WEB-07/09 edit form sends only changed fields, keeps the form on 409..."" (captured PATCH bodies, seconds preserved, typed values kept after 409)",evidence/playwright-batch03-summary.json
+TC-WEB-08,CROSS,AC-EVT-03-01;AC-EVT-03-03,PASS,"batch03-web.live.spec.mjs (cancellation dialog: reason mandatory, confirm disabled until valid, reason stored)",evidence/playwright-batch03-summary.json
+TC-WEB-09,CROSS,AC-EVT-07-02,PASS,"batch03-web.live.spec.mjs ""TC-WEB-07/09 ..."" (single boundary rejected in the browser; clearSalesSchedule only when a schedule existed) + frontend/tests/eventManagement.test.mjs + eventPresentation.test.mjs (npm run test:unit 26/26) salesSchedule",evidence/playwright-batch03-summary.json
+TC-WEB-10,CROSS,AC-EVT-09-01,PASS,"batch03-web.live.spec.mjs (create with banner upload + preview, replacement gives a new URL, storage outage keeps the form and creates nothing, relative URL stored)",evidence/playwright-batch03-summary.json
+TC-WEB-11,CROSS,AC-EVT-09-03,PASS,"batch03-web.live.spec.mjs ""TC-WEB-11 banner input rejects javascript:/http: and legacy unsafe banners are never rendered"" + frontend/tests/eventManagement.test.mjs + eventPresentation.test.mjs (npm run test:unit 26/26)",evidence/playwright-batch03-summary.json
+TC-WEB-12,CROSS,AC-TYP-01-02,PASS,"batch03-web.live.spec.mjs ""TC-WEB-12 ticket type form rules and disabled creation for cancelled events"" (required price, fractional/over-limit blocked, bundle<=quota, exact L1 bound stored in cents)",evidence/playwright-batch03-summary.json
+TC-WEB-13,CROSS,AC-EVT-05-02,PASS,"batch03-web.live.spec.mjs ""TC-WEB-13 /manage and /admin guards for anonymous, USER, ORGANIZER and ADMIN""",evidence/playwright-batch03-summary.json
+TC-WEB-14,CROSS,AC-EVT-04-01,PASS,"batch03-web.live.spec.mjs ""TC-WEB-14 ... fit 375/768/1280"" (catalog, pagination, manage list, cancel dialog; no horizontal overflow; screenshots WEB03-27-*)",evidence/playwright-batch03-summary.json
+TC-WEB-15,CROSS,AC-EVT-06-03;AC-EVT-09-03,PASS,frontend/tests/eventManagement.test.mjs + eventPresentation.test.mjs (npm run test:unit 26/26),evidence/frontend-verification.json
+TC-REG-01,CROSS,AC-EVT-06-01,PASS,EventApplicationServiceTest (unit suite 243/243 executed),evidence/backend-test-summary.json
+TC-REG-02,CROSS,AC-EVT-05-02,PASS,"EventExtrasSecurityTest, ManagementEndpointsSecurityTest, BuyerEndpointsSecurityTest, EventAuthorityRoutesTest (executed, 0 failures)",evidence/backend-test-summary.json
+TC-REG-03,CROSS,AC-EVT-03-03,PASS,"LifecycleIT, ReservationPaymentFlowIT (executed)",evidence/backend-test-summary.json
+TC-REG-04,CROSS,AC-EVT-03-03,PASS,"PaymentRecoveryIT, VnpayPaymentFlowIT (executed)",evidence/backend-test-summary.json
+TC-REG-05,CROSS,AC-EVT-04-01,PASS,"npm run test:unit 26/26; legacy Playwright on the final tree: full regression config 114/114 (auth incl. live admin login, buyer, vnpay, check-in, navigation, permissions, screen14-18) + screen13 10/10 + BATCH-03 live 29/29. The 7 failures that were present at baseline e9d5445 were each analysed (stale fixtures vs hardened BATCH-02 behaviour; no product defect) and corrected without weakening any security assertion (docs/qa/batch-03/legacy-playwright-disposition.md)",evidence/legacy-playwright-regression.json
+TC-REG-06,CROSS,AC-EVT-04-01,PASS,docker compose --env-file .env.example config --quiet -> exit 0,evidence/final-verification-summary.json
+TC-REG-07,CROSS,AC-EVT-01-02,PASS,CanonicalEventApiIT#TC_REG_07_couponAndGuestRuleErrorsKeepTheirExistingConflictStatus,evidence/canonical-api-it-summary.json
+TC-ERR-01,CROSS,AC-EVT-01-02;AC-EVT-08-02,PASS,EventApiContractTest#malformedOrUnreadableEventBodiesAre400AndNeverReachTheService,evidence/backend-test-summary.json
+TC-ERR-02,CROSS,AC-EVT-04-01,PASS,EventApiContractTest#invalidPagingOrFilterParametersAre400,evidence/backend-test-summary.json
+TC-ERR-03,CROSS,AC-EVT-01-02;AC-TYP-01-02,PASS,"CanonicalEventApiIT#TC_ERR_03_exceptionToStatusMappingForEventAndTicketTypeEntryPoints; every class of the 07-API-Validation-Error-Contract table is asserted: 400/404/409 here, 401 TC_EVT_01_S4, 403/503 TC_AUTH_06, 413 TC_ERR_04 (CanonicalUploadLimitIT)",evidence/canonical-api-it-summary.json
+TC-ERR-04,CROSS,AC-EVT-09-02,PASS,CanonicalUploadLimitIT#TC_ERR_04_oversizedUploadIs413WithTheErrorContractAndCreatesNothing,evidence/canonical-api-it-summary.json
+TC-OWN-01,CROSS,AC-EVT-01-03,PASS,CanonicalEventApiIT#TC_OWN_01_ownerEmailComesFromTheTokenTrimmedAndLowercased,evidence/canonical-api-it-summary.json
+TC-OWN-02,CROSS,AC-EVT-01-03,PASS,CanonicalEventApiIT#TC_OWN_02_adminCreatedEventBelongsToTheAdmin,evidence/canonical-api-it-summary.json
+TC-OWN-03,CROSS,AC-EVT-05-03,PASS,CanonicalEventApiIT#TC_OWN_03_eventWithoutOwnerIsManageableByAdminOnly,evidence/canonical-api-it-summary.json
+TC-FIN-01,CROSS,AC-EVT-03-01,PASS,"EventLifecyclePostgresIT#nothingNewCanBeSoldOrIssuedForACancelledEvent (payment refused, no payment_requests row); EventAdmissionContentionIT#cancelRacingPaymentInitiationStartsNoNewPaymentAfterTheCancellation",evidence/backend-test-summary.json
+TC-FIN-02,CROSS,AC-EVT-03-03,PASS,CanonicalLateIpnIT#TC_FIN_02_aSuccessfulIpnAfterCancellationIsRecordedAsRefundRequiredNeverIssuesAndIsIdempotent,evidence/canonical-api-it-summary.json
+TC-FIN-03,CROSS,AC-EVT-03-03,PASS,EventAdmissionContentionIT#cancelRacingFulfilmentNeverIssuesAfterCancellationAndKeepsEveryCaptureAsAnObligation,evidence/backend-test-summary.json
+TC-FIN-04,CROSS,AC-EVT-03-03,PASS,EventLifecyclePostgresIT#capturedButUnfulfilledPaymentBecomesARefundObligationWhenTheEventIsCancelled; #aPendingPaymentKeepsProtectingItsHoldAfterTheEventIsCancelled; #aReservationAlreadyFulfilledIsNeverReclassifiedByACancellation,evidence/backend-test-summary.json

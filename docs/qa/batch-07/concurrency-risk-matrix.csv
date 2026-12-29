@@ -1,0 +1,16 @@
+risk_id,scenario,lock_path_observed,analysis,residual_risk,existing_evidence,planned_tc
+CR7-01,"scan x scan, same ticket, N=1","L6 advisory then partial unique index (ticket_id,entry_no) WHERE ACCEPTED",Serialised; unique index is the DB backstop,LOW,CheckinRecordConcurrencyIT#exactlyOneConcurrentAcceptWins (not executed here),TC-CHK-05-03
+CR7-02,"scan x scan, distinct tickets",distinct advisory keys; hash collision only causes extra waiting,No ordering issue (single lock per tx),LOW,none,TC-CHK-B07-S11
+CR7-03,scan x same idempotency key concurrent,no lock; lookup then insert; UNIQUE(idempotency_key),Second insert raises DataIntegrityViolation -> 500 (F7-04),HIGH,none,TC-CHK-B07-S04
+CR7-04,scan x transfer,Transfer: L2 -> L6 row -> L6 advisory; scan: L6 advisory only,Same advisory key; scan never waits on row lock; no inversion observed,LOW,Batch06LifecycleIT (transfer/scan rounds),TC-CHK-B07-S07
+CR7-05,scan x manual VOID,VOID: L2 -> L6 row; documented voidIfUnused shares advisory,Re-verify B06 F6-04 disposition at runtime,MEDIUM,Batch06LifecycleIT:224 voidRacingCheckin,TC-CHK-B07-S08
+CR7-06,scan x refund claim,claim: L2 -> L5 -> L6 advisory (id order),Hold written under L6; scan re-check under L6,LOW,PaymentRecoveryIT (records),TC-XB-CHK-RF-01..04
+CR7-07,scan x refund confirmation,L2 -> L6 advisory per ticket (id order),No shared->exclusive upgrade found,LOW,Batch06 records,TC-XB-CHK-RF-05
+CR7-08,scan x event cancellation,cancel L1 (+L2...); scan reads events.status under L6 only,READ COMMITTED gap; ordering semantics undecided (OI-B07-01),MEDIUM,Batch06LifecycleIT:273 (sequential only),TC-CHK-B07-S10
+CR7-09,scan x device revoke,no lock on device row; status read pre-L6,accept can commit after revoke commit (F7-02),HIGH,none,TC-CHK-B07-S02
+CR7-10,scan x device lastSeen save,unlocked full-row merge,revoke can be overwritten (F7-01),HIGH,none,TC-CHK-B07-S01
+CR7-11,scan x device reassignment / credential replacement,"no such operation exists (no PATCH of eventId, no rotation)",Not applicable; replacement = revoke + register new,N/A,n/a,documented
+CR7-12,scan x payment settlement,settlement upgrades RESERVED->ISSUED under L2/L3; QR created in same tx,Scan can only see ISSUED ticket after commit,LOW,ConfirmReservation tests,TC-CHK-B07-S12
+CR7-13,scan x ticket issuance,same as CR7-12,QR not obtainable before commit,LOW,-,TC-CHK-B07-S12
+CR7-14,scan x infra failure before/after commit,tryAccept @Transactional REQUIRES_NEW-like own tx; JDBC exception propagates,Response not returned on failure; client retry relies on replay (F7-03),MEDIUM,none,TC-CHK-B07-S19
+CR7-15,"high contention one ticket (10 devices, N=2)",L6 advisory,Throughput serialised on one key; correctness LOW risk,LOW,none,TC-CHK-05-03 / NFR-04

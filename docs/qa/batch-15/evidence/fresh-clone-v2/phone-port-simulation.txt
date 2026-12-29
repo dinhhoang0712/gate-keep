@@ -1,0 +1,9 @@
+# Virtual phone over the HTTPS phone port (fresh-clone stack, 127.0.0.1:18443, project CA). No keys or QR payloads printed.
+online scan #1 valid ticket                    200 ACCEPTED (first run; a repeat run shows DUPLICATE)
+online scan #1 again                           200 DUPLICATE
+forged QR                                      400 undefined
+ticket of another event                        200 WRONG_EVENT
+voided (cancelled) ticket                      200 TICKET_VOIDED
+device session                                 200 undefined
+
+offline: authority ACTIVE epoch 1; lease 200 (state ACTIVE, 15 min); bundle 200, JWS RS256 header kid=local-bundle-1 (key created by offline-key-init)

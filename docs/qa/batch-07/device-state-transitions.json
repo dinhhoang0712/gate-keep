@@ -1,0 +1,74 @@
+{
+  "schema": "batch07-device-state-transitions/2",
+  "states": [
+    "ACTIVE",
+    "REVOKED"
+  ],
+  "new_states_proposed": [],
+  "source": [
+    "backend/ticketing-platform/src/main/java/com/ticketing/checkin/infrastructure/persistence/CheckinDeviceEntity.java",
+    "backend/ticketing-platform/src/main/java/com/ticketing/checkin/domain/model/DeviceStatus.java",
+    "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/RevokeDeviceApplicationService.java"
+  ],
+  "transitions": [
+    {
+      "from": null,
+      "operation": "register",
+      "to": "ACTIVE",
+      "actor": "ADMIN (global or any event) | ORGANIZER (owned event only)",
+      "permissions": "SecurityConfig hasAnyRole(ADMIN,ORGANIZER) + ManagementAccess.assertCanManage",
+      "preconditions": "label not blank; eventId null only for ADMIN",
+      "transaction": "RegisterDeviceApplicationService @Transactional",
+      "audit": "created_by, created_at",
+      "errors": "403 ManagementForbidden (global by non-ADMIN); 404 not-yours or unknown event; 400 label blank or > 255",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "from": "ACTIVE",
+      "operation": "revoke",
+      "to": "REVOKED",
+      "actor": "ADMIN | ORGANIZER of device event; global device ADMIN only",
+      "permissions": "as above; not-yours reported 404",
+      "preconditions": "device exists",
+      "transaction": "RevokeDeviceApplicationService @Transactional; single UPDATE ... WHERE status='ACTIVE' (exclusive row lock L7 waits for in-flight admissions)",
+      "audit": "revoked_at (original kept on retry) + structured AUDIT log line with actor; no durable revoked_by column (not approved)",
+      "errors": "404",
+      "status": "IMPLEMENTED_AND_TESTED (F7-01,F7-02,F7-12)"
+    },
+    {
+      "from": "REVOKED",
+      "operation": "revoke (retry)",
+      "to": "REVOKED",
+      "actor": "same",
+      "preconditions": "none",
+      "transaction": "same",
+      "audit": "revoked_at unchanged (original)",
+      "errors": "-",
+      "status": "IMPLEMENTED_AND_TESTED"
+    },
+    {
+      "from": "REVOKED",
+      "operation": "(none)",
+      "to": "ACTIVE",
+      "actor": "nobody",
+      "preconditions": "no endpoint exists; permanent by design",
+      "status": "FORBIDDEN; the scan path never saves a device any more (F7-01 fixed)"
+    },
+    {
+      "from": "ACTIVE",
+      "operation": "scan (lastSeen update)",
+      "to": "ACTIVE",
+      "actor": "device",
+      "preconditions": "key hash matches",
+      "transaction": "autocommit-equivalent narrow UPDATE (@Transactional REQUIRED), monotonic and throttled (5 s)",
+      "status": "IMPLEMENTED_AND_TESTED"
+    }
+  ],
+  "not_supported": [
+    "activation (devices are created ACTIVE)",
+    "reassignment of eventId",
+    "credential rotation/expiry (replace = revoke + register)",
+    "offline designation (BATCH-08)"
+  ],
+  "phase02_status": "IMPLEMENTED_AND_TESTED"
+}

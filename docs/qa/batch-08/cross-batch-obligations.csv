@@ -1,0 +1,22 @@
+obligation_id,origin,requirement,description,current_evidence,owner,acceptance_condition,blocking_status,phase01_status
+XB-B08-01,BATCH-06 audit / B07 handoff,D-15;PD-04,Per-device sync watermark / outstanding offline evidence,none in source,BATCH-08,Watermark + closing sync (doc 10); TC-B08-S27/S28,BLOCKING_FOR_ACCEPTANCE,DESIGNED_NOT_APPROVED
+XB-B08-02,BATCH-06 audit / B07 handoff,PD-04,Revocation does not invalidate an offline device; unknown until sync,TicketUsageAdapter.java:62-65,BATCH-08,"TERMINATING state, no recall claim; TC-B08-S16/S29",BLOCKING_FOR_ACCEPTANCE,DESIGNED_NOT_APPROVED
+XB-B08-03,BATCH-07 F7-07,FR-CHK-06,Replace the automatic offline path with the designated-device offline module,WIP client removes offline; legacy store/crypto still shipped,BATCH-08,Offline module (docs 06-09); TC-CHK-06-01/04,BLOCKING_FOR_ACCEPTANCE,DESIGNED_NOT_APPROVED
+XB-B08-04,BATCH-07 F7-13,FR-CHK-07;FR-CHK-09,Per-item protocol error envelope reused by sync,WIP CheckinResultResponse.error,BATCH-07 / BATCH-08,B07 accepted envelope; TC-B08-S09/S10,BLOCKING_FOR_ACCEPTANCE,WAITING_B07
+XB-B08-05,BATCH-08,BATCH-07,"B07 must freeze outcome contract, fingerprint, revoke semantics and L7 before B08 implementation",WIP,BATCH-07,Delta audit PASS (doc 19),BLOCKING_FOR_IMPLEMENTATION,OPEN
+XB-B08-06,BATCH-08,BATCH-07,V19 fate and next migration number,V19 untracked,BATCH-07,Number fixed in delta audit,BLOCKING_FOR_IMPLEMENTATION,OPEN
+XB-B08-07,BATCH-08,BATCH-07/Dataset,Standard Dataset v6.0 delivered before v7.0 seeding,none,BATCH-07,v6.0 manifest + fingerprint,BLOCKING_FOR_QA_EXECUTION,OPEN
+XB-B08-08,BATCH-08,BATCH-11 reporting,"Reports must read source/offline_seq/designation and treat NULL as unknown; min(client,server) timeline verification",none,BATCH-11,Report spec update,NON_BLOCKING,OPEN
+XB-B08-09,BATCH-08,BATCH-12 data hygiene,Legacy devices/anomalies: no deletion; cessation records are the only closure for legacy devices,manifest of anomalies (B06),BATCH-12,Cleanup plan references M8-3,NON_BLOCKING,OPEN
+XB-B08-10,BATCH-08,BATCH-14 security hardening,"Rate limits, abuse limits and audit growth on new routes",F8-14,BATCH-14,Rules present before release,NON_BLOCKING,OPEN
+XB-B08-11,BATCH-08,UX-01 implementation,Scanner Portal shell and states implemented once; B08 consumes components,UX-01 docs,UX batch,Component names agreed (DEP-20),NON_BLOCKING,OPEN
+XB-B08-12,BATCH-08,Mobile (future),Mobile reuse of certificate/sync contract,docs,future,API contract frozen after B08,NON_BLOCKING,OPEN
+XB-B08-13,BATCH-08,BATCH-05/06 financial,Voluntary refund/transfer/void guards never weakened; protected VNPay payment untouched,TicketUsageAdapter,BATCH-08,TC-B08-S29/S30 PASS,BLOCKING_FOR_ACCEPTANCE,DESIGNED_NOT_APPROVED
+XB-B08-14,BATCH-08,Infra,HTTPS for phones (D-B08-11),nginx HTTP,TL/Infra,Decision,BLOCKING_FOR_PHONE_TESTS,OPEN
+XB-B08-15,BATCH-08,Documentation,Update api/business-flows/architecture docs to the designated-offline model (F8-11),drift,BATCH-08,TC-B08-S53,NON_BLOCKING,OPEN
+XB-B08-P2-01,Phase 02,B07 CLOSURE-05/F7-12,Durable revocation audit remains B07; B08 links to it,none yet,BATCH-07,revoked_by + audit row present,BLOCKING_FOR_ACCEPTANCE,OPEN_B07
+XB-B08-P2-02,Phase 02,A7-0056,Financial safety assertion outstanding; D-15 unchanged,PASS_WITH_LIMITATION,BATCH-07/08,assertion confirmed before any D-15 relaxation,BLOCKING_FOR_ACCEPTANCE,OPEN_B07
+XB-B08-P2C-01,Phase 02 closure,D-15 GAP-1,"D-15 predicate uses ticket_types.valid_from, admission uses tickets.valid_from",TicketUsageAdapter.java:57-81,BATCH-06/07 follow-up,predicate on tickets.valid_from or proof that type validity is immutable after sale,NOT_BLOCKING_FOR_DESIGN,OPEN
+XB-B08-P2C-02,Phase 02 closure,D-15 GAP-2,refund claim vs designation/snapshot serialisation,usageEstablishable lock-free,BATCH-08,PoC-10 + designation-tx rule,BLOCKING_FOR_ACCEPTANCE,OPEN
+XB-B08-P2C-03,Phase 02 closure,NFR-09 / rotation,strict kid check and keyring in verifier/JWKS,TicketQrVerifier ignores kid,BATCH-08/catalog,TL approval + PoC-11,BLOCKING_FOR_ROTATION_ONLY,OPEN
+XB-B08-P2C-04,Phase 02 closure,F7-11,rate-limit rules for sync/heartbeat paths and trust-forwarded-for,RateLimitFilter exact URIs,BATCH-08,Batch07RateLimitIT-style tests,BLOCKING_FOR_ACCEPTANCE,OPEN

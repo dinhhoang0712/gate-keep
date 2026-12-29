@@ -1,0 +1,89 @@
+﻿{
+    "version":  "5.0",
+    "baselineCounts":  {
+                           "events":  60,
+                           "ticket_types":  200,
+                           "payment_requests":  304,
+                           "tickets":  753,
+                           "voided_tickets":  326,
+                           "checkin_records":  8,
+                           "checkin_devices":  4,
+                           "payment_financial_cases":  0,
+                           "payment_dispositions":  0,
+                           "reservations":  436,
+                           "refunded_tickets":  0,
+                           "refunded_payments":  0
+                       },
+    "steps":  {
+                  "EVT-A":  {
+                                "eventId":  "62cb5128-11a2-4243-ba5f-8e3689b38863",
+                                "ticketTypeId":  "52bff221-4241-4618-8a78-bf5f5f7a929b"
+                            },
+                  "EVT-B":  {
+                                "eventId":  "990d3dfd-266d-4f0d-ba95-0a8bc59d46e2",
+                                "ticketTypeId":  "d63c2767-19b8-4b46-aebd-a64ca5647fbd"
+                            },
+                  "DS5-01":  {
+                                 "ticketId":  "bcffd652-1f40-4148-9b5a-aa0d7d3e2022",
+                                 "reservationId":  "353c3522-d3ad-4ac1-80d2-3780069bfd0f",
+                                 "buyer":  "lyducthanh@mail.local",
+                                 "paymentProvider":  "MOCK"
+                             },
+                  "DS5-02":  {
+                                 "ticketId":  "4af70000-d789-4883-b5d9-7d88deddb691",
+                                 "reservationId":  "d240dcf1-c6ad-4299-b76d-bc5a61939747",
+                                 "buyer":  "lythanhtam@mail.local",
+                                 "paymentProvider":  "MOCK",
+                                 "newTicketId":  "67c769fb-f51d-4bd0-959b-6e5fd80b00d8",
+                                 "recipient":  "tranngocoanh@mail.local"
+                             },
+                  "DS5-03":  {
+                                 "ticketId":  "34df644a-264f-42e8-bf06-29464f3acfaa",
+                                 "reservationId":  "6e973a72-a629-4d29-aa9b-df7e7b31e8ed",
+                                 "buyer":  "ngoanhquan@mail.local",
+                                 "paymentProvider":  "MOCK",
+                                 "secondTicketId":  "c6fa50df-0fc8-4ab0-9e3f-8eb4eb7dde05",
+                                 "thirdTicketId":  "f281a358-6c5c-4389-bbf9-af31b762f9f1",
+                                 "recipients":  [
+                                                    "tranngocvy@mail.local",
+                                                    "tranthithuy@mail.local"
+                                                ]
+                             },
+                  "DS5-04":  {
+                                 "httpStatus":  409,
+                                 "code":  "TRANSFER_LIMIT"
+                             },
+                  "DS5-06":  {
+                                 "ticketId":  "5bbe5ba7-5c87-4923-b44a-5bd47be175c9",
+                                 "reservationId":  "ddee5512-7b1f-40be-aa5d-d55c3f8ec724",
+                                 "buyer":  "ngongochuong@mail.local",
+                                 "paymentProvider":  "MOCK",
+                                 "newTicketId":  "1d36d87c-c9d7-44db-ae93-aafcab35d437",
+                                 "recipient":  "truonganhphuc@mail.local",
+                                 "oldQrOutcome":  "TICKET_VOIDED",
+                                 "newQrOutcome":  "ACCEPTED",
+                                 "deviceId":  "b7782691-471c-4207-be5a-72984c42b087"
+                             },
+                  "DS5-07":  {
+                                 "ticketId":  "64971e59-a9f0-4949-882d-574e245e8f2a",
+                                 "reservationId":  "b4c22c60-9672-4c19-b1e4-97213b60cad1",
+                                 "buyer":  "ngoquocdung@mail.local",
+                                 "paymentProvider":  "MOCK"
+                             },
+                  "DS5-08a":  {
+                                  "ticketId":  "dd718838-1bfc-4ce4-a08c-2a9ecc4bba8b",
+                                  "reservationId":  "b993e669-bb7a-4839-8bac-7ed35c382d99",
+                                  "buyer":  "ngothanhson@mail.local",
+                                  "paymentProvider":  "MOCK"
+                              },
+                  "DS5-08b":  {
+                                  "ticketId":  "bc99e1ca-6b5b-4948-8333-44d5aa13feb8",
+                                  "reservationId":  "e5ab30a0-7cf1-4cb6-9b8f-8cd812aba197",
+                                  "buyer":  "ngothanhviet@mail.local",
+                                  "paymentProvider":  "MOCK"
+                              }
+              },
+    "observations":  {
+                         "completedAt":  "2026-12-12T14:48:33.7330304Z"
+                     }
+}

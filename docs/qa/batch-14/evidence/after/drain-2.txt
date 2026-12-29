@@ -1,0 +1,2 @@
+seconds waited for the outbox to empty after the reservation load: 7
+payment completed -> ticket issued, seconds p50/p95/max: 7.183625 / 10.3285995 / 10.423605

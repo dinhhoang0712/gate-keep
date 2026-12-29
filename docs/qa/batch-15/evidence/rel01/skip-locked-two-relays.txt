@@ -1,0 +1,3 @@
+# REL-01 DB-level check: two concurrent relay batches (SELECT ... ORDER BY id LIMIT 400 FOR UPDATE SKIP LOCKED) on a throwaway PostgreSQL 16
+relayA=400 relayB=400 duplicates=0 unpublished_left_after_both=200 (1000 rows)
+A min/max: 1 400   B min/max: 401 800 

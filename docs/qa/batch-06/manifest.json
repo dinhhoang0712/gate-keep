@@ -1,0 +1,160 @@
+{
+  "schema": "batch06-manifest/1",
+  "batch": "BATCH-06",
+  "phase": "PHASE_02_CONTINUATION_FINAL_ACCEPTANCE_PREPARATION",
+  "head": "d153b0879ef43242f79aa9d8b2abab7faad57d75",
+  "hash_policy": "sha256 over UTF-8 bytes with CRLF normalised to LF only (docs/ba/validate_baseline.py)",
+  "ba_baseline": {
+    "requirements.json": "19f3ad2a90a410e93a017c5a9b1d27df50119d44ac776da35e530f23b6a5e401",
+    "functional/TKT.md": "024dea2f06c2528a84bbd56c4675c743d14e52601163aadbcf1f8448beb909f7",
+    "functional/RFD.md": "b49b14e1a23d2416b804620ceccecd29117cc371efc4b9bb44ebfe082fb9c06a",
+    "20-Policy-Decisions.md": "3e55edd7109196fe8c32ff2d5e53684a8401a8255a600c4b65d2a5198763e36b"
+  },
+  "files": [
+    {
+      "path": "docs/design/batch-06/00-Baseline-and-Handoff.md",
+      "sha256": "da0b6bf63e0a5b49d123022d590a56d651c4c9c469420f8b88dd3136cc4d57a6"
+    },
+    {
+      "path": "docs/design/batch-06/01-Requirement-Inventory.md",
+      "sha256": "279d1aa96297b10255880e114bc5497942f22011ceb5c7633ea973f32f63d7a0"
+    },
+    {
+      "path": "docs/design/batch-06/02-Business-Rules-and-Policy-Audit.md",
+      "sha256": "681a95bbc1fee67ddc168eb38b49cd2f4688e682c07585f9a3439e52796b57d8"
+    },
+    {
+      "path": "docs/design/batch-06/03-Backend-System-Audit.md",
+      "sha256": "fcb8daf57153dd030833ff5c645d64d1dab8f313a5e07fa476b04e815c6a096b"
+    },
+    {
+      "path": "docs/design/batch-06/04-Frontend-System-Audit.md",
+      "sha256": "d8e0f68a5deee1552b9ea0dfad9ab179795f49dd3307f65a664c48b6faf45c87"
+    },
+    {
+      "path": "docs/design/batch-06/05-Database-Integrity-Audit.md",
+      "sha256": "ee28831c873a514cc42c2c6278bb994e8b802d29845f52eaac687b0126582f55"
+    },
+    {
+      "path": "docs/design/batch-06/06-Ticket-State-Machine.md",
+      "sha256": "d10dd4487115d802d68fbdb4bb72862f0423ada33b5bc5f720bd63992e5da6a7"
+    },
+    {
+      "path": "docs/design/batch-06/07-Ticket-Ownership-and-Lineage.md",
+      "sha256": "fd3f10d5b6a322d4fd4ac166358b04e7613075fe33c69575cf77b24ace3b62f6"
+    },
+    {
+      "path": "docs/design/batch-06/08-Transfer-Technical-Design.md",
+      "sha256": "d3a749a09a0b4dbff594ff3462e3784dd1c06070ee0d0073e92fd43ad49cab4f"
+    },
+    {
+      "path": "docs/design/batch-06/09-Refund-and-Financial-Safety.md",
+      "sha256": "0b36196db0de270f598fa60be9a41324dc70d28584e2ccae07644e78f3e804a7"
+    },
+    {
+      "path": "docs/design/batch-06/10-QR-and-Admission-Boundaries.md",
+      "sha256": "c27f38ad01088c5998c30dfdef1fb0c3774f02905672515c4ff575774ac85a77"
+    },
+    {
+      "path": "docs/design/batch-06/11-Concurrency-and-Locking.md",
+      "sha256": "3dd7c81ced2343a6071ac16feb22538909bf0b4e89a9cf39c02db0848a178da3"
+    },
+    {
+      "path": "docs/design/batch-06/12-Cross-Batch-Dependencies.md",
+      "sha256": "2846b5bd039107d96965e4bccbcefa43a8608bcbf93bea631923fa871b5bc640"
+    },
+    {
+      "path": "docs/design/batch-06/13-API-Contract-Delta.md",
+      "sha256": "6d641884f8717802be7a90c6f69d94c25a69fc1ff6895d7b829a6f571479971d"
+    },
+    {
+      "path": "docs/design/batch-06/14-Migration-Proposal.md",
+      "sha256": "22f4b5b428ecb8f46b1ff8ae55b83c2d89747646e10016cec37ec6463496916c"
+    },
+    {
+      "path": "docs/design/batch-06/15-QA-Test-Plan.md",
+      "sha256": "8055ff2cd2402b59dab0f5f8e8319ca9deeab4c24c9f5c6348e4b196e8017e41"
+    },
+    {
+      "path": "docs/design/batch-06/16-Dataset-v5-Plan.md",
+      "sha256": "5f864b54e5e8e1bb44e389fa06e4434a8627afc47cadbc7195034a4b78ed63d0"
+    },
+    {
+      "path": "docs/design/batch-06/17-Implementation-Work-Packages.md",
+      "sha256": "194a593fc2e034d5edec0318149ba7fc655de01b303f0653ca2cb51d6b27607f"
+    },
+    {
+      "path": "docs/design/batch-06/18-Decision-Register.md",
+      "sha256": "0692f59028dd2a2a5a90130838c6c5782196479d364bcc93a3918d6c4efe7857"
+    },
+    {
+      "path": "docs/design/batch-06/19-Test-Isolation-Incident-Report.md",
+      "sha256": "4bed424e36039c1b1316f561d30d0fa7ab788807ee1a1e176b80ff970ed60e6d"
+    },
+    {
+      "path": "docs/design/batch-06/20-Kafka-Isolation-And-Messaging-Audit.md",
+      "sha256": "d7670cf9a039906b35b3494e4086f10289921adb2f104f4d02e4ccb5a44452bc"
+    },
+    {
+      "path": "docs/design/batch-06/21-Acceptance-Record.md",
+      "sha256": "be9550a5d608a5f311f1ac58ddf9d95e75f8f45826dfd58f69b1da1288b43323"
+    },
+    {
+      "path": "docs/design/batch-06/final-report-vi.md",
+      "sha256": "511ee845e3ae84437ca575c0d7c2596278cb60fc82e5f8169dc6556db62b8fd1"
+    },
+    {
+      "path": "docs/qa/batch-06/test-cases.json",
+      "sha256": "c10cdf7c906411265e217e112f688fb661d7f0ef7433dbf4a43085fff9e0134d"
+    },
+    {
+      "path": "docs/qa/batch-06/ticket-state-transitions.json",
+      "sha256": "585e7d306db05db0dc34e2bcdebba4e9f0889537f478cdabe9b6dbdd6380c5f7"
+    },
+    {
+      "path": "docs/qa/batch-06/acceptance-criteria-matrix.csv",
+      "sha256": "fd5aa6ef959799317b444837cbf0de74b410130aadd06146a50fe35b97a73497"
+    },
+    {
+      "path": "docs/qa/batch-06/assertion-coverage-matrix.csv",
+      "sha256": "96b541737387e136d52dbc479854036e8c0654c3166568b37e2e8d15eb874dd0"
+    },
+    {
+      "path": "docs/qa/batch-06/concurrency-risk-matrix.csv",
+      "sha256": "0efd83a0808ab5a870e027ac104a5ef3b70f6e685ee279af7e7abfb0c2286620"
+    },
+    {
+      "path": "docs/qa/batch-06/cross-batch-obligations.csv",
+      "sha256": "a4db71d1cf9f263e907f0ba8e92b8dbf402604cdc9048fdf832e3a2dd68a0a9c"
+    },
+    {
+      "path": "docs/qa/batch-06/findings.csv",
+      "sha256": "be454d7b7ec830732e15b0925bd9f781503e4cbb7f936da01dac30e202d71576"
+    },
+    {
+      "path": "docs/qa/batch-06/implementation-evidence.csv",
+      "sha256": "04cc18d8e2c11c1f5e32bf535010ab7cc24d3bdcc9eac808a8c37b7d153c3751"
+    },
+    {
+      "path": "docs/qa/batch-06/live-qa-fixture-inventory.csv",
+      "sha256": "e9ea03d73a99a01c43d9c2fa6eaca0121c0da18f142a8767f466965e91f4292a"
+    },
+    {
+      "path": "docs/qa/batch-06/open-issues.csv",
+      "sha256": "8463d644db537a2ce3522fb329183f97088d36126ca6d295827fb7ef1ea67de2"
+    },
+    {
+      "path": "docs/qa/batch-06/remaining-assertion-closure.csv",
+      "sha256": "470da158adb9449d834aa5218d7ee8328a385a49278553334512ed32baf149f1"
+    },
+    {
+      "path": "docs/qa/batch-06/requirements-inventory.csv",
+      "sha256": "b63ba3459d2a3608632583174d7d803da01094aa80e3c9574edadd117e5b8482"
+    },
+    {
+      "path": "docs/qa/batch-06/test-execution-results.csv",
+      "sha256": "68f024f75df3112a2d59e1bfc9f848328287056940f873d72f86c4a50af06d07"
+    }
+  ],
+  "build_fingerprint": "d153b08+worktree:0fd4752f0570f53e"
+}

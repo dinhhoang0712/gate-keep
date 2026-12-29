@@ -1,0 +1,19 @@
+Output format is unaligned.
+SET
+flyway_max|17|rows=17
+events|60
+ticket_types|200
+tickets|753
+tickets_by_status|CANCELLED=241,ISSUED=511,RESERVED=1
+reservations|436
+payments|304
+payments_by_group|FREE/COMPLETED=46,MOCK/COMPLETED=229,MOCK/FAILED=28,VNPAY/PENDING=1
+voided_tickets|274
+checkin_records|8
+checkin_devices|4
+financial_cases|0
+tickets_md5|4c938f1a3b4c11ee3d5c3ae6133ea4d6
+payments_md5|53aa25b7457857f7199f441d32c7d8e6
+voided_md5|118d27919a0b7e6fb9252651283b79e4
+checkin_md5|b5d12a77a0877ca7df8de0d3fe40eb79
+PROTECTED_PAYMENT|d6344a95-3f9e-476f-8191-be5268d0a915~5b57661f-e469-4cf3-b726-d7d245ea3154~12000000~PENDING~VNPAY~VNPAY_SANDBOX~NONE~SCHEDULED~RESERVED

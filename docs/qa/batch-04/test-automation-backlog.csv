@@ -1,0 +1,2 @@
+﻿automation_id,priority,scope,planned_case_ids,automation_target,owner,status
+QA-B04-AUTO-01,P2,FR-RES-03 expiry,R03-16,Ticketing IT-PG / Playwright,BATCH-05,DEFERRED

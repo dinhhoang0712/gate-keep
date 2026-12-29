@@ -1,0 +1,41 @@
+requirement,source,design_doc,adr_or_rule,test_ids,status
+FR-CHK-06,docs/ba/03-SRS.md:65,"04,24,25",ADR-B08-01/02/03/04,TC-CHK-06-01..07,DESIGNED_NOT_APPROVED / NOT_EXECUTED
+FR-CHK-07,docs/ba/03-SRS.md:66,"10,24,28",ADR-B08-01; sync rules 1-10,TC-CHK-07-01..05,DESIGNED_NOT_APPROVED / NOT_EXECUTED
+BRule-012,04-Business-Rules.md:18,24,R1-R5,"TC-CHK-06-*,07-*",DESIGNED
+PD-04,20-Policy-Decisions.md:12,"04,25",ADR-B08-02,TC-CHK-06-04..07,DESIGNED
+PD-05,20-Policy-Decisions.md:13,"24,25","R2, ADR-B08-04, CP-B08-01","TC-CHK-07-03,04",DESIGNED; gap CP-B08-01
+NFR-06,03-SRS.md:90,"27,28","queue state machine, CP-B08-03","FS-QUE-*, FS-SYNC-*",DESIGNED; limitation
+NFR-09,03-SRS.md:93,25,ADR-B08-03,FS-CRY-*,DESIGNED
+AC-CHK-06-01,06-Acceptance.md:583,"24,27","provisional label, commit-before-display",TC-CHK-06-01,DESIGNED
+AC-CHK-06-02,06-Acceptance.md:584,25,unknown kid/bad sig,TC-CHK-06-02,DESIGNED
+AC-CHK-06-03,06-Acceptance.md:585,27,legacy store inspection,TC-CHK-06-03,DESIGNED
+AC-CHK-06-04,06-Acceptance.md:586,25,no designation => no provisional,TC-CHK-06-04,DESIGNED
+AC-CHK-06-05,06-Acceptance.md:587,25,no self-designation,TC-CHK-06-05,DESIGNED
+AC-CHK-06-06,06-Acceptance.md:588,25,handover requires closure,TC-CHK-06-06,DESIGNED
+AC-CHK-06-07,06-Acceptance.md:589,25,clock/key/cancel/revocation fail-closed,TC-CHK-06-07,DESIGNED
+AC-CHK-07-01,06-Acceptance.md:596,28,per-item ack,TC-CHK-07-01,DESIGNED
+AC-CHK-07-02,06-Acceptance.md:597,28,replay rule 4,TC-CHK-07-02,DESIGNED
+AC-CHK-07-03,06-Acceptance.md:598,24,table 4.2,TC-CHK-07-03,DESIGNED
+AC-CHK-07-04,06-Acceptance.md:599,"24,25",table 4.1 row 3,TC-CHK-07-04,DESIGNED
+AC-CHK-07-05,06-Acceptance.md:600,24,table 4.2,TC-CHK-07-05,DESIGNED
+CP-B08-01,doc 31 s5 / doc 32,32,"INV-FIN-1..4, GAP-1..3",TC-B08-P2-FIN-01..07,ACCEPTED_CLARIFICATION; D-15 preserved; no BA mutation
+CP-B08-02,doc 31 s5,"31,33","W_max, unique non-CLOSED designation","TC-CHK-01-06, TC-CHK-06-06",DIRECTION_ACCEPTED subject to exact BA compatibility; BA unchanged
+CP-B08-03,doc 31 s5,"27,31",storage-loss wording,"TC-B08-S04, TC-B08-P2-IDB-04",UNDER_REVIEW: clarification vs material reduction; BA change NOT authorized
+CP-B08-04,doc 31 s5,-,withdrawn (prototype only),TC-B08-S38,WITHDRAWN (accepted)
+AC-CHK-01-06,06-Acceptance.md:515,31,state model 4.1,"TC-CHK-01-06, TC-B08-P2-AUT-01",DESIGNED
+AC-CHK-01-07,06-Acceptance.md:516,"31,33",activation/provisioning before offline,TC-CHK-01-07,DESIGNED
+P5-SYNC-POLICY,Phase 05 ruling 3,sync-contract-v2-frozen.json,boundary rule; sync never reactivates authority; PD-05,"Batch08OfflineSyncIT; LIVE-1,LIVE-4",IMPLEMENTED_VERIFIED
+P5-RECOVERY,"Phase 05 ruling 3 / E1,E2",sync-contract-v2-frozen.json,"revoked-device recovery-import, E2 closure only",Batch08OfflineSyncIT; LIVE-3,IMPLEMENTED_VERIFIED
+P5-AUDIT,Phase 05 ruling 4,37-Audit-Catalog-Delta,"AE-OFF via AuditPort, atomic, sanitised, no audit-only admission",Batch08OfflineAuditEmissionIT; Batch08OfflineAuditRealRecorderIT; LIVE-1 central timeline,IMPLEMENTED_VERIFIED (AE-OFF-012 not emitted; outage behaviour not exercised)
+P5-LIVE-E2E,Phase 05 ruling 7,-,"isolated live stack, no API mocks","LIVE-1..4 (Edge,Firefox); WebKit 2/4",PASS_WITH_LIMITATION
+P5-DATASET-V7,Phase 05 ruling 8,dataset-v7-fixtures.json,"API-only seeding, invariants",seed-offline-dataset-v7 validate; offline-lab,IMPLEMENTED_VERIFIED
+P5-WEBKIT,Phase 05 ruling 6,-,G-1..G-6 harness nuance; portable B-10b,PoC WebKit G passes; B-10b 3 browsers,PASS_WITH_LIMITATION (full PoC re-run on 3 browsers not repeated)
+P6-TIME-SAFETY,Phase 06 ruling 1,39,60 s tolerance is bundle-acceptance only,TC-B08-P6-TIME,IMPLEMENTED_VERIFIED
+P6-AUDIT-012,Phase 06 ruling 2,37/40,AE-OFF-012 once per distinct import; audit mandatory (default on),TC-B08-P6-AUDIT-012,IMPLEMENTED_VERIFIED
+P6-OUTAGE,Phase 06 ruling 3,40,"durable ledger, backlog once, rollback on ledger failure",TC-B08-P6-OUTAGE,IMPLEMENTED_VERIFIED (Edge)
+P6-MIGRATION,Phase 06 ruling 4,-,V25->V26 populated upgrade,TC-B08-P6-MIG-V26,IMPLEMENTED_VERIFIED
+P6-WEBKIT,Phase 06 ruling 5,40,F8-24 classification; desktop only,TC-B08-P6-WEBKIT,PASS_WITH_LIMITATION (hardware NOT_EXECUTED)
+P6-BUILD,Phase 06 ruling 6,40,Dockerfile-built artifact for final E2E,TC-B08-P6-BUILD; TC-B08-P6-LIVE-FINAL,IMPLEMENTED_VERIFIED
+P6-DATASET-LAB,Phase 06 ruling 7,dataset-v7-fixtures.json,D-15 protected; relationships validated,TC-B08-P6-DATASET-V7; TC-B08-P6-LAB,IMPLEMENTED_VERIFIED (refunds not seedable)
+P6-FINAL-REGRESSION,Phase 06 ruling 10,-,single integrated backend regression on the stable baseline before final acceptance,-,OBLIGATION_REGISTERED (NOT_EXECUTED)
+DEV-DEPLOY,Project Owner authorization (BATCH-08 Dev deployment),docs/design/batch-08/42-Dev-Deployment-Report-vi.md,D-15; AE-OFF,TC-B08-DEV-DEPLOY..DEV-DATASET-V7,VERIFIED_ON_DEV (hardware DEFERRED)

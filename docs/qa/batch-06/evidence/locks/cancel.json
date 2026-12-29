@@ -1,0 +1,69 @@
+[ {
+  "path" : "cancel",
+  "blockerLevel" : "G",
+  "pathPid" : 67,
+  "heldByPath" : [ ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "advisory",
+    "mode" : "ExclusiveLock",
+    "granted" : false,
+    "classid" : 184745985,
+    "objid" : 3810519949,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+}, {
+  "path" : "cancel",
+  "blockerLevel" : "L1",
+  "pathPid" : 67,
+  "heldByPath" : [ "G" ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "advisory",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "classid" : 184745985,
+    "objid" : 231744969,
+    "relation" : null
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_events_public"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_events_organizer"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events_event_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_events_organizer_lower"
+  }, {
+    "locktype" : "tuple",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+} ]

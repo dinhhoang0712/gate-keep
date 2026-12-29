@@ -1,0 +1,1 @@
+63|348|22|16|1|365 (events|tickets|payments|checkins|coupons|notification_deliveries) after force-recreate of 5 services + up -d re-run of demo-seed: identical

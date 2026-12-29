@@ -1,0 +1,112 @@
+{
+  "schema": "batch08-offline-state-transitions/1",
+  "status": "PROPOSAL",
+  "designation_states": [
+    "ACTIVE",
+    "TERMINATING",
+    "CLOSED_SYNCED",
+    "CLOSED_CESSATION"
+  ],
+  "transitions": [
+    {
+      "from": null,
+      "op": "designate (Organizer/Admin, online)",
+      "to": "ACTIVE",
+      "guards": [
+        "device ACTIVE",
+        "device.event_id = event",
+        "no ACTIVE/TERMINATING designation for the event (else 409)"
+      ]
+    },
+    {
+      "from": "ACTIVE",
+      "op": "revoke device (same transaction) | terminate",
+      "to": "TERMINATING",
+      "guards": [
+        "idempotent"
+      ]
+    },
+    {
+      "from": "ACTIVE",
+      "op": "closing sync with release",
+      "to": "CLOSED_SYNCED",
+      "guards": [
+        "contiguous watermark",
+        "chain head matches",
+        "queue-empty declaration",
+        "device ACTIVE at commit"
+      ]
+    },
+    {
+      "from": "TERMINATING",
+      "op": "closing sync accepted",
+      "to": "CLOSED_SYNCED",
+      "guards": [
+        "device not revoked (else cessation only)"
+      ]
+    },
+    {
+      "from": "TERMINATING",
+      "op": "cessation (ADMIN)",
+      "to": "CLOSED_CESSATION",
+      "guards": [
+        "reason",
+        "evidenceRef",
+        "residual risk acknowledged"
+      ]
+    }
+  ],
+  "never_closure_evidence": [
+    "device revocation",
+    "certificate expiry",
+    "event end/cancel",
+    "elapsed time",
+    "absence of ACCEPTED rows",
+    "device logout",
+    "device silence"
+  ],
+  "legacy": {
+    "flag": "checkin_devices.legacy_offline_unresolved",
+    "closed_only_by": "CESSATION closure row"
+  },
+  "queue_item_states": [
+    "PENDING",
+    "SENDING",
+    "RETRY",
+    "ACKED_ACCEPTED",
+    "ACKED_DUPLICATE",
+    "ACKED_REJECTED",
+    "PROTOCOL_CONFLICT",
+    "UNRESOLVED_REVOKED",
+    "CORRUPT"
+  ],
+  "queue_terminal": [
+    "ACKED_ACCEPTED",
+    "ACKED_DUPLICATE",
+    "ACKED_REJECTED"
+  ],
+  "local_result_states": [
+    "PROVISIONAL"
+  ],
+  "local_refusal_reasons": [
+    "UNSUPPORTED_BROWSER",
+    "NO_CERTIFICATE",
+    "CERTIFICATE_INVALID",
+    "CERTIFICATE_EXPIRED",
+    "NOT_DESIGNATED",
+    "CLOCK_SUSPECT",
+    "SNAPSHOT_STALE",
+    "KNOWN_EVENT_CANCELLED",
+    "KNOWN_EVENT_NOT_ACTIVE",
+    "KNOWN_DEVICE_REVOKED",
+    "MALFORMED_QR",
+    "UNKNOWN_KID",
+    "BAD_SIGNATURE",
+    "WRONG_EVENT",
+    "OUTSIDE_WINDOW",
+    "KNOWN_TICKET_NOT_ADMISSIBLE",
+    "LOCAL_DUPLICATE",
+    "STORAGE_UNAVAILABLE"
+  ],
+  "note": "local refusal reasons are client-local labels, not API result codes; no canonical result code is introduced"
+}

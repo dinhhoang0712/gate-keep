@@ -1,0 +1,15 @@
+bucket|events|tickets|tickets_with_reservation|ticket_status_mix
+baseline-or-other|80|801|801|CANCELLED,ISSUED,RESERVED,TRANSFERRED,VOID
+dataset-v6|3|11|0|ISSUED
+dbg-diagnostic|1|1|0|ISSUED
+lab|42|524|0|ISSUED
+live-history|6|6|0|ISSUED
+live-organizer|2|0|0|-
+live-purchase|12|21|21|CANCELLED,ISSUED
+live-scanner|4|16|0|ISSUED
+dbg_event|76847589-0af7-4475-8400-9d11dcd7d3fc|2026-12-13 05:43:22.71588+00
+dbg_ticket|066b1cbb-4a46-4306-b8d1-fe13d6b829d6|dbg-x@example.test|ISSUED
+payments_total|351
+reservation_rows|483
+tickets_bought_after_baseline|21
+checkin_records_by_bucket|543

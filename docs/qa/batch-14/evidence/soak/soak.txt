@@ -1,0 +1,47 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<=2000' p(95)=7.23ms
+
+    scan_unexpected
+    ✓ 'count==0' count=0
+
+    server_errors
+    ✓ 'rate<=0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 200     0.110462/s
+    checks_succeeded...: 100.00% 200 out of 200
+    checks_failed......: 0.00%   0 out of 200
+
+    ✓ login ok
+
+    CUSTOM
+    purchases_completed............: 864    0.477198/s
+    scan_ACCEPTED..................: 901    0.497633/s
+    scan_unexpected................: 0      0/s
+    server_errors..................: 0.00%  0 out of 84860
+
+    HTTP
+    http_req_duration..............: avg=3.63ms  med=2.79ms p(95)=7.23ms  p(99)=14.93ms max=1.31s
+      { expected_response:true }...: avg=3.63ms  med=2.79ms p(95)=7.23ms  p(99)=14.93ms max=1.31s
+    http_req_failed................: 0.00%  0 out of 84860
+    http_reqs......................: 84860  46.869225/s
+
+    EXECUTION
+    dropped_iterations.............: 1      0.000552/s
+    iteration_duration.............: avg=10.65ms med=9.01ms p(95)=19.25ms p(99)=30.43ms max=1.39s
+    iterations.....................: 29702  16.404781/s
+    vus............................: 0      min=0          max=21
+    vus_max........................: 51     min=50         max=51
+
+    NETWORK
+    data_received..................: 283 MB 156 kB/s
+    data_sent......................: 16 MB  8.8 kB/s
+
+
+

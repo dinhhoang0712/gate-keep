@@ -1,0 +1,20 @@
+obligation,description,owner,status,work_package,primary_tc,verification_status
+XB-02,Pending payment reconciled; collected funds become durable REFUND_REQUIRED,BATCH-05,OPEN,WP05-02,TC-PAY-06-01,NOT_RUN
+XB-03,RB-1: COMPLETED then event cancelled before confirm; state transition or approved process,BATCH-05,OPEN,WP05-04,SUP-EC-01,NOT_RUN
+XB-07,Idempotent mid-way cancellation job (AC-EVT-10-02),BATCH-05/BATCH-04,OPEN,WP05-02,SUP-RC-06,NOT_RUN
+XB-11,VNPay-specific amount limits,BATCH-05,OPEN,WP05-03,SUP-MN-03,NOT_RUN
+XB-19,Refund execution and reconciliation for REFUND_REQUIRED (VNPay only per canonical; MOCK disposition),BATCH-05,OPEN,WP05-04,TC-PAY-07-01,NOT_RUN
+R03-16,No provider record after the deadline,BATCH-05,OPEN,WP05-02,SUP-PV-04,NOT_RUN
+F04-22,Stuck PENDING keeps counting towards the account cap,BATCH-05,OPEN,WP05-02,SUP-IV-03,NOT_RUN
+F04-23,Cancelled-event holds and payment protection,BATCH-05,OPEN,WP05-04,SUP-EC-01,NOT_RUN
+F04-26,"REFUND_REQUIRED releases hold, obligation preserved (D-15-prime)",BATCH-05,OPEN,WP05-02,SUP-IV-04,NOT_RUN
+WEB04-19,Replace hybrid evidence with real online-payment integration,BATCH-05,OPEN,WP05-08,SUP-WB-07,NOT_RUN
+WP-08B,Durable alert/risk history and ADMIN disposition projection (BATCH-02 deferred),BATCH-05,OPEN,WP05-05,TC-PAY-09-01,NOT_RUN
+FR-PAY-09,History portions of AC-PAY-09-01,BATCH-05,OPEN,WP05-05,TC-PAY-09-01,NOT_RUN
+XB-16,Event schedule/price window pricing obligation,BATCH-04,CLOSED_VERIFIED,-,SUP-PR-02,NOT_RUN
+XB-18,Bundle allocation obligation,BATCH-04,CLOSED_VERIFIED,-,SUP-PR-01,NOT_RUN
+XB-B06-01,Refund eligibility needs ticket lineage/usage semantics beyond minimum guard,BATCH-06,HANDOFF,WP05-04,SUP-RF-08,NOT_RUN
+XB-B07-01,Check-in must refuse scans while a refund claim is active,BATCH-07,HANDOFF,WP05-04,SUP-RF-10,NOT_RUN
+XB-B11-01,Revenue reporting must use provider_environment=VNPAY_PRODUCTION only,BATCH-11,HANDOFF,WP05-03,SUP-ENV-04,NOT_RUN
+XB-B14-01,New admin payment routes added to the three hand-maintained route lists with executable matrix,BATCH-14,HANDOFF,WP05-05,SUP-AU-06,NOT_RUN
+XB-B12-01,OSIV unchanged; new payment paths audited for pre-lock entity loads,BATCH-12,HANDOFF,WP05-02,SUP-LK-05,NOT_RUN

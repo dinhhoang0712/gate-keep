@@ -1,0 +1,9 @@
+adr,title,doc,status,decision_ids
+ADR-B08-01,Offline consistency model,24,PROPOSED,D-B08-22
+ADR-B08-02,Authority lifecycle and handover,25,PROPOSED (state names revised in doc 31 s4),"D-B08-02,D-B08-24"
+ADR-B08-03,Cryptography and trust bundle,25,PROPOSED (revised by doc 33: device signature optional),"D-B08-06,D-B08-30"
+ADR-B08-04,Clock skew,25,PROPOSED (REPLACED by doc 33 parameters),D-B08-23
+ADR-B08-05,PWA technology selection,26,PROPOSED,"D-B08-28,D-B08-29"
+ADR-B08-06,Durable queue and multi-tab,27,PROPOSED,"D-B08-26,D-B08-27"
+ADR-B08-07,Sync protocol v2,28,PROPOSED,"D-B08-25,D-B08-31"
+ADR-B08-08,Financial usage-evidence invariant INV-FIN-1..4,32,PROPOSED; direction APPROVED by TL,D-B08-22

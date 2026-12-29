@@ -1,0 +1,3873 @@
+{
+ "schema": "batch06-test-cases/1",
+ "generated_for_head": "d153b0879ef43242f79aa9d8b2abab7faad57d75",
+ "note": "BATCH-06 execution state. PASS = every mandatory assertion of the TC is exercised by tests that passed in the recorded run. PARTIAL_EXECUTION / NOT_EXECUTED = open local obligation, NOT counted as covered. build=d153b08+worktree:0fd4752f0570f53e",
+ "count": 140,
+ "test_cases": [
+  {
+   "tc_id": "TC-TKT-01-01",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Hold 2 tickets, payment COMPLETED -> 2 ISSUED with fresh QR",
+   "preconditions": "Reservation of 2 RESERVED tickets, payment COMPLETED",
+   "test_data": "DS5-GENERIC",
+   "steps": "Consume payment-completed (or run confirmReservation)",
+   "expected": "2 ISSUED, distinct signed QR, reserved-=2 issued+=2, ticket-issued outbox x2",
+   "assertions": [
+    {
+     "text": "both tickets ISSUED",
+     "mandatory": true
+    },
+    {
+     "text": "reservedCount/issuedCount move by exactly 2",
+     "mandatory": true
+    },
+    {
+     "text": "qr_payload non-null, distinct, signature verifies",
+     "mandatory": true
+    },
+    {
+     "text": "2 ticket-issued outbox rows",
+     "mandatory": false
+    }
+   ],
+   "db_invariants": "sum(issued tickets of type)=issued_count; reserved_count>=0",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "ConfirmReservationApplicationServiceTest#issuesEveryReservedTicketAndMovesQuotaFromReservedToIssued",
+    "ReservationPaymentFlowIT#aPaidReservationBecomesIssuedTicketsWithSignedQrAndMovedQuota"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-01-02",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Payment PENDING / event or reservation cancelled -> no issuance, captured -> REFUND_REQUIRED",
+   "preconditions": "Case a: PENDING; case b: COMPLETED + event CANCELLED",
+   "test_data": "DS5-GENERIC",
+   "steps": "Run confirm for each",
+   "expected": "a: nothing issued; b: payment REFUND_REQUIRED, hold released, no ISSUED",
+   "assertions": [
+    {
+     "text": "no ISSUED ticket in either case",
+     "mandatory": true
+    },
+    {
+     "text": "case b payment.status=REFUND_REQUIRED and financial case exists",
+     "mandatory": true
+    },
+    {
+     "text": "quota counters not incremented",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "no ISSUED ticket whose payment is not COMPLETED",
+   "dependencies": "XB-03;F04-26",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch04ClosureIT#INT_11_INT_12_aCompletedPaymentOnACancelledEventIsRecordedForRefundNothingIsIssuedAndTheHoldIsThenReleasable",
+    "EventLifecyclePostgresIT#capturedButUnfulfilledPaymentBecomesARefundObligationWhenTheEventIsCancelled"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-01-03",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Redelivery of the same payment-completed event is a no-op",
+   "preconditions": "Reservation already issued",
+   "test_data": "DS5-GENERIC",
+   "steps": "Call confirm twice / deliver Kafka message twice",
+   "expected": "no extra tickets, QR unchanged, counters unchanged",
+   "assertions": [
+    {
+     "text": "issued_count unchanged after 2nd delivery",
+     "mandatory": true
+    },
+    {
+     "text": "qr_payload unchanged",
+     "mandatory": true
+    },
+    {
+     "text": "no 2nd outbox batch",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "issued tickets per reservation = ticketCount",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch04ClosureIT#INT_13_aPaymentCompletedDeliveredTwiceIssuesTheTicketsOnce"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-01-S1",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "SUPPLEMENTARY",
+   "title": "MOCK successful settlement issues tickets",
+   "preconditions": "MOCK COMPLETED",
+   "test_data": "DS5-GENERIC",
+   "steps": "settle then consume",
+   "expected": "tickets ISSUED once",
+   "assertions": [
+    {
+     "text": "ISSUED count = ticketCount",
+     "mandatory": true
+    },
+    {
+     "text": "provider/environment tag untouched",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "ReservationPaymentFlowIT#aPaidReservationBecomesIssuedTicketsWithSignedQrAndMovedQuota"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-01-S2",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "SUPPLEMENTARY",
+   "title": "FREE zero-total settlement issues tickets",
+   "preconditions": "FREE COMPLETED",
+   "test_data": "DS5-GENERIC",
+   "steps": "settle then consume",
+   "expected": "tickets ISSUED once",
+   "assertions": [
+    {
+     "text": "ISSUED count = ticketCount",
+     "mandatory": true
+    },
+    {
+     "text": "provider/environment tag untouched",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "LifecycleIT#aFullyDiscountedBundleOrderCompletesWithoutAProviderAndIssuesEveryTicket"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-01-S3",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "SUPPLEMENTARY",
+   "title": "Provider Simulator settlement issues tickets",
+   "preconditions": "simulated VNPAY COMPLETED (test profile)",
+   "test_data": "DS5-GENERIC",
+   "steps": "settle then consume",
+   "expected": "tickets ISSUED once",
+   "assertions": [
+    {
+     "text": "ISSUED count = ticketCount",
+     "mandatory": true
+    },
+    {
+     "text": "provider/environment tag untouched",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#reconciliationIssuesAPaidReservationAfterKafkaMovesTheEventToDlt",
+    "VnpayPaymentFlowIT#adminRefundMarksPaymentRefundedAndVoidsTheTickets"
+   ],
+   "execution_note": "Provider Simulator"
+  },
+  {
+   "tc_id": "TC-TKT-01-S4",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Duplicate outbox delivery + consumer restart mid-batch",
+   "preconditions": "Outbox row published twice; consumer killed after offset commit",
+   "test_data": "DS5-GENERIC",
+   "steps": "Replay",
+   "expected": "single logical issuance",
+   "assertions": [
+    {
+     "text": "ticket count stable",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "Kafka;Testcontainers",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_TKT_01_S4_TC_QR_05_aPaymentCompletedDeliveredAgainThroughTheBrokerIssuesNothingNewAndNeverResigns"
+   ],
+   "execution_note": "real Kafka broker (Testcontainers): payment-completed delivered twice"
+  },
+  {
+   "tc_id": "TC-TKT-01-S5",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Partial issuance failure rolls back whole reservation",
+   "preconditions": "Signer throws on 2nd ticket",
+   "test_data": "DS5-GENERIC",
+   "steps": "confirm",
+   "expected": "transaction rolled back: 0 ISSUED, still RESERVED, recoverable",
+   "assertions": [
+    {
+     "text": "no partial ISSUED",
+     "mandatory": true
+    },
+    {
+     "text": "counters unchanged",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "all-or-nothing per reservation",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_TKT_01_S5_TC_QR_06_aSignerFailureOnTheSecondTicketRollsBackTheWholeReservationAndTheRetryIssuesIt"
+   ],
+   "execution_note": "real Kafka + PostgreSQL; signer failure on 2nd ticket rolls back; broker retry issues"
+  },
+  {
+   "tc_id": "TC-TKT-01-S6",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Bundle quantity and PD-16 monetary allocation",
+   "preconditions": "Bundle size 3 x quantity 2, discounted total not divisible",
+   "test_data": "DS5-GENERIC",
+   "steps": "settle",
+   "expected": "6 tickets; priceCents allocation sums to total in PD-16 order",
+   "assertions": [
+    {
+     "text": "ticket count = quantity x bundleSize",
+     "mandatory": true
+    },
+    {
+     "text": "sum(price_cents)=payment total",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "sum(price_cents)=amount (non-FREE)",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_TKT_01_S6_aBundleOrderIssuesQuantityTimesBundleSizeTicketsAndTheirPricesSumToThePaymentTotal"
+   ],
+   "execution_note": "PD-16 allocation: sum(price_cents)=payment amount=reservation total"
+  },
+  {
+   "tc_id": "TC-TKT-01-S7",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancelled concurrently with issuance",
+   "preconditions": "Gate+L1 contention fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "barrier confirm vs cancel",
+   "expected": "either issued then case opened, or never issued with REFUND_REQUIRED; never silent loss",
+   "assertions": [
+    {
+     "text": "exactly one of the two outcomes",
+     "mandatory": true
+    },
+    {
+     "text": "no deadlock within timeout",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "TC-CONC-11",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "CanonicalLateIpnIT#TC_FIN_02_ipnRacingCancellationNeverLosesCapturedFundsAndNeverIssuesAfterTheCancel"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-02-01",
+   "fr": "FR-TKT-02",
+   "ac": "AC-TKT-02-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "FAILED verified -> CANCELLED, quota/coupon released once",
+   "preconditions": "BATCH-04 fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "consume payment-failed",
+   "expected": "see title",
+   "assertions": [
+    {
+     "text": "state and counters per AC",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "quota/coupon conserved",
+   "dependencies": "OI-B06-04;BATCH-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "ReservationPaymentFlowIT#aFailedPaymentCancelsTheReservationAndReleasesItsQuota"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-02-02",
+   "fr": "FR-TKT-02",
+   "ac": "AC-TKT-02-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "stale payment-failed after COMPLETED does not cancel",
+   "preconditions": "BATCH-04 fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "consume payment-failed",
+   "expected": "see title",
+   "assertions": [
+    {
+     "text": "state and counters per AC",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "quota/coupon conserved",
+   "dependencies": "OI-B06-04;BATCH-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_TKT_02_02_aStalePaymentFailedAfterCompletedDoesNotCancelOrReleaseAnything"
+   ],
+   "execution_note": "stale payment-failed after COMPLETED"
+  },
+  {
+   "tc_id": "TC-TKT-02-03",
+   "fr": "FR-TKT-02",
+   "ac": "AC-TKT-02-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "payment-failed redelivery releases once",
+   "preconditions": "BATCH-04 fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "consume payment-failed",
+   "expected": "see title",
+   "assertions": [
+    {
+     "text": "state and counters per AC",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "quota/coupon conserved",
+   "dependencies": "OI-B06-04;BATCH-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch04ClosureIT#INT_14_aPaymentFailedDeliveredTwiceReleasesTheHoldOnce"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-03-01",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Owner views own ISSUED ticket; holder is not owner",
+   "preconditions": "A owns, holder B",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET /api/ticket/{id} as A and as B",
+   "expected": "A 200 with QR if eligible; B 404",
+   "assertions": [
+    {
+     "text": "A sees ticket",
+     "mandatory": true
+    },
+    {
+     "text": "holder B without ownership gets 404",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#aHolderWhoIsNotTheOwnerGetsTheSame404AsAMissingTicketWhileTheOwnerSeesItWithItsQr"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-03-02",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-02",
+   "level": "L1",
+   "classification": "MANDATORY",
+   "title": "Non-owner gets 404, no QR/PII",
+   "preconditions": "B not owner",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET",
+   "expected": "404 and body has no ticket data",
+   "assertions": [
+    {
+     "text": "404",
+     "mandatory": true
+    },
+    {
+     "text": "no PII/QR in body",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#someoneElsesTicketIsA404NotA403",
+    "TicketQueryApplicationServiceTest#aLegacyTicketWithNoOwnerIsInvisibleToEveryBuyer"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-03-03",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "No usable QR for RESERVED/VOID/REFUNDED/TRANSFERRED or refund-unresolved",
+   "preconditions": "one ticket per state + ISSUED with CLAIMED refund",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET detail and list",
+   "expected": "qrPayload null, state/usability explicit",
+   "assertions": [
+    {
+     "text": "qrPayload null for every non-usable state",
+     "mandatory": true
+    },
+    {
+     "text": "ISSUED + active refund claim -> qr withheld",
+     "mandatory": true
+    },
+    {
+     "text": "organizer list never has QR",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-05;DEC-B06-08",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TicketAvailabilityServiceTest#nonIssuedStatusesNeverDisplayQrOrAllowActions",
+    "TicketResponseTest#ownerSeesTheCredentialOnlyWhenTheServerAllowsIt"
+   ],
+   "execution_note": "refund-unresolved: TicketAvailabilityServiceTest#activeRefundClaim too"
+  },
+  {
+   "tc_id": "TC-TKT-03-S1",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "TRANSFERRED ticket: statusReason does not expose recipient email to previous owner",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "as title",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-05",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TicketResponseTest#ownersGetANeutralReasonThatNeverLeaksTheRecipientOrTheAdminText"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-03-S2",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "ADMIN detail permission and PII scope",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "as title",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-05",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#anAdminReadingSomeoneElsesTicketSeesItsStateAndNeverItsQr"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-03-S3",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event CANCELLED: QR withheld in buyer DTO",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "as title",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-05",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TicketAvailabilityServiceTest#cancelledEventHidesQrBlocksTransferAndResendButAllowsAdminVoid",
+    "live:buyer cancelled event"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-03-S4",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "SUPPLEMENTARY",
+   "title": "Response unchanged for ISSUED eligible ticket (backward compatibility)",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "as title",
+     "mandatory": false
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-05",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#anEligibleIssuedTicketKeepsEveryLegacyFieldAndAddsTheCapabilityFields"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-04-01",
+   "fr": "FR-TKT-04",
+   "ac": "AC-TKT-04-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Owner resend -> 202, request to stored holderEmail",
+   "preconditions": "owner ISSUED",
+   "test_data": "DS5-GENERIC",
+   "steps": "POST resend",
+   "expected": "202; outbox ticket-resend-requested to holderEmail",
+   "assertions": [
+    {
+     "text": "202",
+     "mandatory": true
+    },
+    {
+     "text": "destination = persisted holderEmail",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "ResendTicketApplicationServiceTest#anIssuedTicketIsRequeuedForEmailWithItsExactQrPayload",
+    "BuyerEndpointsSecurityTest#myTicketsAreQueriedByTheCallerAndResendIsAccepted"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-04-02",
+   "fr": "FR-TKT-04",
+   "ac": "AC-TKT-04-02",
+   "level": "L1",
+   "classification": "MANDATORY",
+   "title": "Non-owner / VOID ticket -> 404/409, nothing sent",
+   "preconditions": "B; voided ticket",
+   "test_data": "DS5-GENERIC",
+   "steps": "POST resend",
+   "expected": "404/409 and no outbox row",
+   "assertions": [
+    {
+     "text": "status code",
+     "mandatory": true
+    },
+    {
+     "text": "no outbox row",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "ResendTicketApplicationServiceTest#someoneElsesTicketIsNeverResent",
+    "ResendTicketApplicationServiceTest#aTicketThatIsNotIssuedCannotBeResent"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-04-03",
+   "fr": "FR-TKT-04",
+   "ac": "AC-TKT-04-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "6th request in 60 s from one IP -> 429",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "6 resends",
+   "expected": "429, no 6th request",
+   "assertions": [
+    {
+     "text": "429",
+     "mandatory": true
+    },
+    {
+     "text": "5 accepted max",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "OI-B06-03",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "RateLimitFilterTest#theSixthResendWithinTheWindowIs429WithTheProductionDefaultOfFive"
+   ],
+   "execution_note": "OI-B06-03"
+  },
+  {
+   "tc_id": "TC-TKT-04-04",
+   "fr": "FR-TKT-04",
+   "ac": "AC-TKT-04-04",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "ADMIN resend without arbitrary destination",
+   "preconditions": "admin",
+   "test_data": "DS5-GENERIC",
+   "steps": "POST resend with extra toEmail",
+   "expected": "202 to persisted holderEmail; extra field ignored/rejected",
+   "assertions": [
+    {
+     "text": "destination not client-controlled",
+     "mandatory": true
+    },
+    {
+     "text": "single delivery request",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#aClientSuppliedResendDestinationIsIgnored",
+    "ResendTicketApplicationServiceTest#anAdminResendTargetsOnlyThePersistedHolderEmailWithASingleDeliveryRequest"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-04-S1",
+   "fr": "FR-TKT-04",
+   "ac": "AC-TKT-04-02",
+   "level": "L2",
+   "classification": "SUPPLEMENTARY",
+   "title": "Resend refused while refund claim active / event cancelled (proposed)",
+   "preconditions": "claim CLAIMED",
+   "test_data": "DS5-GENERIC",
+   "steps": "POST resend",
+   "expected": "409 (proposal F6-11)",
+   "assertions": [
+    {
+     "text": "no email request",
+     "mandatory": false
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-11",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "ResendTicketApplicationServiceTest#aFinanciallyProtectedTicketIsNotResent",
+    "TicketAvailabilityServiceTest#cancelledEventHidesQrBlocksTransferAndResendButAllowsAdminVoid"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Valid transfer: old TRANSFERRED, new ISSUED, count+1, quota unchanged",
+   "preconditions": "unused count=1 ticket, now< cutoff",
+   "test_data": "DS5-GENERIC",
+   "steps": "POST transfer",
+   "expected": "old TRANSFERRED; new id/QR differ; count 2; same reservation",
+   "assertions": [
+    {
+     "text": "old status TRANSFERRED",
+     "mandatory": true
+    },
+    {
+     "text": "new ISSUED id and QR differ",
+     "mandatory": true
+    },
+    {
+     "text": "transfer_count=old+1",
+     "mandatory": true
+    },
+    {
+     "text": "quota counters unchanged",
+     "mandatory": true
+    },
+    {
+     "text": "same reservation_id",
+     "mandatory": true
+    },
+    {
+     "text": "transferred_from=old id",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "exactly one usable ticket in lineage",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#voidsTheOldTicketIssuesANewOneWithANewQrAndKeepsTheReservationAndEntryLimit",
+    "LifecycleIT#aTransferKillsTheOldQrAtTheGateAndTheNewOneWorksAndAScannedTicketCannotBeTransferred",
+    "Batch06LifecycleIT#transferCommittedBeforeCancellationLeavesAProperLineageAndTheReplacementIsRejectedAtTheGate"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-02",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "count=2, now=cutoff, to=owner each -> 409, nothing changes",
+   "preconditions": "three fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "transfer each",
+   "expected": "409 x3",
+   "assertions": [
+    {
+     "text": "409 each",
+     "mandatory": true
+    },
+    {
+     "text": "no ticket/outbox change",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "ticket rows unchanged",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#onlyIssuedTicketsAndNotToYourselfAndNotBeyondTheLimit",
+    "TransferTicketApplicationServiceTest#closedShortlyBeforeTheEventStarts",
+    "TransferTicketApplicationServiceTest#canBeDisabled"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-02-B1",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L1",
+   "classification": "MANDATORY",
+   "title": "Boundary: now = cutoff-1ms accepted",
+   "preconditions": "Clock fixed",
+   "test_data": "DS5-GENERIC",
+   "steps": "transfer",
+   "expected": "allowed",
+   "assertions": [
+    {
+     "text": "boundary semantics match PD-06",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-01;DEC-B06-02",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#closedShortlyBeforeTheEventStarts"
+   ],
+   "execution_note": "1 ns before the boundary accepted"
+  },
+  {
+   "tc_id": "TC-TKT-05-02-B2",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L1",
+   "classification": "MANDATORY",
+   "title": "Boundary: now = cutoff exactly rejected (F6-01)",
+   "preconditions": "Clock fixed",
+   "test_data": "DS5-GENERIC",
+   "steps": "transfer",
+   "expected": "409",
+   "assertions": [
+    {
+     "text": "boundary semantics match PD-06",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-01;DEC-B06-02",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#exactlyAtTheBoundaryIsRejected",
+    "TransferTicketApplicationServiceTest#strictDeadlineBoundaryIsClosedAtExactlyStartMinus60Minutes"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-02-B3",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L1",
+   "classification": "MANDATORY",
+   "title": "Boundary: now = cutoff+1ms rejected",
+   "preconditions": "Clock fixed",
+   "test_data": "DS5-GENERIC",
+   "steps": "transfer",
+   "expected": "409",
+   "assertions": [
+    {
+     "text": "boundary semantics match PD-06",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-01;DEC-B06-02",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#oneTickAfterTheBoundaryIsRejected"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-03",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Check-in vs transfer barrier: never both succeed",
+   "preconditions": "unused ticket, device",
+   "test_data": "DS5-GENERIC",
+   "steps": "parallel scan+transfer x N",
+   "expected": "scan first->transfer 409; transfer first->old QR VOIDED",
+   "assertions": [
+    {
+     "text": "never ACCEPTED and transfer committed",
+     "mandatory": true
+    },
+    {
+     "text": "old QR rejected after transfer",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "accepted scans + transferred = at most one",
+   "dependencies": "TC-CONC-11;PD-06",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#transferRacingCheckinNeverLeavesATransferredTicketWithAnAcceptedAdmission",
+    "TransferTicketApplicationServiceTest#refusedWhenTheTicketWasAlreadyScannedIn"
+   ],
+   "execution_note": "15 raced rounds"
+  },
+  {
+   "tc_id": "TC-TKT-05-S1",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Self transfer rejected",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "409",
+   "assertions": [
+    {
+     "text": "Self transfer rejected",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#onlyIssuedTicketsAndNotToYourselfAndNotBeyondTheLimit"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S2",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Unknown (unregistered) recipient accepted per PD-06",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "201 new ticket owned by that email",
+   "assertions": [
+    {
+     "text": "Unknown (unregistered) recipient accepted per PD-06",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#voidsTheOldTicketIssuesANewOneWithANewQrAndKeepsTheReservationAndEntryLimit"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S3",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Unauthorized sender -> 404",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "404 not 403",
+   "assertions": [
+    {
+     "text": "Unauthorized sender -> 404",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#someoneElsesTicketLooksMissing"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S4",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Repeated identical request after success",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "second -> 409 (old is TRANSFERRED)",
+   "assertions": [
+    {
+     "text": "Repeated identical request after success",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_TKT_05_S4_aRepeatedIdenticalTransferAfterSuccessIsRefusedAndNoSecondSuccessorIsCreated"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S5",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Transfer of TRANSFERRED/CANCELLED/VOID/REFUNDED/RESERVED ticket",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "409 each",
+   "assertions": [
+    {
+     "text": "Transfer of TRANSFERRED/CANCELLED/VOID/REFUNDED/RESERVED ticket",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#onlyIssuedTicketsAndNotToYourselfAndNotBeyondTheLimit"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S6",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Transfer of used ticket",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "409 'already used'",
+   "assertions": [
+    {
+     "text": "Transfer of used ticket",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#refusedWhenTheTicketWasAlreadyScannedIn",
+    "TransferTicketApplicationServiceTest#unknownOfflineUsageBlocksTheTransfer",
+    "Batch06LifecycleIT#D15_offlineUsageUncertaintyIsConservative"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S7",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Third transfer attempt on a count=2 lineage (via child ticket)",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "409",
+   "assertions": [
+    {
+     "text": "Third transfer attempt on a count=2 lineage (via child ticket)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#theSecondReplacementInheritsTheOriginalRootAndCountsTwo",
+    "MigrationV18LineageIT#firstAndSecondTransferAreAccepted_aThirdIsRejectedByTheDatabase",
+    "dataset:DS5-04"
+   ],
+   "execution_note": "live API evidence in Dataset v5.0"
+  },
+  {
+   "tc_id": "TC-TKT-05-S8",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Transfer while refund claim CLAIMED/SUBMITTING/UNCONFIRMED",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "409 before anything voided",
+   "assertions": [
+    {
+     "text": "Transfer while refund claim CLAIMED/SUBMITTING/UNCONFIRMED",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#anActiveRefundClaimBlocksTheTransferBeforeAnythingIsVoided",
+    "PaymentRecoveryIT#anActiveRefundClaimBlocksTransferAndScanAndHoldsNoLockDuringTheProviderCall"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S9",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Recipient email normalisation/case",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "same owner after lower-casing",
+   "assertions": [
+    {
+     "text": "Recipient email normalisation/case",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#voidsTheOldTicketIssuesANewOneWithANewQrAndKeepsTheReservationAndEntryLimit"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S10",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Old QR rejected at gate after transfer; new QR accepted once",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "VOIDED / ACCEPTED",
+   "assertions": [
+    {
+     "text": "Old QR rejected at gate after transfer; new QR accepted once",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "LifecycleIT#aTransferKillsTheOldQrAtTheGateAndTheNewOneWorksAndAScannedTicketCannotBeTransferred",
+    "Batch06LifecycleIT#transferCommittedBeforeCancellationLeavesAProperLineageAndTheReplacementIsRejectedAtTheGate",
+    "dataset:DS5-06"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S11",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Payment provenance: new ticket keeps reservation_id; payment untouched",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "payment row identical",
+   "assertions": [
+    {
+     "text": "Payment provenance: new ticket keeps reservation_id; payment untouched",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#voidsTheOldTicketIssuesANewOneWithANewQrAndKeepsTheReservationAndEntryLimit",
+    "Batch06LifecycleIT#transferCommittedBeforeCancellationLeavesAProperLineageAndTheReplacementIsRejectedAtTheGate"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-05-S12",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Outbox: ticket-voided(old) + ticket-issued(new) in the same transaction",
+   "preconditions": "fixture DS5",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "both or neither",
+   "assertions": [
+    {
+     "text": "Outbox: ticket-voided(old) + ticket-issued(new) in the same transaction",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage invariants",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TransferTicketApplicationServiceTest#voidsTheOldTicketIssuesANewOneWithANewQrAndKeepsTheReservationAndEntryLimit"
+   ],
+   "execution_note": "outbox events captured in the unit test"
+  },
+  {
+   "tc_id": "TC-TKT-05-EC-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Transfer after event cancellation rejected (F6-02)",
+   "preconditions": "event CANCELLED, ticket ISSUED",
+   "test_data": "DS5-GENERIC",
+   "steps": "transfer",
+   "expected": "409",
+   "assertions": [
+    {
+     "text": "no new ticket",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-02;DEC-B06-03",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#cancellationCommittedBeforeTransferRejectsItAndCreatesNoReplacement",
+    "TransferTicketApplicationServiceTest#aCancelledEventCannotHaveItsTicketsTransferred"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-01",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Organizer VOIDs own ISSUED ticket; QR rejected immediately; money unchanged",
+   "preconditions": "ISSUED, organizer owner, reason",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH VOID then scan",
+   "expected": "VOID; scan TICKET_VOIDED",
+   "assertions": [
+    {
+     "text": "status VOID",
+     "mandatory": true
+    },
+    {
+     "text": "scan rejected right after commit",
+     "mandatory": true
+    },
+    {
+     "text": "payment row unchanged",
+     "mandatory": true
+    },
+    {
+     "text": "audit + notify",
+     "mandatory": false
+    }
+   ],
+   "db_invariants": "collected/refunded unchanged",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "VoidTicketApplicationServiceTest#transitionsIssuedTicketToVoidAndWritesOutboxEvent",
+    "Batch06LifecycleIT#voidCommittedBeforeCheckinRejectsAdmission",
+    "Batch06LifecycleIT#F6_09_voidingTheTicketsOfAMockOrderRecordsAuditedNonFinancialDispositionsAndNeverARefund"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-02",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-02",
+   "level": "L1",
+   "classification": "MANDATORY",
+   "title": "Other organizer / RESERVED / TRANSFERRED -> 404/409",
+   "preconditions": "fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH",
+   "expected": "404/409, no change",
+   "assertions": [
+    {
+     "text": "no change",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#anotherOrganizersTicketCannotBeVoidedAndLooksMissing",
+    "VoidTicketApplicationServiceTest#rejectsVoidingATicketThatDoesNotExist"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-03",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Manual REFUNDED with unconfirmed VNPay refund -> 409",
+   "preconditions": "VNPay COMPLETED, refund NONE",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH REFUNDED",
+   "expected": "409; ticket stays ISSUED; no money label",
+   "assertions": [
+    {
+     "text": "409",
+     "mandatory": true
+    },
+    {
+     "text": "ticket unchanged",
+     "mandatory": true
+    },
+    {
+     "text": "payment.refunded_at stays null",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "REFUNDED ticket implies payment REFUNDED",
+   "dependencies": "F6-03;DEC-B06-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "VoidTicketApplicationServiceTest#manualRefundedIsRejectedDeterministicallyAndNeverReinterpretedAsVoid",
+    "live:admin REFUNDED rejected"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-S1",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "VOID of already admitted ticket (policy DEC-B06-06)",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "VOID of already admitted ticket (policy DEC-B06-06)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-03;F6-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "VoidTicketApplicationServiceTest#aUsedTicketCannotBeVoided",
+    "Batch06LifecycleIT#acceptedAdmissionBlocksManualVoidAndTheAdmissionHistoryIsPreserved"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-S2",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "VOID while refund claim active",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "VOID while refund claim active",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-03;F6-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "VoidTicketApplicationServiceTest#anActiveRefundClaimBlocksTheVoid"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-S3",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "REFUNDED requested for MOCK/FREE ticket -> 409 (no fake refund)",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "REFUNDED requested for MOCK/FREE ticket -> 409 (no fake refund)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-03;F6-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "VoidTicketApplicationServiceTest#manualRefundedIsRejectedDeterministicallyAndNeverReinterpretedAsVoid"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-S4",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Reason required 1..500 chars",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Reason required 1..500 chars",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-03;F6-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#aVoidReasonOverFiveHundredCharactersIsRejectedAndNothingIsVoided",
+    "live:admin missing reason 400"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-06-S5",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "VOID then redelivery of ticket-voided is idempotent",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "PATCH",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "VOID then redelivery of ticket-voided is idempotent",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-03;F6-04",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#TC_TKT_06_S5_aRedeliveredTicketVoidedEventIsIdempotentInTheGateCache"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-07-01",
+   "fr": "FR-TKT-07",
+   "ac": "AC-TKT-07-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "21 tickets, page 0/1 sizes 20/1, qrPayload null",
+   "preconditions": "event with 21 tickets",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET pages",
+   "expected": "20+1; qr null",
+   "assertions": [
+    {
+     "text": "page sizes",
+     "mandatory": true
+    },
+    {
+     "text": "qrPayload null",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#theEventTicketListIsPagedNeverCarriesAQrAndAnOtherOrganizerGetsA404"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-07-02",
+   "fr": "FR-TKT-07",
+   "ac": "AC-TKT-07-02",
+   "level": "L1",
+   "classification": "MANDATORY",
+   "title": "Other organizer -> 404",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET",
+   "expected": "404 no data",
+   "assertions": [
+    {
+     "text": "404",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "BuyerEndpointsSecurityTest#theEventTicketListIsPagedNeverCarriesAQrAndAnOtherOrganizerGetsA404"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-07-03",
+   "fr": "FR-TKT-07",
+   "ac": "AC-TKT-07-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Transferred/refunded/voided shown with true status, not counted valid",
+   "preconditions": "mixed event",
+   "test_data": "DS5-GENERIC",
+   "steps": "GET",
+   "expected": "statuses exact",
+   "assertions": [
+    {
+     "text": "status accuracy",
+     "mandatory": true
+    },
+    {
+     "text": "no QR",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_TKT_07_03_theEventTicketListShowsTrueStatusesNeverAQrAndCountsOnlyTheCurrentTicketAsValid"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-08-01",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-01",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Paid-but-unissued recovered within target after consumer outage",
+   "preconditions": "payment COMPLETED, listener paused",
+   "test_data": "DS5-GENERIC",
+   "steps": "restart + wait sweep",
+   "expected": "tickets ISSUED, no new charge",
+   "assertions": [
+    {
+     "text": "ISSUED count right",
+     "mandatory": true
+    },
+    {
+     "text": "time to issue <= target (5 min)",
+     "mandatory": true
+    },
+    {
+     "text": "no second payment",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "OI-B06-05",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#reconciliationIssuesAPaidReservationAfterKafkaMovesTheEventToDlt"
+   ],
+   "execution_note": "recovery job cadence 60 s (<5 min)"
+  },
+  {
+   "tc_id": "TC-TKT-08-02",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancelled before recovery -> no issue, REFUND_REQUIRED",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "sweep",
+   "expected": "REFUND_REQUIRED + case",
+   "assertions": [
+    {
+     "text": "no ISSUED",
+     "mandatory": true
+    },
+    {
+     "text": "REFUND_REQUIRED",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch04ClosureIT#INT_11_INT_12_aCompletedPaymentOnACancelledEventIsRecordedForRefundNothingIsIssuedAndTheHoldIsThenReleasable",
+    "CanonicalLateIpnIT#TC_FIN_02_aSuccessfulIpnAfterCancellationIsRecordedAsRefundRequiredNeverIssuesAndIsIdempotent"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-TKT-08-03",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Recovery sweep concurrent with redelivered event",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "barrier",
+   "expected": "identical ticket count",
+   "assertions": [
+    {
+     "text": "no duplicate issuance/counter/email",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "L2 lock",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_CR_03_TC_TKT_08_03_aConsumerRestartedAfterTheEventWasPublishedAndRacingRecoveryCallsIssueExactlyOnce"
+   ],
+   "execution_note": "consumer restarted with 4 racing recovery calls: exactly-once"
+  },
+  {
+   "tc_id": "TC-TKT-08-S1",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-01",
+   "level": "L2",
+   "classification": "SUPPLEMENTARY",
+   "title": "Alert when unissued >5 min (OI-B06-05)",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "wait",
+   "expected": "alert/metric present",
+   "assertions": [
+    {
+     "text": "alert recorded",
+     "mandatory": false
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "NOT_EXECUTED",
+   "executed_by": [],
+   "execution_note": "SUPPLEMENTARY: no 'unissued > 5 min' alert exists; operational alerting is OI-B06-05 -> BATCH-12; not a mandatory local assertion, not claimed"
+  },
+  {
+   "tc_id": "TC-RF-01",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Voluntary refund exactly 24 h before start allowed; 1 ms later rejected",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Voluntary refund exactly 24 h before start allowed; 1 ms later rejected",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRefundBoundaryTest#immediatelyBeforeTheCutoffTheRefundIsAllowed",
+    "PaymentRefundBoundaryTest#exactlyAtTheCutoffTheRefundIsStillAllowedBecauseTheCanonicalBoundaryIsInclusive",
+    "PaymentRefundBoundaryTest#oneMillisecondAfterTheCutoffTheRefundIsRefused"
+   ],
+   "execution_note": "injected clock; inclusive boundary per RFD AC-PAY-07-01"
+  },
+  {
+   "tc_id": "TC-RF-02",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "MOCK/FREE payment: no provider call, no refund id",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "MOCK/FREE payment: no provider call, no refund id",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aMockPaymentIsNeverRefundedThroughTheProvider",
+    "VnpayPaymentFlowIT#adminRefundMarksPaymentRefundedAndVoidsTheTickets"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-03",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Admin-only and reason 1..500 required",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Admin-only and reason 1..500 required",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#refundNeedsAReasonAndRefusesWindowUsedTicketsAndNonVnpayPayments"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-04",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Transferred order voluntary refund per DEC-B06-05 (F6-07)",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Transferred order voluntary refund per DEC-B06-05 (F6-07)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aVoluntaryRefundIsRefusedOnceAnyTicketOfTheOrderWasTransferredAndNothingIsSubmittedToTheProvider",
+    "PaymentRecoveryIT#aMixedOrderWithOneTransferredTicketIsNotVoluntarilyRefundable"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-05",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Refund uses current valid ticket; original ticket history intact; quota not restored",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Refund uses current valid ticket; original ticket history intact; quota not restored",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aRefundAfterATransferTargetsTheOriginalPaymentUsesTheCurrentTicketKeepsHistoryAndRestoresNoQuota"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-06",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Duplicate refund request returns same claim; no 2nd provider call",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Duplicate refund request returns same claim; no 2nd provider call",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#concurrentRefundsWithoutATicketRowSubmitOnlyOnce"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-07",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Ambiguous/timeout response -> UNCONFIRMED; no new request id; ticket protected",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Ambiguous/timeout response -> UNCONFIRMED; no new request id; ticket protected",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#anActiveRefundClaimBlocksTransferAndScanAndHoldsNoLockDuringTheProviderCall",
+    "PaymentRecoveryIT#refundWithLostAcknowledgementIsReconciledWithoutSubmittingAgain"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-08",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Query refund NOT_FOUND never REJECTED (F-09)",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Query refund NOT_FOUND never REJECTED (F-09)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "VnpayGatewayTest#refundLookupNotFoundNeverConfirmsOrRejectsTheAttempt"
+   ],
+   "execution_note": "unit level"
+  },
+  {
+   "tc_id": "TC-RF-09",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Crash before submit / after possible receipt / before apply -> recovery without duplicate",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Crash before submit / after possible receipt / before apply -> recovery without duplicate",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aClaimThatCrashedBeforeSubmittingIsSentExactlyOnceByRecovery",
+    "PaymentRecoveryIT#aSubmissionThatCrashedAfterTheProviderReceivedItIsConfirmedByLookupWithoutResending",
+    "PaymentRecoveryIT#refundWithLostAcknowledgementIsReconciledWithoutSubmittingAgain"
+   ],
+   "execution_note": "exception injection / simulated crash, not a real process kill"
+  },
+  {
+   "tc_id": "TC-RF-10",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Provider-confirmed full refund -> payment+tickets REFUNDED once",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Provider-confirmed full refund -> payment+tickets REFUNDED once",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "VnpayPaymentFlowIT#adminRefundMarksPaymentRefundedAndVoidsTheTickets",
+    "PaymentRecoveryIT#refundRevokesTicketsAndCheckinEvenWhenKafkaListenerIsPaused"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-11",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Provider rejection releases refund hold only",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Provider rejection releases refund hold only",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aDefinitiveProviderRejectionReleasesTheRefundHoldOnlyAndLeavesTheOrderIntact"
+   ],
+   "execution_note": "Provider Simulator code 95"
+  },
+  {
+   "tc_id": "TC-RF-12",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Ticket transfer and scan blocked during active claim",
+   "preconditions": "Provider Simulator profile only",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Ticket transfer and scan blocked during active claim",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "refund_state machine invariants",
+   "dependencies": "B05 evidence;SIMULATOR-ONLY",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#anActiveRefundClaimBlocksTransferAndScanAndHoldsNoLockDuringTheProviderCall"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-D15-01",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "D-15: Block when event-scoped designated device exists once admission opened (active)",
+   "preconditions": "checkin_devices fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "claim voluntary refund",
+   "expected": "per title",
+   "assertions": [
+    {
+     "text": "Block when event-scoped designated device exists once admission opened (active)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-15;BATCH-08",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#D15_offlineUsageUncertaintyIsConservative",
+    "PaymentRecoveryIT#aVoluntaryRefundIsRefusedWhileADesignatedOfflineDeviceCouldStillHoldQueuedScans"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-D15-02",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "D-15: Block with REVOKED designated device",
+   "preconditions": "checkin_devices fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "claim voluntary refund",
+   "expected": "per title",
+   "assertions": [
+    {
+     "text": "Block with REVOKED designated device",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-15;BATCH-08",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#D15_offlineUsageUncertaintyIsConservative"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-D15-03",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "D-15: Block after validity window end",
+   "preconditions": "checkin_devices fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "claim voluntary refund",
+   "expected": "per title",
+   "assertions": [
+    {
+     "text": "Block after validity window end",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-15;BATCH-08",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#D15_offlineUsageUncertaintyIsConservative"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-D15-04",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "D-15: Global (event-less) device does not block",
+   "preconditions": "checkin_devices fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "claim voluntary refund",
+   "expected": "per title",
+   "assertions": [
+    {
+     "text": "Global (event-less) device does not block",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-15;BATCH-08",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aGlobalDeviceIsNotAnOfflineAdmissionAuthorityAndDoesNotBlockAVoluntaryRefund",
+    "Batch06LifecycleIT#D15_offlineUsageUncertaintyIsConservative"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-D15-05",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "D-15: Event-cancellation refund unaffected by guard",
+   "preconditions": "checkin_devices fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "claim voluntary refund",
+   "expected": "per title",
+   "assertions": [
+    {
+     "text": "Event-cancellation refund unaffected by guard",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-15;BATCH-08",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#eventCancellationStillEntitlesTheBuyerToARefundAfterATransfer"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-D15-06",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "D-15: Device replacement: old revoked + new active still blocks",
+   "preconditions": "checkin_devices fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "claim voluntary refund",
+   "expected": "per title",
+   "assertions": [
+    {
+     "text": "Device replacement: old revoked + new active still blocks",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-15;BATCH-08",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_D15_06_aRevokedDeviceReplacedByAnActiveOneStillBlocksBecauseTheRevocationProvesNothing"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-TR-01",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Transferred order: voluntary refund refused (if DEC-B06-05=A)",
+   "preconditions": "one transfer",
+   "test_data": "DS5-GENERIC",
+   "steps": "admin refund",
+   "expected": "409",
+   "assertions": [
+    {
+     "text": "no claim created",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-07",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aVoluntaryRefundIsRefusedOnceAnyTicketOfTheOrderWasTransferredAndNothingIsSubmittedToTheProvider"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-TR-02",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation refund of transferred order allowed, current ticket held",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "admin refund",
+   "expected": "claim CLAIMED; current ticket held",
+   "assertions": [
+    {
+     "text": "exactly one ticket held",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#eventCancellationStillEntitlesTheBuyerToARefundAfterATransfer"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-RF-TR-03",
+   "fr": "FR-PAY-07",
+   "ac": "AC-PAY-07-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Refund recipient is payment owner, not current holder (assertion on payer reference)",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "claim",
+   "expected": "refund targets original payment",
+   "assertions": [
+    {
+     "text": "payment id unchanged",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aRefundAfterATransferTargetsTheOriginalPaymentUsesTheCurrentTicketKeepsHistoryAndRestoresNoQuota"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-ND-01",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Non-financial: MOCK ticket cancellation produces VOID + NON_FINANCIAL_CLOSE, no refund id",
+   "preconditions": "MOCK/FREE/GUEST fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "MOCK ticket cancellation produces VOID + NON_FINANCIAL_CLOSE, no refund id",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment_requests.refund_* untouched",
+   "dependencies": "F6-09;DEC-B06-09",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#F6_09_voidingTheTicketsOfAMockOrderRecordsAuditedNonFinancialDispositionsAndNeverARefund",
+    "dataset:DS5-08",
+    "live:admin non-financial disposition"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-ND-02",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Non-financial: FREE ticket void: no financial case, no provider call",
+   "preconditions": "MOCK/FREE/GUEST fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "FREE ticket void: no financial case, no provider call",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment_requests.refund_* untouched",
+   "dependencies": "F6-09;DEC-B06-09",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#TC_ND_02_voidingAFreeTicketCreatesNoFinancialCaseAndTouchesNoMoneyField"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-ND-03",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Non-financial: GUEST ticket void: no money fields touched",
+   "preconditions": "MOCK/FREE/GUEST fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "GUEST ticket void: no money fields touched",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment_requests.refund_* untouched",
+   "dependencies": "F6-09;DEC-B06-09",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#TC_ND_03_voidingAGuestTicketTouchesNoMoneyFieldAndNeedsNoPayment"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-ND-04",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Non-financial: UI shows 'no money was collected/refunded' wording",
+   "preconditions": "MOCK/FREE/GUEST fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "UI shows 'no money was collected/refunded' wording",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment_requests.refund_* untouched",
+   "dependencies": "F6-09;DEC-B06-09",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "route-mock:non-financial notice"
+   ],
+   "execution_note": "UI wording verified with a route-mocked list (not backend evidence)"
+  },
+  {
+   "tc_id": "TC-ND-05",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Non-financial: Revenue reports exclude MOCK_SIMULATED",
+   "preconditions": "MOCK/FREE/GUEST fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Revenue reports exclude MOCK_SIMULATED",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment_requests.refund_* untouched",
+   "dependencies": "F6-09;DEC-B06-09",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "DEFERRED_DEPENDENCY",
+   "executed_by": [],
+   "execution_note": "XB-B11-01: revenue reporting is BATCH-11; reporting module has no MOCK_SIMULATED distinction (observed by grep); assertion deferred to BATCH-11, not claimed"
+  },
+  {
+   "tc_id": "TC-ND-06",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Non-financial: No fabricated provider refund id anywhere",
+   "preconditions": "MOCK/FREE/GUEST fixtures",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "No fabricated provider refund id anywhere",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment_requests.refund_* untouched",
+   "dependencies": "F6-09;DEC-B06-09",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#F6_09_voidingTheTicketsOfAMockOrderRecordsAuditedNonFinancialDispositionsAndNeverARefund"
+   ],
+   "execution_note": "no refund ids/REFUNDED written"
+  },
+  {
+   "tc_id": "TC-EC-01",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Cancel before payment: hold released, no case",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cancel before payment: hold released, no case",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_EC_01_cancelBeforePaymentReleasesTheHoldAndOpensNoFinancialCase"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-EC-02",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Cancel during PENDING payment: reconciled, REFUND_REQUIRED if captured",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cancel during PENDING payment: reconciled, REFUND_REQUIRED if captured",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_EC_02_aPaymentPendingAtCancellationIsReconciledAndBecomesARefundObligationWhenItIsCaptured",
+    "CanonicalLateIpnIT#TC_FIN_02_ipnRacingCancellationNeverLosesCapturedFundsAndNeverIssuesAfterTheCancel"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-EC-03",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-02",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Cancel after settlement before issue: REFUND_REQUIRED",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cancel after settlement before issue: REFUND_REQUIRED",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "EventLifecyclePostgresIT#capturedButUnfulfilledPaymentBecomesARefundObligationWhenTheEventIsCancelled"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-EC-04",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Cancel after issuance: case CAPTURE_ON_CANCELLED_EVENT_ISSUED opened, tickets stay ISSUED",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cancel after issuance: case CAPTURE_ON_CANCELLED_EVENT_ISSUED opened, tickets stay ISSUED",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#cancellingAnEventOpensOneObligationCaseForEachCapturedPaymentWithIssuedTickets",
+    "Batch06LifecycleIT#F6_09_voidingTheTicketsOfAMockOrderRecordsAuditedNonFinancialDispositionsAndNeverARefund"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-EC-05",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Cancel after transfer: case on original payment; only current ticket valid",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cancel after transfer: case on original payment; only current ticket valid",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_EC_05_aCancellationAfterATransferKeepsTheCaseOnTheOriginalPaymentAndOnlyTheCurrentTicketIsValid"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-EC-06",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Cancel with pending refund claim: claim preserved",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cancel with pending refund claim: claim preserved",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aCancellationWithAPendingRefundClaimPreservesTheClaimAndOpensTheObligationOnce",
+    "PaymentRecoveryIT#aRefundRacingTheEventCancellationLeavesAConsistentLedger"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-EC-07",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Cancel with unresolved VNPay payment: untouched, no release",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cancel with unresolved VNPay payment: untouched, no release",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aCancellationLeavesAnUnresolvedVnpayPaymentAndItsProtectedHoldUntouched"
+   ],
+   "execution_note": "real VNPAY-provider order in the test database; Dev protected payment verified separately before/after"
+  },
+  {
+   "tc_id": "TC-EC-08",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: No bulk update of tickets/payments",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "No bulk update of tickets/payments",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_EC_08_TC_EC_09_cancellingAnEventNeverBulkUpdatesTicketsOrPaymentsAndNeverRestoresQuota"
+   ],
+   "execution_note": "fingerprint of tickets/payments unchanged by cancel"
+  },
+  {
+   "tc_id": "TC-EC-09",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Event cancellation: Quota not restored by refund or cancellation",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "cancel event",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Quota not restored by refund or cancellation",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "D-10;XB-17",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_EC_08_TC_EC_09_cancellingAnEventNeverBulkUpdatesTicketsOrPaymentsAndNeverRestoresQuota"
+   ],
+   "execution_note": "quota counters unchanged; void does not restore quota"
+  },
+  {
+   "tc_id": "TC-QR-01",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "QR: Payload contains no personal data (claims: tid,eid,ttid,vf,vu,iat,me)",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Payload contains no personal data (claims: tid,eid,ttid,vf,vu,iat,me)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "BATCH-07 owns gate",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_QR_01_theSignedQrCarriesOnlyOpaqueIdentifiersAndTimesNeverPersonalData"
+   ],
+   "execution_note": "claims tid,eid,tt,vf,vu,iat,me; no PII"
+  },
+  {
+   "tc_id": "TC-QR-02",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "QR: Signature tamper rejected INVALID_SIGNATURE",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Signature tamper rejected INVALID_SIGNATURE",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "BATCH-07 owns gate",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TicketQrSignerTest#tamperedPayloadFailsVerification",
+    "Batch06LifecycleIT#F6_08_theGateRejectsCancelledEventTransferredVoidedProtectedAndInvalidTicketsButKeepsAcceptedHistory"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-QR-03",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "QR: ticketId random UUIDv4, no collisions across dataset",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "ticketId random UUIDv4, no collisions across dataset",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "BATCH-07 owns gate",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#TC_QR_03_ticketIdsAreRandomUuidV4AndUnique"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-QR-04",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "QR: Previous QR rejected after transfer/void/refund",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Previous QR rejected after transfer/void/refund",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "BATCH-07 owns gate",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "LifecycleIT#aTransferKillsTheOldQrAtTheGateAndTheNewOneWorksAndAScannedTicketCannotBeTransferred",
+    "Batch06LifecycleIT#F6_08_theGateRejectsCancelledEventTransferredVoidedProtectedAndInvalidTicketsButKeepsAcceptedHistory",
+    "PaymentRecoveryIT#refundRevokesTicketsAndCheckinEvenWhenKafkaListenerIsPaused"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-QR-05",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "QR: QR generation idempotent: confirm twice does not re-sign",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "QR generation idempotent: confirm twice does not re-sign",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "BATCH-07 owns gate",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_TKT_01_S4_TC_QR_05_aPaymentCompletedDeliveredAgainThroughTheBrokerIssuesNothingNewAndNeverResigns"
+   ],
+   "execution_note": "signer never invoked on redelivery"
+  },
+  {
+   "tc_id": "TC-QR-06",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "QR: Signer failure is recoverable (rolled back, re-sweep issues)",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Signer failure is recoverable (rolled back, re-sweep issues)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "BATCH-07 owns gate",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_TKT_01_S5_TC_QR_06_aSignerFailureOnTheSecondTicketRollsBackTheWholeReservationAndTheRetryIssuesIt"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-QR-07",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "QR: Admin/organizer APIs never return QR except ADMIN detail (decision)",
+   "preconditions": "fixture",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Admin/organizer APIs never return QR except ADMIN detail (decision)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "BATCH-07 owns gate",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "TicketResponseTest#managersNeverReceiveTheCredential",
+    "live:admin detail has no QR"
+   ],
+   "execution_note": "OI-B06-07: outbox/email/DB residue remains (registered)"
+  },
+  {
+   "tc_id": "TC-DB-LIN-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "DB: UNIQUE(transferred_from) rejects 2nd child",
+   "preconditions": "PostgreSQL Testcontainer (+ restored backup copy for 06)",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "UNIQUE(transferred_from) rejects 2nd child",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "V18 approval;DEC-B06-07",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "MigrationV18LineageIT#aSecondReplacementOfTheSameParentIsRejected"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-DB-LIN-02",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "DB: transfer_count CHECK bounds",
+   "preconditions": "PostgreSQL Testcontainer (+ restored backup copy for 06)",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "transfer_count CHECK bounds",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "V18 approval;DEC-B06-07",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "MigrationV18LineageIT#firstAndSecondTransferAreAccepted_aThirdIsRejectedByTheDatabase"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-DB-LIN-03",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "DB: source/transferred_from consistency CHECK",
+   "preconditions": "PostgreSQL Testcontainer (+ restored backup copy for 06)",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "source/transferred_from consistency CHECK",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "V18 approval;DEC-B06-07",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "MigrationV18LineageIT#aReplacementMustAgreeWithItsParentOnRootCountEventAndReservation"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-DB-LIN-04",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "DB: root_ticket_id backfill = id for non-TRANSFER rows",
+   "preconditions": "PostgreSQL Testcontainer (+ restored backup copy for 06)",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "root_ticket_id backfill = id for non-TRANSFER rows",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "V18 approval;DEC-B06-07",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "MigrationV18LineageIT#migratesV17ToV18PreservingEveryRowAndBackfillingRoots",
+    "MigrationV18LineageIT#anOriginalTicketInsertedByAnyPathIsItsOwnRoot"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-DB-LIN-05",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "DB: Cycle prevention (no ticket is ancestor of itself)",
+   "preconditions": "PostgreSQL Testcontainer (+ restored backup copy for 06)",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Cycle prevention (no ticket is ancestor of itself)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "V18 approval;DEC-B06-07",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "MigrationV18LineageIT#selfReferenceAndOrphanParentAreRejected",
+    "dataset:cycle check"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-DB-LIN-06",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "DB: V1-V17 checksums unchanged; V18 applies on copy of current DB with 0 data loss",
+   "preconditions": "PostgreSQL Testcontainer (+ restored backup copy for 06)",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "V1-V17 checksums unchanged; V18 applies on copy of current DB with 0 data loss",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "V18 approval;DEC-B06-07",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "MigrationV18LineageIT#migratesV17ToV18PreservingEveryRowAndBackfillingRoots",
+    "evidence:main-v18-result.txt"
+   ],
+   "execution_note": "restore copy + main DB"
+  },
+  {
+   "tc_id": "TC-CONC-TR-TR-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: transfer x transfer same ticket: exactly one child",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "transfer x transfer same ticket: exactly one child",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "CanonicalConcurrencyMatrixIT#M5_twoTransfersOfTheSameTicketProduceExactlyOneNewTicket"
+   ],
+   "execution_note": "25 rounds"
+  },
+  {
+   "tc_id": "TC-CONC-TR-RF-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: transfer x refund claim: one wins, ledger consistent",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "transfer x refund claim: one wins, ledger consistent",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aTransferRacingARefundClaimHasExactlyOneWinnerEveryRoundAndTheLedgerStaysConsistent"
+   ],
+   "execution_note": "25 rounds, both outcomes observed (transfer 11 / refund 14)"
+  },
+  {
+   "tc_id": "TC-CONC-TR-CI-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: transfer x check-in (see TC-TKT-05-03)",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "transfer x check-in (see TC-TKT-05-03)",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#transferRacingCheckinNeverLeavesATransferredTicketWithAnAcceptedAdmission"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-CONC-TR-EC-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: transfer x event cancellation",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "transfer x event cancellation",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "CanonicalConcurrencyMatrixIT#M4_transferRacingEventCancellationKeepsExactlyOneValidTicketAndNeverDeadlocks",
+    "Batch06LifecycleIT#cancellationCommittedBeforeTransferRejectsItAndCreatesNoReplacement",
+    "Batch06LifecycleIT#transferCommittedBeforeCancellationLeavesAProperLineageAndTheReplacementIsRejectedAtTheGate"
+   ],
+   "execution_note": "race + both deterministic orders"
+  },
+  {
+   "tc_id": "TC-CONC-RF-RF-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: refund x refund: one claim, one provider submission",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "refund x refund: one claim, one provider submission",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#concurrentRefundsWithoutATicketRowSubmitOnlyOnce"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-CONC-RF-CI-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: refund x check-in",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "refund x check-in",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aRefundRacingAScanNeverRefundsAnAdmittedTicketNorAdmitsARefundedOne"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-CONC-RF-EC-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: refund x event cancellation",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "refund x event cancellation",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aRefundRacingTheEventCancellationLeavesAConsistentLedger"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-CONC-IS-EC-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: issuance x event cancellation",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "issuance x event cancellation",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "CanonicalLateIpnIT#TC_FIN_02_ipnRacingCancellationNeverLosesCapturedFundsAndNeverIssuesAfterTheCancel"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-CONC-VO-CI-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: void x check-in",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "void x check-in",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#voidRacingCheckinNeverYieldsBothAVoidedTicketAndAnAcceptedAdmission",
+    "CheckinRecordConcurrencyIT#aVoidedTicketIsNeverAcceptedEvenIfTheCallerLookedBeforeItWasVoided"
+   ],
+   "execution_note": "15 raced rounds + both deterministic orders"
+  },
+  {
+   "tc_id": "TC-CONC-FC-ST-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: financial case disposition x late settlement",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "financial case disposition x late settlement",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aCaseDispositionRacingALateSettlementNeverLeavesAnOpenCaseOnASettledPaymentAndStaysAppendOnly"
+   ],
+   "execution_note": "25 rounds; exposed and fixed the closeOpen previous_state audit defect (F6-13)"
+  },
+  {
+   "tc_id": "TC-CONC-LO-01",
+   "fr": "FR-TKT-05",
+   "ac": "AC-TKT-05-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Concurrency: lock order trace: L0->A->G->L1->L2->L5->L3->L4->L6 on every B06 path via pg_locks sampling",
+   "preconditions": "barrier harness, PostgreSQL",
+   "test_data": "DS5-GENERIC",
+   "steps": "N>=25 rounds, randomised order",
+   "expected": "no deadlock/timeout; invariant holds each round",
+   "assertions": [
+    {
+     "text": "lock order trace: L0->A->G->L1->L2->L5->L3->L4->L6 on every B06 path via pg_locks sampling",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "lineage and refund invariants each round",
+   "dependencies": "11-Concurrency; no universal deadlock-freedom claim",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_CONC_LO_01_voidAcquiresReservationTicketAdvisoryScanLockThenTheFinancialCaseLeaf",
+    "Batch06ClosureIT#TC_CONC_LO_01_transferAcquiresGateEventReservationTicketThenTheAdvisoryScanLockInTheApprovedOrder",
+    "Batch06ClosureIT#TC_CONC_LO_01_eventCancellationTakesTheGateExclusivelyThenTheEventRow",
+    "PaymentRecoveryIT#theRefundClaimAcquiresReservationPaymentThenTheTicketAdvisoryLockInTheApprovedOrder"
+   ],
+   "execution_note": "controlled checkpoints + pg_locks for transfer, void, cancel, confirm, refund claim"
+  },
+  {
+   "tc_id": "TC-CR-01",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Crash recovery: Crash after transfer outbox write before publish",
+   "preconditions": "fault injection",
+   "test_data": "DS5-GENERIC",
+   "steps": "kill / restart",
+   "expected": "recovered once",
+   "assertions": [
+    {
+     "text": "Crash after transfer outbox write before publish",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "Simulator",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#TC_CR_01_aTransferAndItsOutboxEventsCommitTogetherSoNothingIsLostIfThePublisherNeverRuns"
+   ],
+   "execution_note": "outbox row commits atomically with the transfer; publisher-crash is by construction (transactional outbox), not a process kill"
+  },
+  {
+   "tc_id": "TC-CR-02",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Crash recovery: Crash between claim commit and provider call",
+   "preconditions": "fault injection",
+   "test_data": "DS5-GENERIC",
+   "steps": "kill / restart",
+   "expected": "recovered once",
+   "assertions": [
+    {
+     "text": "Crash between claim commit and provider call",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "Simulator",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aClaimThatCrashedBeforeSubmittingIsSentExactlyOnceByRecovery"
+   ],
+   "execution_note": "exception-injection simulation, not a real process restart"
+  },
+  {
+   "tc_id": "TC-CR-03",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Crash recovery: Consumer restart mid issuance",
+   "preconditions": "fault injection",
+   "test_data": "DS5-GENERIC",
+   "steps": "kill / restart",
+   "expected": "recovered once",
+   "assertions": [
+    {
+     "text": "Consumer restart mid issuance",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "Simulator",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06MessagingIT#TC_CR_03_TC_TKT_08_03_aConsumerRestartedAfterTheEventWasPublishedAndRacingRecoveryCallsIssueExactlyOnce"
+   ],
+   "execution_note": "real broker, consumer containers stopped/started"
+  },
+  {
+   "tc_id": "TC-CR-04",
+   "fr": "FR-TKT-08",
+   "ac": "AC-TKT-08-03",
+   "level": "L3",
+   "classification": "MANDATORY",
+   "title": "Crash recovery: Crash after provider receipt before apply",
+   "preconditions": "fault injection",
+   "test_data": "DS5-GENERIC",
+   "steps": "kill / restart",
+   "expected": "recovered once",
+   "assertions": [
+    {
+     "text": "Crash after provider receipt before apply",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "Simulator",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#aSubmissionThatCrashedAfterTheProviderReceivedItIsConfirmedByLookupWithoutResending"
+   ],
+   "execution_note": "exception-injection simulation"
+  },
+  {
+   "tc_id": "TC-UIB-01",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Buyer UI: My Tickets: every status badge + QR hidden when unusable",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "My Tickets: every status badge + QR hidden when unusable",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "live:playwright batch06-live-transfer.live.spec.mjs (actual browser, no page.route) TC-UIB-01",
+    "evidence:frontend unit tests"
+   ],
+   "execution_note": "live data: ISSUED, TRANSFERRED, cancelled-event ISSUED (no QR)"
+  },
+  {
+   "tc_id": "TC-UIB-02",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Buyer UI: Transfer dialog: deadline, remaining transfers, 409 messages mapped",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Transfer dialog: deadline, remaining transfers, 409 messages mapped",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "live:buyer transfer dialog",
+    "route-mock:transfer code mapping"
+   ],
+   "execution_note": "code mapping is route-mocked"
+  },
+  {
+   "tc_id": "TC-UIB-03",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Buyer UI: Transfer success: old ticket becomes TRANSFERRED, no new QR in response",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Transfer success: old ticket becomes TRANSFERRED, no new QR in response",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "live:playwright batch06-live-transfer.live.spec.mjs (actual browser, no page.route) TC-UIB-03"
+   ],
+   "execution_note": "two transfers submitted through the browser; third rejected TRANSFER_LIMIT"
+  },
+  {
+   "tc_id": "TC-UIB-04",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Buyer UI: Loading, empty, error states",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Loading, empty, error states",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "route-mock:empty and error states"
+   ],
+   "execution_note": "route-mocked"
+  },
+  {
+   "tc_id": "TC-UIB-05",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Buyer UI: Responsive 360/768/1280",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Responsive 360/768/1280",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "route-mock:responsive 360/768/1280"
+   ],
+   "execution_note": "route-mocked data, real browser layout"
+  },
+  {
+   "tc_id": "TC-UIB-06",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Buyer UI: Refund-in-progress banner, no QR",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Refund-in-progress banner, no QR",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "route-mock:refund-in-progress notice"
+   ],
+   "execution_note": "route-mocked"
+  },
+  {
+   "tc_id": "TC-UIB-07",
+   "fr": "FR-TKT-03",
+   "ac": "AC-TKT-03-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Buyer UI: Non-financial wording for MOCK/FREE",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Non-financial wording for MOCK/FREE",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "route-mock:non-financial notice"
+   ],
+   "execution_note": "route-mocked"
+  },
+  {
+   "tc_id": "TC-UIA-01",
+   "fr": "FR-TKT-07",
+   "ac": "AC-TKT-07-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Admin UI: Admin ticket list: status filters, no QR",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Admin ticket list: status filters, no QR",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "live:playwright batch06-live-transfer.live.spec.mjs (actual browser, no page.route) TC-UIA-01"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-UIA-02",
+   "fr": "FR-TKT-07",
+   "ac": "AC-TKT-07-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Admin UI: Admin VOID dialog requires reason; REFUNDED control per DEC-B06-04",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Admin VOID dialog requires reason; REFUNDED control per DEC-B06-04",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "live:admin VOID dialog + no REFUNDED control"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-UIA-03",
+   "fr": "FR-TKT-07",
+   "ac": "AC-TKT-07-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Admin UI: Admin financial case screen: CAPTURE_ON_CANCELLED_EVENT_ISSUED, NON_FINANCIAL_CLOSE",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Admin financial case screen: CAPTURE_ON_CANCELLED_EVENT_ISSUED, NON_FINANCIAL_CLOSE",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "live:playwright batch06-live-transfer.live.spec.mjs (actual browser, no page.route) TC-UIA-03"
+   ],
+   "execution_note": "financial queue UI + case API for the cancelled-event order"
+  },
+  {
+   "tc_id": "TC-UIA-04",
+   "fr": "FR-TKT-07",
+   "ac": "AC-TKT-07-03",
+   "level": "L4",
+   "classification": "MANDATORY",
+   "title": "Admin UI: Permission handling: USER/ORGANIZER cannot see admin financial routes",
+   "preconditions": "frontend + backend",
+   "test_data": "DS5-GENERIC",
+   "steps": "Playwright",
+   "expected": "as title",
+   "assertions": [
+    {
+     "text": "Permission handling: USER/ORGANIZER cannot see admin financial routes",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-10",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#theAdminFinancialRoutesRequireAnAdminWhoIsStillAnAdminAndNeverFabricateARefund",
+    "live:playwright batch06-live-transfer.live.spec.mjs (actual browser, no page.route) TC-UIA-04"
+   ],
+   "execution_note": "API 401/403 matrix over real HTTP + browser denial"
+  },
+  {
+   "tc_id": "TC-XB-01",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Cross-batch: BATCH-04 reserve/expiry regression subset",
+   "preconditions": "baseline snapshot",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "unchanged",
+   "assertions": [
+    {
+     "text": "BATCH-04 reserve/expiry regression subset",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment d6344a95-... PENDING/SCHEDULED/NONE; ticket RESERVED",
+   "dependencies": "XB",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch04ApiMatrixIT#R04_04_aBundleThatWouldCrossTheCapIs429AndChangesNothing",
+    "Batch04ApiMatrixIT#DET_11_aMissingIdAndSomeoneElsesIdGiveTheSame404Body",
+    "Batch04ApiMatrixIT#DET_08_detailExposesNeitherGrossNorDiscountFields",
+    "Batch04ClosureIT#DET_07_aReservationWhoseTicketsWereTransferredVoidedOrRefundedIsFulfilledNotCancelled",
+    "Batch04ClosureIT#R01_07_physicalTicketsNotBundlesAreComparedWithTheRemainingQuota",
+    "Batch04ClosureIT#INT_13_aPaymentCompletedDeliveredTwiceIssuesTheTicketsOnce"
+   ],
+   "execution_note": "BATCH-04 suites in the final full regression"
+  },
+  {
+   "tc_id": "TC-XB-02",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Cross-batch: BATCH-05 reconciliation and financial case regression subset",
+   "preconditions": "baseline snapshot",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "unchanged",
+   "assertions": [
+    {
+     "text": "BATCH-05 reconciliation and financial case regression subset",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment d6344a95-... PENDING/SCHEDULED/NONE; ticket RESERVED",
+   "dependencies": "XB",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentRecoveryIT#anAmbiguousSubmissionIsNeverBlindlyResentAndKeepsTheHold",
+    "PaymentRecoveryIT#financialCasesAreDeduplicatedPerPaymentTypeAndKeyAndDispositionsAreAppendOnly",
+    "PaymentRecoveryIT#aRefundAfterATransferTargetsTheOriginalPaymentUsesTheCurrentTicketKeepsHistoryAndRestoresNoQuota",
+    "PaymentProviderRegistryIT#aClientCanNeverSelectFreeAndAnUnknownMethodIsRejectedBeforeAnyWork",
+    "PaymentProviderRegistryIT#forceOutcomeIsRefusedForVnpayEvenForAnAuthorizedAccount",
+    "PaymentProviderRegistryIT#aReplayNamingAnotherMethodNeverConvertsTheExistingPayment"
+   ],
+   "execution_note": "BATCH-05 suites in the final full regression"
+  },
+  {
+   "tc_id": "TC-XB-03",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Cross-batch: Production profile refuses MOCK/forceOutcome",
+   "preconditions": "baseline snapshot",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "unchanged",
+   "assertions": [
+    {
+     "text": "Production profile refuses MOCK/forceOutcome",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment d6344a95-... PENDING/SCHEDULED/NONE; ticket RESERVED",
+   "dependencies": "XB",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "PaymentCapabilitiesTest#productionRefusesMockAndForceOutcomeAndAnUnknownEnvironment"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-XB-04",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Cross-batch: VNPay initiation/recovery/refund remain disabled",
+   "preconditions": "baseline snapshot",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "unchanged",
+   "assertions": [
+    {
+     "text": "VNPay initiation/recovery/refund remain disabled",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment d6344a95-... PENDING/SCHEDULED/NONE; ticket RESERVED",
+   "dependencies": "XB",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06ClosureIT#TC_XB_04_noVnpayInitiationRecoveryOrRefundIsEnabledAndTheRefundCommandDoesNotExist",
+    "PaymentProviderRegistryIT#refundSubmissionIsDisabledByDefaultEvenForAdmins",
+    "live:capabilities MOCK only"
+   ],
+   "execution_note": ""
+  },
+  {
+   "tc_id": "TC-XB-05",
+   "fr": "FR-TKT-01",
+   "ac": "AC-TKT-01-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Cross-batch: Unresolved VNPay payment row byte-identical before/after every suite",
+   "preconditions": "baseline snapshot",
+   "test_data": "DS5-GENERIC",
+   "steps": "as title",
+   "expected": "unchanged",
+   "assertions": [
+    {
+     "text": "Unresolved VNPay payment row byte-identical before/after every suite",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "payment d6344a95-... PENDING/SCHEDULED/NONE; ticket RESERVED",
+   "dependencies": "XB",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "evidence:post-dataset-preservation.txt",
+    "evidence:isolation-after-final-regression.txt"
+   ],
+   "execution_note": "protected payment checked before/after V18, dataset and regression"
+  },
+  {
+   "tc_id": "TC-XB-CHK-EC-01",
+   "fr": "FR-TKT-06",
+   "ac": "AC-TKT-06-01",
+   "level": "L2",
+   "classification": "MANDATORY",
+   "title": "Gate refuses ticket of CANCELLED event (BATCH-07 owner)",
+   "preconditions": "",
+   "test_data": "DS5-GENERIC",
+   "steps": "scan",
+   "expected": "EVENT_CANCELLED outcome (name TBD)",
+   "assertions": [
+    {
+     "text": "rejection",
+     "mandatory": true
+    }
+   ],
+   "db_invariants": "",
+   "dependencies": "F6-08;XB-B07-02",
+   "evidence_requirements": "build SHA + test class#method + surefire/failsafe XML + SQL snapshot before/after (+ screenshot for UI)",
+   "status": "PASS",
+   "executed_by": [
+    "Batch06LifecycleIT#F6_08_theGateRejectsCancelledEventTransferredVoidedProtectedAndInvalidTicketsButKeepsAcceptedHistory",
+    "Batch06LifecycleIT#F6_08_cancellationRacingAScanNeverAdmitsAfterTheCancellationCommits"
+   ],
+   "execution_note": "minimum guard; BATCH-07 owns the rest"
+  }
+ ]
+}

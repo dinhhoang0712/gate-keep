@@ -1,0 +1,78 @@
+{
+  "schema": "batch07-validation/2",
+  "scope": "STRUCTURAL INTEGRITY + traceability only - not an acceptance decision",
+  "generated_at_utc": "2026-12-16T18:34:04Z",
+  "checks": [
+    {
+      "check": "every assertion -> existing TC",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "every TC -> existing AC",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "assertion ids unique",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "TC ids unique and all have a result row",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "38 AC, 24 primary",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "no TC marked PASS without executed evidence path",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "PASS_WITH_LIMITATION rows carry a limitation",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "no failing or not-executed TC",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "16 findings each with disposition + root cause + tests",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "all primary ACs closed or closed with limitation",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "migrations contiguous V1..Vn, V19 present; V20-V23 owned by SESSION-AUDIT (not by B07)",
+      "result": "PASS",
+      "detail": "[22, 23, 24, 25, 26]"
+    },
+    {
+      "check": "V1-V18 unmodified",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "BA baseline unchanged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "no secrets pattern in committed-candidate files",
+      "result": "PASS",
+      "detail": "see 24-Test-Isolation-and-Evidence.md (manual grep audit)"
+    }
+  ],
+  "failed": []
+}

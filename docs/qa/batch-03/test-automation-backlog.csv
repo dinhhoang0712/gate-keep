@@ -1,0 +1,8 @@
+﻿automation_id,priority,scope,planned_case_ids,automation_target,dependency,status
+QA-AUTO-01,P0,Đồng thời và khóa Event-first trên PostgreSQL 16 (CONC-01..12),TC-CONC-01;TC-CONC-02;TC-CONC-03;TC-CONC-04;TC-CONC-05;TC-CONC-06;TC-CONC-07;TC-CONC-08;TC-CONC-09;TC-CONC-10;TC-CONC-11;TC-CONC-12,"Ticketing Testcontainers PG16, barrier + pg_stat_activity",WP03-03,NOT_STARTED
+QA-AUTO-02,P0,An toàn tài chính khi hủy (FIN-01..04),TC-FIN-01;TC-FIN-02;TC-FIN-03;TC-FIN-04,"Ticketing IT-PG (mock/VNPAY stub), không gọi sandbox thật",WP03-03,NOT_STARTED
+QA-AUTO-03,P0,Migration guard-and-fail trên bản sao (DB-01..12),TC-DB-01;TC-DB-02;TC-DB-03;TC-DB-04;TC-DB-05;TC-DB-06;TC-DB-07;TC-DB-08;TC-DB-09;TC-DB-10;TC-DB-11;TC-DB-12,Ticketing PG16 Testcontainers + DB cô lập,WP03-02,NOT_STARTED
+QA-AUTO-04,P1,"Vòng đời, phân trang, validate API (FR-EVT, TYP)",TC-EVT-01-01..TC-TYP-01-S8,Ticketing MockMvc/IT,"WP03-01,03,04,05,06,07",NOT_STARTED
+QA-AUTO-05,P1,Authority hiện hành và drift route,TC-AUTH-01..07,Ticketing MockMvc + test cấu trúc,WP03-05,NOT_STARTED
+QA-AUTO-06,P1,"Web: catalog, manage, hủy, form, banner, tiền",TC-WEB-01..15;TC-MON-01;TC-MON-05,Vitest/node unit + Playwright live,WP03-08,NOT_STARTED
+QA-AUTO-07,P2,Hồi quy bắt buộc,TC-REG-01..07,"mvnw verify, npm test:unit, Playwright, docker compose config",WP03-09,NOT_STARTED

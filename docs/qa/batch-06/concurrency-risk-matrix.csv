@@ -1,0 +1,15 @@
+risk_id,scenario,lock_path_observed,analysis,residual_risk,existing_evidence,planned_tc
+CR-01,transfer x transfer (same ticket),L2 anchor then ticket row FOR UPDATE then advisory(ticket),Serialised by L2; second sees TRANSFERRED -> 409,LOW,CanonicalConcurrencyMatrixIT#M5 (BATCH-03),TC-CONC-TR-TR-01
+CR-02,transfer x refund claim,"both take L2; claim then takes L5, advisory(L6) in id order",Claim committed first -> transfer 409 (hasActiveRefundClaim); transfer first -> claim finds ticket TRANSFERRED/current ticket,LOW-MED,PaymentRecoveryIT#anActiveRefundClaimBlocksTransferAndScan...,TC-CONC-TR-RF-01
+CR-03,transfer x check-in,transfer: L2->row lock->advisory(ticket); scan: advisory(ticket) only,Serialised by advisory lock; scan never takes row lock -> no cycle found statically,LOW,LifecycleIT#aTransferKillsTheOldQr...,TC-TKT-05-03
+CR-04,transfer x event cancellation,transfer: no L1; cancel: L1 (+G) then obligations insert,No inversion; BUT transfer does not validate event status after lock (F6-02) so transfer-after-cancel commits,MED,"CanonicalConcurrencyMatrixIT#M4 (25 rounds, transfer always won)",TC-CONC-TR-EC-01
+CR-05,refund x refund,L2 -> L5 FOR UPDATE; SUBMITTING gate,One claim; idempotent,LOW,PaymentRecoveryIT#concurrentRefundsWithoutATicketRowSubmitOnlyOnce,TC-CONC-RF-RF-01
+CR-06,refund x check-in,claim voids via advisory(ticket) in id order,aRefundRacingAScan... exists,LOW,PaymentRecoveryIT#aRefundRacingAScanNeverRefundsAnAdmittedTicket...,TC-CONC-RF-CI-01
+CR-07,refund x event cancellation,L1 vs L2/L5,aRefundRacingTheEventCancellation... exists,LOW-MED,PaymentRecoveryIT#aRefundRacingTheEventCancellationLeavesAConsistentLedger,TC-CONC-RF-EC-01
+CR-08,issuance x event cancellation,confirm: L1 FOR SHARE -> L2; cancel: L1 exclusive,L1 shared/exclusive serialises; RB-1 branch,LOW,EventLifecyclePostgresIT,TC-CONC-IS-EC-01
+CR-09,manual void x check-in,"void: L2 + row lock, NO advisory lock",Scan can ACCEPT then void commits (F6-04),MED,none,TC-CONC-VO-CI-01
+CR-10,manual void x refund claim,void does not consult claim,VOID during claim possible (F6-04),MED,none,TC-TKT-06-S2
+CR-11,financial case disposition x settlement,BATCH-05 L5 paths,Not re-audited in Phase 01,UNKNOWN,B05 tests partial,TC-CONC-FC-ST-01
+CR-12,revocation x admission,advisory(ticket) + voided_tickets/tickets.status read,Authoritative tickets.status read inside the scan lock,LOW,PaymentRecoveryIT#paidRefundFromThePreviousVersionIsRejectedBeforeTheCacheIsRepaired,TC-QR-04
+CR-13,transfer: event read outside any lock,TransferTicketApplicationService.java:85,Stale persistence-context risk is low (read-only value) but status is not re-validated,LOW-MED,none,TC-TKT-05-EC-01
+CR-14,external HTTP under DB lock,refund provider call,Provider call is outside any transaction (PaymentRefundApplicationService NOT_SUPPORTED + step comments),LOW,SUP-LK-03 PARTIAL,TC-CONC-LO-01

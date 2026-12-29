@@ -1,0 +1,39 @@
+ac_id,fr_id,kind,summary_paraphrase,owner,planned_tcs,canonical_source,phase02_status
+AC-CHK-01-01,FR-CHK-01,positive,"Organizer of event A registers -> 201, key once, scope A",BATCH-07,TC-CHK-01-01,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-01-02,FR-CHK-01,negative,"Organizer without eventId -> 403, none created",BATCH-07,TC-CHK-01-02,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-01-03,FR-CHK-01,boundary_or_risk,ADMIN global device; list shows eventId null and no key,BATCH-07,TC-CHK-01-03,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-01-04,FR-CHK-01,negative,Organizer A on Organizer B event -> 404,BATCH-07,TC-CHK-01-04,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-01-05,FR-CHK-01,positive,"ADMIN global registration 201, key shown once",BATCH-07,TC-CHK-01-05;TC-CHK-B07-S22,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-01-06,FR-CHK-01,boundary_or_risk,Second offline designation -> 409,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-01-07,FR-CHK-01,positive,Online designation of one device per event,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-02-01,FR-CHK-02,positive,"List event A -> 2 records, no key/hash",BATCH-07,TC-CHK-02-01,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-02-02,FR-CHK-02,negative,Organizer list without eventId -> 403,BATCH-07,TC-CHK-02-02,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-02-03,FR-CHK-02,boundary_or_risk,"ADMIN list global+scoped, no key/hash",BATCH-07,TC-CHK-02-03,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-02-04,FR-CHK-02,negative,Organizer A lists B event -> 404,BATCH-07,TC-CHK-02-04,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-03-01,FR-CHK-03,positive,Owner revokes -> REVOKED; new scan -> DEVICE_REVOKED,BATCH-07 (online) / BATCH-08 (offline sync part),TC-CHK-03-01;TC-CHK-B07-S01;TC-CHK-B07-S02,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-03-02,FR-CHK-03,negative,"Other organizer revoke -> 404, state unchanged",BATCH-07 (online) / BATCH-08 (offline sync part),TC-CHK-03-02,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-03-03,FR-CHK-03,boundary_or_risk,"Offline queue of revoked device on sync -> not ACCEPTED, recorded",BATCH-07 (online) / BATCH-08 (offline sync part),TC-CHK-03-03,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-04-01,FR-CHK-04,positive,"Active device, valid QR, in window -> 200 ACCEPTED entryNo1 + audit",BATCH-07,TC-CHK-04-01;TC-CHK-B07-S12;TC-CHK-B07-S19;TC-CHK-B07-S20,BA machine-readable-ac.json (result NOT_RUN),CLOSED_WITH_LIMITATION
+AC-CHK-04-02,FR-CHK-04,negative,"Tampered/wrong-event/voided/invalid key -> rejection outcome, never ACCEPTED",BATCH-07,TC-CHK-04-02;TC-XB-CHK-RF-01;TC-CHK-B07-S13;TC-B07-D15,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-04-03,FR-CHK-04,boundary_or_risk,validFrom accepted; validUntil EXPIRED_WINDOW; CANCELLED -> EVENT_CANCELLED; DRAFT/COMPLETED -> EVENT_NOT_ACTIVE,BATCH-07,TC-CHK-04-03;TC-CHK-B07-S06;TC-XB-CHK-EC-01;TC-CHK-B07-S10,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-05-01,FR-CHK-05,positive,"maxEntries=2: two ACCEPTED entry1,entry2",BATCH-07,TC-CHK-05-01,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-05-02,FR-CHK-05,negative,"Third scan new UUID -> DUPLICATE, count unchanged",BATCH-07,TC-CHK-05-02,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-05-03,FR-CHK-05,boundary_or_risk,10 devices x N=2 barrier -> exactly 2 ACCEPTED distinct entryNo,BATCH-07,TC-CHK-05-03;TC-CHK-B07-S07;TC-CHK-B07-S08;TC-CHK-B07-S11;TC-CHK-B07-S23,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-08-01,FR-CHK-08,positive,Accepted/duplicate/invalid-signature each audited; only accepted has entryNo,BATCH-07,TC-CHK-08-01;TC-CHK-B07-S15;TC-CHK-B07-S16;TC-CHK-B07-S17;TC-CHK-B07-S18;TC-CHK-B07-S21,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-08-02,FR-CHK-08,negative,Exact replay adds no record/count,BATCH-07,TC-CHK-08-02,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-08-03,FR-CHK-08,boundary_or_risk,"Wrong key reusing a UUID audited separately, old record not returned, valid replay not hijacked",BATCH-07,TC-CHK-08-03;TC-CHK-B07-S04,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-09-01,FR-CHK-09,positive,Same device+payload retry -> same outcome/entryNo/serverReceivedAt,BATCH-07,TC-CHK-09-01,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-09-02,FR-CHK-09,negative,"Other device or changed payload -> 409, no ticketId/outcome leaked",BATCH-07,TC-CHK-09-02;TC-CHK-B07-S03,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-09-03,FR-CHK-09,boundary_or_risk,"Revoked/unknown key with used UUID -> structured outcome, no leak; active replay still works",BATCH-07,TC-CHK-09-03,BA machine-readable-ac.json (result NOT_RUN),CLOSED
+AC-CHK-06-01,FR-CHK-06,positive,Offline provisional admission,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-06-02,FR-CHK-06,negative,Offline cache missing/invalid,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-06-03,FR-CHK-06,boundary_or_risk,Legacy queue after restart,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-06-04,FR-CHK-06,negative,Non-designated offline,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-06-05,FR-CHK-06,negative,Self-designation,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-06-06,FR-CHK-06,boundary_or_risk,Replacement authority,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-06-07,FR-CHK-06,negative,Known cancel/revoke offline,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-07-01,FR-CHK-07,positive,Queue of 3 sync,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-07-02,FR-CHK-07,negative,Lost response retry,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-07-03,FR-CHK-07,boundary_or_risk,Two queued scans same ticket,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-07-04,FR-CHK-07,negative,Sync after validUntil,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION
+AC-CHK-07-05,FR-CHK-07,boundary_or_risk,Conflicting queues,BATCH-08,(BATCH-08: no BATCH-07 TC),BA machine-readable-ac.json (result NOT_RUN),NO_MANDATORY_ASSERTION

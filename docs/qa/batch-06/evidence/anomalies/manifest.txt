@@ -1,0 +1,16 @@
+# Historical anomaly evidence manifest (read-only; NO cleanup performed). Identifiers only.
+generated: 2026-12-12T16:31:01Z from the Development ticketing database
+voided-historical-274.txt  sha256=f0d9c5c3ab9d87db83b788a52519dba239489b1cc5da7edbacec6095b76b39ea  rows=274
+voided-test-contamination-52.txt  sha256=d89c73dbcc84fd1ae882f615617214483d50deb724adedb220566f42b2dad5c5  rows=52
+checkin-orphans-8.txt  sha256=9d62fbed8b9c1777d68f90a7f10510354b65032f17a6da57c6db38d4903400c9  rows=8
+
+voided_tickets in total: 346 = 326 rows with no matching ticket (274 historical, provenance unproven + 52 confirmed test contamination, see 19-Test-Isolation-Incident-Report.md)
+                               + 20 legitimate rows that match a real ticket (6 Dataset v5.0 transfers/voids + 14 BATCH-06 live QA fixtures).
+checkin_records with no matching ticket: 8 (historical, not modified).
+
+Read-only verification:
+ * rows among the 326 that match a current ticket row: 0  -> none of them can invalidate or admit a legitimate ticket (ids are not any ticket's id).
+ * voided_tickets is a deny list only; an entry can never authorise an admission.
+ * the 8 orphan checkin_records reference ticket ids absent from tickets, so no current ticket can be shown as "used" by them.
+ * The two groups are not claimed to share one origin; the 274 historical rows have unproven provenance.
+ * Remediation (a controlled, approved cleanup or a retention rule) is registered for BATCH-12 (XB-B06-ISO-01); nothing was deleted in BATCH-06.

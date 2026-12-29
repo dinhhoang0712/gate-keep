@@ -1,0 +1,52 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    http_req_duration{name:checkin}
+    ✓ 'p(95)<=2000' p(95)=368.45ms
+
+    outcome_unexpected
+    ✓ 'count==0' count=0
+
+    server_errors
+    ✓ 'rate<=0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 200     36.180727/s
+    checks_succeeded...: 100.00% 200 out of 200
+    checks_failed......: 0.00%   0 out of 200
+
+    ✓ replay returns the original outcome
+
+    CUSTOM
+    outcome_ACCEPTED...............: 1099   198.813097/s
+    outcome_DEVICE_REVOKED.........: 50     9.045182/s
+    outcome_DUPLICATE..............: 1101   199.174904/s
+    outcome_INVALID_SIGNATURE......: 80     14.472291/s
+    outcome_unexpected.............: 0      0/s
+    server_errors..................: 0.00%  0 out of 2330
+
+    HTTP
+    http_req_duration..............: avg=140.8ms med=112.83ms p(95)=368.45ms p(99)=522.35ms max=916.3ms 
+      { expected_response:true }...: avg=140.8ms med=112.83ms p(95)=368.45ms p(99)=522.35ms max=916.3ms 
+      { name:checkin }.............: avg=140.8ms med=112.83ms p(95)=368.45ms p(99)=522.35ms max=916.3ms 
+    http_req_failed................: 0.00%  0 out of 2330
+    http_reqs......................: 2330   421.505473/s
+
+    EXECUTION
+    iteration_duration.............: avg=164.7ms med=132.71ms p(95)=444.61ms p(99)=622.04ms max=985.76ms
+    iterations.....................: 2000   361.807273/s
+    vus............................: 60     min=60        max=60
+    vus_max........................: 60     min=60        max=60
+
+    NETWORK
+    data_received..................: 1.9 MB 340 kB/s
+    data_sent......................: 2.2 MB 392 kB/s
+
+
+

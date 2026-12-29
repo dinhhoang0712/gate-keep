@@ -1,0 +1,3 @@
+FR-PAY: 10  AC-PAY: 42  test cases: 188 (mandatory 182, supplementary 6)  findings: 20  decisions: 15  work packages: 12
+All cases NOT_RUN: True
+VALIDATION PASSED: artifacts are consistent. This is a consistency check only; no functionality was executed or verified.

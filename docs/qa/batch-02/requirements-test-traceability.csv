@@ -1,0 +1,61 @@
+﻿requirement_id,acceptance_criterion_id,finding_ids,design_artifact,implementation_task_ids,planned_tc_id,detailed_test_case_ids,existing_test_assessment,automation_target,coverage_status
+FR-IDN-01,AC-IDN-01-01,GAP-IDN-001,06-Validation-API-Contract-Design.md,B02-WP05-T01;B02-WP05-T02,TC-IDN-01-01,TC-IDN-01-01,Partial service unit,Identity API/Web/Mobile,DESIGNED
+FR-IDN-01,AC-IDN-01-02,GAP-IDN-001,06-Validation-API-Contract-Design.md,B02-WP05-T01,TC-IDN-01-02,TC-IDN-01-02,Partial service unit,Identity API/Web/Mobile,DESIGNED
+FR-IDN-01,AC-IDN-01-03,GAP-IDN-001,06-Validation-API-Contract-Design.md,B02-WP05-T01;B02-WP05-T03,TC-IDN-01-03,TC-IDN-01-03,No full boundary assertion found,Identity API/Web/Mobile,DESIGNED
+FR-IDN-02,AC-IDN-02-01,GAP-IDN-002,05-Account-Lockout-Design.md,B02-WP04-T02,TC-IDN-02-01,TC-IDN-02-01,Partial service unit,Identity API/JWT/Web/Mobile,DESIGNED
+FR-IDN-02,AC-IDN-02-02,GAP-IDN-002,05-Account-Lockout-Design.md,B02-WP04-T02;B02-WP04-T03,TC-IDN-02-02,TC-IDN-02-02,Partial service unit,Identity PostgreSQL/API,DESIGNED
+FR-IDN-02,AC-IDN-02-03,GAP-IDN-002;GAP-IDN-011,05-Account-Lockout-Design.md,B02-WP04-T01;B02-WP04-T02;B02-WP04-T03,TC-IDN-02-03,TC-IDN-02-03;TC-IDN-LOCKOUT-01;TC-IDN-LOCKOUT-02;TC-IDN-LOCKOUT-03,Partial Mockito only,Identity PostgreSQL/API,DESIGNED_POLICY_DEPENDENCY
+FR-IDN-02,AC-IDN-02-04,GAP-IDN-002;GAP-IDN-012,05-Account-Lockout-Design.md;02-Current-Authority-Design.md,B02-WP01-T02;B02-WP04-T02,TC-IDN-02-04,TC-IDN-02-04,No cross-service assertion found,Identity/Ticketing API/Web/Mobile,DESIGNED
+FR-IDN-03,AC-IDN-03-01,GAP-IDN-003;GAP-IDN-004,04-Token-Lifecycle-Design.md,B02-WP03-T01;B02-WP03-T02,TC-IDN-03-01,TC-IDN-03-01,No refresh assertion found,Identity API/client,DESIGNED
+FR-IDN-03,AC-IDN-03-02,GAP-IDN-003;GAP-IDN-004,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-03-02,TC-IDN-03-02,No refresh assertion found,Identity API contract,DESIGNED
+FR-IDN-03,AC-IDN-03-03,GAP-IDN-003,04-Token-Lifecycle-Design.md,B02-WP03-T01;B02-WP03-T03,TC-IDN-03-03,TC-IDN-03-03;TC-IDN-TOKEN-01;TC-IDN-CLIENT-01,No PostgreSQL race test,Identity PostgreSQL barrier,DESIGNED
+FR-IDN-04,AC-IDN-04-01,GAP-IDN-005,07-Web-Mobile-Design.md,B02-WP07-T01,TC-IDN-04-01,TC-IDN-04-01,No logout assertion found,Identity/Web/Mobile,DESIGNED
+FR-IDN-04,AC-IDN-04-02,GAP-IDN-005,07-Web-Mobile-Design.md,B02-WP07-T01,TC-IDN-04-02,TC-IDN-04-02,No logout assertion found,Identity API,DESIGNED
+FR-IDN-04,AC-IDN-04-03,GAP-IDN-005,07-Web-Mobile-Design.md,B02-WP07-T01,TC-IDN-04-03,TC-IDN-04-03,No logout assertion found,Identity/Web/Mobile,DESIGNED
+FR-IDN-04,AC-IDN-04-04,GAP-IDN-005,07-Web-Mobile-Design.md,B02-WP07-T01,TC-IDN-04-04,TC-IDN-04-04,No logout assertion found,Identity/Web/Mobile,DESIGNED
+FR-IDN-04,AC-IDN-04-05,GAP-IDN-005,07-Web-Mobile-Design.md,B02-WP07-T01,TC-IDN-04-05,TC-IDN-04-05;TC-IDN-LOGOUT-01;TC-IDN-LOGOUT-02,No failure UX assertion found,Web/Mobile network and persistence failure,DESIGNED
+FR-IDN-05,AC-IDN-05-01,GAP-IDN-006,04-Token-Lifecycle-Design.md,B02-WP03-T01;B02-WP03-T02,TC-IDN-05-01,TC-IDN-05-01,Partial reset-focused service coverage only,Identity API,DESIGNED
+FR-IDN-05,AC-IDN-05-02,GAP-IDN-006,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-05-02,TC-IDN-05-02,No verification API assertion found,Identity API,DESIGNED
+FR-IDN-05,AC-IDN-05-03,GAP-IDN-006,04-Token-Lifecycle-Design.md,B02-WP03-T01;B02-WP03-T03,TC-IDN-05-03,TC-IDN-05-03;TC-IDN-TOKEN-02,No concurrency assertion found,Identity PostgreSQL barrier,DESIGNED
+FR-IDN-06,AC-IDN-06-01,,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-06-01,TC-IDN-06-01,No direct assertion found,Identity API/outbox,DESIGNED
+FR-IDN-06,AC-IDN-06-02,,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-06-02,TC-IDN-06-02,No direct assertion found,Identity security API,DESIGNED
+FR-IDN-06,AC-IDN-06-03,,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-06-03,TC-IDN-06-03,Rate limiter test exists but resend contract partial,Identity API fixed-clock,DESIGNED
+FR-IDN-07,AC-IDN-07-01,,06-Validation-API-Contract-Design.md,B02-WP05-T01,TC-IDN-07-01,TC-IDN-07-01,Partial mocked client coverage,Identity API/outbox,DESIGNED
+FR-IDN-07,AC-IDN-07-02,,06-Validation-API-Contract-Design.md,B02-WP05-T01,TC-IDN-07-02,TC-IDN-07-02,No backend enumeration assertion found,Identity API security/Web/Mobile,DESIGNED
+FR-IDN-07,AC-IDN-07-03,GAP-IDN-007,06-Validation-API-Contract-Design.md,B02-WP05-T01;B02-WP05-T03,TC-IDN-07-03,TC-IDN-07-03,Partial rate-limit coverage,Identity API/Web/Mobile,DESIGNED
+FR-IDN-08,AC-IDN-08-01,GAP-IDN-008;GAP-IDN-009,04-Token-Lifecycle-Design.md;06-Validation-API-Contract-Design.md,B02-WP03-T02;B02-WP05-T01,TC-IDN-08-01,TC-IDN-08-01,Partial service unit,Identity PostgreSQL/API,DESIGNED
+FR-IDN-08,AC-IDN-08-02,GAP-IDN-009,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-08-02,TC-IDN-08-02,Partial service unit,Identity API,DESIGNED
+FR-IDN-08,AC-IDN-08-03,GAP-IDN-009,04-Token-Lifecycle-Design.md,B02-WP03-T02;B02-WP03-T03,TC-IDN-08-03,TC-IDN-08-03,No replay/session assertion found,Identity PostgreSQL,DESIGNED
+FR-IDN-08,AC-IDN-08-04,GAP-IDN-009,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-08-04,TC-IDN-08-04,Partial service unit,Identity API,DESIGNED
+FR-IDN-08,AC-IDN-08-05,GAP-IDN-009,04-Token-Lifecycle-Design.md,B02-WP03-T01;B02-WP03-T03,TC-IDN-08-05,TC-IDN-08-05,No PostgreSQL concurrency test,Identity PostgreSQL barrier,DESIGNED
+FR-IDN-08,AC-IDN-08-06,GAP-IDN-008,06-Validation-API-Contract-Design.md,B02-WP05-T01;B02-WP05-T02;B02-WP05-T03,TC-IDN-08-06,TC-IDN-08-06;TC-IDN-PASSWORD-01;TC-IDN-PASSWORD-02;TC-IDN-PASSWORD-03,Boundary assertions absent,Identity API/Web/Mobile,DESIGNED
+FR-IDN-08,AC-IDN-08-07,GAP-IDN-009,04-Token-Lifecycle-Design.md,B02-WP03-T02,TC-IDN-08-07,TC-IDN-08-07,Partial service unit,Identity PostgreSQL/API,DESIGNED
+FR-IDN-09,AC-IDN-09-01,GAP-IDN-010,07-Web-Mobile-Design.md,B02-WP06-T01,TC-IDN-09-01,TC-IDN-09-01,Backend projection assertion absent,Identity API/Web/Mobile,DESIGNED
+FR-IDN-09,AC-IDN-09-02,GAP-IDN-010;GAP-IDN-012,07-Web-Mobile-Design.md;02-Current-Authority-Design.md,B02-WP01-T02;B02-WP06-T01,TC-IDN-09-02,TC-IDN-09-02,Security matcher exists; exact response assertion absent,Identity API,DESIGNED
+FR-IDN-09,AC-IDN-09-03,GAP-IDN-010,07-Web-Mobile-Design.md,B02-WP06-T01,TC-IDN-09-03,TC-IDN-09-03,No alternate identity assertion found,Identity API,DESIGNED
+FR-IDN-10,AC-IDN-10-01,GAP-IDN-012;GAP-IDN-013,02-Current-Authority-Design.md;07-Web-Mobile-Design.md,B02-WP01-T02;B02-WP06-T01,TC-IDN-10-01,TC-IDN-10-01,No direct admin paging assertion found,Identity API/Web,DESIGNED
+FR-IDN-10,AC-IDN-10-02,GAP-IDN-012,02-Current-Authority-Design.md,B02-WP01-T02;B02-WP01-T05,TC-IDN-10-02,TC-IDN-10-02,No direct admin lookup test found,Identity API,DESIGNED
+FR-IDN-10,AC-IDN-10-03,GAP-IDN-012,02-Current-Authority-Design.md,B02-WP01-T02,TC-IDN-10-03,TC-IDN-10-03,No direct detail test found,Identity API,DESIGNED
+FR-IDN-11,AC-IDN-11-01,GAP-IDN-011;GAP-IDN-012,03-Admin-Integrity-Audit-Design.md;02-Current-Authority-Design.md,B02-WP01-T02;B02-WP02-T02;B02-WP02-T03,TC-IDN-11-01,TC-IDN-11-01,No direct role update assertion found,Identity/Ticketing integration,DESIGNED
+FR-IDN-11,AC-IDN-11-02,GAP-IDN-011;GAP-IDN-012,03-Admin-Integrity-Audit-Design.md,B02-WP02-T02,TC-IDN-11-02,TC-IDN-11-02,No direct role update assertion found,Identity API,DESIGNED
+FR-IDN-11,AC-IDN-11-03,GAP-IDN-011,03-Admin-Integrity-Audit-Design.md,B02-WP02-T02;B02-WP02-T03;B02-WP02-T05,TC-IDN-11-03,TC-IDN-11-03;TC-IDN-ADMIN-AUDIT-01,No invariant/audit test found,Identity PostgreSQL,DESIGNED
+FR-IDN-11,AC-IDN-11-04,GAP-IDN-012,02-Current-Authority-Design.md,B02-WP01-T02;B02-WP01-T04;B02-WP01-T05,TC-IDN-11-04,TC-IDN-11-04;TC-IDN-AUTH-01;TC-IDN-AUTH-02,No stale token assertion found,Identity/Ticketing integration,DESIGNED
+FR-IDN-11,AC-IDN-11-05,GAP-IDN-011,03-Admin-Integrity-Audit-Design.md,B02-WP02-T02;B02-WP02-T05,TC-IDN-11-05,TC-IDN-11-05,No PostgreSQL race test,Identity PostgreSQL barrier,DESIGNED
+FR-IDN-12,AC-IDN-12-01,GAP-IDN-011;GAP-IDN-012,03-Admin-Integrity-Audit-Design.md;02-Current-Authority-Design.md,B02-WP01-T02;B02-WP02-T02;B02-WP02-T03,TC-IDN-12-01,TC-IDN-12-01;TC-IDN-ADMIN-AUDIT-02,No admin status test found,Identity API/PostgreSQL,DESIGNED
+FR-IDN-12,AC-IDN-12-02,GAP-IDN-011;GAP-IDN-012,03-Admin-Integrity-Audit-Design.md,B02-WP02-T02,TC-IDN-12-02,TC-IDN-12-02,No admin status test found,Identity security API,DESIGNED
+FR-IDN-12,AC-IDN-12-03,GAP-IDN-012,02-Current-Authority-Design.md,B02-WP01-T02;B02-WP01-T04;B02-WP01-T05,TC-IDN-12-03,TC-IDN-12-03;TC-IDN-AUTH-03,No stale locked-token test found,Identity/Ticketing integration,DESIGNED
+FR-IDN-12,AC-IDN-12-04,GAP-IDN-011,03-Admin-Integrity-Audit-Design.md,B02-WP02-T02;B02-WP02-T05,TC-IDN-12-04,TC-IDN-12-04,No last-admin lock assertion found,Identity PostgreSQL,DESIGNED
+FR-IDN-12,AC-IDN-12-05,GAP-IDN-011,03-Admin-Integrity-Audit-Design.md,B02-WP02-T02;B02-WP02-T05,TC-IDN-12-05,TC-IDN-12-05,No mixed mutation concurrency assertion,Identity PostgreSQL barrier,DESIGNED
+FR-PAY-09,AC-PAY-09-01,GAP-PAY-001;GAP-IDN-012,08-Payment-Admin-Dependency.md;02-Current-Authority-Design.md,B02-WP01-T04;B02-WP08A-T01,TC-PAY-09-01,TC-PAY-09-01;TC-PAY-ADMIN-01,Partial controller/service tests; history absent,Ticketing API/Web/Mobile; WP-08A lookup; history portion depends on WP-08B/BATCH-05,PARTIAL_DEFERRED_WP08B
+FR-PAY-09,AC-PAY-09-02,GAP-IDN-012;GAP-PAY-001,02-Current-Authority-Design.md;08-Payment-Admin-Dependency.md,B02-WP01-T03;B02-WP01-T04;B02-WP08A-T01,TC-PAY-09-02,TC-PAY-09-02,Partial claim-based auth tests,Ticketing cross-service security,DESIGNED
+FR-PAY-09,AC-PAY-09-03,GAP-PAY-001,08-Payment-Admin-Dependency.md,B02-WP08A-T01,TC-PAY-09-03,TC-PAY-09-03,Partial malformed/missing tests,Ticketing API provider stub,DESIGNED
+FR-IDN-01,AC-IDN-01-04,CR-IDN-002,06-Validation-API-Contract-Design.md,IMPLEMENTATION-04,TC-IDN-01-04,TC-IDN-01-04,New planned case; NOT_RUN,Identity API/Web/Mobile,DESIGNED
+FR-IDN-01,AC-IDN-01-05,CR-IDN-002,06-Validation-API-Contract-Design.md,IMPLEMENTATION-04,TC-IDN-01-05,TC-IDN-01-05,New planned case; NOT_RUN,Identity API/Web/Mobile,DESIGNED
+FR-IDN-01,AC-IDN-01-06,CR-IDN-002,06-Validation-API-Contract-Design.md,IMPLEMENTATION-04,TC-IDN-01-06,TC-IDN-01-06,New planned case; NOT_RUN,Identity API/Web/Mobile,DESIGNED
+FR-IDN-01,AC-IDN-01-07,CR-IDN-002,06-Validation-API-Contract-Design.md,IMPLEMENTATION-04,TC-IDN-01-07,TC-IDN-01-07,New planned case; NOT_RUN,Identity API/Web/Mobile,DESIGNED
+FR-IDN-02,AC-IDN-02-05,CR-IDN-001,05-Account-Lockout-Design.md,IMPLEMENTATION-03,TC-IDN-02-05,TC-IDN-02-05,New planned case; NOT_RUN,Identity PostgreSQL integration,DESIGNED
+FR-IDN-02,AC-IDN-02-06,CR-IDN-001,05-Account-Lockout-Design.md,IMPLEMENTATION-03,TC-IDN-02-06,TC-IDN-02-06,New planned case; NOT_RUN,Identity PostgreSQL integration,DESIGNED
+FR-IDN-02,AC-IDN-02-07,CR-IDN-001,05-Account-Lockout-Design.md,IMPLEMENTATION-03,TC-IDN-02-07,TC-IDN-02-07,New planned case; NOT_RUN,Identity PostgreSQL integration,DESIGNED
+FR-IDN-02,AC-IDN-02-08,CR-IDN-001,05-Account-Lockout-Design.md,IMPLEMENTATION-03,TC-IDN-02-08,TC-IDN-02-08,New planned case; NOT_RUN,Identity PostgreSQL integration,DESIGNED
+FR-IDN-02,AC-IDN-02-09,CR-IDN-001,05-Account-Lockout-Design.md,IMPLEMENTATION-03,TC-IDN-02-09,TC-IDN-02-09,New planned case; NOT_RUN,Identity PostgreSQL integration,DESIGNED
+FR-IDN-02,AC-IDN-02-10,CR-IDN-001,05-Account-Lockout-Design.md,IMPLEMENTATION-03,TC-IDN-02-10,TC-IDN-02-10,New planned case; NOT_RUN,Identity PostgreSQL integration,DESIGNED

@@ -1,0 +1,18 @@
+== Audit Service (central) rows for the two reservations
+RESERVATION_CREATED|R1(coupon)|c0b98a61-497d-49d9-989b-23aac8b67c92|LIVE|1
+RESERVATION_EXPIRED_OR_CANCELLED|R1(coupon)|c0b98a61-497d-49d9-989b-23aac8b67c92|LIVE|1
+RESERVATION_CREATED|R2(plain)|<absent>|LIVE|1
+RESERVATION_EXPIRED_OR_CANCELLED|R2(plain)|<absent>|LIVE|1
+== duplicates per event_id (must be none)
+0
+== pre-change events (dataset v8, no coupon_id) vs new ones
+RESERVATION_EXPIRED_OR_CANCELLED|1|6
+RESERVATION_CREATED|1|15
+== ingestion failures (must be 0 new)
+0
+== raw coupon codes anywhere in central store (must be 0)
+0
+== ticketing source vs central count for the new reservations
+4
+ducthinh: [('EXPIRED', 'Lễ hội Ẩm thực Cố đô - Huế 2027', None)]
+thanhmai: [('WAITING', 'Hội thảo Chuyển đổi số - �\udc90�\xa0 Nẵng 2027', None)]

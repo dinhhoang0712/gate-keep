@@ -1,0 +1,14 @@
+events_total|125
+events_lab_b07|39
+events_live_b07|2
+events_ds6|3
+events_other_added|81
+tickets_total|1289
+tickets_in_b07_events|487
+tickets_outside_b07_events|802
+devices_total|169
+devices_b07_labels|164
+records_total|344
+records_in_b07_events|322
+records_unattributed_event|12
+records_baseline_ids_unchanged_md5|3847eea69ead934ef8ff00dd37faf311

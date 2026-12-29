@@ -1,0 +1,2504 @@
+{
+  "schema": "batch08-test-cases/1",
+  "generated_for_head": "01ad01fff18f9706ccfa13cce5d891aa7fbad530",
+  "note": "Definitions with limited execution: 17 TCs are PASS_WITH_LIMITATION at client/Edge level (see test-execution-results.csv). All other TCs NOT_EXECUTED. Nothing is a physical-device or server-level PASS.",
+  "count": 111,
+  "test_cases": [
+    {
+      "tc_id": "TC-CHK-01-06",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-06",
+      "title": "Second offline designation for an event is refused",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-02",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationIT#secondDesignationReturns409AndKeepsOneOpenRow; steps defined at Phase 02 from the assertions",
+      "expected": "HTTP 409 code OFFLINE_AUTHORITY_EXISTS for the second device; exactly one row in state ACTIVE/TERMINATING for the event after the call; no designation row, certificate or snapshot created for the second device",
+      "dependencies": "B07 device lifecycle (XB-B08)",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0001",
+        "A8-0002",
+        "A8-0003"
+      ],
+      "mandatory_assertions": [
+        "A8-0001",
+        "A8-0002",
+        "A8-0003"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-01-07",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-07",
+      "title": "Organizer/Admin designates an eligible device online and it is provisioned",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-02;F8-03",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationIT#designateThenProvisionIssuesCertificateAndSnapshot; steps defined at Phase 02 from the assertions",
+      "expected": "201 with designationId, state ACTIVE, device and event match; partial unique index permits exactly this open row; POST provision with the device key returns certificate+snapshot bound to (device,event,designation); before provisioning the device has no certificate (offline not yet allowed)",
+      "dependencies": "B07 ManagementAccess, device auth",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0004",
+        "A8-0005",
+        "A8-0006",
+        "A8-0007"
+      ],
+      "mandatory_assertions": [
+        "A8-0004",
+        "A8-0005",
+        "A8-0006",
+        "A8-0007"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-06-01",
+      "fr": "FR-CHK-06",
+      "ac": "AC-CHK-06-01",
+      "title": "Offline valid QR yields PROVISIONAL and a persisted queue record",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "MANDATORY",
+      "findings": "F8-01;F8-07",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-scanner.spec#validQrOfflineIsProvisionalAndPersisted; steps defined at Phase 02 from the assertions",
+      "expected": "UI shows 'CHO VÀO TẠM THỜI' with 'Chưa được máy chủ xác nhận'; IndexedDB scans row exists with state PENDING and local.state PROVISIONAL before the UI result appears; no element uses ACCEPTED/green success styling; page reload keeps the row",
+      "dependencies": "B07 scanner portal; PWA",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0008",
+        "A8-0009",
+        "A8-0010",
+        "A8-0011"
+      ],
+      "mandatory_assertions": [
+        "A8-0008",
+        "A8-0009",
+        "A8-0010",
+        "A8-0011"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "assert PROVISIONAL label only after IndexedDB transaction oncomplete (I-IDB-1)",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-CHK-06-02",
+      "fr": "FR-CHK-06",
+      "ac": "AC-CHK-06-02",
+      "title": "Missing key/cache or bad signature gives no provisional admission",
+      "level": "L1 unit/slice",
+      "classification": "MANDATORY",
+      "findings": "F8-07",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offlineVerifier.test#missingCertificateOrBadSignatureNeverProvisional; steps defined at Phase 02 from the assertions",
+      "expected": "no certificate => refusal NO_CERTIFICATE; tampered payload / tampered signature / unknown kid => BAD_SIGNATURE or UNKNOWN_KID; a local audit line is written and no queue row; no code path returns the text ACCEPTED",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0012",
+        "A8-0013",
+        "A8-0014",
+        "A8-0015"
+      ],
+      "mandatory_assertions": [
+        "A8-0012",
+        "A8-0013",
+        "A8-0014",
+        "A8-0015"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-06-03",
+      "fr": "FR-CHK-06",
+      "ac": "AC-CHK-06-03",
+      "title": "Defensive legacy conflicting queue survives restart and is adjudicated by the server",
+      "level": "L5 Browser IndexedDB persistence",
+      "classification": "MANDATORY",
+      "findings": "F8-08",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-restart.spec#legacyConflictQueueSurvivesRestartAndStaysProvisional; steps defined at Phase 02 from the assertions",
+      "expected": "after browser restart every unacknowledged row is present; local results remain PROVISIONAL; after sync results follow server commit order; test asserts a second designation is still refused (no multi-authority mode)",
+      "dependencies": "dataset v7 fixture legacy-queue",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0016",
+        "A8-0017",
+        "A8-0018",
+        "A8-0019"
+      ],
+      "mandatory_assertions": [
+        "A8-0016",
+        "A8-0017",
+        "A8-0018",
+        "A8-0019"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-06-04",
+      "fr": "FR-CHK-06",
+      "ac": "AC-CHK-06-04",
+      "title": "Non-designated device offline gets no provisional admission",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "MANDATORY",
+      "findings": "F8-02",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-scanner.spec#nonDesignatedDeviceOfflineRequiresOnline; steps defined at Phase 02 from the assertions",
+      "expected": "no certificate for a non-designated device; scan offline => refusal NOT_DESIGNATED with message 'chưa được chỉ định'; no queue row created",
+      "dependencies": "B07 device auth",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0020",
+        "A8-0021",
+        "A8-0022"
+      ],
+      "mandatory_assertions": [
+        "A8-0020",
+        "A8-0021",
+        "A8-0022"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-06-05",
+      "fr": "FR-CHK-06",
+      "ac": "AC-CHK-06-05",
+      "title": "Self-designation attempt fails and no provisional is granted",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-02;F8-03",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationSecurityIT#deviceKeyCannotDesignateItself; steps defined at Phase 02 from the assertions",
+      "expected": "POST designation with X-Device-Key only => 401/403, no row; provision for an undesignated device returns REFUSED OFFLINE_NOT_DESIGNATED; a locally edited IndexedDB 'authority' without a valid server signature is rejected by the verifier (L1 companion)",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0023",
+        "A8-0024",
+        "A8-0025"
+      ],
+      "mandatory_assertions": [
+        "A8-0023",
+        "A8-0024",
+        "A8-0025"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-06-06",
+      "fr": "FR-CHK-06",
+      "ac": "AC-CHK-06-06",
+      "title": "Replacement stays online-only while the old authority is unresolved",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-04;F8-06",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationIT#replacementRefusedWhileOldAuthorityTerminating; steps defined at Phase 02 from the assertions",
+      "expected": "after revoke the old designation is TERMINATING (not CLOSED); designating the replacement => 409 OFFLINE_AUTHORITY_NOT_CLOSED; provision for the replacement => REFUSED; its online scans still work; after closure evidence the designation succeeds",
+      "dependencies": "D-15; B07 revoke",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0026",
+        "A8-0027",
+        "A8-0028",
+        "A8-0029"
+      ],
+      "mandatory_assertions": [
+        "A8-0026",
+        "A8-0027",
+        "A8-0028",
+        "A8-0029"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-06-07",
+      "fr": "FR-CHK-06",
+      "ac": "AC-CHK-06-07",
+      "title": "Wrong key/cache or known cancellation/revocation prevents provisional admission",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "MANDATORY",
+      "findings": "F8-03",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-scanner.spec#knownCancellationOrRevocationPreventsProvisional; steps defined at Phase 02 from the assertions",
+      "expected": "known event CANCELLED snapshot => KNOWN_EVENT_CANCELLED, no row; known revocation (last online 401) => KNOWN_DEVICE_REVOKED, queue kept; expired certificate / stale snapshot => refusal; manual path never fabricates ACCEPTED",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0030",
+        "A8-0031",
+        "A8-0032",
+        "A8-0033"
+      ],
+      "mandatory_assertions": [
+        "A8-0030",
+        "A8-0031",
+        "A8-0032",
+        "A8-0033"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "clock confidence insufficient => NO_DECISION, online required (doc 33 section 3)",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-CHK-07-01",
+      "fr": "FR-CHK-07",
+      "ac": "AC-CHK-07-01",
+      "title": "Queue of three syncs in order; acknowledged items are not resent",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-05;F8-13",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#threeQueuedScansReturnThreeOutcomesInOrder; steps defined at Phase 02 from the assertions",
+      "expected": "response items in request order, matched by idempotencyKey; 3 committed records with ascending offline_seq; a second sync of the same ids sends nothing new from the client (browser companion) and the server replays identical results",
+      "dependencies": "B07 batch contract",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0034",
+        "A8-0035",
+        "A8-0036"
+      ],
+      "mandatory_assertions": [
+        "A8-0034",
+        "A8-0035",
+        "A8-0036"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "acknowledgement is per item from results[]; ackedThroughSeq is derived only",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-CHK-07-02",
+      "fr": "FR-CHK-07",
+      "ac": "AC-CHK-07-02",
+      "title": "Lost response after commit then retry with the same UUID",
+      "level": "L5 Browser network interruption",
+      "classification": "MANDATORY",
+      "findings": "F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#lostResponseRetryReplaysStoredResult; steps defined at Phase 02 from the assertions",
+      "expected": "server record count unchanged on retry; same outcome/entryNo/serverReceivedAt for the same device; browser: SENDING rows reset to RETRY after restart then ACKED, no duplicate row",
+      "dependencies": "B07 request fingerprint",
+      "existing_candidates": "SubmitCheckinApplicationServiceTest#sameDeviceSamePayloadReplayReturnsThePriorRecordWithoutAnotherAdmission (WIP file, not executed here)",
+      "assertion_ids": [
+        "A8-0037",
+        "A8-0038",
+        "A8-0039"
+      ],
+      "mandatory_assertions": [
+        "A8-0037",
+        "A8-0038",
+        "A8-0039"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-07-03",
+      "fr": "FR-CHK-07",
+      "ac": "AC-CHK-07-03",
+      "title": "Two queued scans of one single-entry ticket yield ACCEPTED then DUPLICATE",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#twoQueuedScansSameTicketAcceptedThenDuplicate; steps defined at Phase 02 from the assertions",
+      "expected": "first item ACCEPTED entryNo 1, second DUPLICATE in server receive order; UUID retry of each keeps its result; exactly one ACCEPTED row for the ticket",
+      "dependencies": "B07 duplicate prevention",
+      "existing_candidates": "CheckinRecordConcurrencyIT (WIP-modified, not executed here)",
+      "assertion_ids": [
+        "A8-0040",
+        "A8-0041",
+        "A8-0042"
+      ],
+      "mandatory_assertions": [
+        "A8-0040",
+        "A8-0041",
+        "A8-0042"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-CHK-07-04",
+      "fr": "FR-CHK-07",
+      "ac": "AC-CHK-07-04",
+      "title": "Sync at or after validUntil returns EXPIRED_WINDOW",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-07",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#lateSyncReturnsExpiredWindowAndKeepsClientTime; steps defined at Phase 02 from the assertions",
+      "expected": "receivedAt = validUntil exactly => EXPIRED_WINDOW (half-open); receivedAt = validUntil - 1 microsecond => ACCEPTED; client_checkin_at stored unchanged; a previously acknowledged result is not altered",
+      "dependencies": "controllable Clock bean",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0043",
+        "A8-0044",
+        "A8-0045",
+        "A8-0046"
+      ],
+      "mandatory_assertions": [
+        "A8-0043",
+        "A8-0044",
+        "A8-0045",
+        "A8-0046"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "add: no retroactive acceptance from client timestamps; observation preserved",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-CHK-07-05",
+      "fr": "FR-CHK-07",
+      "ac": "AC-CHK-07-05",
+      "title": "Defensive: two devices with conflicting queues are adjudicated by commit order",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "MANDATORY",
+      "findings": "F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#conflictingQueuesFollowCommitOrderAndNeverEnableSecondAuthority; steps defined at Phase 02 from the assertions",
+      "expected": "one ACCEPTED one DUPLICATE per ticket across devices in commit order; designation of the second device remains 409; N>=25 randomised interleavings, no deadlock, unique index never violated to the client",
+      "dependencies": "B07 L6/L7 order accepted",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0047",
+        "A8-0048",
+        "A8-0049"
+      ],
+      "mandatory_assertions": [
+        "A8-0047",
+        "A8-0048",
+        "A8-0049"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S01",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Offline QR verification matrix (NFR-09)",
+      "level": "L1 unit/slice",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-07;F8-16",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offlineVerifier.test#qrMatrix; steps defined at Phase 02 from the assertions",
+      "expected": "valid signed QR accepted locally; altered payload, altered signature, wrong key, wrong kid, wrong event => refused; window boundaries: vf-1s refused, vf accepted, vu-1s accepted, vu refused (half-open); malformed: 2/4 parts, bad base64url, non-JSON, non-UUID ids, negative me, oversize => MALFORMED_QR, never throws; no private key material is imported anywhere",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0050",
+        "A8-0051",
+        "A8-0052",
+        "A8-0053",
+        "A8-0054"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0050",
+        "A8-0051",
+        "A8-0052",
+        "A8-0053",
+        "A8-0054"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S02",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Certificate verification matrix",
+      "level": "L1 unit/slice",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-03",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offlineCertificate.test#certMatrix; steps defined at Phase 02 from the assertions",
+      "expected": "valid cert accepted; wrong typ/ver, did/eid mismatch, nbf in future, exp past, snapshot hash mismatch, unknown cert kid, alg none/HS256 confusion => refused; cert signed with the QR key but wrong typ refused (domain separation)",
+      "dependencies": "D-B08-06",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0055",
+        "A8-0056",
+        "A8-0057"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0055",
+        "A8-0056",
+        "A8-0057"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S03",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Clock sanity guard",
+      "level": "L1 unit/slice",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-17",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method clockGuard.test#detectsBackwardAndDriftingClock; steps defined at Phase 02 from the assertions",
+      "expected": "Date.now() earlier than lastServerTime-tolerance => CLOCK_SUSPECT; wall vs monotonic drift above tolerance => CLOCK_SUSPECT; normal drift below tolerance => allowed",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0058",
+        "A8-0059",
+        "A8-0060"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0058",
+        "A8-0059",
+        "A8-0060"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "replace clock bands with TL parameters (2s/5s/30s/2s, W_max 30min)",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S04",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Queue persistence across reload and browser restart (NFR-06)",
+      "level": "L5 Browser IndexedDB persistence",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-08",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-restart.spec#hundredQueuedScansSurviveRestart; steps defined at Phase 02 from the assertions",
+      "expected": "100 scans queued offline for >=10 min equivalent, restart browser context with persistent profile => 100 rows, seq contiguous, hash chain valid; reconnect before validity end: 0 lost unacknowledged items; counts shown in the UI equal IndexedDB",
+      "dependencies": "NFR-06",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0061",
+        "A8-0062",
+        "A8-0063"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0061",
+        "A8-0062",
+        "A8-0063"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S05",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Atomic enqueue: failed write shows no admission",
+      "level": "L5 Browser IndexedDB persistence",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-08",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-queue.spec#abortedTransactionShowsNoProvisional; steps defined at Phase 02 from the assertions",
+      "expected": "fault-injected IndexedDB abort => STORAGE_UNAVAILABLE, no PROVISIONAL, no seq consumed; next successful scan gets the next gapless seq",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0064",
+        "A8-0065"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0064",
+        "A8-0065"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S06",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Service Worker: shell offline, scope, no API caching, versioning",
+      "level": "L5 Browser Service Worker",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-09",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method checkin-sw.spec#shellAvailableOfflineScopedAndApiNeverCached; steps defined at Phase 02 from the assertions",
+      "expected": "after one online visit /checkin loads with network off; SW scope is /checkin; requests to / and /admin are not intercepted; no /api/*, JWKS or cross-origin response in Cache Storage; new build => new cache name, old eventhub-gate-* deleted on activate; new SW waits (no skipWaiting) and the update banner appears",
+      "dependencies": "D-B08-10",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0066",
+        "A8-0067",
+        "A8-0068",
+        "A8-0069",
+        "A8-0070"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0066",
+        "A8-0067",
+        "A8-0068",
+        "A8-0069",
+        "A8-0070"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S07",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Service Worker navigation falls back to cache on a black-holed network",
+      "level": "L5 Browser Service Worker",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-09",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method checkin-sw.spec#navigationTimeoutFallsBackToCachedShell; steps defined at Phase 02 from the assertions",
+      "expected": "with requests stalled the shell appears within the timeout budget; fallback shell then runs offline",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0071",
+        "A8-0072"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0071",
+        "A8-0072"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S08",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Offline scan versus online scan of the same ticket",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#onlineScanThenLateOfflineItemIsDuplicate; steps defined at Phase 02 from the assertions",
+      "expected": "online ACCEPTED committed first => late offline item DUPLICATE with firstCheckinAt; reverse order => offline item ACCEPTED, online DUPLICATE; physical order is irrelevant to the result",
+      "dependencies": "B07",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0073",
+        "A8-0074",
+        "A8-0075"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0073",
+        "A8-0074",
+        "A8-0075"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S09",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Same idempotency key with different payload or device",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-13",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#reusedKeyDifferentPayloadIsPerItemConflict; steps defined at Phase 02 from the assertions",
+      "expected": "per-item error CHECKIN_REQUEST_CONFLICT, other items processed; no ticketId/outcome of the earlier record leaked; browser marks PROTOCOL_CONFLICT and never auto-retries",
+      "dependencies": "B07 per-item envelope",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0076",
+        "A8-0077",
+        "A8-0078"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0076",
+        "A8-0077",
+        "A8-0078"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S10",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Partial failure isolation and correlation by idempotencyKey",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-13",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#mixedBatchIsolatesFailuresAndMapsByKey; steps defined at Phase 02 from the assertions",
+      "expected": "conflict + temporary failure + valid items in one batch: valid items committed; client keeps failed items and ACKs the rest; reordered/short response array => whole batch treated unconfirmed (L1 companion)",
+      "dependencies": "B07",
+      "existing_candidates": "SubmitCheckinApplicationServiceTest#batchIsolatesAConflictingItemAndATemporaryFailureFromTheRest (WIP, not executed here)",
+      "assertion_ids": [
+        "A8-0079",
+        "A8-0080",
+        "A8-0081"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0079",
+        "A8-0080",
+        "A8-0081"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S11",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Batch size boundaries (canonical 1..500)",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-13",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#batchBoundaries; steps defined at Phase 02 from the assertions",
+      "expected": "0 items => 400 nothing committed; 1 and 500 items accepted; 501 items => 400 nothing committed; client never sends more than 500 (L1 companion)",
+      "dependencies": "PD-13",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0082",
+        "A8-0083",
+        "A8-0084",
+        "A8-0085"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0082",
+        "A8-0083",
+        "A8-0084",
+        "A8-0085"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S12",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Ticket transferred before sync (stale snapshot) is adjudicated",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialIT#transferBeforeWindowThenStaleOfflineScan; steps defined at Phase 02 from the assertions",
+      "expected": "old ticket id sync => TICKET_VOIDED; new ticket id still admissible; transfer attempted after window open with unresolved authority is refused (D-15)",
+      "dependencies": "B06 transfer",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0086",
+        "A8-0087",
+        "A8-0088"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0086",
+        "A8-0087",
+        "A8-0088"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S13",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Ticket VOID before sync",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialIT#voidBeforeSyncGivesTicketVoided; steps defined at Phase 02 from the assertions",
+      "expected": "sync => TICKET_VOIDED; manual void after window open with unresolved authority refused",
+      "dependencies": "B06 void",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0089",
+        "A8-0090"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0089",
+        "A8-0090"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S14",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Refund claim during offline authorization",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialIT#voluntaryRefundBlockedInvoluntaryAdjudicated; steps defined at Phase 02 from the assertions",
+      "expected": "voluntary refund refused while authority unresolved (existing code path); involuntary refund hold then late sync => TICKET_VOIDED, no ACCEPTED; no payment state changed by sync",
+      "dependencies": "B05/B06 refund",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0091",
+        "A8-0092",
+        "A8-0093"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0091",
+        "A8-0092",
+        "A8-0093"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "refund claim during authorization: expected = refusal for voluntary kind; cancellation kind allowed",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S15",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Event cancelled before sync",
+      "level": "L4 Kafka+PostgreSQL Testcontainers (isolated)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncKafkaIT#cancelledEventItemsAreEventCancelled; steps defined at Phase 02 from the assertions",
+      "expected": "every pending item => EVENT_CANCELLED, no ACCEPTED row; outbox/Kafka cancellation messages observed on the isolated broker; N>=25 interleavings of cancel vs sync item: result consistent with commit order",
+      "dependencies": "D-B07-05; Kafka isolation rules (BATCH-06 doc 20)",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0094",
+        "A8-0095",
+        "A8-0096"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0094",
+        "A8-0095",
+        "A8-0096"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S16",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Device revoked before sync",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-06",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#revokedDeviceItemsAreAuditedNeverAccepted; steps defined at Phase 02 from the assertions",
+      "expected": "all items DEVICE_REVOKED, none ACCEPTED, no replay of an earlier valid record; designation becomes TERMINATING in the same transaction as revoke; no CLOSED state",
+      "dependencies": "B07 L7",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0097",
+        "A8-0098",
+        "A8-0099"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0097",
+        "A8-0098",
+        "A8-0099"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S17",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Client clock manipulation does not change authority",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-17",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#backdatedClientTimeNeverChangesOutcome; steps defined at Phase 02 from the assertions",
+      "expected": "clientCheckinAt back-dated into the window with server time after validUntil => EXPIRED_WINDOW; clientCheckinAt in the future does not extend the window; timeline uses min(client,server)",
+      "dependencies": "PD-05",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0100",
+        "A8-0101",
+        "A8-0102"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0100",
+        "A8-0101",
+        "A8-0102"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S18",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Sync from a never-designated or closed designation device",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#nonDesignatedSyncFlaggedNoClosure; steps defined at Phase 02 from the assertions",
+      "expected": "items adjudicated as ordinary scans; notice OFFLINE_NOT_DESIGNATED; closing=true refused; no closure row",
+      "dependencies": "D-B08-13",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0103",
+        "A8-0104",
+        "A8-0105"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0103",
+        "A8-0104",
+        "A8-0105"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S19",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-06",
+      "title": "Concurrent designations of two devices (N>=25 rounds)",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-02",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationConcurrencyIT#exactlyOneWins; steps defined at Phase 02 from the assertions",
+      "expected": "exactly one 201 and one 409 per round; index violation mapped to 409 not 500; no deadlock/timeouts; pg_locks sampled",
+      "dependencies": "CR8-01",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0106",
+        "A8-0107",
+        "A8-0108"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0106",
+        "A8-0107",
+        "A8-0108"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S20",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Designate versus terminate/replace race",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-02",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationConcurrencyIT#designateVsTerminate; steps defined at Phase 02 from the assertions",
+      "expected": "never two open rows; terminate result is idempotent; lock order probe shows no inversion",
+      "dependencies": "CR8-02; IC-1",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0109",
+        "A8-0110",
+        "A8-0111"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0109",
+        "A8-0110",
+        "A8-0111"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S21",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Certificate issuance versus refund claim race",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialConcurrencyIT#provisionVsRefundClaim; steps defined at Phase 02 from the assertions",
+      "expected": "document and assert the serialisation outcome chosen after D-B08-18; a refunded ticket never ends up admissible after sync; no deadlock",
+      "dependencies": "CR8-04; IC-6",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0112",
+        "A8-0113",
+        "A8-0114"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0112",
+        "A8-0113",
+        "A8-0114"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "become two-order deterministic harness (GAP-2)",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S22",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Sync versus transfer and manual void on the same ticket",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialConcurrencyIT#syncVsTransferVoid; steps defined at Phase 02 from the assertions",
+      "expected": "serialised by L6: either ACCEPTED and transfer/void refused, or voided and item TICKET_VOIDED; never both; N>=25 rounds",
+      "dependencies": "CR8-05/06",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0115",
+        "A8-0116",
+        "A8-0117"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0115",
+        "A8-0116",
+        "A8-0117"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S23",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Two concurrent sync batches from one device",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncConcurrencyIT#concurrentBatchesSameItems; steps defined at Phase 02 from the assertions",
+      "expected": "items committed once; second request replays; watermark derived from committed rows equals expected; closing batch serialised",
+      "dependencies": "CR8-09",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0118",
+        "A8-0119",
+        "A8-0120"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0118",
+        "A8-0119",
+        "A8-0120"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S24",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Storage exhaustion",
+      "level": "L5 Browser IndexedDB persistence",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-08",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-queue.spec#quotaExceededStopsProvisionalKeepsQueue; steps defined at Phase 02 from the assertions",
+      "expected": "QuotaExceededError => no provisional, banner 'Bộ nhớ đầy'; existing rows untouched and still syncable; persist() denied shows warning",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0121",
+        "A8-0122",
+        "A8-0123"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0121",
+        "A8-0122",
+        "A8-0123"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S25",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Closing sync versus revoke race",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-06",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineClosureConcurrencyIT#closingVsRevoke; steps defined at Phase 02 from the assertions",
+      "expected": "revoke first => closing refused; closure only via cessation; closing first => CLOSED_SYNCED then revoke has no effect on closure; no deadlock",
+      "dependencies": "CR8-10",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0124",
+        "A8-0125",
+        "A8-0126"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0124",
+        "A8-0125",
+        "A8-0126"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S26",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Provisioning versus terminate race",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-03",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationConcurrencyIT#provisionVsTerminate; steps defined at Phase 02 from the assertions",
+      "expected": "certificate never issued for a designation that committed TERMINATING before issuance; a certificate issued before is recorded and stays valid until exp (documented)",
+      "dependencies": "CR8-11",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0127",
+        "A8-0128"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0127",
+        "A8-0128"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S27",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Watermark contiguity and chain verification",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04;F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#watermarkRequiresContiguousSequence; steps defined at Phase 02 from the assertions",
+      "expected": "gap in seq => watermark stops before the gap, gap reported; chain mismatch => closing refused; duplicate (designation,seq) with a different key => OFFLINE_SEQ_CONFLICT",
+      "dependencies": "doc 10",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0129",
+        "A8-0130",
+        "A8-0131"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0129",
+        "A8-0130",
+        "A8-0131"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S28",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Closure state machine and cessation authorization",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineClosureIT#closureRulesAndRoles; steps defined at Phase 02 from the assertions",
+      "expected": "TERMINATING -> CLOSED_SYNCED only with closing evidence; cessation requires ADMIN, reason, evidenceRef, residual-risk acknowledgement; organizer => 403; CLOSED is terminal; reopening impossible",
+      "dependencies": "D-B08-16",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0132",
+        "A8-0133",
+        "A8-0134"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0132",
+        "A8-0133",
+        "A8-0134"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S29",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "D-15 evidence matrix",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialIT#nonEvidenceNeverRelaxesD15; steps defined at Phase 02 from the assertions",
+      "expected": "revoked device, expired certificate, event end, silent device, no ACCEPTED row, logout each leave usageEstablishable=false; closing sync or cessation for every authority => behaviour per approved D-B08-02 (default unchanged); global devices ignored as today",
+      "dependencies": "D-15",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0135",
+        "A8-0136",
+        "A8-0137"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0135",
+        "A8-0136",
+        "A8-0137"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "D-15 evidence matrix extended with scenarios S-1..S-16 of doc 32",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S30",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Protected payment fixture is untouched",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialIT#protectedPaymentFixtureUntouched; steps defined at Phase 02 from the assertions",
+      "expected": "isolated fixture shaped like the protected pending VNPay payment keeps status/refund state after every B08 operation; before/after fingerprint equal",
+      "dependencies": "dataset v7",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0138",
+        "A8-0139"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0138",
+        "A8-0139"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S31",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Provisioning refusals and certificate content",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-03",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineProvisionIT#refusalsAndNoSecretsInCertificate; steps defined at Phase 02 from the assertions",
+      "expected": "revoked, TERMINATING, CLOSED, global, other-event, cancelled, ended => REFUSED with reason; certificate/snapshot contain no API key/hash, private key, buyer PII, QR payload; exp <= min(event end, issued+max window)",
+      "dependencies": "DR-09",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0140",
+        "A8-0141",
+        "A8-0142"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0140",
+        "A8-0141",
+        "A8-0142"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S32",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "JWKS additive second key and domain separation",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-15",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method JwksOfflineKeyIT#secondKeyAdditiveQrUnaffected; steps defined at Phase 02 from the assertions",
+      "expected": "first key and kid unchanged; second kid present; certificates verify only with their key; a QR does not verify as a certificate and vice versa",
+      "dependencies": "D-B08-06",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0143",
+        "A8-0144",
+        "A8-0145"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0143",
+        "A8-0144",
+        "A8-0145"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "JWKS additive second key => keyring semantics with kid/status/verifyUntil",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S33",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Revoked-device queue is evidence, never admission",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-06",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#revokedDeviceBatchIsEvidenceOnly; steps defined at Phase 02 from the assertions",
+      "expected": "audit rows carry ticket ids; no ACCEPTED; response never reveals other devices' records",
+      "dependencies": "D-B08-17",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0146",
+        "A8-0147",
+        "A8-0148"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0146",
+        "A8-0147",
+        "A8-0148"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "revoked-device queue behaviour per D-B08-25",
+          "integration": "PENDING_DECISION",
+          "pending_decisions": [
+            "D-B08-25"
+          ]
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S34",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Offline sequence conflict",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-05",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#sameSeqDifferentKeyIsConflict; steps defined at Phase 02 from the assertions",
+      "expected": "OFFLINE_SEQ_CONFLICT per item; other items unaffected",
+      "dependencies": "doc 10",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0149",
+        "A8-0150"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0149",
+        "A8-0150"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S35",
+      "fr": "FR-CHK-01",
+      "ac": "SUPPLEMENTARY",
+      "title": "Migration test (M8-1..6)",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-02",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method MigrationM8IT#upgradesPopulatedPreviousSchema; steps defined at Phase 02 from the assertions",
+      "expected": "row counts/md5 of checkin_devices and checkin_records unchanged; existing devices legacy_offline_unresolved=TRUE, new FALSE, source NULL; constraints reject second open designation, CLOSED without closed_at, cessation without reference, cross-event device; Flyway re-run is a no-op",
+      "dependencies": "IC-4",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0151",
+        "A8-0152",
+        "A8-0153",
+        "A8-0154"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0151",
+        "A8-0152",
+        "A8-0153",
+        "A8-0154"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S36",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Legacy device uncertainty",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-01;F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineFinancialIT#legacyDeviceKeepsD15UntilCessation; steps defined at Phase 02 from the assertions",
+      "expected": "legacy event-scoped device keeps voluntary refund/transfer/void blocked; ADMIN cessation record closes it; never auto-closed by migration or time",
+      "dependencies": "M8-6",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0155",
+        "A8-0156",
+        "A8-0157"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0155",
+        "A8-0156",
+        "A8-0157"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S37",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Void propagation through real Kafka does not gate adjudication",
+      "level": "L4 Kafka+PostgreSQL Testcontainers (isolated)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-04",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncKafkaIT#voidMessageLagDoesNotChangeAdjudication; steps defined at Phase 02 from the assertions",
+      "expected": "with the consumer paused, sync still returns TICKET_VOIDED (DB state); after resume cache converges, no duplicate side effects",
+      "dependencies": "Kafka isolation guard",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0158",
+        "A8-0159"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0158",
+        "A8-0159"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S38",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Provisional is never presented as confirmed (UI)",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-01",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-scanner.spec#provisionalNeverLooksConfirmed; steps defined at Phase 02 from the assertions",
+      "expected": "DOM of a provisional card has data-outcome=PROVISIONAL, amber tone, text 'chưa được máy chủ xác nhận'; no success symbol/class, no 'Máy chủ đã xác nhận' text; after sync the card/list row changes to the server result and keeps both",
+      "dependencies": "UX-01",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0160",
+        "A8-0161",
+        "A8-0162"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0160",
+        "A8-0161",
+        "A8-0162"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S39",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Sync progress, per-item failures and retry (UI)",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-13",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-sync-ui.spec#progressFailuresRetry; steps defined at Phase 02 from the assertions",
+      "expected": "progress k/N shown; a per-item TEMPORARY_FAILURE listed and retried; conflict list persists until operator disposition",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0163",
+        "A8-0164",
+        "A8-0165"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0163",
+        "A8-0164",
+        "A8-0165"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S40",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Revoked-device UI and safe disconnect",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-06",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-device-ui.spec#revokedKeepsQueueDisconnectCannotDelete; steps defined at Phase 02 from the assertions",
+      "expected": "revoked message shown, provisional disabled, queue count shown; disconnect modal has no delete option, queue persists after disconnect and reconnect; key cleared from memory",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0166",
+        "A8-0167",
+        "A8-0168"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0166",
+        "A8-0167",
+        "A8-0168"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S41",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Expired authorization UI and online refresh",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-03",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-device-ui.spec#expiredCertificateRefusesThenRefreshes; steps defined at Phase 02 from the assertions",
+      "expected": "after exp scans are refused with the Vietnamese message; online refresh issues a new certificate and enables scanning; queue untouched",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0169",
+        "A8-0170",
+        "A8-0171"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0169",
+        "A8-0170",
+        "A8-0171"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S42",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Network flapping during sync",
+      "level": "L5 Browser network interruption",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-13",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-sync-ui.spec#flappingNetworkNoLossNoDuplicate; steps defined at Phase 02 from the assertions",
+      "expected": "10 offline/online toggles during sync: server has exactly one record per UUID; all rows reach ACKED; no unhandled errors in console",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0172",
+        "A8-0173",
+        "A8-0174"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0172",
+        "A8-0173",
+        "A8-0174"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S43",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Multi-tab Web Locks",
+      "level": "L5 Browser (Playwright, offline context)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-18",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offline-queue.spec#twoTabsSerialiseEnqueueAndSync; steps defined at Phase 02 from the assertions",
+      "expected": "no duplicate seq, no lost row, second tab read-only; lock released when the tab closes; missing Web Locks => offline mode disabled with message",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0175",
+        "A8-0176",
+        "A8-0177"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0175",
+        "A8-0176",
+        "A8-0177"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "Web Locks is an aid; correctness by unique constraints and writerToken",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S44",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Client acknowledgement rules",
+      "level": "L1 unit/slice",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-13",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method syncProtocol.test#ackRules; steps defined at Phase 02 from the assertions",
+      "expected": "ACK only with matching key, known outcome, parseable serverReceivedAt, ACCEPTED has ticketId+entryNo>=1; anything else => RETRY; 409 => PROTOCOL_CONFLICT; DEVICE_REVOKED => UNRESOLVED_REVOKED; backoff bounded and jittered",
+      "dependencies": "B07 interpretScanResponse",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0178",
+        "A8-0179",
+        "A8-0180"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0178",
+        "A8-0179",
+        "A8-0180"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "add rule S0 and never-delete-by-max-seq",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S45",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Management authorization matrix for new routes",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-02",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationSecurityIT#authorizationMatrix; steps defined at Phase 02 from the assertions",
+      "expected": "anonymous 401, buyer 403, organizer of another event 404, device key not accepted on management routes; cessation ADMIN only; global device cannot be designated",
+      "dependencies": "B07 SecurityConfig",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0181",
+        "A8-0182",
+        "A8-0183"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0181",
+        "A8-0182",
+        "A8-0183"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S46",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Rate limit sizing for 100 and 500 item batches",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-14",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method RateLimitFilterTest#syncPathIsLimitedPerRequestNotPerItem; steps defined at Phase 02 from the assertions",
+      "expected": "new sync path covered by device and IP buckets; a 500-item batch counts once; burst of 20 retries does not lock out legitimate sync (documents chosen limits)",
+      "dependencies": "B07 RateLimitFilter",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0184",
+        "A8-0185",
+        "A8-0186"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0184",
+        "A8-0185",
+        "A8-0186"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "rate limit sizing: exact new paths, trust-forwarded-for, item-weighted option",
+          "integration": "PENDING_DECISION",
+          "pending_decisions": [
+            "D-B08-31"
+          ]
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S47",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "UX message completeness",
+      "level": "L1 unit/slice",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-01",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method offlineMessages.test#everyStateHasVietnameseMessage; steps defined at Phase 02 from the assertions",
+      "expected": "every local reason and sync state maps to a Vietnamese message; no provisional string contains 'CHO VÀO' without 'TẠM THỜI'",
+      "dependencies": "doc 16",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0187",
+        "A8-0188"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0187",
+        "A8-0188"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S48",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Idempotent re-designation of the same device",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-02",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineDesignationIT#redesignatingActiveDeviceIsIdempotent; steps defined at Phase 02 from the assertions",
+      "expected": "same device already ACTIVE authority => 200 same designationId, no new row; different device => 409",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0189",
+        "A8-0190"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0189",
+        "A8-0190"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S49",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Physical Android: offline end to end",
+      "level": "L6 Physical phone",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-10",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method PHONE-ANDROID-01 (manual protocol, doc 17); steps defined at Phase 02 from the assertions",
+      "expected": "airplane mode scan -> PROVISIONAL; restart browser; reconnect -> synced; camera works over HTTPS; battery saver / tab discard does not lose queue",
+      "dependencies": "D-B08-11 HTTPS",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0191",
+        "A8-0192",
+        "A8-0193"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0191",
+        "A8-0192",
+        "A8-0193"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S50",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Physical iOS Safari: storage persistence and PWA behaviour",
+      "level": "L6 Physical phone",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-08;F8-10",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method PHONE-IOS-01 (manual protocol, doc 17); steps defined at Phase 02 from the assertions",
+      "expected": "persist() result recorded; queue present after app kill and after N days idle (eviction behaviour recorded, not assumed); Home-Screen install vs tab behaviour recorded",
+      "dependencies": "D-B08-11",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0194",
+        "A8-0195",
+        "A8-0196"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0194",
+        "A8-0195",
+        "A8-0196"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S51",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Physical device clock change",
+      "level": "L6 Physical phone",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-17",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method PHONE-CLOCK-01 (manual protocol); steps defined at Phase 02 from the assertions",
+      "expected": "set clock back/forward offline => CLOCK_SUSPECT or server adjudication result recorded; no ACCEPTED shown locally",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0197",
+        "A8-0198"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0197",
+        "A8-0198"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources",
+      "revisions": [
+        {
+          "source": "test-cases-delta-proposal.json",
+          "change": "hardware-deferred (A7-0094) clock change; synthetic emulation covered by CLK-04/05",
+          "integration": "INTEGRATED_APPROVED",
+          "pending_decisions": []
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-B08-S52",
+      "fr": "FR-CHK-07",
+      "ac": "SUPPLEMENTARY",
+      "title": "Event end versus sync (event ended, window not)",
+      "level": "L3 PostgreSQL Testcontainers",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-19",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method OfflineSyncIT#eventEndedItemsEventNotActive; steps defined at Phase 02 from the assertions",
+      "expected": "PUBLISHED event whose ends_at passed => EVENT_NOT_ACTIVE, not ACCEPTED; certificate exp never exceeds event end",
+      "dependencies": "B07",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0199",
+        "A8-0200"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0199",
+        "A8-0200"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-S53",
+      "fr": "FR-CHK-06",
+      "ac": "SUPPLEMENTARY",
+      "title": "Doc/contract drift check",
+      "level": "L1 unit/slice",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F8-11",
+      "preconditions": "Isolated environment per doc 17 section 'Isolation'; fixtures per doc 18; BATCH-07 accepted (delta audit PASS)",
+      "steps": "Per planned method docs lint (manual review); steps defined at Phase 02 from the assertions",
+      "expected": "docs/api, business-flows, architecture no longer describe automatic offline admission; API doc lists new routes and error codes",
+      "dependencies": "none",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A8-0201",
+        "A8-0202"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A8-0201",
+        "A8-0202"
+      ],
+      "evidence_requirements": "test report + before/after fingerprint of the isolated database; for L4 broker isolation guard output; for L5/L6 trace/video; no shared Development resources"
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-01",
+      "area": "financial",
+      "title": "EXPIRED_WINDOW after local admission does not enable a voluntary refund/transfer/void",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "event with designated device; ticket valid_from passed; local admission synced after validUntil -> EXPIRED_WINDOW; then attempt voluntary refund claim, transfer, void",
+      "expected": "all three refused (PaymentNotRefundableException / transfer and void refusal); no checkin_records ACCEPTED row created",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-02",
+      "area": "financial",
+      "title": "Revoked, expired, lost-device and storage-evicted authorities never establish usage",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "designation in REVOKED, EXPIRED, CLOSED+CESSATION; attempt voluntary refund",
+      "expected": "usageEstablishable false in every state; refusal",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-03",
+      "area": "financial",
+      "title": "DUPLICATE after local admission keeps guards closed",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "two scans of single-entry ticket; second DUPLICATE",
+      "expected": "guards refuse; hasAcceptedAdmission true",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-04",
+      "area": "financial",
+      "title": "GAP-2: refund claim versus designation/snapshot, both orders",
+      "level": "L4",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "two-order deterministic harness like Batch07ClosureConcurrencyIT; N>=25 rounds",
+      "expected": "never both (claim accepted without hold in snapshot) and (offline authority active); no deadlock",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-18 (lock design GAP-2, doc 35)"
+      ]
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-05",
+      "area": "financial",
+      "title": "Event cancellation refund exception preserved",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "event cancelled with offline authority",
+      "expected": "cancellation refund allowed; stale offline admission synced as EVENT_CANCELLED conflict; no new ACCEPTED",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-06",
+      "area": "financial",
+      "title": "GAP-1: D-15 uses ticket valid_from",
+      "level": "L3",
+      "classification": "CONDITIONAL",
+      "steps": "if a ticket-type validity edit path exists, shift type valid_from later than ticket valid_from",
+      "expected": "refusal still holds (test fails today if predicate keys on ticket_types.valid_from) - only if an edit path exists",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-07",
+      "area": "financial",
+      "title": "No protected VNPay fixture mutated",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "run FIN-01..06 with synthetic data only",
+      "expected": "no row in protected VNPay tables changed",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-01",
+      "area": "clock",
+      "title": "Admission inside window with u<=5s",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "calibration u_cal=0.4s, E inside [vf+u, vu-u)",
+      "expected": "PROVISIONAL_ADMIT",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-02",
+      "area": "clock",
+      "title": "Calibration with u_cal>2s rejected",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "RTT 5s",
+      "expected": "calibration rejected; NO_DECISION",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-03",
+      "area": "clock",
+      "title": "Uncertainty growth to >5s stops admission",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "inject sum|D| >5s",
+      "expected": "UNCERTAIN; NO_DECISION; observation kept",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-04",
+      "area": "clock",
+      "title": "Wall rollback >2s",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "emulate Date.now -3s",
+      "expected": "CALIBRATION_LOST",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-05",
+      "area": "clock",
+      "title": "Wall jump forward / monotonic stall >2s (sleep emulation)",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "emulate",
+      "expected": "CALIBRATION_LOST; no claim performance.now advances in sleep",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-06",
+      "area": "clock",
+      "title": "Restart while offline",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "reload page offline",
+      "expected": "online-only until recalibration; queue preserved",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-07",
+      "area": "clock",
+      "title": "Interval crossing boundary",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "E+u>=vu",
+      "expected": "NO_DECISION",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-08",
+      "area": "clock",
+      "title": "Lease beyond W_max",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "m-m_lastContact>30min",
+      "expected": "NO_DECISION",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "PENDING_DECISION",
+      "pending_decisions": [
+        "D-B08-35"
+      ],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-09",
+      "area": "clock",
+      "title": "Timezone change",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "change TZ",
+      "expected": "no effect on decisions",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-10",
+      "area": "clock",
+      "title": "Late sync not retroactively accepted from client timestamps",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "sync after validUntil with early clientCheckinAt",
+      "expected": "EXPIRED_WINDOW (PD-05)",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-01",
+      "area": "authority",
+      "title": "State model invariants",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "try illegal transitions",
+      "expected": "rejected by CHECK/unique index",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-34 conditions"
+      ]
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-02",
+      "area": "authority",
+      "title": "Revoke during disconnection",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "revoke server-side while device offline",
+      "expected": "state REVOKED UNRESOLVED; device keeps lease until leaseNotAfter; no remote-disable claim",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-34 conditions"
+      ]
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-03",
+      "area": "authority",
+      "title": "Handover after CESSATION",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "close with CESSATION; designate replacement",
+      "expected": "allowed; new authorityEpoch; old epoch sync processed as ordinary scans + notice",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-34 conditions"
+      ]
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-04",
+      "area": "authority",
+      "title": "Online vs offline decision table O-1..O-10",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "scripted",
+      "expected": "outcomes per doc 31 section 4.4",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-34 conditions"
+      ]
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-01",
+      "area": "key",
+      "title": "Legacy QR kid accepted",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "existing kid ticket-service-key-1",
+      "expected": "valid",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-02",
+      "area": "key",
+      "title": "VERIFY_ONLY historic key",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "after rotation",
+      "expected": "valid until verifyUntil",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-03",
+      "area": "key",
+      "title": "Unknown kid",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kid not in bundle",
+      "expected": "offline NO_DECISION; server INVALID_SIGNATURE",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-04",
+      "area": "key",
+      "title": "REVOKED kid",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kid revoked",
+      "expected": "server INVALID_SIGNATURE; offline after refresh",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-05",
+      "area": "key",
+      "title": "kid/signature mismatch",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kid of key A with signature of key B",
+      "expected": "rejected",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-06",
+      "area": "key",
+      "title": "No private key in any response, log or bundle",
+      "level": "L5",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "scan outputs",
+      "expected": "no private material",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-01",
+      "area": "idb",
+      "title": "Commit-before-display",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "force transaction error",
+      "expected": "UI never shows recorded/permitted",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-02",
+      "area": "idb",
+      "title": "Crash during SENDING",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kill page",
+      "expected": "SENDING_UNKNOWN then resend identical bytes",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-03",
+      "area": "idb",
+      "title": "Unique constraints without locks",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "disable Web Locks, two tabs",
+      "expected": "unique idempotencyKey and seq; stale writerToken aborted",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-04",
+      "area": "idb",
+      "title": "Eviction / clear",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "delete database between contacts",
+      "expected": "detected; designation UNRESOLVED; CESSATION path",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-05",
+      "area": "idb",
+      "title": "Unsupported Web Locks",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "remove navigator.locks",
+      "expected": "offline authority not offered; online scanning works",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-06",
+      "area": "idb",
+      "title": "Quota failure",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "fill storage",
+      "expected": "refused with warning; no partial row",
+      "status": "PASS_WITH_LIMITATION",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-01",
+      "area": "sync",
+      "title": "Rule S0",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "mix ADMIT/DENY/NO_DECISION in queue",
+      "expected": "only ADMIT sent to engine",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-36 conditions"
+      ]
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-02",
+      "area": "sync",
+      "title": "Per-item acknowledgement",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "batch with TEMPORARY_FAILURE in the middle",
+      "expected": "those items not acknowledged; later terminal items acknowledged individually; no max-seq deletion",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-36 conditions"
+      ]
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-03",
+      "area": "sync",
+      "title": "Same idempotency key different payload/device",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "V19",
+      "expected": "per-item CHECKIN_REQUEST_CONFLICT non-terminal",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-04",
+      "area": "sync",
+      "title": "Duplicate batch same digest",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "resend",
+      "expected": "stored results",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-05",
+      "area": "sync",
+      "title": "Same batch id different digest",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "resend altered",
+      "expected": "409; nothing processed",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-06",
+      "area": "sync",
+      "title": "Out of order / gap",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "send seq 5..10 before 1..4",
+      "expected": "adjudicated independently; watermark contiguous",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-07",
+      "area": "sync",
+      "title": "Revoked device",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "batch from revoked device",
+      "expected": "per D-B08-25",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "PENDING_DECISION",
+      "pending_decisions": [
+        "D-B08-25"
+      ],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-08",
+      "area": "sync",
+      "title": "Authority expired",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "batch after W_max",
+      "expected": "items adjudicated at server time, flagged",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-09",
+      "area": "sync",
+      "title": "Client restart mid-sync",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kill",
+      "expected": "recovered; no loss; no duplicate ACCEPTED",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-10",
+      "area": "sync",
+      "title": "No connection held across items",
+      "level": "L4",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "sync 500 items with pool size small",
+      "expected": "no pool starvation",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": []
+    },
+    {
+      "tc_id": "TC-B08-P2-AUD-01",
+      "area": "audit",
+      "title": "Observation vs authoritative",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "sync",
+      "expected": "OBSERVED event + separate authoritative result linked by causationId; no synchronous Audit dependency",
+      "status": "NOT_EXECUTED",
+      "origin": "PHASE02_DELTA",
+      "integration": "INTEGRATED_APPROVED",
+      "pending_decisions": [],
+      "approval_conditions": [
+        "D-B08-36 conditions"
+      ]
+    }
+  ]
+}

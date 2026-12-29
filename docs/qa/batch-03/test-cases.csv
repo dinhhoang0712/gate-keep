@@ -1,0 +1,149 @@
+﻿test_case_id,group,requirement_id,acceptance_criterion_ids,finding_ids,decision_ids,title,test_level,platform,mobile,dependency,execution_status
+TC-EVT-01-01,FR-EVT-01,FR-EVT-01,AC-EVT-01-01,,,"POST /api/event hợp lệ, status=DRAFT",MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-01-02,FR-EVT-01,FR-EVT-01,AC-EVT-01-02,F03-01,,(a) `startsAt` quá khứ; (b) `endsAt = startsAt`; (c) `endsAt < startsAt`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-01-03,FR-EVT-01,FR-EVT-01,AC-EVT-01-03,F03-14,,(a) USR gửi `ownerEmail`/`roles`; (b) B gửi owner là A,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-01-S1,FR-EVT-01,FR-EVT-01,AC-EVT-01-01,F03-10,,"Bỏ `status`, bỏ `category`",MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-01-S2,FR-EVT-01,FR-EVT-01,AC-EVT-01-02,F03-13,,"name 160/161 code point (cả emoji), venue 200/201, description 4000/4001",MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-01-S3,FR-EVT-01,FR-EVT-01,AC-EVT-01-02,F03-01,,"status=CANCELLED / COMPLETED; JSON hỏng; status=""X""",MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-01-S4,FR-EVT-01,FR-EVT-01,AC-EVT-01-03,,,POST không token,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-02-01,FR-EVT-02,FR-EVT-02,AC-EVT-02-01,,,PATCH `status=PUBLISHED`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-02-02,FR-EVT-02,FR-EVT-02,AC-EVT-02-02,,,B publish event của A,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-02-03,FR-EVT-02,FR-EVT-02,AC-EVT-02-03,,,publish mỗi loại,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-02-S1,FR-EVT-02,FR-EVT-02,AC-EVT-02-03,F03-04,,DRAFT `endsAt = T0` và `T0 - 1µs`: publish,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-02-S2,FR-EVT-02,FR-EVT-02,AC-EVT-02-01,,,(a) publish event đã PUBLISHED; (b) ADM publish DRAFT của A; (c) publish khi chưa có loại vé,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-01,FR-EVT-03,FR-EVT-03,AC-EVT-03-01,F03-05,,"(a) hủy DRAFT; (b) hủy PUBLISHED, `reason` hợp lệ",IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-02,FR-EVT-03,FR-EVT-03,AC-EVT-03-02,,,B hủy event của A,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-03,FR-EVT-03,FR-EVT-03,AC-EVT-03-03,F03-05,,(a) hủy lần 2 (lý do khác); (b) publish sau hủy,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-S1,FR-EVT-03,FR-EVT-03,AC-EVT-03-03,,,"Chụp `tickets`, `payment_requests`, `reserved_count` trước và sau hủy",IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-S2,FR-EVT-03,FR-EVT-03,AC-EVT-03-01,F03-05,,thiếu `reason`; rỗng; chỉ khoảng trắng; 500 code point (emoji) ok; 501 → lỗi,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-S3,FR-EVT-03,FR-EVT-03,AC-EVT-03-01,,D-05,(a) DRAFT `endsAt ≤ now`; (b) PUBLISHED hết giờ,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-S4,FR-EVT-03,FR-EVT-03,AC-EVT-03-01,,,ADM hủy event của A,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-03-S5,FR-EVT-03,FR-EVT-03,AC-EVT-03-02,,,(a) B retry hủy; (b) A retry không `reason`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-01,FR-EVT-04,FR-EVT-04,AC-EVT-04-01,F03-08,,"`?page=0&size=20`, `?page=1&size=20`",IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-02,FR-EVT-04,FR-EVT-04,AC-EVT-04-02,,,anon GET detail,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-03,FR-EVT-04,FR-EVT-04,AC-EVT-04-03,F03-04,,event PUBLISHED `endsAt = T0` và `endsAt = T0+1µs`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-S1,FR-EVT-04,FR-EVT-04,AC-EVT-04-01,,D-01,GET không `page`/`size`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-S2,FR-EVT-04,FR-EVT-04,AC-EVT-04-01,,,`size=101`; `page=-1`; `size=0`; `size=abc`; `page` vượt cuối,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-S3,FR-EVT-04,FR-EVT-04,AC-EVT-04-01,,,"`q=100%`, `q=_`, `q=a\b`, `q=ROCK`, `q="" plain ""`, venue",IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-S4,FR-EVT-04,FR-EVT-04,AC-EVT-04-01,,D-01,`q` lọc còn 7; xem `totalElements`; 3 event trùng `startsAt` ở mọi trang,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-S5,FR-EVT-04,FR-EVT-04,AC-EVT-04-02,,,(a) A GET DRAFT của mình; (b) B GET DRAFT của A,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-S6,FR-EVT-04,FR-EVT-04,AC-EVT-04-02,,,Kiểm tra schema JSON của response,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-04-S7,FR-EVT-04,FR-EVT-04,AC-EVT-04-03,F03-04,,reserve loại vé của event đã hết giờ,IT (cross BATCH-04),API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-01,FR-EVT-05,FR-EVT-05,AC-EVT-05-01,,,A GET `/api/manage/events`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-02,FR-EVT-05,FR-EVT-05,AC-EVT-05-02,,,GET manage,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-03,FR-EVT-05,FR-EVT-05,AC-EVT-05-03,,,(a) ADM list; (b) A GET/PATCH event của B,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-S1,FR-EVT-05,FR-EVT-05,AC-EVT-05-01,,D-07,`?page=0&size=2`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-S2,FR-EVT-05,FR-EVT-05,AC-EVT-05-01,,D-01,không `page`/`size`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-S3,FR-EVT-05,FR-EVT-05,AC-EVT-05-01,,,`status=DRAFT&q=…&page=0&size=1`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-S4,FR-EVT-05,FR-EVT-05,AC-EVT-05-02,,,GET manage,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-05-S5,FR-EVT-05,FR-EVT-05,AC-EVT-05-03,F03-09,,event có `organizer_id` hoa-thường lẫn lộn,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-01,FR-EVT-06,FR-EVT-06,AC-EVT-06-01,,,PATCH chỉ `name`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-02,FR-EVT-06,FR-EVT-06,AC-EVT-06-02,F03-01,,(a) B sửa A; (b) kết quả `endsAt ≤ startsAt`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-03,FR-EVT-06,FR-EVT-06,AC-EVT-06-03,F03-06,,(a) đổi `startsAt`; (b) đổi `endsAt`; (c) chỉ đổi `name`/`description`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-S1,FR-EVT-06,FR-EVT-06,AC-EVT-06-03,,D-02,"Gửi lại **đúng** ngày hiện có: cùng chuỗi, `Z` và `+07:00` cho cùng instant, thêm nano giây dưới µs; kèm đổi `name`",IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-S2,FR-EVT-06,FR-EVT-06,AC-EVT-06-03,,D-03,Đổi `startsAt` thật với 7 trạng thái lịch sử: không vé; RESERVED; hết hạn; hủy; ISSUED; REFUNDED; TRANSFERRED,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-S3,FR-EVT-06,FR-EVT-06,AC-EVT-06-01,,,PATCH bất kỳ trên: CANCELLED; PUBLISHED hết giờ; DRAFT hết giờ (U-05),MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-S4,FR-EVT-06,FR-EVT-06,AC-EVT-06-02,,D-14,đổi `startsAt` sang quá khứ trong khi `endsAt` tương lai,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-S5,FR-EVT-06,FR-EVT-06,AC-EVT-06-02,,,rút `endsAt` về trước `salesEndAt`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-06-S6,FR-EVT-06,FR-EVT-06,AC-EVT-06-01,,D-13,event có `name` 200 ký tự: (a) PATCH `description`; (b) PATCH `name` khác vẫn > 160,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-07-01,FR-EVT-07,FR-EVT-07,AC-EVT-07-01,,,lưu lịch 10:00–12:00 (event end 15:00); reserve lúc 10:00,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-07-02,FR-EVT-07,FR-EVT-07,AC-EVT-07-02,F03-01,,(a) chỉ `salesStartAt`; (b) chỉ `salesEndAt`; (c) `close ≤ open`; (d) `close > endsAt`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-07-03,FR-EVT-07,FR-EVT-07,AC-EVT-07-03,F03-20,,reserve ở 09:59 / 10:00 / 12:00; sau hold đổi lịch,IT (cross BATCH-04),API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-07-S1,FR-EVT-07,FR-EVT-07,AC-EVT-07-02,,,(a) `clearSalesSchedule=true`; (b) bỏ qua; (c) clear + set,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-07-S2,FR-EVT-07,FR-EVT-07,AC-EVT-07-02,,,INSERT/UPDATE trực tiếp vi phạm `event_sales_window`,DB,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-07-S3,FR-EVT-07,FR-EVT-07,AC-EVT-07-02,,,rút `endsAt` dưới `salesEndAt`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-08-01,FR-EVT-08,FR-EVT-08,AC-EVT-08-01,F03-08,,`category=MUSIC&page=0/1&size=20`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-08-02,FR-EVT-08,FR-EVT-08,AC-EVT-08-02,F03-01,,`category=UNKNOWN` và `music` (chữ thường): (a) POST; (b) GET filter; (c) PATCH,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-08-03,FR-EVT-08,FR-EVT-08,AC-EVT-08-03,,,"Ở trang 2, đổi bộ lọc còn 1 kết quả",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-08-S1,FR-EVT-08,FR-EVT-08,AC-EVT-08-01,F03-10,,tạo không category; PATCH đổi category,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-08-S2,FR-EVT-08,FR-EVT-08,AC-EVT-08-01,,,`GET /api/manage/events?category=…`,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-01,FR-EVT-09,FR-EVT-09,AC-EVT-09-01,,,upload PNG 1 MiB → lưu event với URL trả về,MVC+E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-02,FR-EVT-09,FR-EVT-09,AC-EVT-09-02,F03-12,,(a) ELF đổi tên `.png`; (b) đúng 5 MiB; (c) 5 MiB+1; (d) 20.000.000 px; (e) 20.000.001 px; (f) GIF/WebP/SVG,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-03,FR-EVT-09,FR-EVT-09,AC-EVT-09-03,F03-11,,(a) USR upload; (b) A lưu `javascript:alert(1)`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-S1,FR-EVT-09,FR-EVT-09,AC-EVT-09-03,F03-11,,"`data:`, `file:`, `ftp:`, `http://evil.example`, `//host/x`, chuỗi >500",MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-S2,FR-EVT-09,FR-EVT-09,AC-EVT-09-01,,,`https://cdn.example/x.png`; `/api/event-images/{uuid hợp lệ}`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-S3,FR-EVT-09,FR-EVT-09,AC-EVT-09-03,,D-13,event có banner cũ `http://…`: (a) PATCH `name`; (b) PATCH lại đúng banner cũ; (c) đọc event,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-S4,FR-EVT-09,FR-EVT-09,AC-EVT-09-03,,D-09,http://localhost:8091/... với ticketing.catalog.banner.allow-local-http=false (mặc định) và true,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-S5,FR-EVT-09,FR-EVT-09,AC-EVT-09-02,,,lưu URL `https://…` (spy HTTP client),MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-EVT-09-S6,FR-EVT-09,FR-EVT-09,AC-EVT-09-02,,,(a) upload không token; (b) GET ảnh id lạ,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-01,FR-TYP-01,FR-TYP-01,AC-TYP-01-01,,,"quota 10, price 5000000, maxEntries 2, bundle 2",IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-02,FR-TYP-01,FR-TYP-01,AC-TYP-01-02,F03-02,,(a) quota 0; (b) maxEntries 51; (c) bundle 21; (d) `validUntil<validFrom`; (e) `validUntil=validFrom`; (f) bundle > quota,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-03,FR-TYP-01,FR-TYP-01,AC-TYP-01-03,,,B tạo loại vé cho event của A,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S1,FR-TYP-01,FR-TYP-01,AC-TYP-01-02,F03-26,,body **thiếu** `priceCents`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S2,FR-TYP-01,FR-TYP-01,AC-TYP-01-02,,,`priceCents=0`; `-1`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S3,FR-TYP-01,FR-TYP-01,AC-TYP-01-02,,D-11,L1: price = floor((2^53−1)/10) và +1 (giới hạn kỹ thuật đơn lẻ); không áp price×quota,UT+MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S4,FR-TYP-01,FR-TYP-01,AC-TYP-01-02,F03-13,,name 120/121 code point; blank; chỉ khoảng trắng,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S5,FR-TYP-01,FR-TYP-01,AC-TYP-01-01,,,bỏ `maxEntries`/`bundleSize`; `maxEntries=0`,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S6,FR-TYP-01,FR-TYP-01,AC-TYP-01-02,F03-03,,event CANCELLED; PUBLISHED hết giờ; DRAFT hết giờ,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S7,FR-TYP-01,FR-TYP-01,AC-TYP-01-03,,,tạo loại vé,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-TYP-01-S8,FR-TYP-01,FR-TYP-01,AC-TYP-01-02,F03-15,,INSERT trực tiếp vi phạm từng CHECK mới,DB,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-01,CONC,CROSS,AC-EVT-06-03,F03-06,,Sửa ngày vs reserve (hai thứ tự),IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-02,CONC,CROSS,AC-EVT-03-01,F03-22,,Hủy vs reserve,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-03,CONC,CROSS,AC-EVT-03-01,F03-07,,Hủy vs sửa tên,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-04,CONC,CROSS,AC-TYP-01-02,F03-03,,Hủy vs tạo loại vé,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-05,CONC,CROSS,AC-EVT-03-01,F03-22,,Hủy vs phát vé mời,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-06,CONC,CROSS,AC-EVT-03-01,F03-22,,Waitlist promotion vs hủy,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-07,CONC,CROSS,AC-EVT-03-03,F03-22,U-06,"Ma trận deadlock hạt giống cố định: sửa, hủy, tạo loại vé, reserve, guest, waitlist, confirm, cancel-reservation, transfer, void, refund, settle; >=200 vòng",IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-08,CONC,CROSS,AC-EVT-06-03,F03-06,,Sửa ngày vs phát vé mời,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-09,CONC,CROSS,AC-EVT-03-03,F03-27,,"Hủy vs Confirm (đã sửa): payment đã COMPLETED, event bị hủy trước Confirm",IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-10,CONC,CROSS,AC-EVT-03-03,F03-05;F03-07,,Hai yêu cầu hủy đồng thời,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-11,CONC,CROSS,AC-EVT-03-01,F03-22,,Chuyển nhượng vé khi event đang bị khóa NKU,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-CONC-12,CONC,CROSS,AC-EVT-06-03,F03-22,U-06,Kiểm chứng hàng đợi khóa trên PostgreSQL 16 thật (điều kiện U-06): giao dịch T0 giữ L1 SHARE chờ L2; mutator xếp hàng NKU; giao dịch T1 giữ L2 xin L1 SHARE (...,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-AUTH-01,AUTH,CROSS,AC-EVT-01-03;AC-EVT-05-03,F03-14,,"ADMIN/ORGANIZER bị hạ quyền giữa chừng gọi POST /api/event, PATCH /api/event/{id}, POST ticket-types",MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-AUTH-02,AUTH,CROSS,AC-EVT-01-03,F03-14,,Tài khoản LOCKED gọi các route ghi event/loại vé,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-AUTH-03,AUTH,CROSS,AC-EVT-01-03,F03-14,,Identity không khả dụng gọi route ghi,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-AUTH-04,AUTH,CROSS,AC-EVT-04-02,F03-14,,GET detail DRAFT dùng quyền hiện hành (Organizer bị hạ quyền),MVC,API;WEB,DEFERRED (CR-SCOPE-001),canManageWithCurrentAuthority chưa có bằng chứng BATCH-02,NOT_RUN
+TC-AUTH-05,AUTH,CROSS,AC-EVT-05-02,F03-19,,Kiểm tra drift: mọi matcher có vai trò trong SecurityConfig phải có mặt trong protectedUserRoutes của CurrentAuthorityFilter (route mới hay đổi),UT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-AUTH-06,AUTH,CROSS,AC-EVT-05-02;AC-EVT-09-03,F03-14;F03-19,,"ORGANIZER/ADMIN bị thu quyền, tài khoản LOCKED, Identity lỗi gọi GET /api/manage/events và POST /api/manage/event-images",MVC,API;WEB,DEFERRED (CR-SCOPE-001),Chưa có bằng chứng BATCH-02 cho /api/manage/**,NOT_RUN
+TC-AUTH-07,AUTH,CROSS,AC-EVT-04-02,F03-14,,GET /api/event/{id} và GET /api/event/{id}/ticket-types của event DRAFT/CANCELLED khi chủ bị thu quyền hoặc Identity lỗi,MVC,API;WEB,DEFERRED (CR-SCOPE-001),U-14: hành vi khi Identity lỗi cần xác nhận bằng test,NOT_RUN
+TC-DB-01,DB,CROSS,AC-EVT-08-02,F03-15,,Nâng cấp sạch V1..V13 → V14,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-02,DB,CROSS,AC-EVT-08-01,F03-10,,FX-DIRTY: category NULL,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-03,DB,CROSS,AC-EVT-08-02,F03-10;F03-15,,"Category ngoài tập (MUSIC,SPORTS,SEMINAR,ARTS,COMMUNITY,OTHER)",IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-04,DB,CROSS,AC-EVT-02-03,F03-15,,Status ngoài tập DRAFT/PUBLISHED/CANCELLED/COMPLETED,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-05,DB,CROSS,AC-EVT-03-03,F03-05;F03-15,,Event CANCELLED cũ,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-06,DB,CROSS,AC-TYP-01-02,F03-15;F03-30,,FX-DIRTY-TT: ticket_types giá âm hoặc valid_until<=valid_from,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-07,DB,CROSS,AC-EVT-05-01,F03-09,,organizer_id hoa-thường lẫn lộn,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-08,DB,CROSS,AC-TYP-01-02,F03-15,,Assertion sau migration,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-09,DB,CROSS,AC-TYP-01-02;AC-EVT-07-02,F03-15,,SQL trực tiếp vi phạm các CHECK mới,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-10,DB,CROSS,AC-EVT-06-03,F03-06,,"Round-trip timestamp nano giây …0, …499, …500, …999",IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-11,DB,CROSS,AC-EVT-09-03,F03-11;F03-13,,Tên/mô tả dài và banner cũ,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-DB-12,DB,CROSS,AC-EVT-08-02,F03-15,,Nâng cấp trên bản sao volume (không dùng DB dùng chung),IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-MON-01,MON,CROSS,AC-TYP-01-01;AC-TYP-01-02,F03-16,,"parseMoney (VND nguyên): 50000→5.000.000; 0→0; từ chối 1.005, 1e3, -1, rỗng, 1,000, vượt giới hạn kỹ thuật",WU,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-MON-02,MON,CROSS,AC-TYP-01-02,F03-16,,multiplyExact và giới hạn biên L1 (price×10 ≤ 2^53−1) khi tạo loại vé,UT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-MON-03,MON,CROSS,AC-TYP-01-01,F03-26,,Vé giá 0 vẫn đi luồng miễn phí,IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-MON-04,MON,CROSS,AC-TYP-01-01,F03-16,,vnp_Amount = amount_cents (tái sử dụng VnpayPaymentFlowIT),IT,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-MON-05,MON,CROSS,AC-TYP-01-01,F03-16,,"Hiển thị cents/100 ở biên (Checkout, EventDetail, Admin Payments paymentUtils.money)",WU,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-MON-06,MON,CROSS,AC-TYP-01-01,F03-23,,"Phân bổ PD-16 [5001,5001,5000,5000] (BATCH-04 sở hữu, đăng ký tại đây)",UT,API;WEB,DEFERRED (CR-SCOPE-001),BATCH-04,NOT_RUN
+TC-WEB-01,WEB,CROSS,AC-EVT-04-01;AC-EVT-08-03,F03-08,,"Home: phân trang, điều khiển trang, giữ q và category trong URL khi đổi trang",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-02,WEB,CROSS,AC-EVT-04-01,F03-08,,Home: tìm kiếm; loading/rỗng/lỗi/thử lại,E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-03,WEB,CROSS,AC-EVT-04-02;AC-EVT-04-03,F03-04,,Detail: 404 cho DRAFT/CANCELLED/hết giờ; không đặt vé được,E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-04,WEB,CROSS,AC-EVT-05-01,F03-09,,"Manage: phân trang server, không badge đếm sai, hiển thị tổng thật",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-05,WEB,CROSS,AC-EVT-05-01,F03-09,,"Manage: lọc status/q ở server, về trang 0",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-06,WEB,CROSS,AC-EVT-01-01;AC-EVT-01-02,F03-10;F03-13,,"Form tạo: category mặc định OTHER, giới hạn PD-18, nút DRAFT/Xuất bản",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-07,WEB,CROSS,AC-EVT-06-03;AC-EVT-06-01,F03-29,,Form sửa chỉ gửi trường thay đổi (bắt request); ca giây bị cắt (F03-29); giữ dữ liệu form khi 409,E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-08,WEB,CROSS,AC-EVT-03-01;AC-EVT-03-03,F03-05,,"Hộp thoại hủy: lý do bắt buộc, đếm code point, nút xác nhận chỉ bật khi hợp lệ, ánh xạ 400/404/409",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-09,WEB,CROSS,AC-EVT-07-02,F03-01,,Lịch bán: một mốc → lỗi client; clearSalesSchedule chỉ khi từng có lịch,E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-10,WEB,CROSS,AC-EVT-09-01,F03-11,,"Banner: xem trước cục bộ, upload khi lưu, lỗi upload giữ form, lưu URL tương đối",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-11,WEB,CROSS,AC-EVT-09-03,F03-11,,URL banner: từ chối http/javascript ở client; render an toàn banner cũ,E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-12,WEB,CROSS,AC-TYP-01-02,F03-16;F03-26,,"Form loại vé: giá bắt buộc (VND nguyên), biên L1, bundle<=quota, window; vô hiệu khi event hết giờ/hủy",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-13,WEB,CROSS,AC-EVT-05-02,F03-14,,"Guard route /manage (anon, USER, ORGANIZER, ADMIN)",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-14,WEB,CROSS,AC-EVT-04-01,,,"Responsive 375/768/1280 cho catalog, phân trang, manage, hộp thoại hủy",E2E,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-WEB-15,WEB,CROSS,AC-EVT-06-03;AC-EVT-09-03,F03-29;F03-11,,"WU: buildEventPatch, resolveImageUrl/safeImageUrl, salesSchedule",WU,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-REG-01,REG,CROSS,AC-EVT-06-01,F03-18,,EventApplicationServiceTest cập nhật theo hành vi mới,REG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-REG-02,REG,CROSS,AC-EVT-05-02,F03-14;F03-19,,"ManagementEndpointsSecurityTest, EventExtrasSecurityTest, BuyerEndpointsSecurityTest, CatalogWriteStaleAuthorityTest (baseline BATCH-02)",REG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-REG-03,REG,CROSS,AC-EVT-03-03,F03-22,,"LifecycleIT, ReservationPaymentFlowIT",REG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-REG-04,REG,CROSS,AC-EVT-03-03,F03-27,,"PaymentRecoveryIT, VnpayPaymentFlowIT (đường phục hồi tài chính không đổi)",REG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-REG-05,REG,CROSS,AC-EVT-04-01,F03-18,,"Web: npm run test:unit (13) + Playwright screen13–18, permissions",REG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-REG-06,REG,CROSS,AC-EVT-04-01,,,docker compose --env-file .env.example config --quiet,REG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-REG-07,REG,CROSS,AC-EVT-01-02,F03-24,,Lỗi coupon/guest vẫn 409 (F03-24 không bị đổi ngoài ý muốn),REG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-ERR-01,ERR,CROSS,AC-EVT-01-02;AC-EVT-08-02,F03-01,,JSON hỏng/enum sai → 400 ErrorResponse,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-ERR-02,ERR,CROSS,AC-EVT-04-01,F03-08,,page=abc/size=abc → 400,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-ERR-03,ERR,CROSS,AC-EVT-01-02;AC-TYP-01-02,F03-01;F03-02,,Bảng ánh xạ ngoại lệ → mã HTTP cho từng điểm ném của event/loại vé,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-ERR-04,ERR,CROSS,AC-EVT-09-02,F03-12,,Upload quá lớn → 413 ErrorResponse,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-OWN-01,OWN,CROSS,AC-EVT-01-03,F03-09,,"Email chủ lấy từ JWT, trim, chữ thường",MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-OWN-02,OWN,CROSS,AC-EVT-01-03,F03-09,,Event do ADMIN tạo thuộc ADMIN,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-OWN-03,OWN,CROSS,AC-EVT-05-03,F03-09,,Event không chủ chỉ ADMIN quản lý được,MVC,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-FIN-01,FIN,CROSS,AC-EVT-03-01,F03-27;F03-22,,Tạo payment cho reservation của event đã CANCELLED (getPayableReservation),IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-FIN-02,FIN,CROSS,AC-EVT-03-03,F03-27,,"IPN/sync thành công khi event đã CANCELLED, payment còn PENDING (VNPAY, isPayable=false)",IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-FIN-03,FIN,CROSS,AC-EVT-03-03,F03-27,,Confirm cho reservation có payment COMPLETED khi event CANCELLED; chạy cả từ listener và job phục hồi,IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),,NOT_RUN
+TC-FIN-04,FIN,CROSS,AC-EVT-03-03,F03-27,,"RB-1: payment COMPLETED, sau đó event bị hủy trước Confirm: khoản đã thu phải được theo dõi bền vững (COMPLETED→REFUND_REQUIRED hoặc quy trình đã duyệt)",IT-PG,API;WEB,DEFERRED (CR-SCOPE-001),RB-1: BATCH-05 / quyết định TL,NOT_RUN

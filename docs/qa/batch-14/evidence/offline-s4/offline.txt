@@ -1,0 +1,57 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    http_req_duration{name:offline-sync}
+    ✓ 'p(95)<=2000' p(95)=1.11s
+
+    outcome_unexpected
+    ✓ 'count==0' count=0
+
+    server_errors
+    ✓ 'rate<=0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 90      32.542603/s
+    checks_succeeded...: 100.00% 90 out of 90
+    checks_failed......: 0.00%   0 out of 90
+
+    ✓ batch accepted
+    ✓ replay accepted
+    ✓ batch id reuse with other content is refused
+    ✓ duplicate keys are acked idempotently
+    ✓ seq reuse rejected
+    ✓ forged/observation handled
+    ✓ double admission handled
+
+    CUSTOM
+    items_acked....................: 800    289.267579/s
+    items_rejected.................: 10     3.615845/s
+    items_total....................: 1870   676.162966/s
+    outcome_unexpected.............: 0      0/s
+    server_errors..................: 0.00%  0 out of 100
+
+    HTTP
+    http_req_duration..............: avg=269.74ms med=102.17ms p(95)=1.11s p(99)=1.14s max=1.16s
+      { expected_response:true }...: avg=269.74ms med=102.17ms p(95)=1.11s p(99)=1.14s max=1.16s
+      { name:offline-sync }........: avg=269.74ms med=102.17ms p(95)=1.11s p(99)=1.14s max=1.16s
+    http_req_failed................: 0.00%  0 out of 100
+    http_reqs......................: 100    36.158447/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.71s    med=2.73s    p(95)=2.75s p(99)=2.76s max=2.76s
+    iterations.....................: 10     3.615845/s
+    vus............................: 10     min=10       max=10
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 286 kB 104 kB/s
+    data_sent......................: 1.6 MB 562 kB/s
+
+
+

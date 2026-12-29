@@ -1,0 +1,129 @@
+{
+  "version": "6.0",
+  "appliedAt": "2026-12-13T05:56:21.565Z",
+  "plan": {
+    "version": "6.0",
+    "generatedFor": "BATCH-07",
+    "provider": "none (complimentary guest tickets; no payments, no refunds)",
+    "accounts": {
+      "organizer": "dung.tran@greenstage.local",
+      "admin": "dung.vu@reliableticket.local",
+      "holders": [
+        "vuhongha@mail.local",
+        "vumaithao@mail.local",
+        "vuminhkhanh@mail.local",
+        "vuthuvy@mail.local"
+      ]
+    },
+    "events": [
+      "DS6-EVT-A live gate (PUBLISHED)",
+      "DS6-EVT-B second gate (PUBLISHED)",
+      "DS6-EVT-C cancelled after one admission"
+    ],
+    "devices": [
+      "DS6-DEV-1 event-scoped to A (ACTIVE, demo key in private file)",
+      "DS6-DEV-2 global (ACTIVE, demo key in private file)",
+      "DS6-DEV-3 event-scoped to A (REVOKED after use)",
+      "DS6-DEV-4 event-scoped to B (ACTIVE)"
+    ],
+    "scenarios": {
+      "DS6-01": "A: single-entry ticket admitted once (ACCEPTED entry 1)",
+      "DS6-02": "A: two-entry ticket, first entry used (ACCEPTED 1/2), one entry left for the demo",
+      "DS6-03": "A: single-entry ticket admitted, then re-scanned at the global gate (DUPLICATE)",
+      "DS6-04": "A: four unused single-entry tickets, ready for live demos A/B/E",
+      "DS6-05": "A: DEV-3 admits one ticket, is revoked, then a scan is refused (DEVICE_REVOKED); accepted history kept",
+      "DS6-06": "B ticket scanned at A-scoped DEV-1 (WRONG_EVENT)",
+      "DS6-07": "C: one admission, event cancelled, re-scan of that ticket and a fresh ticket (EVENT_CANCELLED)",
+      "DS6-08": "invalid QR at DEV-1 (INVALID_SIGNATURE)",
+      "DS6-09": "replay of the DS6-01 scan with the same identifier (same result, no extra row)"
+    },
+    "expectedDeltas": {
+      "events": 3,
+      "ticket_types": 6,
+      "tickets": 11,
+      "checkin_devices": 4,
+      "checkin_records": 11,
+      "checkin_accepted": 5,
+      "payments": 0,
+      "reservations": 0,
+      "voided_tickets": 0,
+      "financial_cases": 0
+    }
+  },
+  "events": [
+    "1f0a0563-bbe8-4696-bbfe-c12339a2a1f0",
+    "4443893b-6124-4d33-a695-764a9286dd34",
+    "4ca89249-cd3e-4657-b9d4-06d8370bd3b2"
+  ],
+  "ticketTypes": [
+    "790b66b1-0ae0-488f-9b67-f8f53f3d31f6",
+    "23e6699d-61e2-4749-9efa-2383d6396013",
+    "4d75fa02-787c-4789-84ee-559a72f13577",
+    "15908801-8564-44ad-88a2-05e499af77b5",
+    "4126a44f-881a-4390-96fc-db808b68d903",
+    "970ddcf7-2dbd-4931-b6ce-bc9e5a5d9ec6"
+  ],
+  "tickets": [
+    "b5b000a2-fb5d-4dae-920a-75cfc6bda4b7",
+    "722cc9c2-af50-4c64-b6ce-6ea94dc3ea10",
+    "94a1a004-ba15-4fb6-a3e5-1f21a5c8b986",
+    "64389cef-d050-430c-b75a-62aa5cb38007",
+    "e98a8371-2b2b-4cc7-97d3-45b63d4df092",
+    "00f75b4c-3303-4026-8323-45bd71bd27ae",
+    "599d8446-ec5d-4249-bc3a-0748c4346a84",
+    "5319e31f-f16f-4874-a93d-9d936ed91dfd",
+    "fcf8e229-833e-4f4a-b0d4-ef231fc4af3e",
+    "c1da3fae-134d-47e2-84d5-c91a1e14c468",
+    "1d6fb14a-7a3b-4fdd-95d8-696abd207704"
+  ],
+  "devices": [
+    "3a9e0ca8-866c-4bcb-92f0-bac8b75b1b9d",
+    "fd391c31-2d9e-4274-abfe-62c530906d3b",
+    "8d6f228e-cb5c-44d8-906c-655b6861cf32",
+    "842bcfef-9e72-4c0f-97d8-6875061cd50a"
+  ],
+  "unusedTicketsEventA": [
+    "64389cef-d050-430c-b75a-62aa5cb38007",
+    "e98a8371-2b2b-4cc7-97d3-45b63d4df092",
+    "00f75b4c-3303-4026-8323-45bd71bd27ae",
+    "599d8446-ec5d-4249-bc3a-0748c4346a84"
+  ],
+  "baseline": {
+    "events": 117,
+    "ticket_types": 293,
+    "tickets": 1214,
+    "payments": 330,
+    "reservations": 462,
+    "voided_tickets": 350,
+    "checkin_devices": 150,
+    "checkin_records": 248,
+    "checkin_accepted": 153,
+    "financial_cases": 10
+  },
+  "after": {
+    "events": 120,
+    "ticket_types": 299,
+    "tickets": 1225,
+    "payments": 330,
+    "reservations": 462,
+    "voided_tickets": 350,
+    "checkin_devices": 154,
+    "checkin_records": 259,
+    "checkin_accepted": 158,
+    "financial_cases": 10
+  },
+  "delta": {
+    "events": 3,
+    "ticket_types": 6,
+    "tickets": 11,
+    "payments": 0,
+    "reservations": 0,
+    "voided_tickets": 0,
+    "checkin_devices": 4,
+    "checkin_records": 11,
+    "checkin_accepted": 5,
+    "financial_cases": 0
+  },
+  "protectedPayment": "d6344a95-3f9e-476f-8191-be5268d0a915~5b57661f-e469-4cf3-b726-d7d245ea3154~12000000~PENDING~VNPAY~VNPAY_SANDBOX~NONE~SCHEDULED~RESERVED",
+  "protectedPaymentAfter": "d6344a95-3f9e-476f-8191-be5268d0a915~5b57661f-e469-4cf3-b726-d7d245ea3154~12000000~PENDING~VNPAY~VNPAY_SANDBOX~NONE~SCHEDULED~RESERVED"
+}

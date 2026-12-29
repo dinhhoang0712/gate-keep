@@ -1,0 +1,27 @@
+{
+ "result": "PASS",
+ "problems": [],
+ "facts": {
+  "publicEvents": 30,
+  "demoPublicEvents": 2,
+  "invariants": {
+   "oversell": 0,
+   "duplicatePaymentPerReservation": 0,
+   "completedPaymentWithoutTicket": 0,
+   "unverifiedDemoAccounts": 0
+  },
+  "counts": {
+   "events": 60,
+   "tickets": 24,
+   "payments": 12,
+   "coupons": 1,
+   "waitlist": 3,
+   "checkins": 2,
+   "auditSourceEvents": 425,
+   "historicalEvents": 12,
+   "cancelledEvents": 6,
+   "draftEvents": 12
+  },
+  "duplicateScans": 1
+ }
+}

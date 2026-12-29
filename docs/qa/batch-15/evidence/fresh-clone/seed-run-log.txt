@@ -1,0 +1,7 @@
+[demo 09:17:44] accounts: 15 organizers + 12 buyers ready (22 newly registered)
+[demo 09:19:50] events: 57 roster events present (57 newly created)
+[demo 09:19:51] S1 purchases (MOCK and FREE tickets) done
+[demo 09:20:52] S2 concurrency: 5 reserved, 3 refused (sold out), waitlist joined
+[demo 09:20:52] S3 coupon DEMO20, 4-person bundle and free ticket done
+[demo 09:20:55] S4 guests, transfer and check-in: {"guests":3,"bought":true,"transferred":true,"first":"ACCEPTED","second":"DUPLICATE","eventId":"80fae29f-b9b5-47b2-aafe-aa3da12add5b"}
+[demo 09:20:56] history: 12 ended events moved into the past

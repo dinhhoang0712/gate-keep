@@ -1,0 +1,196 @@
+{
+  "tool": "scanner-lab",
+  "generatedAt": "2026-12-13T09:33:27.375Z",
+  "plan": {
+    "devices": 10,
+    "tickets": 40,
+    "concurrency": 20,
+    "scenarios": [
+      "single",
+      "multi-device",
+      "multi-entry",
+      "replay",
+      "conflict",
+      "different",
+      "revoked",
+      "invalid",
+      "wrong-event",
+      "cancelled"
+    ],
+    "targets": {
+      "identity": "http://localhost:8087",
+      "ticketing": "http://localhost:8091"
+    },
+    "bounds": {
+      "devices": "2..50",
+      "tickets": "4..200",
+      "concurrency": "1..50"
+    }
+  },
+  "prefix": "LAB-B07-20261213093319",
+  "fixtures": {
+    "events": [
+      {
+        "eventId": "f554007f-79fe-4307-b69e-aa076c84552d",
+        "name": "LAB-B07-20261213093319 main"
+      },
+      {
+        "eventId": "0c813819-8c91-4ca5-bbf5-51411d7aaee1",
+        "name": "LAB-B07-20261213093319 other"
+      },
+      {
+        "eventId": "10d4a1d7-a9ae-40e1-8812-54ba450c8cec",
+        "name": "LAB-B07-20261213093319 cancelled"
+      }
+    ],
+    "devices": 13
+  },
+  "metrics": {
+    "requests": 94,
+    "seconds": 1.17,
+    "throughputPerSecond": 80.1,
+    "latencyMs": {
+      "p50": "60.1",
+      "p95": "186.0",
+      "p99": "238.2",
+      "max": "238.2"
+    },
+    "httpStatus": {
+      "200": 90,
+      "400": 2,
+      "409": 2
+    },
+    "outcomeMix": {
+      "ACCEPTED": 62,
+      "DUPLICATE": 17,
+      "HTTP_409": 2,
+      "DEVICE_REVOKED": 5,
+      "INVALID_SIGNATURE": 3,
+      "HTTP_400": 2,
+      "WRONG_EVENT": 1,
+      "EVENT_CANCELLED": 2
+    },
+    "errors5xx": 0
+  },
+  "verification": {
+    "acceptedRecordsForMainEvent": 47
+  },
+  "checks": [
+    {
+      "scenario": "single",
+      "name": "one device, one ticket -> ACCEPTED entry 1",
+      "ok": true,
+      "detail": "\"ACCEPTED\""
+    },
+    {
+      "scenario": "multi-device",
+      "name": "10 devices x 1 ticket (N=1) -> exactly 1 ACCEPTED",
+      "ok": true,
+      "detail": "accepted=1 duplicate=9"
+    },
+    {
+      "scenario": "multi-entry",
+      "name": "10 devices x 1 ticket (N=2) -> exactly 2 ACCEPTED (entries 1 and 2)",
+      "ok": true,
+      "detail": "accepted=2 duplicate=8"
+    },
+    {
+      "scenario": "replay",
+      "name": "same device, same key and payload -> same result, not a second admission",
+      "ok": true,
+      "detail": "ACCEPTED/ACCEPTED"
+    },
+    {
+      "scenario": "replay",
+      "name": "12 parallel retries -> no 5xx, all identical",
+      "ok": true,
+      "detail": "[200,200,200,200,200,200,200,200,200,200,200,200]"
+    },
+    {
+      "scenario": "conflict",
+      "name": "same identifier from another device -> 409",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "scenario": "conflict",
+      "name": "same identifier with a changed payload -> 409",
+      "ok": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "scenario": "different",
+      "name": "40 different tickets across 10 devices -> all ACCEPTED",
+      "ok": true,
+      "detail": "accepted=40"
+    },
+    {
+      "scenario": "revoked",
+      "name": "revoked device -> DEVICE_REVOKED, never ACCEPTED",
+      "ok": true,
+      "detail": "[\"DEVICE_REVOKED\",\"DEVICE_REVOKED\",\"DEVICE_REVOKED\",\"DEVICE_REVOKED\",\"DEVICE_REVOKED\"]"
+    },
+    {
+      "scenario": "revoked",
+      "name": "the ticket is still admissible at an active device",
+      "ok": true,
+      "detail": "ACCEPTED"
+    },
+    {
+      "scenario": "invalid",
+      "name": "oversized payload (5000 chars) -> 400 validation",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "scenario": "invalid",
+      "name": "blank payload -> 400 validation (not 5xx)",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "scenario": "invalid",
+      "name": "invalid QR variants -> INVALID_SIGNATURE (no 5xx)",
+      "ok": true,
+      "detail": "[\"INVALID_SIGNATURE\",\"INVALID_SIGNATURE\",\"INVALID_SIGNATURE\"]"
+    },
+    {
+      "scenario": "wrong-event",
+      "name": "ticket of another event at an event-scoped device -> WRONG_EVENT",
+      "ok": true,
+      "detail": "WRONG_EVENT"
+    },
+    {
+      "scenario": "wrong-event",
+      "name": "the same ticket at its own event gate -> ACCEPTED",
+      "ok": true,
+      "detail": "ACCEPTED"
+    },
+    {
+      "scenario": "cancelled",
+      "name": "admission before cancellation was recorded",
+      "ok": true,
+      "detail": "ACCEPTED"
+    },
+    {
+      "scenario": "cancelled",
+      "name": "scan after cancellation -> EVENT_CANCELLED",
+      "ok": true,
+      "detail": "EVENT_CANCELLED"
+    },
+    {
+      "scenario": "cancelled",
+      "name": "accepted history is kept and a re-scan is refused",
+      "ok": true,
+      "detail": "EVENT_CANCELLED"
+    },
+    {
+      "scenario": "summary",
+      "name": "no 5xx responses across the whole run",
+      "ok": true,
+      "detail": "5xx=0"
+    }
+  ],
+  "passed": 19,
+  "failed": 0
+}

@@ -1,0 +1,61 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:detail}
+    ✓ 'p(95)<=2000' p(95)=5.54ms
+
+    http_req_duration{name:list}
+    ✓ 'p(95)<=2000' p(95)=8.67ms
+
+    http_req_duration{name:my_tickets}
+    ✓ 'p(95)<=2000' p(95)=52.03ms
+
+    http_req_duration{name:search}
+    ✓ 'p(95)<=2000' p(95)=7.69ms
+
+    http_req_duration{name:types}
+    ✓ 'p(95)<=2000' p(95)=5.91ms
+
+    http_req_duration{scenario:browse}
+    ✓ 'p(95)<=2000' p(95)=25.16ms
+
+    server_errors
+    ✓ 'rate<=0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 40      1.210418/s
+    checks_succeeded...: 100.00% 40 out of 40
+    checks_failed......: 0.00%   0 out of 40
+
+    ✓ login ok
+
+    CUSTOM
+    server_errors..................: 0.00%  0 out of 5031
+
+    HTTP
+    http_req_duration..............: avg=5.77ms   med=2.69ms   p(95)=26.65ms  p(99)=46.55ms  max=184.84ms
+      { expected_response:true }...: avg=5.77ms   med=2.69ms   p(95)=26.65ms  p(99)=46.55ms  max=184.84ms
+      { name:detail }..............: avg=2.58ms   med=1.86ms   p(95)=5.54ms   p(99)=15.2ms   max=40.35ms 
+      { name:list }................: avg=4.13ms   med=3.16ms   p(95)=8.67ms   p(99)=24.86ms  max=59.46ms 
+      { name:my_tickets }..........: avg=30.67ms  med=26.86ms  p(95)=52.03ms  p(99)=65.19ms  max=147.04ms
+      { name:search }..............: avg=3.86ms   med=2.98ms   p(95)=7.69ms   p(99)=21.71ms  max=42.96ms 
+      { name:types }...............: avg=2.65ms   med=1.95ms   p(95)=5.91ms   p(99)=14.71ms  max=40.41ms 
+      { scenario:browse }..........: avg=5.32ms   med=2.67ms   p(95)=25.16ms  p(99)=42.5ms   max=147.04ms
+    http_req_failed................: 0.00%  0 out of 5031
+    http_reqs......................: 5031   152.240304/s
+
+    EXECUTION
+    iteration_duration.............: avg=524.29ms med=514.75ms p(95)=564.39ms p(99)=598.04ms max=654.49ms
+    iterations.....................: 1156   34.981076/s
+    vus............................: 3      min=0         max=20
+    vus_max........................: 20     min=20        max=20
+
+    NETWORK
+    data_received..................: 35 MB  1.1 MB/s
+    data_sent......................: 1.0 MB 31 kB/s
+
+
+

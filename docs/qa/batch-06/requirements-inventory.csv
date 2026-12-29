@@ -1,0 +1,15 @@
+fr_id,title,batch06_role,actor_outcome,priority_origin,policy_ids,interface_lead,layers,ac_count,ba_source,tc_total,tc_pass,open_tcs
+FR-TKT-01,Phát hành vé mua,PRIMARY,Hệ thống / BO-02,Must / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-03, PD-13, PD-17",payment-completed event,"DB, BE, QA",3,TKT.md,18,18,
+FR-TKT-02,Hủy vé khi thanh toán thất bại,PRIMARY,Hệ thống / BO-01,Must / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-02, PD-16",payment-failed event,"DB, BE, QA",3,TKT.md,3,3,
+FR-TKT-03,Xem vé của mình,PRIMARY,Buyer / BO-02,Must / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-08, PD-12",GET /api/my/tickets; GET /api/ticket/{ticketId},"BE, API, WEB, MOBILE, QA",3,TKT.md,21,21,
+FR-TKT-04,Gửi lại vé,PRIMARY,Buyer / BO-02,Should / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-13, PD-17",POST /api/ticket/{ticketId}/resend,"DB, BE, API, WEB, MOBILE, QA",4,TKT.md,5,5,
+FR-TKT-05,Chuyển nhượng vé,PRIMARY,Buyer / BO-03,Should / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-06, PD-12, PD-13",POST /api/ticket/{ticketId}/transfer,"DB, BE, API, WEB, MOBILE, QA",3,TKT.md,36,36,
+FR-TKT-06,Vô hiệu hóa vé,PRIMARY,Organizer/Admin / BO-03,Must / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-12, PD-13",PATCH /api/ticket/{ticketId}/status,"DB, BE, API, WEB, MOBILE, QA",3,TKT.md,21,20,TC-ND-05
+FR-TKT-07,Xem vé sự kiện,PRIMARY,Organizer/Admin / BO-05,Should / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-08, PD-15",GET /api/event/{eventId}/tickets,"BE, API, WEB, MOBILE, QA",3,TKT.md,7,7,
+FR-TKT-08,Phục hồi phát hành vé bị gián đoạn,PRIMARY,Hệ thống / BO-02,Must / NEW_BA_DECISION,"PD-03, PD-17",Background recovery; existing ticket/payment read APIs,"DB, BE, WEB, MOBILE, QA",3,TKT.md,8,7,TC-TKT-08-S1
+FR-PAY-07,Hoàn tiền VNPay,SHARED (BATCH-05 owned; lineage/transfer guard owned by BATCH-06),ADMIN / BO-02,Must / RECONSTRUCTED_FROM_REPO_WITH_TARGET_RULES,"PD-12, PD-13",POST /api/payment/requests/{paymentRequestId}/refund,"DB, BE, API, WEB, MOBILE, QA",3,RFD.md,21,21,
+FR-PAY-10,Financial case disposition,CONTEXT (BATCH-05 owned; D-10 split),,,,,,,,0,0,
+FR-CHK-04,Online ticket verification,CONTEXT (BATCH-07 owned; gate must refuse voided/transferred/cancelled-event tickets),,,,,,,,0,0,
+FR-CHK-05,Entry-count anti-reuse,CONTEXT (BATCH-07 owned; entry_no unique index),,,,,,,,0,0,
+FR-CHK-06/07/09,Offline/sync/replay,CONTEXT (BATCH-08 owned; D-15),,,,,,,,0,0,
+FR-EVT-10,Event cancellation,CONTEXT (BATCH-03/05 owned; AC-EVT-10-01 for TC-CONC-11),,,,,,,,0,0,

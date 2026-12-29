@@ -1,0 +1,8 @@
+audit_discrepancy_reviews 0
+audit_events 13961
+audit_ingestion_failures 0
+audit_leases 2
+audit_reconciliation_items 2961
+audit_reconciliation_runs 4
+audit_source_checkpoints 2
+flyway_schema_history 4

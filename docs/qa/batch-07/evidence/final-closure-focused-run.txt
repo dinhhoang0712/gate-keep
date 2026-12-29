@@ -1,0 +1,16 @@
+# Focused run 2026-12-16, tree e686de8 + working tree (V20-V23, audit). Command (from backend): .\mvnw.cmd -B -ntp -pl ticketing-platform -am verify -Pintegration-tests -Dtest=DeviceApplicationServiceTest,SubmitCheckinApplicationServiceTest -Dit.test=Batch07AdmissionIT,Batch07ClosureConcurrencyIT,Batch07HttpIT,Wp1205AuditIT,MigrationV19CheckinIdempotencyIT,MigrationV22AuditSourceLedgerIT
+# Kafka relay errors in the log are expected (inert broker localhost:1) and do not affect results.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.880 s -- in com.ticketing.checkin.application.service.DeviceApplicationServiceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.437 s -- in com.ticketing.checkin.application.service.SubmitCheckinApplicationServiceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.05 s -- in com.ticketing.Batch07AdmissionIT
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.42 s -- in com.ticketing.Batch07ClosureConcurrencyIT
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.87 s -- in com.ticketing.Batch07HttpIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.486 s -- in com.ticketing.MigrationV19CheckinIdempotencyIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.477 s -- in com.ticketing.MigrationV22AuditSourceLedgerIT
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 33.23 s -- in com.ticketing.Wp1205AuditIT
+[INFO] Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Reactor Summary for audit-contract 0.0.1-SNAPSHOT:
+[INFO] audit-contract ..................................... SUCCESS [  1.502 s]
+[INFO] ticketing-platform ................................. SUCCESS [02:29 min]
+[INFO] BUILD SUCCESS

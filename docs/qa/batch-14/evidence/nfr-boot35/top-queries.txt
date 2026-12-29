@@ -1,0 +1,25 @@
+2885|7746.6|2.69|71.2|2885|select tte1_0.id,tte1_0.bundle_size,tte1_0.created_at,tte1_0.event_id,tte1_0.issued_count,tte1_0.max_entries,tte1_0.name,tte1_0.price_cents,tte1_0.quota,tte1_0.reserved_count,tte1_0.ticket_type_id,tte1_0.valid_from,tte1_
+63324|1531.5|0.02|5.1|63324|select ee1_0.id,ee1_0.banner_url,ee1_0.cancel_reason,ee1_0.cancelled_at,ee1_0.cancelled_by,ee1_0.category,ee1_0.created_at,ee1_0.description,ee1_0.ends_at,ee1_0.event_id,ee1_0.name,ee1_0.organizer_id,ee1_0.sales_end_at,e
+8221|1383.6|0.17|5.0|8221|INSERT INTO audit_source_event (source_seq, event_id, schema_version, fingerprint, envelope, occurred_at) VALUES ($1, $2, $3, $4, $5::jsonb, $6) ON CONFLICT (event_id) DO NOTHING
+6849|1320.1|0.19|3.7|136980|select ee1_0.id,ee1_0.banner_url,ee1_0.cancel_reason,ee1_0.cancelled_at,ee1_0.cancelled_by,ee1_0.category,ee1_0.created_at,ee1_0.description,ee1_0.ends_at,ee1_0.event_id,ee1_0.name,ee1_0.organizer_id,ee1_0.sales_end_at,e
+8221|1225.6|0.15|10.0|8221|INSERT INTO audit_delivery_state (event_id) VALUES ($1)
+9088|1156.0|0.13|4.6|140788|SELECT event_id, MIN(price_cents) FROM ticket_types WHERE event_id IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20) AND issued_count + reserved_count < quota GROUP BY event_id
+2275|1044.5|0.46|5.6|2275|insert into tickets (coupon_id,created_at,event_id,holder_email,holder_name,issued_at,max_entries,owner_email,price_cents,qr_payload,reservation_expires_at,reservation_id,root_ticket_id,source,status,status_reason,ticket
+2000|783.9|0.39|18.4|2000|SELECT pg_advisory_xact_lock(hashtextextended($1, $2))
+6849|780.7|0.11|3.1|127892|select ee1_0.id,ee1_0.banner_url,ee1_0.cancel_reason,ee1_0.cancelled_at,ee1_0.cancelled_by,ee1_0.category,ee1_0.created_at,ee1_0.description,ee1_0.ends_at,ee1_0.event_id,ee1_0.name,ee1_0.organizer_id,ee1_0.sales_end_at,e
+22332|771.2|0.03|2.4|22332|SELECT EXISTS ( SELECT 1 FROM tickets t JOIN ticket_types tt ON tt.ticket_type_id = t.ticket_type_id WHERE t.ticket_id = ANY ($1) AND tt.valid_from <= now() AND EXISTS (SELECT 1 FROM checkin_devices d WHERE d.event_id = 
+44520|738.2|0.02|4.1|44520|SELECT EXISTS (SELECT 1 FROM checkin_records WHERE ticket_id = $1 AND outcome = 'ACCEPTED')
+1600|646.8|0.40|13.2|1600|select count(te1_0.id) from tickets te1_0 where lower(te1_0.owner_email)=$1 and te1_0.status=$2
+8221|591.0|0.07|3.8|8221|SELECT nextval(pg_get_serial_sequence($1, $2))
+2315|505.9|0.22|4.8|2315|UPDATE audit_delivery_state SET status = $3, published_at = now(), claim_owner = $4, claim_token = $5, lease_expires_at = $6, last_error = $7, updated_at = now() WHERE event_id = $1 AND claim_token = $2 AND status = $8
+65836|449.4|0.01|4.7|0|BEGIN READ ONLY
+2130|407.4|0.19|8.6|2130|INSERT INTO checkin_records (ticket_id, event_id, device_id, idempotency_key, client_checkin_at, server_received_at, outcome, detail, created_at, entry_no, request_fingerprint) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
+6849|353.3|0.05|10.0|6849|select count(ee1_0.id) from events ee1_0 where ee1_0.status=$1 and ee1_0.ends_at>$2 and 1=1
+2176|346.9|0.16|7.3|44520|select te1_0.id,te1_0.coupon_id,te1_0.created_at,te1_0.event_id,te1_0.holder_email,te1_0.holder_name,te1_0.issued_at,te1_0.max_entries,te1_0.owner_email,te1_0.price_cents,te1_0.qr_payload,te1_0.reservation_expires_at,te1
+2200|308.0|0.14|5.1|2200|SELECT e.name AS event_name, t.holder_name, tt.name AS type_name, (SELECT min(server_received_at) FROM checkin_records WHERE ticket_id = t.ticket_id AND outcome = $4) AS first_at FROM tickets t JOIN events e ON e.event_i
+2371|305.0|0.13|3.7|45049|SELECT event_id, MIN(price_cents) FROM ticket_types WHERE event_id IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19) AND issued_count + reserved_count < quota GROUP BY event_id
+1275|299.1|0.23|3.5|1275|update tickets set coupon_id=$1,event_id=$2,holder_email=$3,holder_name=$4,issued_at=$5,max_entries=$6,owner_email=$7,price_cents=$8,qr_payload=$9,reservation_expires_at=$10,reservation_id=$11,root_ticket_id=$12,source=$
+1141|295.1|0.26|5.6|1141|insert into payment_requests (amount_cents,claim_expires_at,claimed_by,completed_at,created_at,failure_reason,last_query_at,last_query_outcome,next_query_at,pay_expires_at,payment_request_id,provider,provider_created_at,
+2239|262.3|0.12|2.3|38063|SELECT event_id, MIN(price_cents) FROM ticket_types WHERE event_id IN ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) AND issued_count + reserved_count < quota GROUP BY event_id
+2076|258.5|0.12|1.0|41520|select ee1_0.id,ee1_0.banner_url,ee1_0.cancel_reason,ee1_0.cancelled_at,ee1_0.cancelled_by,ee1_0.category,ee1_0.created_at,ee1_0.description,ee1_0.ends_at,ee1_0.event_id,ee1_0.name,ee1_0.organizer_id,ee1_0.sales_end_at,e
+4414|257.2|0.06|1.8|4414|insert into outbox_events (aggregate_id,created_at,event_id,event_type,payload,published_at,topic) values ($1,$2,$3,$4,$5,$6,$7) RETURNING *

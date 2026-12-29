@@ -1,0 +1,200 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "batch accepted": {
+                "name": "batch accepted",
+                "path": "::batch accepted",
+                "id": "152a342cdca21f4dad33fc5fdd4902f5",
+                "passes": 20,
+                "fails": 0
+            },
+            "replay accepted": {
+                "path": "::replay accepted",
+                "id": "859f85da1656f3de8270344220205b94",
+                "passes": 20,
+                "fails": 0,
+                "name": "replay accepted"
+            },
+            "batch id reuse with other content is refused": {
+                "name": "batch id reuse with other content is refused",
+                "path": "::batch id reuse with other content is refused",
+                "id": "de16e417f8636578c2ba7aae4ea4c2ca",
+                "passes": 10,
+                "fails": 0
+            },
+            "duplicate keys are acked idempotently": {
+                "name": "duplicate keys are acked idempotently",
+                "path": "::duplicate keys are acked idempotently",
+                "id": "a59c66e77ccb94170896ea2066b881f5",
+                "passes": 10,
+                "fails": 0
+            },
+            "seq reuse rejected": {
+                "path": "::seq reuse rejected",
+                "id": "e5af55b24b86457ee87d5f0b99cc9e17",
+                "passes": 10,
+                "fails": 0,
+                "name": "seq reuse rejected"
+            },
+            "forged/observation handled": {
+                "path": "::forged/observation handled",
+                "id": "f870c91b1fbc711c5865dcd08d8f47f6",
+                "passes": 10,
+                "fails": 0,
+                "name": "forged/observation handled"
+            },
+            "double admission handled": {
+                "name": "double admission handled",
+                "path": "::double admission handled",
+                "id": "1fde90711e1859397a936926f79d0404",
+                "passes": 10,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "http_req_waiting": {
+            "avg": 268.1436164300002,
+            "med": 101.435322,
+            "p(95)": 1109.0099542,
+            "p(99)": 1144.7253994700002,
+            "max": 1162.964612
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 100,
+            "value": 0
+        },
+        "http_req_duration": {
+            "p(99)": 1145.7783371300002,
+            "max": 1164.533801,
+            "avg": 269.7411265100001,
+            "med": 102.1762645,
+            "p(95)": 1110.33488055
+        },
+        "items_rejected": {
+            "count": 10,
+            "rate": 3.615844740417118
+        },
+        "http_req_receiving": {
+            "p(95)": 5.519402199999999,
+            "p(99)": 7.780690210000024,
+            "max": 12.607555,
+            "avg": 1.4251291600000007,
+            "med": 0.6831834999999999
+        },
+        "outcome_unexpected": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "data_sent": {
+            "count": 1553010,
+            "rate": 561544.3040315189
+        },
+        "server_errors": {
+            "passes": 0,
+            "fails": 100,
+            "thresholds": {
+                "rate<=0.01": false
+            },
+            "value": 0
+        },
+        "items_total": {
+            "count": 1870,
+            "rate": 676.162966458001
+        },
+        "http_reqs": {
+            "rate": 36.15844740417118,
+            "count": 100
+        },
+        "iterations": {
+            "count": 10,
+            "rate": 3.615844740417118
+        },
+        "http_req_duration{name:offline-sync}": {
+            "avg": 269.7411265100001,
+            "med": 102.1762645,
+            "p(95)": 1110.33488055,
+            "p(99)": 1145.7783371300002,
+            "max": 1164.533801,
+            "thresholds": {
+                "p(95)<=2000": false
+            }
+        },
+        "items_acked": {
+            "count": 800,
+            "rate": 289.2675792333694
+        },
+        "checks": {
+            "passes": 90,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_connecting": {
+            "max": 0.608606,
+            "avg": 0.033852209999999994,
+            "med": 0,
+            "p(95)": 0.27332434999999966,
+            "p(99)": 0.5299524800000004
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "vus": {
+            "min": 10,
+            "max": 10,
+            "value": 10
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 1164.533801,
+            "avg": 269.7411265100001,
+            "med": 102.1762645,
+            "p(95)": 1110.33488055,
+            "p(99)": 1145.7783371300002
+        },
+        "http_req_sending": {
+            "avg": 0.17238091999999988,
+            "med": 0.085616,
+            "p(95)": 0.7417207499999998,
+            "p(99)": 1.00406444,
+            "max": 1.024304
+        },
+        "data_received": {
+            "count": 286410,
+            "rate": 103561.40921028667
+        },
+        "iteration_duration": {
+            "avg": 2715.2933782,
+            "med": 2733.473738,
+            "p(95)": 2757.58255155,
+            "p(99)": 2763.36828471,
+            "max": 2764.814718
+        },
+        "http_req_blocked": {
+            "p(99)": 4.094358760000006,
+            "max": 5.275108,
+            "avg": 0.29262086,
+            "med": 0.0078685,
+            "p(95)": 3.6468656999999998
+        }
+    }
+}

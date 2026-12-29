@@ -1,0 +1,69 @@
+﻿{
+    "version":  "5.0",
+    "generatedFor":  "BATCH-06",
+    "provider":  "MOCK only (no VNPay success, no provider refund)",
+    "accounts":  {
+                     "organizer":  "dung.tran@greenstage.local",
+                     "admin":  "dung.vu@reliableticket.local",
+                     "buyers":  [
+                                    "lyducthanh@mail.local",
+                                    "lythanhtam@mail.local",
+                                    "ngoanhquan@mail.local",
+                                    "ngongochuong@mail.local",
+                                    "ngoquocdung@mail.local",
+                                    "ngothanhson@mail.local",
+                                    "ngothanhviet@mail.local",
+                                    "nguyencongson@mail.local"
+                                ],
+                     "recipients":  [
+                                        "tranngocoanh@mail.local",
+                                        "tranngocvy@mail.local",
+                                        "tranthithuy@mail.local",
+                                        "truonganhphuc@mail.local",
+                                        "truonghuuhieu@mail.local",
+                                        "truongvanhung@mail.local"
+                                    ]
+                 },
+    "events":  [
+                   "EVT-A (normal, transfer fixtures)",
+                   "EVT-B (cancelled to open non-financial cases)"
+               ],
+    "scenarios":  {
+                      "DS5-01":  "buyer1: original ISSUED ticket, never transferred",
+                      "DS5-02":  "buyer2: first transfer to recipient1 (count 1); parent TRANSFERRED",
+                      "DS5-03":  "buyer3: second transfer chain buyer3-\u003erecipient2-\u003erecipient3 (count 2)",
+                      "DS5-04":  "recipient3: third transfer attempt -\u003e expected 409 TRANSFER_LIMIT (negative evidence, no writes)",
+                      "DS5-05":  "historical TRANSFERRED tickets = parents of DS5-02/03/06",
+                      "DS5-06":  "buyer4-\u003erecipient4 transfer; old QR rejected at a temporary global gate, new QR accepted; gate revoked afterwards",
+                      "DS5-07":  "buyer5: administrative VOID with reason (MOCK, no event cancellation)",
+                      "DS5-08":  "EVT-B cancelled with two issued MOCK tickets (buyer6, buyer7): two CAPTURE_ON_CANCELLED_EVENT_ISSUED cases; buyer6 ticket VOIDed by admin -\u003e case closed NON_FINANCIAL_MOCK; buyer7 case stays open"
+                  },
+    "notInMainDb":  [
+                        "DS5-09 refund-related ops cases (simulator, isolated DB only)",
+                        "DS5-10 boundary events (clock-controlled isolated DB)",
+                        "DS5-11 event-scoped designated device (blocks transfer/void by D-15; isolated test instead)"
+                    ],
+    "expectedDelta":  {
+                          "events":  2,
+                          "ticket_types":  2,
+                          "reservations":  7,
+                          "payments":  7,
+                          "tickets":  11,
+                          "financial_cases":  2,
+                          "checkin_devices":  1
+                      },
+    "baselineCounts":  {
+                           "events":  60,
+                           "ticket_types":  200,
+                           "payment_requests":  304,
+                           "tickets":  753,
+                           "voided_tickets":  326,
+                           "checkin_records":  8,
+                           "checkin_devices":  4,
+                           "payment_financial_cases":  0,
+                           "payment_dispositions":  0,
+                           "reservations":  436,
+                           "refunded_tickets":  0,
+                           "refunded_payments":  0
+                       }
+}

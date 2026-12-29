@@ -1,0 +1,42 @@
+id,scenario,expected,test_case,execution_status,revision
+FS-CLK-01,"clock estimate within tolerance: calibration u_cal<=2s, valid interval inside window",PROVISIONAL_ADMIT allowed,TC-B08-P2-CLK-01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CLK-02,u_cal > 2s at calibration (slow RTT),calibration rejected; state UNCALIBRATED; NO_DECISION offline,TC-B08-P2-CLK-02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CLK-03,estimated u > 5s,UNCERTAIN; NO_DECISION; observations kept,TC-B08-P2-CLK-03,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CLK-04,wall clock rolled back > 2s,discontinuity; CALIBRATION_LOST; NO_DECISION until online recalibration,TC-B08-P2-CLK-04,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CLK-05,wall clock jumped forward > 2s (or OS sleep stalls monotonic),discontinuity; CALIBRATION_LOST,TC-B08-P2-CLK-05,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CLK-06,browser restart while offline,calibration lost; online-only until recalibration; queue preserved,TC-B08-P2-CLK-06,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CLK-07,scan where E+u >= validUntil (interval crosses boundary),NO_DECISION; online required,TC-B08-P2-CLK-07,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CRY-01,altered QR payload byte,PROVISIONAL_DENY (invalid signature); never submitted as admission,TC-B08-S01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CRY-02,altered QR signature,PROVISIONAL_DENY,TC-B08-S01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CRY-03,unknown kid offline,NO_DECISION (online required); server INVALID_SIGNATURE,TC-B08-P2-KEY-03,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CRY-04,tampered trust bundle JWS / expired bundle,offline disabled; observations preserved,TC-B08-S02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-CRY-05,QR for another event,PROVISIONAL_DENY (wrong event),TC-B08-S01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-QUE-01,IndexedDB transaction fails/aborts/quota,UI NOT RECORDED; no gate-open; no queue row,TC-B08-S05,NOT_EXECUTED,PHASE02_CLOSURE
+FS-QUE-02,page killed during SENDING,recovered to SENDING_UNKNOWN; resent byte-identical,TC-B08-P2-IDB-02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-QUE-03,two tabs open,single writer by Web Locks; stale tab write aborted by writerToken; unique idempotencyKey/seq hold even without locks,TC-B08-S43,NOT_EXECUTED,PHASE02_CLOSURE
+FS-QUE-04,storage cleared/evicted,detected at next contact; designation UNRESOLVED; CESSATION only; usage non-establishable,TC-B08-P2-IDB-04,NOT_EXECUTED,PHASE02_CLOSURE
+FS-QUE-05,quota exceeded,new offline admission refused; warning at 80%,TC-B08-S24,NOT_EXECUTED,PHASE02_CLOSURE
+FS-QUE-06,SW update with unsynced items,update deferred; no auto reload,TC-B08-S06,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-01,response lost after commit,replay returns stored results; no extra ACCEPTED,TC-CHK-07-02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-02,partial TEMPORARY_FAILURE in batch,only items with terminal outcome acknowledged; others SENDING_UNKNOWN,TC-B08-P2-SYN-02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-03,sequence gap,ackedThroughSeq stops before the gap; closing refused with missingSeqs,TC-B08-S27,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-04,duplicate batch same id and digest,stored per-item results,TC-B08-P2-SYN-04,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-05,"same batch id, different digest",409 BATCH_DIGEST_MISMATCH; none processed,TC-B08-P2-SYN-05,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-06,superseded authority epoch,409 AUTHORITY_SUPERSEDED; items kept; no reopen,TC-B08-S18,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-07,revoked device sync,"per D-B08-25 default: batch refused non-terminal, items kept as evidence",TC-B08-S33,NOT_EXECUTED,PHASE02_CLOSURE
+FS-SYNC-08,late sync after validUntil,"EXPIRED_WINDOW stored, conflict shown, timestamps unchanged",TC-CHK-07-04,NOT_EXECUTED,PHASE02_CLOSURE
+FS-FIN-01,closure E1 present,D-15 NOT relaxed in baseline (INV-FIN-1..4),TC-B08-P2-FIN-02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-FIN-02,A7-0056 outstanding,D-15 unchanged,TC-B08-P2-FIN-01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-AUD-01,offline observation audit,"source=OFFLINE_SYNC / OBSERVED, never authoritative ACCEPTED",TC-B08-P2-AUD-01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-FIN-03,EXPIRED_WINDOW after local admission then voluntary refund/transfer/void attempt,refused by D-15,TC-B08-P2-FIN-01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-FIN-04,DUPLICATE after local admission,ACCEPTED exists; guards refuse,TC-B08-P2-FIN-03,NOT_EXECUTED,PHASE02_CLOSURE
+FS-FIN-05,lost device / evicted storage then refund attempt,refused; CESSATION does not establish non-use,TC-B08-P2-FIN-02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-FIN-06,voluntary claim in flight while designation requested,designation refused (GAP-2); snapshot includes holds,TC-B08-P2-FIN-04,NOT_EXECUTED,PHASE02_CLOSURE
+FS-FIN-07,event cancellation refund with offline device,allowed (BA exception) and stale offline admission is a conflict only,TC-B08-P2-FIN-05,NOT_EXECUTED,PHASE02_CLOSURE
+FS-AUT-01,second designation while previous REVOKED/EXPIRED unresolved,409 OFFLINE_AUTHORITY_NOT_CLOSED; replacement online-only,TC-CHK-06-06,NOT_EXECUTED,PHASE02_CLOSURE
+FS-AUT-02,device revoked while disconnected,designation REVOKED; no claim that browser is disabled; exposure <= lease,TC-B08-S16,NOT_EXECUTED,PHASE02_CLOSURE
+FS-AUT-03,handover after CESSATION,allowed; new epoch; usage still non-establishable,TC-B08-P2-AUT-03,NOT_EXECUTED,PHASE02_CLOSURE
+FS-S0-01,PROVISIONAL_DENY/NO_DECISION observation,never submitted to the Admission Engine,TC-B08-P2-SYN-01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-KEY-01,legacy QR kid ticket-service-key-1,valid under bundle key,TC-B08-P2-KEY-01,NOT_EXECUTED,PHASE02_CLOSURE
+FS-KEY-02,VERIFY_ONLY key after rotation,historic QR valid until verifyUntil,TC-B08-P2-KEY-02,NOT_EXECUTED,PHASE02_CLOSURE
+FS-KEY-03,REVOKED kid,server INVALID_SIGNATURE; offline after bundle refresh,TC-B08-P2-KEY-04,NOT_EXECUTED,PHASE02_CLOSURE

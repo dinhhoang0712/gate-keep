@@ -1,0 +1,6 @@
+more than one payment per reservation|0
+duplicate idempotency key|0
+completed payment without issued ticket|0
+oversell: physical tickets above quota|0
+counter drift: issued+reserved differs from tickets|0
+ticket admitted more than max_entries|0

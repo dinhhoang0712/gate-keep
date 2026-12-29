@@ -1,0 +1,237 @@
+[ {
+  "path" : "confirm",
+  "blockerLevel" : "G",
+  "pathPid" : 67,
+  "heldByPath" : [ ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "advisory",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "classid" : 184745985,
+    "objid" : 729815405,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+}, {
+  "path" : "confirm",
+  "blockerLevel" : "L1",
+  "pathPid" : 67,
+  "heldByPath" : [ "G" ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "advisory",
+    "mode" : "ShareLock",
+    "granted" : true,
+    "classid" : 184745985,
+    "objid" : 2611879728,
+    "relation" : null
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events_event_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "tuple",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+}, {
+  "path" : "confirm",
+  "blockerLevel" : "L2",
+  "pathPid" : 67,
+  "heldByPath" : [ "G", "L1" ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "advisory",
+    "mode" : "ShareLock",
+    "granted" : true,
+    "classid" : 184745985,
+    "objid" : 2126248115,
+    "relation" : null
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "events_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "events_event_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events_event_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : null
+  }, {
+    "locktype" : "tuple",
+    "mode" : "AccessExclusiveLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+}, {
+  "path" : "confirm",
+  "blockerLevel" : "L3",
+  "pathPid" : 67,
+  "heldByPath" : [ "G", "L1", "L2" ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "advisory",
+    "mode" : "ShareLock",
+    "granted" : true,
+    "classid" : 184745985,
+    "objid" : 1219702798,
+    "relation" : null
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "events_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "events_event_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests_reservation_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "ticket_types_ticket_type_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "ticket_types"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events_event_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "events"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : null
+  }, {
+    "locktype" : "tuple",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : "ticket_types"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+} ]

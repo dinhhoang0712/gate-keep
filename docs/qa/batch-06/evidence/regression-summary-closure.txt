@@ -1,0 +1,12 @@
+FINAL COMPLETE BACKEND REGRESSION (closure turn) - not double-counted with focused runs
+command   : ./mvnw -B -ntp verify -Pintegration-tests   (backend/ticketing-platform)
+result    : BUILD SUCCESS, total time 20:25 min
+unit/slice: 354 tests, 0 failures, 0 errors, 0 skipped   (surefire)
+integration: 449 tests, 0 failures, 0 errors, 0 skipped  (failsafe; Testcontainers PostgreSQL + Kafka)
+total     : 803 pass / 0 not pass
+source fingerprint: docs/qa/batch-06/progress.json build_fingerprint (d153b08+worktree:<hash>)
+environment: Docker Testcontainers (isolated); Development endpoints guarded by TestInfrastructureIsolationGuard
+raw reports: backend/ticketing-platform/target/surefire-reports/, target/failsafe-reports/ (ignored build output); log copy not committed
+isolation : isolation-before/after-final-closure-regression.txt  -> diff empty (0 lines)
+protected payment: protected-payment-before/after-final-closure.txt identical
+note      : one stale surefire XML for Batch06LifecycleIT (from an earlier focused run) was removed from target/ before counting; the class is counted once, in failsafe.

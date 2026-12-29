@@ -1,0 +1,10 @@
+admin_user_audit 0
+audit_delivery_state 1194
+audit_source_event 1194
+flyway_schema_history 8
+outbox_events 200
+refresh_tokens 809
+security_event 0
+user_roles 202
+user_tokens 200
+users 201

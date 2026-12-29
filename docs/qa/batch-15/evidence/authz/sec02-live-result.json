@@ -1,0 +1,201 @@
+{
+ "tag": "3d3cc8",
+ "results": [
+  {
+   "id": "S02-00",
+   "name": "organizer invites three guests",
+   "expected": 201,
+   "actual": 201,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-01",
+   "name": "guest tickets exist and are ISSUED",
+   "expected": "ISSUED,ISSUED,ISSUED",
+   "actual": "ISSUED,ISSUED,ISSUED",
+   "status": "PASS"
+  },
+  {
+   "id": "S02-02",
+   "name": "attacker registers the guest address (account is created unverified)",
+   "expected": 201,
+   "actual": 201,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-03",
+   "name": "unverified account: GET /api/my/tickets",
+   "expected": 403,
+   "actual": 403,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-04",
+   "name": "unverified account: GET /api/ticket/{id} of the guest (direct API)",
+   "expected": 403,
+   "actual": 403,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-05",
+   "name": "no QR payload in any refused body",
+   "expected": false,
+   "actual": false,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-06",
+   "name": "unverified account: POST resend",
+   "expected": 403,
+   "actual": 403,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-07",
+   "name": "unverified account: POST transfer",
+   "expected": 403,
+   "actual": 403,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-08",
+   "name": "the ticket is untouched by the refused transfer (still ISSUED to the guest)",
+   "expected": "ISSUED,sec02-g1-3d3cc8@guest.invalid",
+   "actual": "ISSUED,sec02-g1-3d3cc8@guest.invalid",
+   "status": "PASS"
+  },
+  {
+   "id": "S02-09",
+   "name": "mailbox owner verifies the address",
+   "expected": 204,
+   "actual": 204,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-10",
+   "name": "after verification, the SAME old access token reads the ticket (authority is re-read, claim is not trusted)",
+   "expected": 200,
+   "actual": 200,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-11",
+   "name": "owner sees the QR",
+   "expected": true,
+   "actual": true,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-12",
+   "name": "owner resets the password through the mailbox",
+   "expected": 204,
+   "actual": 204,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-13",
+   "name": "attacker's refresh token is revoked by the reset",
+   "expected": 401,
+   "actual": 401,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-14",
+   "name": "attacker's old password no longer logs in",
+   "expected": 401,
+   "actual": 401,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-15",
+   "name": "attacker's still-valid access token gets no ticket (reset does NOT verify the address)",
+   "expected": 403,
+   "actual": 403,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-16",
+   "name": "owner after reset but before verification is also gated",
+   "expected": 403,
+   "actual": 403,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-17",
+   "name": "owner verifies, then reads the ticket",
+   "expected": 200,
+   "actual": 200,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-18",
+   "name": "legitimate verified guest lists tickets",
+   "expected": 200,
+   "actual": 200,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-19",
+   "name": "legitimate verified guest reads the ticket with its QR",
+   "expected": true,
+   "actual": true,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-20",
+   "name": "legitimate verified guest can request a resend",
+   "expected": 202,
+   "actual": 202,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-21",
+   "name": "a VERIFIED stranger gets 404 for someone else's ticket",
+   "expected": 404,
+   "actual": 404,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-22",
+   "name": "ADMIN reads state of a guest ticket",
+   "expected": 200,
+   "actual": 200,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-23",
+   "name": "ADMIN never receives the guest's QR",
+   "expected": false,
+   "actual": false,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-24",
+   "name": "device key (no user JWT, unverified-email rules do not apply) scans the guest QR online",
+   "expected": "ACCEPTED",
+   "actual": "ACCEPTED",
+   "status": "PASS"
+  },
+  {
+   "id": "S02-25",
+   "name": "second scan is a DUPLICATE (anti-reuse intact)",
+   "expected": "DUPLICATE",
+   "actual": "DUPLICATE",
+   "status": "PASS"
+  },
+  {
+   "id": "S02-26",
+   "name": "device offline-authority endpoint still answers",
+   "expected": 200,
+   "actual": 200,
+   "status": "PASS"
+  },
+  {
+   "id": "S02-27",
+   "name": "owner still reads the ticket after the scan",
+   "expected": 200,
+   "actual": 200,
+   "status": "PASS"
+  }
+ ]
+}

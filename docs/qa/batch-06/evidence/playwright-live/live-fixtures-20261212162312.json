@@ -1,0 +1,36 @@
+{
+  "run": "20261212162312",
+  "chainEvent": {
+    "eventId": "fe2ac59b-773c-4bb8-a801-694a99166304",
+    "ticketTypeId": "1533b86b-13fe-4513-9ca2-298068a3c923"
+  },
+  "cancelEvent": {
+    "eventId": "d9d29575-73b6-46c2-b2b3-596e90507460",
+    "ticketTypeId": "11ab5844-8dbe-45df-a39b-7b1aec2d56b3"
+  },
+  "chain": {
+    "ticketId": "92db3ca8-15e8-4742-ac72-2feadc14bb30",
+    "reservationId": "0aebcfeb-40ac-4866-9010-f04465abad1a",
+    "paymentRequestId": "e9378e31-79bb-4c24-8975-54b6438609e5"
+  },
+  "cancelled": {
+    "ticketId": "e98506f9-35e3-4793-9bf0-def5d44fc889",
+    "reservationId": "f931e12c-71b8-4210-84c6-dea7d063f762",
+    "paymentRequestId": "277205cf-b539-47ee-841a-58817f19a9c6"
+  },
+  "before": {
+    "tickets": "770"
+  },
+  "second": "a095ec59-8c80-459f-99fc-77c67383e375",
+  "third": "80f1bf85-ee34-42be-8d7d-4763a835abc1",
+  "after": {
+    "tickets": "772"
+  },
+  "buyer": "nguyencongson@mail.local",
+  "recipients": [
+    "truonganhphuc@mail.local",
+    "truonghuuhieu@mail.local",
+    "truongvanhung@mail.local"
+  ],
+  "note": "ids and counts only; no credentials, tokens or QR payloads"
+}

@@ -1,0 +1,11 @@
+issue_id,kind,ref,description,next_step
+OI-B08-01,Dependency,XB-B08-01..04,"BATCH-07 not accepted; V19, L7, per-item envelope and client rewrite are unaccepted WIP and may change",Post-B07 delta audit (doc 19) before any B08 implementation
+OI-B08-02,Decision,D-B08-02,"Whether D-15 may be relaxed after closure evidence, and for never-designated post-B08 devices",Technical Lead ruling
+OI-B08-03,Investigation,CR8-04,Serialisation between certificate/snapshot issuance and refund/transfer/void guards is not designed,Design after IC-1; TC-B08-S21
+OI-B08-04,Investigation,F8-06,Policy for revoked-device queues: cessation only vs evidence-only intake,D-B08-17
+OI-B08-05,Investigation,F8-14,Rate-limit window/length not read; sizing of sync against NFR-06 unverified,Read RateLimiter window in Phase 02; size limits
+OI-B08-06,Environment,F8-10,HTTPS for phones not available in compose; physical-phone plan blocked,D-B08-11
+OI-B08-07,Investigation,F8-12,"min(client,server) timeline not verified",Read timeline service in Phase 02
+OI-B08-08,Investigation,IC-4,Next Flyway number unknown until V19 fate known,Delta audit
+OI-B08-09,Environment,all,Docker/Testcontainers/Playwright runtime not used in this phase (instruction: no tests/services/DB/Kafka while B07 is active),Phase 02 environment authorisation (D-B08-19)
+OI-B08-10,Investigation,doc 07,"iOS Safari storage eviction/persist behaviour and Web Locks availability on target phones are documented-behaviour assumptions, not measured",TC-B08-S50

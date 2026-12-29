@@ -1,0 +1,12 @@
+fr_id,title,actor,interface,ac_count,classification,proposed_ownership,current_implementation,evidence
+FR-CHK-06,Offline provisional admission,Staff,designated device offline + certificate/snapshot,7,PRIMARY,BATCH-08,MISSING,docs 03: no designation/certificate/offline module; HEAD auto-offline unsafe (F8-01)
+FR-CHK-07,Queue synchronisation,Staff,POST /api/checkin/batch (+ proposed sync),5,PRIMARY,BATCH-08,PARTIAL,"batch endpoint exists (max 500, per-item results); no watermark/closure/offline origin (F8-05, F8-13)"
+FR-CHK-01,Register device (designation slice AC-06/07),Organizer/Admin,POST /api/checkin/devices (+ proposed designation),2,PRIMARY (slice),BATCH-08 for AC-06/07; AC-01..05 BATCH-07,MISSING,no designation entity (F8-02)
+FR-CHK-03,Revoke device,Organizer/Admin,PATCH /api/checkin/devices/{id}/revoke,0,SHARED,BATCH-07,IMPLEMENTED_WIP,revoke does not close an authority (F8-06)
+FR-CHK-04,Online validation,Staff,POST /api/checkin,0,SHARED,BATCH-07,IMPLEMENTED_WIP,reused per sync item
+FR-CHK-05,Entry-count enforcement,Staff,tryAccept,0,SHARED,BATCH-07,IMPLEMENTED,L6 + unique index
+FR-CHK-08,Audit,System,checkin_records,0,SHARED,BATCH-07,IMPLEMENTED_WIP,new columns additive
+FR-CHK-09,Replay bound to device,Staff,fingerprint/409,0,SHARED,BATCH-07,IMPLEMENTED_WIP,reused unchanged
+NFR-06,Offline recovery,-,browser,0,SHARED NFR,BATCH-08,MISSING,queue durability design doc 08/09
+NFR-09,QR authenticity,-,verifier,0,SHARED NFR,BATCH-07/08,PARTIAL,server verifier ok; client verifier needs replacement
+FR-TKT-05/07/08 + payment refund,Transfer / void / refund guards (financial safety),Buyer/Admin,TicketUsagePort,0,FINANCIAL DEPENDENCY,BATCH-05/06,IMPLEMENTED,D-15; must not weaken

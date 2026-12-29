@@ -1,0 +1,37 @@
+# BATCH-08 Dev deployment AFTER (post-verification) 2026-12-16T19:43:43Z - counts only, no secrets
+flyway ticketing: 26 (26 migrations, failed=0)
+audit_source_event=1342 delivered_PUBLISHED=1342
+audit_events(ticketing)=1342 ingestion_failures=0
+source-vs-audit (event_id,fingerprint) differences=0
+tickets by status:
+CANCELLED|244
+ISSUED|1196
+RESERVED|1
+TRANSFERRED|23
+VOID|5
+payments by provider/status:
+FREE|COMPLETED|62
+MOCK|COMPLETED|267
+MOCK|FAILED|31
+VNPAY|PENDING|1
+ACCEPTED beyond maxEntries=0
+OFFLINE audit actions in central audit:
+LOCAL_PROVISIONAL_ADMISSION_OBSERVED|47
+OFFLINE_AUTHORITY_CLOSED|7
+OFFLINE_AUTHORITY_DESIGNATED|20
+OFFLINE_AUTHORITY_STATE_CHANGED|31
+OFFLINE_OBSERVATIONS_RECOVERED|4
+OFFLINE_SNAPSHOT_CREATED|20
+SYNC_BATCH_ACKNOWLEDGED|18
+SYNC_BATCH_RECEIVED|19
+SYNC_CONFLICT_DETECTED|4
+containers:
+frontend reliable-event-ticketing-frontend:b08 Up 11 minutes (healthy)
+ticketing-platform ticketing-platform:b08 Up 12 minutes (healthy)
+audit-service audit-service:b08 Up 13 minutes (healthy)
+identity-service identity-service:dev-rev2 Up About an hour (healthy)
+kafka-ui provectuslabs/kafka-ui:v0.7.2 Up 2 hours (healthy)
+broker confluentinc/cp-kafka:7.5.0 Up 3 hours (healthy)
+zookeeper confluentinc/cp-zookeeper:7.5.0 Up 3 hours (healthy)
+postgres postgres:16-alpine Up 3 hours (healthy)
+object-storage 69bd3c4d8d79 Up 16 hours (healthy)

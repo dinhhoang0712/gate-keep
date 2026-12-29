@@ -1,0 +1,28 @@
+{
+  "schema": "batch06-progress/2",
+  "phase": "FINAL_ACCEPTANCE_PREPARATION",
+  "head": "d153b0879ef43242f79aa9d8b2abab7faad57d75",
+  "build_fingerprint": "d153b08+worktree:0fd4752f0570f53e",
+  "status": "ACCEPTED_WITH_DEFERRED_DEPENDENCIES",
+  "regression": {
+    "tests_total": 803,
+    "passed": 803,
+    "not_passed": 0
+  },
+  "tc_status": {
+    "PASS": 138,
+    "GAP": 1,
+    "DEFERRED": 1
+  },
+  "assertion_disposition": {
+    "MANDATORY/PASS": 172,
+    "SUPPLEMENTARY/PASS": 4,
+    "SUPPLEMENTARY/OPEN_NOT_EXECUTED": 1,
+    "MANDATORY/DEFERRED_DEPENDENCY": 1
+  },
+  "open_mandatory_tcs": [],
+  "approved_deferrals": [
+    "TC-ND-05"
+  ],
+  "pattern_problems": []
+}

@@ -1,0 +1,12 @@
+Output format is unaligned.
+flyway_max|18|rows=18
+v17_checksum|532635762
+tickets_null_root|0
+tickets_root_ne_self_for_originals|0
+lineage_constraints|chk_tickets_lineage_shape,fk_tickets_root,fk_tickets_transferred_from
+lineage_indexes|idx_tickets_root,uq_tickets_one_issued_per_lineage,uq_tickets_transferred_from
+trigger|trg_tickets_lineage_guard
+tickets_md5_same_columns|4c938f1a3b4c11ee3d5c3ae6133ea4d6
+payments_md5|53aa25b7457857f7199f441d32c7d8e6
+PROTECTED_PAYMENT|d6344a95-3f9e-476f-8191-be5268d0a915~5b57661f-e469-4cf3-b726-d7d245ea3154~12000000~PENDING~VNPAY~VNPAY_SANDBOX~NONE~SCHEDULED~RESERVED
+tickets|753|voided=274|checkin=8

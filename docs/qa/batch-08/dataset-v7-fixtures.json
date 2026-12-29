@@ -1,0 +1,232 @@
+{
+  "schema": "batch08-dataset-v7-fixtures/1",
+  "status": "PLAN_ONLY",
+  "depends_on": "Standard Dataset v6.0 (BATCH-07 deliverable, not yet delivered)",
+  "determinism": {
+    "id_rule": "UUIDv5(namespace=NS_DATASET_V7, name='<fixture_key>')",
+    "anchor_instant": "2027-03-01T10:00:00Z (all windows relative, controllable Clock in ITs)",
+    "marker": "names/labels prefixed 'B8-' ",
+    "seed_rule": "idempotent upsert keyed by deterministic id; no DELETE; no volume reset"
+  },
+  "preserve": [
+    "Standard Dataset v5.0 rows",
+    "Standard Dataset v6.0 rows",
+    "protected pending VNPay payment d6344a95-... and its reservation (never referenced, never refunded)",
+    "BATCH-06 live QA fixtures and anomaly manifest"
+  ],
+  "events": [
+    {
+      "key": "B8-EV-OPEN",
+      "state": "PUBLISHED",
+      "window": "anchor-1h .. anchor+3h",
+      "use": "main offline scenarios"
+    },
+    {
+      "key": "B8-EV-CANCEL",
+      "state": "PUBLISHED then CANCELLED by test",
+      "use": "C8, TC-B08-S15"
+    },
+    {
+      "key": "B8-EV-ENDED",
+      "state": "PUBLISHED, ends_at passed",
+      "use": "TC-B08-S52"
+    },
+    {
+      "key": "B8-EV-OTHER",
+      "state": "PUBLISHED",
+      "use": "WRONG_EVENT"
+    },
+    {
+      "key": "B8-EV-REVOKED",
+      "state": "PUBLISHED",
+      "use": "revoked authority + blocked replacement (one open authority per event)"
+    },
+    {
+      "key": "B8-EV-REPLACED",
+      "state": "PUBLISHED",
+      "use": "closed old authority then new designation"
+    },
+    {
+      "key": "B8-EV-LEGACY",
+      "state": "PUBLISHED",
+      "use": "legacy device, D-15"
+    }
+  ],
+  "devices": [
+    {
+      "key": "B8-DEV-AUTH",
+      "event": "B8-EV-OPEN",
+      "state": "ACTIVE",
+      "designation": "ACTIVE",
+      "cert": "valid (exp anchor+8h)",
+      "covers": "authorized offline device"
+    },
+    {
+      "key": "B8-DEV-UNAUTH",
+      "event": "B8-EV-OPEN",
+      "state": "ACTIVE",
+      "designation": "none",
+      "covers": "unauthorized device (TC-CHK-06-04/05)"
+    },
+    {
+      "key": "B8-DEV-REVOKED",
+      "event": "B8-EV-REVOKED",
+      "state": "REVOKED",
+      "designation": "TERMINATING",
+      "covers": "revoked device with unsynced evidence"
+    },
+    {
+      "key": "B8-DEV-OLD",
+      "event": "B8-EV-REPLACED",
+      "state": "ACTIVE",
+      "designation": "CLOSED_SYNCED",
+      "covers": "replaced device + historical authorization"
+    },
+    {
+      "key": "B8-DEV-NEW",
+      "event": "B8-EV-REPLACED",
+      "state": "ACTIVE",
+      "designation": "ACTIVE (after closure of OLD)",
+      "covers": "replacement"
+    },
+    {
+      "key": "B8-DEV-REPL-BLOCKED",
+      "event": "B8-EV-REVOKED",
+      "state": "ACTIVE",
+      "designation": "none while its predecessor is TERMINATING",
+      "covers": "TC-CHK-06-06"
+    },
+    {
+      "key": "B8-DEV-LEGACY",
+      "event": "B8-EV-LEGACY",
+      "state": "ACTIVE",
+      "legacy_offline_unresolved": true,
+      "designation": "none",
+      "covers": "legacy conflicting queue / D-15"
+    },
+    {
+      "key": "B8-DEV-GLOBAL",
+      "event": null,
+      "state": "ACTIVE",
+      "covers": "global device, no authority"
+    }
+  ],
+  "tickets": [
+    {
+      "key": "B8-T-VALID-01..20",
+      "state": "ISSUED",
+      "use": "valid offline scans, queue of 3/5/100"
+    },
+    {
+      "key": "B8-T-MULTI",
+      "state": "ISSUED",
+      "maxEntries": 3
+    },
+    {
+      "key": "B8-T-DUP-A/B",
+      "state": "ISSUED",
+      "use": "duplicate offline scan pair"
+    },
+    {
+      "key": "B8-T-TRANSFERRED",
+      "state": "TRANSFERRED",
+      "use": "historical protection / C5"
+    },
+    {
+      "key": "B8-T-VOID",
+      "state": "VOID",
+      "use": "C6"
+    },
+    {
+      "key": "B8-T-REFUND-HOLD",
+      "state": "ISSUED + voided_tickets REFUND_HOLD",
+      "use": "C7"
+    },
+    {
+      "key": "B8-T-FIN-PROTECTED",
+      "state": "ISSUED, voluntary refund requested while authority unresolved",
+      "use": "financially protected ticket, TC-B08-S14/S29/S30"
+    },
+    {
+      "key": "B8-T-LATE",
+      "state": "ISSUED, validUntil = anchor+30min",
+      "use": "expired window"
+    },
+    {
+      "key": "B8-T-OTHEREVENT",
+      "state": "ISSUED",
+      "use": "WRONG_EVENT"
+    }
+  ],
+  "client_queue_fixtures": [
+    {
+      "key": "B8-Q-PENDING",
+      "items": 3,
+      "states": [
+        "PENDING",
+        "PENDING",
+        "PENDING"
+      ]
+    },
+    {
+      "key": "B8-Q-PARTIAL",
+      "items": 5,
+      "states": [
+        "ACKED_ACCEPTED",
+        "ACKED_DUPLICATE",
+        "PROTOCOL_CONFLICT",
+        "RETRY",
+        "RETRY"
+      ]
+    },
+    {
+      "key": "B8-Q-SUCCESS",
+      "items": 3,
+      "states": [
+        "ACKED_ACCEPTED",
+        "ACKED_ACCEPTED",
+        "ACKED_ACCEPTED"
+      ]
+    },
+    {
+      "key": "B8-Q-CONFLICT",
+      "items": 2,
+      "note": "two devices same ticket"
+    },
+    {
+      "key": "B8-Q-EXPIRED",
+      "items": 2,
+      "note": "synced after validUntil"
+    },
+    {
+      "key": "B8-Q-HISTORICAL",
+      "items": 4,
+      "note": "closed designation, certificates superseded"
+    },
+    {
+      "key": "B8-Q-LEGACY",
+      "items": 6,
+      "note": "legacy eventhub-checkin v1 scans incl. conflicting duplicates"
+    },
+    {
+      "key": "B8-Q-100",
+      "items": 100,
+      "note": "NFR-06"
+    }
+  ],
+  "scenarios": [
+    "authorized offline device",
+    "unauthorized device",
+    "revoked device",
+    "replaced device",
+    "valid offline scan",
+    "duplicate offline scan",
+    "pending synchronization",
+    "partial synchronization",
+    "successful synchronization",
+    "conflict",
+    "expired window",
+    "historical authorization",
+    "financially protected ticket"
+  ]
+}

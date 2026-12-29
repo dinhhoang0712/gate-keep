@@ -1,0 +1,16 @@
+fr_id,title,actor,interface,ac_count,classification,proposed_ownership,current_implementation,evidence
+FR-CHK-01,Register device,Organizer/Admin,POST /api/checkin/devices,7,PRIMARY,BATCH-07 (AC-01..05); AC-06/07 designation -> BATCH-08,PARTIAL,"Controller scope rules present (CheckinDeviceController.java:48-58); raw key once + SHA-256 hash (ApiKeyHasher, RegisterDeviceApplicationService); offline designation (AC-06/07) absent"
+FR-CHK-02,List devices,Organizer/Admin,GET /api/checkin/devices?eventId=,4,PRIMARY,BATCH-07,PARTIAL,Scope rules present (CheckinDeviceController.java:63-74); DeviceResponse has no key/hash; no pagination/filter; frontend sends no eventId so ORGANIZER gets 403
+FR-CHK-03,Revoke device,Organizer/Admin,PATCH /api/checkin/devices/{id}/revoke,3,PRIMARY,"BATCH-07 (AC-01,02, online part of AC-03); offline sync part of AC-03 -> BATCH-08",PARTIAL,"Scope rules present; revoke is permanent; no actor audit, retry overwrites revoked_at, race with scan not serialised (F7-01, F7-02, F7-13)"
+FR-CHK-04,Online ticket verification,Staff (device),POST /api/checkin,3,PRIMARY,BATCH-07,PARTIAL,"8 outcomes implemented; EVENT_CANCELLED/EVENT_NOT_ACTIVE (BA delta) absent; end boundary inclusive (F7-05, F7-06)"
+FR-CHK-05,Entry limit protection,Staff (device),POST /api/checkin,3,PRIMARY,BATCH-07,IMPLEMENTED_NEEDS_EVIDENCE,tryAccept advisory lock + partial unique index (V8); CheckinRecordConcurrencyIT exists; never executed in this phase
+FR-CHK-08,Check-in audit,System,POST /api/checkin ; /batch,3,PRIMARY,BATCH-07,PARTIAL,Append-only checkin_records; rejected attempts may occupy the global idempotency key (F7-04); no history read API (F7-10)
+FR-CHK-09,Device-bound replay,Staff (device),POST /api/checkin ; /batch,3,PRIMARY,BATCH-07,NOT_IMPLEMENTED,Replay is looked up before device resolution and returned to any caller; no 409 (F7-03)
+FR-CHK-06,Offline provisional admission,Staff,client local queue,7,DEFERRED_BATCH08,BATCH-08 (BATCH-07 only preserves safety boundary),OUT_OF_SCOPE,"Web client already contains an automatic offline path (F7-07) that BATCH-07 must neutralise, not extend"
+FR-CHK-07,Offline queue synchronisation,Staff,POST /api/checkin/batch,5,DEFERRED_BATCH08,BATCH-08 (batch endpoint shared; per-item 409 mapping needed by BATCH-07),OUT_OF_SCOPE,"Batch endpoint exists (<=500 items, sequential, no per-item protocol error)"
+FR-TKT-05,Ticket transfer,-,-,-,SHARED_REFERENCE,BATCH-06,NOT_ASSESSED_IN_DEPTH,Shared ticket lifecycle: old QR must be rejected after transfer commit (Batch06LifecycleIT covers; re-execute in B07)
+FR-TKT-06,Void ticket,-,-,-,SHARED_REFERENCE,BATCH-06,NOT_ASSESSED_IN_DEPTH,Shared: manual VOID vs scan serialisation (F6-04 disposition to be re-verified)
+FR-EVT-03,Cancel event,-,-,-,SHARED_REFERENCE,BATCH-03/06,NOT_ASSESSED_IN_DEPTH,Shared event lifecycle: cancelled event refuses online admission (PD-03)
+FR-EVT-10,Post-cancel obligations,-,-,-,SHARED_REFERENCE,BATCH-05/06,NOT_ASSESSED_IN_DEPTH,Shared financial: unresolved obligations preserved
+FR-PAY-07,Refund,-,-,-,SHARED_REFERENCE,BATCH-05,NOT_ASSESSED_IN_DEPTH,Shared financial safety: refund claim hold blocks gate (XB-B07-01)
+FR-RPT-03,Check-in monitoring,-,-,-,SHARED_REFERENCE,BATCH-11,NOT_ASSESSED_IN_DEPTH,Reporting/stats endpoints exist; B07 only keeps them consistent with outcome set

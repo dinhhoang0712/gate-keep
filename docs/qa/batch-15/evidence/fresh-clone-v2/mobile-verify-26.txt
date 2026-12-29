@@ -1,0 +1,29 @@
+PASS  GET /checkin 200 (TLS verified against project CA)
+PASS  Permissions-Policy allows camera for self
+PASS  CSP present, no inline-script allowance
+PASS  X-Content-Type-Options nosniff
+PASS  shell references assets  — 3 assets
+PASS  every asset referenced by /checkin returns 200
+PASS  Service Worker script 200, JavaScript, no-cache
+PASS  Service-Worker-Allowed header "/"
+PASS  SW precache list parsed  — 52 urls
+PASS  every SW precache URL returns 200
+PASS  manifest 200 + valid JSON with start_url/scope/display
+PASS  manifest icons reachable
+PASS  bundle has no hard-coded localhost/127.0.0.1:<port> API URL
+PASS  browser probe page served by the gateway
+PASS  JWKS 200 with RSA keys (public only)
+PASS  session without X-Device-Key rejected (401)  — status 401
+PASS  session with wrong X-Device-Key rejected (401)  — status 401
+PASS  offline/authority with wrong key rejected (401)  — status 401
+PASS  offline/lease with wrong key rejected (401)  — status 401
+PASS  offline/bundle with wrong key rejected (401)  — status 401
+PASS  offline/sync with wrong key rejected (401)  — status 401
+PASS  POST /api/checkin with wrong key admits nothing  — status 400 
+PASS  browser-style POST /api/checkin with Origin is not CORS-rejected (no 403)  — status 200
+PASS  browser-style POST offline/sync with Origin reaches the device check (401, not CORS 403)  — status 401
+PASS  16 admin/internal/other paths are 404 at the gateway
+PASS  device registration (POST /api/checkin/devices) not reachable  — status 404
+SKIP  authenticated checks (set MV_DEVICE_KEY to enable)
+
+26/26 passed

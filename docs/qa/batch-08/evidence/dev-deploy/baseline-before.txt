@@ -1,0 +1,47 @@
+# BATCH-08 Dev deployment BASELINE (before) 2026-12-16T19:28:24Z - counts only, no secrets
+## ticketing_platform
+audit_delivery_state 824
+audit_source_event 824
+checkin_devices 203
+checkin_records 552
+coupons 0
+event_images 60
+event_views 8
+events 153
+flyway_schema_history 23
+outbox_events 2480
+payment_dispositions 12
+payment_financial_cases 10
+payment_provider_events 0
+payment_requests 357
+ticket_email_deliveries 2297
+ticket_types 348
+tickets 1386
+voided_tickets 350
+waitlist_entries 0
+## business invariants
+accepted_per_ticket_over_one|5
+tickets_by_status|CANCELLED:243,ISSUED:1118,RESERVED:1,TRANSFERRED:22,VOID:2
+payments_by_status_provider|FREE/COMPLETED:60,MOCK/COMPLETED:266,MOCK/FAILED:30,VNPAY/PENDING:1
+ledger_vs_delivery_open|824|0
+## identity_service
+admin_user_audit 528
+audit_delivery_state 546
+audit_source_event 546
+flyway_schema_history 8
+outbox_events 785
+refresh_tokens 1149
+security_event 12
+user_roles 174
+user_tokens 136
+users 137
+## audit_service
+audit_discrepancy_reviews 0
+audit_events 1373
+audit_ingestion_failures 0
+audit_leases 5
+audit_reconciliation_items 0
+audit_reconciliation_runs 52
+audit_source_checkpoints 2
+flyway_schema_history 4
+## multi-entry tickets within maxEntries (pre-existing, not a violation): 5

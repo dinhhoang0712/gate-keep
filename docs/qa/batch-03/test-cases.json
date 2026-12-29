@@ -1,0 +1,3513 @@
+{
+ "baseline_hash": "19f3ad2a90a410e93a017c5a9b1d27df50119d44ac776da35e530f23b6a5e401",
+ "baseline_revision": "e9d5445012d3259d92dfb43406e5997957799ad8",
+ "status_rule": "All cases are NOT_RUN. A case may become PASS only after an actual execution with a recorded evidence path. Baseline BATCH-02 evidence is never counted as BATCH-03 execution.",
+ "totals": {
+  "test_cases": 148,
+  "fr_cases": 78,
+  "cross_cutting": 70,
+  "primary": 30
+ },
+ "test_cases": [
+  {
+   "test_case_id": "TC-EVT-01-01",
+   "group": "FR-EVT-01",
+   "requirement_id": "FR-EVT-01",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "POST /api/event hợp lệ, status=DRAFT",
+   "test_level": "MVC",
+   "fixture": "CLK, A",
+   "steps": "POST /api/event hợp lệ, status=DRAFT",
+   "expected": "201; `owner`=A (không lộ email); DB có dòng, `status=DRAFT`; anon GET list không thấy",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-01-02",
+   "group": "FR-EVT-01",
+   "requirement_id": "FR-EVT-01",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-02"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) `startsAt` quá khứ; (b) `endsAt = startsAt`; (c) `endsAt < startsAt`",
+   "test_level": "MVC",
+   "fixture": "CLK, A",
+   "steps": "(a) `startsAt` quá khứ; (b) `endsAt = startsAt`; (c) `endsAt < startsAt`",
+   "expected": "**400** `ErrorResponse`; 0 dòng mới",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-01-03",
+   "group": "FR-EVT-01",
+   "requirement_id": "FR-EVT-01",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-03"
+   ],
+   "finding_ids": [
+    "F03-14"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) USR gửi `ownerEmail`/`roles`; (b) B gửi owner là A",
+   "test_level": "MVC",
+   "fixture": "USR, B",
+   "steps": "(a) USR gửi `ownerEmail`/`roles`; (b) B gửi owner là A",
+   "expected": "(a) 403, 0 dòng; (b) 201 với owner=B",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-01-S1",
+   "group": "FR-EVT-01",
+   "requirement_id": "FR-EVT-01",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-01"
+   ],
+   "finding_ids": [
+    "F03-10"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Bỏ `status`, bỏ `category`",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "Bỏ `status`, bỏ `category`",
+   "expected": "201; `status=PUBLISHED`; `category=OTHER`",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-01-S2",
+   "group": "FR-EVT-01",
+   "requirement_id": "FR-EVT-01",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-02"
+   ],
+   "finding_ids": [
+    "F03-13"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "name 160/161 code point (cả emoji), venue 200/201, description 4000/4001",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "name 160/161 code point (cả emoji), venue 200/201, description 4000/4001",
+   "expected": "160/200/4000 → 201; vượt → 400; DB không thêm dòng ở ca vượt",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-01-S3",
+   "group": "FR-EVT-01",
+   "requirement_id": "FR-EVT-01",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-02"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "status=CANCELLED / COMPLETED; JSON hỏng; status=\"X\"",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "status=CANCELLED / COMPLETED; JSON hỏng; status=\"X\"",
+   "expected": "400 thống nhất (không 409/500); 0 dòng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-01-S4",
+   "group": "FR-EVT-01",
+   "requirement_id": "FR-EVT-01",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "POST không token",
+   "test_level": "MVC",
+   "fixture": "anon",
+   "steps": "POST không token",
+   "expected": "401; 0 dòng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-02-01",
+   "group": "FR-EVT-02",
+   "requirement_id": "FR-EVT-02",
+   "acceptance_criterion_ids": [
+    "AC-EVT-02-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "PATCH `status=PUBLISHED`",
+   "test_level": "IT",
+   "fixture": "CLK, A, DRAFT eligible",
+   "steps": "PATCH `status=PUBLISHED`",
+   "expected": "200; DB PUBLISHED; xuất hiện ở list+detail công khai",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-02-02",
+   "group": "FR-EVT-02",
+   "requirement_id": "FR-EVT-02",
+   "acceptance_criterion_ids": [
+    "AC-EVT-02-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "B publish event của A",
+   "test_level": "MVC",
+   "fixture": "A, B",
+   "steps": "B publish event của A",
+   "expected": "404; trạng thái không đổi",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-02-03",
+   "group": "FR-EVT-02",
+   "requirement_id": "FR-EVT-02",
+   "acceptance_criterion_ids": [
+    "AC-EVT-02-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "publish mỗi loại",
+   "test_level": "IT",
+   "fixture": "CANCELLED, COMPLETED",
+   "steps": "publish mỗi loại",
+   "expected": "409 (cả hai); không đổi; không mở bán",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-02-S1",
+   "group": "FR-EVT-02",
+   "requirement_id": "FR-EVT-02",
+   "acceptance_criterion_ids": [
+    "AC-EVT-02-03"
+   ],
+   "finding_ids": [
+    "F03-04"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "DRAFT `endsAt = T0` và `T0 - 1µs`: publish",
+   "test_level": "IT",
+   "fixture": "CLK",
+   "steps": "DRAFT `endsAt = T0` và `T0 - 1µs`: publish",
+   "expected": "409; vẫn DRAFT",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-02-S2",
+   "group": "FR-EVT-02",
+   "requirement_id": "FR-EVT-02",
+   "acceptance_criterion_ids": [
+    "AC-EVT-02-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "(a) publish event đã PUBLISHED; (b) ADM publish DRAFT của A; (c) publish khi chưa có loại vé",
+   "test_level": "IT",
+   "fixture": "A, ADM",
+   "steps": "(a) publish event đã PUBLISHED; (b) ADM publish DRAFT của A; (c) publish khi chưa có loại vé",
+   "expected": "(a) 200 no-op; (b) 200; (c) 200, list ticket types rỗng, không tự tạo vé",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-01",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-05"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) hủy DRAFT; (b) hủy PUBLISHED, `reason` hợp lệ",
+   "test_level": "IT",
+   "fixture": "CLK, A",
+   "steps": "(a) hủy DRAFT; (b) hủy PUBLISHED, `reason` hợp lệ",
+   "expected": "200; `status=CANCELLED`; `cancelled_at=T0`; `cancel_reason`, `cancelled_by`=A; detail công khai 404; reserve bị từ chối",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-02",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "B hủy event của A",
+   "test_level": "MVC",
+   "fixture": "A, B",
+   "steps": "B hủy event của A",
+   "expected": "404; không đổi",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-03",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-05"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) hủy lần 2 (lý do khác); (b) publish sau hủy",
+   "test_level": "IT",
+   "fixture": "CLK",
+   "steps": "(a) hủy lần 2 (lý do khác); (b) publish sau hủy",
+   "expected": "(a) 200, `cancelled_at` và `reason` **không đổi**, không side effect mới; (b) 409",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-S1",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Chụp `tickets`, `payment_requests`, `reserved_count` trước và sau hủy",
+   "test_level": "IT",
+   "fixture": "FX-HIST + payment mẫu",
+   "steps": "Chụp `tickets`, `payment_requests`, `reserved_count` trước và sau hủy",
+   "expected": "Hoàn toàn không đổi; không dòng REFUNDED mới",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-S2",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-05"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "thiếu `reason`; rỗng; chỉ khoảng trắng; 500 code point (emoji) ok; 501 → lỗi",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "thiếu `reason`; rỗng; chỉ khoảng trắng; 500 code point (emoji) ok; 501 → lỗi",
+   "expected": "thiếu/rỗng/501 → 400, không đổi; 500 → 200",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-S3",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-05"
+   ],
+   "primary": false,
+   "title": "(a) DRAFT `endsAt ≤ now`; (b) PUBLISHED hết giờ",
+   "test_level": "IT",
+   "fixture": "CLK",
+   "steps": "(a) DRAFT `endsAt ≤ now`; (b) PUBLISHED hết giờ",
+   "expected": "409 cả hai (DRAFT hết giờ không hủy/sửa/publish/thêm loại vé, U-05); không đổi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-S4",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "ADM hủy event của A",
+   "test_level": "MVC",
+   "fixture": "ADM",
+   "steps": "ADM hủy event của A",
+   "expected": "200; `cancelled_by`=ADM trong DB; response **không** chứa `cancelledBy`",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-03-S5",
+   "group": "FR-EVT-03",
+   "requirement_id": "FR-EVT-03",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "(a) B retry hủy; (b) A retry không `reason`",
+   "test_level": "MVC",
+   "fixture": "A, B, CANCELLED",
+   "steps": "(a) B retry hủy; (b) A retry không `reason`",
+   "expected": "(a) 404; (b) 400, metadata giữ nguyên",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-01",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [
+    "F03-08"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "`?page=0&size=20`, `?page=1&size=20`",
+   "test_level": "IT",
+   "fixture": "FX-PAGE25",
+   "steps": "`?page=0&size=20`, `?page=1&size=20`",
+   "expected": "20 và 5; hợp 25 duy nhất; không DRAFT/CANCELLED/hết giờ; `totalElements=25`, `totalPages=2`, `first`/`last` đúng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-02",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "anon GET detail",
+   "test_level": "MVC",
+   "fixture": "DRAFT, CANCELLED",
+   "steps": "anon GET detail",
+   "expected": "404; body không có owner/PII",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-03",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-03"
+   ],
+   "finding_ids": [
+    "F03-04"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "event PUBLISHED `endsAt = T0` và `endsAt = T0+1µs`",
+   "test_level": "IT",
+   "fixture": "CLK",
+   "steps": "event PUBLISHED `endsAt = T0` và `endsAt = T0+1µs`",
+   "expected": "`=T0`: không có trong list, detail 404; `+1µs`: có",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-S1",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-01"
+   ],
+   "primary": false,
+   "title": "GET không `page`/`size`",
+   "test_level": "MVC",
+   "fixture": "FX-PAGE25",
+   "steps": "GET không `page`/`size`",
+   "expected": "Mảng JSON (không phải trang), tối đa 100, thứ tự `startsAt ASC, id ASC`",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-S2",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "`size=101`; `page=-1`; `size=0`; `size=abc`; `page` vượt cuối",
+   "test_level": "IT",
+   "fixture": "FX-BIG",
+   "steps": "`size=101`; `page=-1`; `size=0`; `size=abc`; `page` vượt cuối",
+   "expected": "`size=101` kẹp 100; `-1`, `0`, `abc` → 400; vượt cuối → `content=[]` nhưng `totalElements` đúng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-S3",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "`q=100%`, `q=_`, `q=a\\b`, `q=ROCK`, `q=\" plain \"`, venue",
+   "test_level": "IT",
+   "fixture": "FX-WILD",
+   "steps": "`q=100%`, `q=_`, `q=a\\b`, `q=ROCK`, `q=\" plain \"`, venue",
+   "expected": "`%`, `_`, `\\` khớp literal (không là wildcard); không phân biệt hoa thường; trim; tìm cả venue",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-S4",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-01"
+   ],
+   "primary": false,
+   "title": "`q` lọc còn 7; xem `totalElements`; 3 event trùng `startsAt` ở mọi trang",
+   "test_level": "IT",
+   "fixture": "FX-PAGE25",
+   "steps": "`q` lọc còn 7; xem `totalElements`; 3 event trùng `startsAt` ở mọi trang",
+   "expected": "`totalElements=7` (cùng predicate); thứ tự cuối cùng ổn định khi lặp nhiều lần",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-S5",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "(a) A GET DRAFT của mình; (b) B GET DRAFT của A",
+   "test_level": "MVC",
+   "fixture": "A, B, DRAFT",
+   "steps": "(a) A GET DRAFT của mình; (b) B GET DRAFT của A",
+   "expected": "(a) 200; (b) 404",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-S6",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Kiểm tra schema JSON của response",
+   "test_level": "MVC",
+   "fixture": "any",
+   "steps": "Kiểm tra schema JSON của response",
+   "expected": "không có `organizerId`/email/`cancelledBy`",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-04-S7",
+   "group": "FR-EVT-04",
+   "requirement_id": "FR-EVT-04",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-03"
+   ],
+   "finding_ids": [
+    "F03-04"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "reserve loại vé của event đã hết giờ",
+   "test_level": "IT (cross BATCH-04)",
+   "fixture": "CLK",
+   "steps": "reserve loại vé của event đã hết giờ",
+   "expected": "bị từ chối (EventNotOpen); không dòng `tickets`",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-01",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "A GET `/api/manage/events`",
+   "test_level": "IT",
+   "fixture": "FX-OWN",
+   "steps": "A GET `/api/manage/events`",
+   "expected": "đúng 2 event của A, mọi trạng thái",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-02",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "GET manage",
+   "test_level": "MVC",
+   "fixture": "USR",
+   "steps": "GET manage",
+   "expected": "403; không có danh sách",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-03",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) ADM list; (b) A GET/PATCH event của B",
+   "test_level": "IT",
+   "fixture": "FX-OWN",
+   "steps": "(a) ADM list; (b) A GET/PATCH event của B",
+   "expected": "(a) thấy 4 event (A và B); (b) 404",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-S1",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-07"
+   ],
+   "primary": false,
+   "title": "`?page=0&size=2`",
+   "test_level": "IT",
+   "fixture": "FX-OWN",
+   "steps": "`?page=0&size=2`",
+   "expected": "thứ tự `startsAt DESC, id DESC`; trang đúng; totals đúng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-S2",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-01"
+   ],
+   "primary": false,
+   "title": "không `page`/`size`",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "không `page`/`size`",
+   "expected": "mảng legacy",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-S3",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "`status=DRAFT&q=…&page=0&size=1`",
+   "test_level": "IT",
+   "fixture": "FX-OWN",
+   "steps": "`status=DRAFT&q=…&page=0&size=1`",
+   "expected": "lọc **trước** phân trang; totals khớp",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-S4",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "GET manage",
+   "test_level": "MVC",
+   "fixture": "anon",
+   "steps": "GET manage",
+   "expected": "401",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-05-S5",
+   "group": "FR-EVT-05",
+   "requirement_id": "FR-EVT-05",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-03"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "event có `organizer_id` hoa-thường lẫn lộn",
+   "test_level": "IT",
+   "fixture": "FX-DIRTY",
+   "steps": "event có `organizer_id` hoa-thường lẫn lộn",
+   "expected": "list của chủ hiện đủ (so khớp `lower()`), không lộ cho người khác",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-01",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "PATCH chỉ `name`",
+   "test_level": "IT",
+   "fixture": "FX-EV",
+   "steps": "PATCH chỉ `name`",
+   "expected": "200; tên mới; sales, owner, loại vé, vé **không đổi**",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-02",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-02"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) B sửa A; (b) kết quả `endsAt ≤ startsAt`",
+   "test_level": "MVC",
+   "fixture": "FX-OWN",
+   "steps": "(a) B sửa A; (b) kết quả `endsAt ≤ startsAt`",
+   "expected": "(a) 404; (b) 400; không đổi",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-03",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-06"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) đổi `startsAt`; (b) đổi `endsAt`; (c) chỉ đổi `name`/`description`",
+   "test_level": "IT",
+   "fixture": "FX-HIST (RESERVED)",
+   "steps": "(a) đổi `startsAt`; (b) đổi `endsAt`; (c) chỉ đổi `name`/`description`",
+   "expected": "(a), (b) 409, ngày không đổi; (c) 200",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-S1",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-02"
+   ],
+   "primary": false,
+   "title": "Gửi lại **đúng** ngày hiện có: cùng chuỗi, `Z` và `+07:00` cho cùng instant, thêm nano giây dưới µs; kèm đổi `name`",
+   "test_level": "IT",
+   "fixture": "FX-HIST",
+   "steps": "Gửi lại **đúng** ngày hiện có: cùng chuỗi, `Z` và `+07:00` cho cùng instant, thêm nano giây dưới µs; kèm đổi `name`",
+   "expected": "200; không bị 409",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-S2",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-03"
+   ],
+   "primary": false,
+   "title": "Đổi `startsAt` thật với 7 trạng thái lịch sử: không vé; RESERVED; hết hạn; hủy; ISSUED; REFUNDED; TRANSFERRED",
+   "test_level": "IT",
+   "fixture": "FX-HIST",
+   "steps": "Đổi `startsAt` thật với 7 trạng thái lịch sử: không vé; RESERVED; hết hạn; hủy; ISSUED; REFUNDED; TRANSFERRED",
+   "expected": "Không vé → 200; **6 trạng thái còn lại → 409**",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-S3",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "PATCH bất kỳ trên: CANCELLED; PUBLISHED hết giờ; DRAFT hết giờ (U-05)",
+   "test_level": "MVC",
+   "fixture": "CANCELLED; PUBLISHED hết giờ",
+   "steps": "PATCH bất kỳ trên: CANCELLED; PUBLISHED hết giờ; DRAFT hết giờ (U-05)",
+   "expected": "409 cả ba; không đổi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-S4",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-14"
+   ],
+   "primary": false,
+   "title": "đổi `startsAt` sang quá khứ trong khi `endsAt` tương lai",
+   "test_level": "IT",
+   "fixture": "no-history",
+   "steps": "đổi `startsAt` sang quá khứ trong khi `endsAt` tương lai",
+   "expected": "Theo U-04 (APPROVED): KHÔNG thêm giới hạn \"quá khứ\" riêng cho PATCH startsAt; chỉ áp lifecycle, cam kết lịch sử, ngày và cửa sổ bán.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-S5",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "rút `endsAt` về trước `salesEndAt`",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "rút `endsAt` về trước `salesEndAt`",
+   "expected": "400; không đổi (validate trạng thái kết quả)",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-06-S6",
+   "group": "FR-EVT-06",
+   "requirement_id": "FR-EVT-06",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-13"
+   ],
+   "primary": false,
+   "title": "event có `name` 200 ký tự: (a) PATCH `description`; (b) PATCH `name` khác vẫn > 160",
+   "test_level": "MVC",
+   "fixture": "FX-DIRTY",
+   "steps": "event có `name` 200 ký tự: (a) PATCH `description`; (b) PATCH `name` khác vẫn > 160",
+   "expected": "(a) 200; (b) 400",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-07-01",
+   "group": "FR-EVT-07",
+   "requirement_id": "FR-EVT-07",
+   "acceptance_criterion_ids": [
+    "AC-EVT-07-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "lưu lịch 10:00–12:00 (event end 15:00); reserve lúc 10:00",
+   "test_level": "IT",
+   "fixture": "CLK, FX-EV",
+   "steps": "lưu lịch 10:00–12:00 (event end 15:00); reserve lúc 10:00",
+   "expected": "lịch lưu đúng; reserve đủ điều kiện (phần reserve thuộc BATCH-04)",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-07-02",
+   "group": "FR-EVT-07",
+   "requirement_id": "FR-EVT-07",
+   "acceptance_criterion_ids": [
+    "AC-EVT-07-02"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) chỉ `salesStartAt`; (b) chỉ `salesEndAt`; (c) `close ≤ open`; (d) `close > endsAt`",
+   "test_level": "MVC",
+   "fixture": "FX-EV có lịch",
+   "steps": "(a) chỉ `salesStartAt`; (b) chỉ `salesEndAt`; (c) `close ≤ open`; (d) `close > endsAt`",
+   "expected": "400 mỗi ca; lịch cũ **giữ nguyên**",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-07-03",
+   "group": "FR-EVT-07",
+   "requirement_id": "FR-EVT-07",
+   "acceptance_criterion_ids": [
+    "AC-EVT-07-03"
+   ],
+   "finding_ids": [
+    "F03-20"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "reserve ở 09:59 / 10:00 / 12:00; sau hold đổi lịch",
+   "test_level": "IT (cross BATCH-04)",
+   "fixture": "CLK",
+   "steps": "reserve ở 09:59 / 10:00 / 12:00; sau hold đổi lịch",
+   "expected": "409 / eligible / 409; hold cũ vẫn thanh toán trong TTL",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-07-S1",
+   "group": "FR-EVT-07",
+   "requirement_id": "FR-EVT-07",
+   "acceptance_criterion_ids": [
+    "AC-EVT-07-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "(a) `clearSalesSchedule=true`; (b) bỏ qua; (c) clear + set",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "(a) `clearSalesSchedule=true`; (b) bỏ qua; (c) clear + set",
+   "expected": "(a) lịch NULL; (b) giữ; (c) 400",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-07-S2",
+   "group": "FR-EVT-07",
+   "requirement_id": "FR-EVT-07",
+   "acceptance_criterion_ids": [
+    "AC-EVT-07-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "INSERT/UPDATE trực tiếp vi phạm `event_sales_window`",
+   "test_level": "DB",
+   "fixture": "PG",
+   "steps": "INSERT/UPDATE trực tiếp vi phạm `event_sales_window`",
+   "expected": "bị từ chối bởi DB",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-07-S3",
+   "group": "FR-EVT-07",
+   "requirement_id": "FR-EVT-07",
+   "acceptance_criterion_ids": [
+    "AC-EVT-07-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "rút `endsAt` dưới `salesEndAt`",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "rút `endsAt` dưới `salesEndAt`",
+   "expected": "400; không đổi",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-08-01",
+   "group": "FR-EVT-08",
+   "requirement_id": "FR-EVT-08",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-01"
+   ],
+   "finding_ids": [
+    "F03-08"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "`category=MUSIC&page=0/1&size=20`",
+   "test_level": "IT",
+   "fixture": "FX-CAT",
+   "steps": "`category=MUSIC&page=0/1&size=20`",
+   "expected": "20 và 5, đều MUSIC; không SPORTS; `totalElements=25`",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-08-02",
+   "group": "FR-EVT-08",
+   "requirement_id": "FR-EVT-08",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-02"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "`category=UNKNOWN` và `music` (chữ thường): (a) POST; (b) GET filter; (c) PATCH",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "`category=UNKNOWN` và `music` (chữ thường): (a) POST; (b) GET filter; (c) PATCH",
+   "expected": "400 cả ba; không ghi/sửa",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-08-03",
+   "group": "FR-EVT-08",
+   "requirement_id": "FR-EVT-08",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "Ở trang 2, đổi bộ lọc còn 1 kết quả",
+   "test_level": "E2E",
+   "fixture": "FX-CAT",
+   "steps": "Ở trang 2, đổi bộ lọc còn 1 kết quả",
+   "expected": "Gọi API với `page=0`; hiện 1 kết quả; không chỉ lọc client",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-08-S1",
+   "group": "FR-EVT-08",
+   "requirement_id": "FR-EVT-08",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-01"
+   ],
+   "finding_ids": [
+    "F03-10"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "tạo không category; PATCH đổi category",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "tạo không category; PATCH đổi category",
+   "expected": "`OTHER`; đổi thành công",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-08-S2",
+   "group": "FR-EVT-08",
+   "requirement_id": "FR-EVT-08",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "`GET /api/manage/events?category=…`",
+   "test_level": "IT",
+   "fixture": "FX-OWN",
+   "steps": "`GET /api/manage/events?category=…`",
+   "expected": "Giữ phạm vi quyền sở hữu",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-01",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "upload PNG 1 MiB → lưu event với URL trả về",
+   "test_level": "MVC+E2E",
+   "fixture": "IMG",
+   "steps": "upload PNG 1 MiB → lưu event với URL trả về",
+   "expected": "201 `url=/api/event-images/{uuid}`; GET ảnh 200 `image/png`, `nosniff`; event lưu URL tương đối; hiển thị",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-02",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-02"
+   ],
+   "finding_ids": [
+    "F03-12"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) ELF đổi tên `.png`; (b) đúng 5 MiB; (c) 5 MiB+1; (d) 20.000.000 px; (e) 20.000.001 px; (f) GIF/WebP/SVG",
+   "test_level": "MVC",
+   "fixture": "IMG",
+   "steps": "(a) ELF đổi tên `.png`; (b) đúng 5 MiB; (c) 5 MiB+1; (d) 20.000.000 px; (e) 20.000.001 px; (f) GIF/WebP/SVG",
+   "expected": "(a) 400; (b) 201; (c) 413 hoặc 400; (d) 201; (e) 400; (f) 400. Không dòng `event_images` ở các ca lỗi",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-03",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [
+    "F03-11"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) USR upload; (b) A lưu `javascript:alert(1)`",
+   "test_level": "MVC",
+   "fixture": "USR, A",
+   "steps": "(a) USR upload; (b) A lưu `javascript:alert(1)`",
+   "expected": "(a) 403; (b) 400, banner không đổi",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-S1",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [
+    "F03-11"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "`data:`, `file:`, `ftp:`, `http://evil.example`, `//host/x`, chuỗi >500",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "`data:`, `file:`, `ftp:`, `http://evil.example`, `//host/x`, chuỗi >500",
+   "expected": "400 mỗi ca",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-S2",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "`https://cdn.example/x.png`; `/api/event-images/{uuid hợp lệ}`",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "`https://cdn.example/x.png`; `/api/event-images/{uuid hợp lệ}`",
+   "expected": "200/201; lưu đúng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-S3",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-13"
+   ],
+   "primary": false,
+   "title": "event có banner cũ `http://…`: (a) PATCH `name`; (b) PATCH lại đúng banner cũ; (c) đọc event",
+   "test_level": "MVC",
+   "fixture": "FX-DIRTY",
+   "steps": "event có banner cũ `http://…`: (a) PATCH `name`; (b) PATCH lại đúng banner cũ; (c) đọc event",
+   "expected": "(a), (b) 200 (giá trị không đổi); (c) response `bannerUrl=null` (làm sạch) nhưng DB giữ nguyên",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-S4",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-09"
+   ],
+   "primary": false,
+   "title": "http://localhost:8091/... với ticketing.catalog.banner.allow-local-http=false (mặc định) và true",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "http://localhost:8091/... với ticketing.catalog.banner.allow-local-http=false (mặc định) và true",
+   "expected": "tắt → 400; bật → 200",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-S5",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "lưu URL `https://…` (spy HTTP client)",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "lưu URL `https://…` (spy HTTP client)",
+   "expected": "Server **không** gọi mạng ra ngoài",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-EVT-09-S6",
+   "group": "FR-EVT-09",
+   "requirement_id": "FR-EVT-09",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "(a) upload không token; (b) GET ảnh id lạ",
+   "test_level": "MVC",
+   "fixture": "anon",
+   "steps": "(a) upload không token; (b) GET ảnh id lạ",
+   "expected": "(a) 401; (b) 404",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-01",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "quota 10, price 5000000, maxEntries 2, bundle 2",
+   "test_level": "IT",
+   "fixture": "FX-EV",
+   "steps": "quota 10, price 5000000, maxEntries 2, bundle 2",
+   "expected": "201; `issuedCount=0`, reserved 0, `remaining=10`; DB `price_cents=5000000`",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-02",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-02"
+   ],
+   "decision_ids": [],
+   "primary": true,
+   "title": "(a) quota 0; (b) maxEntries 51; (c) bundle 21; (d) `validUntil<validFrom`; (e) `validUntil=validFrom`; (f) bundle > quota",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "(a) quota 0; (b) maxEntries 51; (c) bundle 21; (d) `validUntil<validFrom`; (e) `validUntil=validFrom`; (f) bundle > quota",
+   "expected": "400 mỗi ca; 0 dòng; không clamp",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-03",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": true,
+   "title": "B tạo loại vé cho event của A",
+   "test_level": "MVC",
+   "fixture": "FX-OWN",
+   "steps": "B tạo loại vé cho event của A",
+   "expected": "404; 0 dòng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S1",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-26"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "body **thiếu** `priceCents`",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "body **thiếu** `priceCents`",
+   "expected": "**400**; 0 dòng (không tạo vé giá 0)",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S2",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "`priceCents=0`; `-1`",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "`priceCents=0`; `-1`",
+   "expected": "`0` → 201 (hợp lệ); `-1` → 400",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S3",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [],
+   "decision_ids": [
+    "D-11"
+   ],
+   "primary": false,
+   "title": "L1: price = floor((2^53−1)/10) và +1 (giới hạn kỹ thuật đơn lẻ); không áp price×quota",
+   "test_level": "UT+MVC",
+   "fixture": "FX-EV",
+   "steps": "L1: price = floor((2^53−1)/10) và +1 (giới hạn kỹ thuật đơn lẻ); không áp price×quota",
+   "expected": "Đúng giới hạn → 201; +1 → 400; không tràn. Bất biến price×quota đã rút (không chứng minh được quan hệ với phép tính thực).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S4",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-13"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "name 120/121 code point; blank; chỉ khoảng trắng",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "name 120/121 code point; blank; chỉ khoảng trắng",
+   "expected": "120 → 201; 121, blank → 400",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S5",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "bỏ `maxEntries`/`bundleSize`; `maxEntries=0`",
+   "test_level": "MVC",
+   "fixture": "FX-EV",
+   "steps": "bỏ `maxEntries`/`bundleSize`; `maxEntries=0`",
+   "expected": "mặc định 1/1 được lưu; `0` → 400",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S6",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-03"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "event CANCELLED; PUBLISHED hết giờ; DRAFT hết giờ",
+   "test_level": "IT",
+   "fixture": "CLK",
+   "steps": "event CANCELLED; PUBLISHED hết giờ; DRAFT hết giờ",
+   "expected": "409; 0 dòng",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S7",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-03"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "tạo loại vé",
+   "test_level": "MVC",
+   "fixture": "USR, anon",
+   "steps": "tạo loại vé",
+   "expected": "USR 403; anon 401",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-TYP-01-S8",
+   "group": "FR-TYP-01",
+   "requirement_id": "FR-TYP-01",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "INSERT trực tiếp vi phạm từng CHECK mới",
+   "test_level": "DB",
+   "fixture": "PG",
+   "steps": "INSERT trực tiếp vi phạm từng CHECK mới",
+   "expected": "bị từ chối bởi DB",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-01",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-06"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Sửa ngày vs reserve (hai thứ tự)",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Sửa ngày vs reserve (hai thứ tự)",
+   "expected": "Reserve trước → sửa ngày 409. Sửa ngày trước → reserve thấy ngày mới. Không có vé với ngày bị đổi lén.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-02",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-22"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hủy vs reserve",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Hủy vs reserve",
+   "expected": "Sau khi hủy commit không còn hold mới; hold đã commit giữ nguyên (MS-1).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-03",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-07"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hủy vs sửa tên",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Hủy vs sửa tên",
+   "expected": "Trạng thái cuối luôn CANCELLED; không hồi sinh (F03-07).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-04",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-03"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hủy vs tạo loại vé",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Hủy vs tạo loại vé",
+   "expected": "Hoặc loại vé tạo xong rồi hủy, hoặc tạo bị 409. Không có loại vé mới trên event đã hủy đã commit.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-05",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-22"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hủy vs phát vé mời",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Hủy vs phát vé mời",
+   "expected": "Như CONC-04 với nguồn GUEST.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-06",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-22"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Waitlist promotion vs hủy",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Waitlist promotion vs hủy",
+   "expected": "Promotion xong trước hủy thì reservation tồn tại; sau hủy thì lỗi sạch, không hold mới.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-07",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-22"
+   ],
+   "decision_ids": [
+    "U-06"
+   ],
+   "primary": false,
+   "title": "Ma trận deadlock hạt giống cố định: sửa, hủy, tạo loại vé, reserve, guest, waitlist, confirm, cancel-reservation, transfer, void, refund, settle; >=200 vòng",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Ma trận deadlock hạt giống cố định: sửa, hủy, tạo loại vé, reserve, guest, waitlist, confirm, cancel-reservation, transfer, void, refund, settle; >=200 vòng",
+   "expected": "Không có SQLState 40P01; bất biến cuối đúng; không treo. Đồ thị khóa L0→L1→L2→L5→L3→L4.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-08",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-06"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Sửa ngày vs phát vé mời",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Sửa ngày vs phát vé mời",
+   "expected": "Như CONC-01 với đường guest.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-09",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-27"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hủy vs Confirm (đã sửa): payment đã COMPLETED, event bị hủy trước Confirm",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Hủy vs Confirm (đã sửa): payment đã COMPLETED, event bị hủy trước Confirm",
+   "expected": "Confirm lấy L1 SHARE trước L2; thấy CANCELLED thì KHÔNG phát hành vé, KHÔNG ném lỗi, payment và vé RESERVED không đổi. Vé đã ISSUED trước hủy giữ nguyên.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-10",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-05",
+    "F03-07"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hai yêu cầu hủy đồng thời",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Hai yêu cầu hủy đồng thời",
+   "expected": "Cả hai 200; một bộ metadata duy nhất; không nhân đôi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-11",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-22"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Chuyển nhượng vé khi event đang bị khóa NKU",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Chuyển nhượng vé khi event đang bị khóa NKU",
+   "expected": "Transfer không bị chặn (KEY SHARE tương thích).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-CONC-12",
+   "group": "CONC",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-22"
+   ],
+   "decision_ids": [
+    "U-06"
+   ],
+   "primary": false,
+   "title": "Kiểm chứng hàng đợi khóa trên PostgreSQL 16 thật (điều kiện U-06): giao dịch T0 giữ L1 SHARE chờ L2; mutator xếp hàng NKU; giao dịch T1 giữ L2 xin L1 SHARE (...",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Kiểm chứng hàng đợi khóa trên PostgreSQL 16 thật (điều kiện U-06): giao dịch T0 giữ L1 SHARE chờ L2; mutator xếp hàng NKU; giao dịch T1 giữ L2 xin L1 SHARE (mô hình sai, chỉ trong test cô lập)",
+   "expected": "Ghi nhận SHARE đến sau có xếp sau NKU đang chờ hay không; xác nhận quy tắc \"L1 chỉ lấy đầu tiên\". Dùng pg_stat_activity và lock_timeout.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-AUTH-01",
+   "group": "AUTH",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-03",
+    "AC-EVT-05-03"
+   ],
+   "finding_ids": [
+    "F03-14"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "ADMIN/ORGANIZER bị hạ quyền giữa chừng gọi POST /api/event, PATCH /api/event/{id}, POST ticket-types",
+   "test_level": "MVC",
+   "fixture": "ADM,A",
+   "steps": "ADMIN/ORGANIZER bị hạ quyền giữa chừng gọi POST /api/event, PATCH /api/event/{id}, POST ticket-types",
+   "expected": "Ghi bị từ chối 403 ngay; không đổi events/ticket_types.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "CatalogWriteStaleAuthorityTest; output/system-audit/ba-v2.1/remediation/BATCH-02/evidence/stale-authority-live.json (BATCH-02 baseline, không phải kết quả BATCH-03)",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-AUTH-02",
+   "group": "AUTH",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-03"
+   ],
+   "finding_ids": [
+    "F03-14"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Tài khoản LOCKED gọi các route ghi event/loại vé",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "Tài khoản LOCKED gọi các route ghi event/loại vé",
+   "expected": "403; không ghi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "CatalogWriteStaleAuthorityTest; output/system-audit/ba-v2.1/remediation/BATCH-02/evidence/stale-authority-live.json (BATCH-02 baseline, không phải kết quả BATCH-03)",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-AUTH-03",
+   "group": "AUTH",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-03"
+   ],
+   "finding_ids": [
+    "F03-14"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Identity không khả dụng gọi route ghi",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "Identity không khả dụng gọi route ghi",
+   "expected": "503 đóng an toàn; không ghi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "CatalogWriteStaleAuthorityTest; output/system-audit/ba-v2.1/remediation/BATCH-02/evidence/stale-authority-live.json (BATCH-02 baseline, không phải kết quả BATCH-03)",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-AUTH-04",
+   "group": "AUTH",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [
+    "F03-14"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "GET detail DRAFT dùng quyền hiện hành (Organizer bị hạ quyền)",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "GET detail DRAFT dùng quyền hiện hành (Organizer bị hạ quyền)",
+   "expected": "404; không lộ dữ liệu.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "canManageWithCurrentAuthority chưa có bằng chứng BATCH-02",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-AUTH-05",
+   "group": "AUTH",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-02"
+   ],
+   "finding_ids": [
+    "F03-19"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Kiểm tra drift: mọi matcher có vai trò trong SecurityConfig phải có mặt trong protectedUserRoutes của CurrentAuthorityFilter (route mới hay đổi)",
+   "test_level": "UT",
+   "fixture": "",
+   "steps": "Kiểm tra drift: mọi matcher có vai trò trong SecurityConfig phải có mặt trong protectedUserRoutes của CurrentAuthorityFilter (route mới hay đổi)",
+   "expected": "Không có route cần vai trò nào thiếu trong filter; chạy lại mỗi khi thêm hoặc đổi route.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-AUTH-06",
+   "group": "AUTH",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-02",
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [
+    "F03-14",
+    "F03-19"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "ORGANIZER/ADMIN bị thu quyền, tài khoản LOCKED, Identity lỗi gọi GET /api/manage/events và POST /api/manage/event-images",
+   "test_level": "MVC",
+   "fixture": "A,ADM",
+   "steps": "ORGANIZER/ADMIN bị thu quyền, tài khoản LOCKED, Identity lỗi gọi GET /api/manage/events và POST /api/manage/event-images",
+   "expected": "403 (thu quyền/LOCKED), 503 (Identity lỗi); không ghi event_images.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "Chưa có bằng chứng BATCH-02 cho /api/manage/**",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-AUTH-07",
+   "group": "AUTH",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [
+    "F03-14"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "GET /api/event/{id} và GET /api/event/{id}/ticket-types của event DRAFT/CANCELLED khi chủ bị thu quyền hoặc Identity lỗi",
+   "test_level": "MVC",
+   "fixture": "A",
+   "steps": "GET /api/event/{id} và GET /api/event/{id}/ticket-types của event DRAFT/CANCELLED khi chủ bị thu quyền hoặc Identity lỗi",
+   "expected": "Chủ bị thu quyền → 404; Identity lỗi → hành vi đóng an toàn đã xác nhận (503 hoặc 404), không lộ dữ liệu.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "U-14: hành vi khi Identity lỗi cần xác nhận bằng test",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-01",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-02"
+   ],
+   "finding_ids": [
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Nâng cấp sạch V1..V13 → V14",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Nâng cấp sạch V1..V13 → V14",
+   "expected": "Thành công; assertion sau migration (pg_constraint, information_schema).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-02",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-01"
+   ],
+   "finding_ids": [
+    "F03-10"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "FX-DIRTY: category NULL",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "FX-DIRTY: category NULL",
+   "expected": "Chuyển thành OTHER; artifact backup/evidence ghi đúng event_id và giá trị gốc (KHÔNG có bảng catalog_backfill_log); số dòng events không đổi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-03",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-02"
+   ],
+   "finding_ids": [
+    "F03-10",
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Category ngoài tập (MUSIC,SPORTS,SEMINAR,ARTS,COMMUNITY,OTHER)",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Category ngoài tập (MUSIC,SPORTS,SEMINAR,ARTS,COMMUNITY,OTHER)",
+   "expected": "Migration dừng, thông báo rõ; không dữ liệu nào đổi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-04",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-02-03"
+   ],
+   "finding_ids": [
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Status ngoài tập DRAFT/PUBLISHED/CANCELLED/COMPLETED",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Status ngoài tập DRAFT/PUBLISHED/CANCELLED/COMPLETED",
+   "expected": "Migration dừng; không đổi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-05",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-05",
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Event CANCELLED cũ",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Event CANCELLED cũ",
+   "expected": "Giữ cancelled_at/cancel_reason/cancelled_by NULL (không bịa); vẫn đọc và UPDATE không liên quan được.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-06",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-15",
+    "F03-30"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "FX-DIRTY-TT: ticket_types giá âm hoặc valid_until<=valid_from",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "FX-DIRTY-TT: ticket_types giá âm hoặc valid_until<=valid_from",
+   "expected": "Migration dừng (guard-and-fail); không sửa dữ liệu tài chính cũ; không NOT VALID.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-07",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "organizer_id hoa-thường lẫn lộn",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "organizer_id hoa-thường lẫn lộn",
+   "expected": "Dữ liệu không đổi; danh sách quản lý vẫn khớp lower().",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-08",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Assertion sau migration",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Assertion sau migration",
+   "expected": "Mọi ràng buộc mới convalidated=true; tên khớp.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-09",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02",
+    "AC-EVT-07-02"
+   ],
+   "finding_ids": [
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "SQL trực tiếp vi phạm các CHECK mới",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "SQL trực tiếp vi phạm các CHECK mới",
+   "expected": "Bị từ chối.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-10",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-06"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Round-trip timestamp nano giây …0, …499, …500, …999",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Round-trip timestamp nano giây …0, …499, …500, …999",
+   "expected": "Ghi nhận quy tắc làm tròn/cắt; chuẩn hóa truncatedTo(MICROS) cho giá trị ổn định.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-11",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [
+    "F03-11",
+    "F03-13"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Tên/mô tả dài và banner cũ",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Tên/mô tả dài và banner cũ",
+   "expected": "Còn nguyên từng byte sau migration.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-DB-12",
+   "group": "DB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-08-02"
+   ],
+   "finding_ids": [
+    "F03-15"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Nâng cấp trên bản sao volume (không dùng DB dùng chung)",
+   "test_level": "IT-PG",
+   "fixture": "PG16",
+   "steps": "Nâng cấp trên bản sao volume (không dùng DB dùng chung)",
+   "expected": "Thành công; chạy trên DB cô lập.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-MON-01",
+   "group": "MON",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-01",
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-16"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "parseMoney (VND nguyên): 50000→5.000.000; 0→0; từ chối 1.005, 1e3, -1, rỗng, 1,000, vượt giới hạn kỹ thuật",
+   "test_level": "WU",
+   "fixture": "",
+   "steps": "parseMoney (VND nguyên): 50000→5.000.000; 0→0; từ chối 1.005, 1e3, -1, rỗng, 1,000, vượt giới hạn kỹ thuật",
+   "expected": "Từ chối giá trị lossy/không an toàn; không làm tròn âm thầm.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-MON-02",
+   "group": "MON",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-16"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "multiplyExact và giới hạn biên L1 (price×10 ≤ 2^53−1) khi tạo loại vé",
+   "test_level": "UT",
+   "fixture": "",
+   "steps": "multiplyExact và giới hạn biên L1 (price×10 ≤ 2^53−1) khi tạo loại vé",
+   "expected": "Đúng biên chấp nhận; +1 bị 400; không tràn.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-MON-03",
+   "group": "MON",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-01"
+   ],
+   "finding_ids": [
+    "F03-26"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Vé giá 0 vẫn đi luồng miễn phí",
+   "test_level": "IT",
+   "fixture": "",
+   "steps": "Vé giá 0 vẫn đi luồng miễn phí",
+   "expected": "Hợp lệ; luồng FREE không đổi.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-MON-04",
+   "group": "MON",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-01"
+   ],
+   "finding_ids": [
+    "F03-16"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "vnp_Amount = amount_cents (tái sử dụng VnpayPaymentFlowIT)",
+   "test_level": "IT",
+   "fixture": "",
+   "steps": "vnp_Amount = amount_cents (tái sử dụng VnpayPaymentFlowIT)",
+   "expected": "Quy ước cents giữ nguyên.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-MON-05",
+   "group": "MON",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-01"
+   ],
+   "finding_ids": [
+    "F03-16"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hiển thị cents/100 ở biên (Checkout, EventDetail, Admin Payments paymentUtils.money)",
+   "test_level": "WU",
+   "fixture": "",
+   "steps": "Hiển thị cents/100 ở biên (Checkout, EventDetail, Admin Payments paymentUtils.money)",
+   "expected": "Hiển thị VND nhất quán; không đổi hợp đồng.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-MON-06",
+   "group": "MON",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-01"
+   ],
+   "finding_ids": [
+    "F03-23"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Phân bổ PD-16 [5001,5001,5000,5000] (BATCH-04 sở hữu, đăng ký tại đây)",
+   "test_level": "UT",
+   "fixture": "",
+   "steps": "Phân bổ PD-16 [5001,5001,5000,5000] (BATCH-04 sở hữu, đăng ký tại đây)",
+   "expected": "Thực thi và nghiệm thu ở BATCH-04.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "BATCH-04",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-01",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01",
+    "AC-EVT-08-03"
+   ],
+   "finding_ids": [
+    "F03-08"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Home: phân trang, điều khiển trang, giữ q và category trong URL khi đổi trang",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Home: phân trang, điều khiển trang, giữ q và category trong URL khi đổi trang",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-02",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [
+    "F03-08"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Home: tìm kiếm; loading/rỗng/lỗi/thử lại",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Home: tìm kiếm; loading/rỗng/lỗi/thử lại",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-03",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-02",
+    "AC-EVT-04-03"
+   ],
+   "finding_ids": [
+    "F03-04"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Detail: 404 cho DRAFT/CANCELLED/hết giờ; không đặt vé được",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Detail: 404 cho DRAFT/CANCELLED/hết giờ; không đặt vé được",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-04",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Manage: phân trang server, không badge đếm sai, hiển thị tổng thật",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Manage: phân trang server, không badge đếm sai, hiển thị tổng thật",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-05",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Manage: lọc status/q ở server, về trang 0",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Manage: lọc status/q ở server, về trang 0",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-06",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-01",
+    "AC-EVT-01-02"
+   ],
+   "finding_ids": [
+    "F03-10",
+    "F03-13"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Form tạo: category mặc định OTHER, giới hạn PD-18, nút DRAFT/Xuất bản",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Form tạo: category mặc định OTHER, giới hạn PD-18, nút DRAFT/Xuất bản",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-07",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03",
+    "AC-EVT-06-01"
+   ],
+   "finding_ids": [
+    "F03-29"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Form sửa chỉ gửi trường thay đổi (bắt request); ca giây bị cắt (F03-29); giữ dữ liệu form khi 409",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Form sửa chỉ gửi trường thay đổi (bắt request); ca giây bị cắt (F03-29); giữ dữ liệu form khi 409",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-08",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01",
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-05"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Hộp thoại hủy: lý do bắt buộc, đếm code point, nút xác nhận chỉ bật khi hợp lệ, ánh xạ 400/404/409",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Hộp thoại hủy: lý do bắt buộc, đếm code point, nút xác nhận chỉ bật khi hợp lệ, ánh xạ 400/404/409",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-09",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-07-02"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Lịch bán: một mốc → lỗi client; clearSalesSchedule chỉ khi từng có lịch",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Lịch bán: một mốc → lỗi client; clearSalesSchedule chỉ khi từng có lịch",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-10",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-01"
+   ],
+   "finding_ids": [
+    "F03-11"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Banner: xem trước cục bộ, upload khi lưu, lỗi upload giữ form, lưu URL tương đối",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Banner: xem trước cục bộ, upload khi lưu, lỗi upload giữ form, lưu URL tương đối",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-11",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [
+    "F03-11"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "URL banner: từ chối http/javascript ở client; render an toàn banner cũ",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "URL banner: từ chối http/javascript ở client; render an toàn banner cũ",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-12",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-16",
+    "F03-26"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Form loại vé: giá bắt buộc (VND nguyên), biên L1, bundle<=quota, window; vô hiệu khi event hết giờ/hủy",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Form loại vé: giá bắt buộc (VND nguyên), biên L1, bundle<=quota, window; vô hiệu khi event hết giờ/hủy",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-13",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-02"
+   ],
+   "finding_ids": [
+    "F03-14"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Guard route /manage (anon, USER, ORGANIZER, ADMIN)",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Guard route /manage (anon, USER, ORGANIZER, ADMIN)",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-14",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Responsive 375/768/1280 cho catalog, phân trang, manage, hộp thoại hủy",
+   "test_level": "E2E",
+   "fixture": "",
+   "steps": "Responsive 375/768/1280 cho catalog, phân trang, manage, hộp thoại hủy",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-WEB-15",
+   "group": "WEB",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-03",
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [
+    "F03-29",
+    "F03-11"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "WU: buildEventPatch, resolveImageUrl/safeImageUrl, salesSchedule",
+   "test_level": "WU",
+   "fixture": "",
+   "steps": "WU: buildEventPatch, resolveImageUrl/safeImageUrl, salesSchedule",
+   "expected": "Theo thiết kế WP03-08; mọi trạng thái lỗi hiển thị đúng và không mất dữ liệu form.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-REG-01",
+   "group": "REG",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-06-01"
+   ],
+   "finding_ids": [
+    "F03-18"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "EventApplicationServiceTest cập nhật theo hành vi mới",
+   "test_level": "REG",
+   "fixture": "",
+   "steps": "EventApplicationServiceTest cập nhật theo hành vi mới",
+   "expected": "Không hồi quy so với baseline e9d5445; kết quả thực khi chạy ở WP03-09.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-REG-02",
+   "group": "REG",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-02"
+   ],
+   "finding_ids": [
+    "F03-14",
+    "F03-19"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "ManagementEndpointsSecurityTest, EventExtrasSecurityTest, BuyerEndpointsSecurityTest, CatalogWriteStaleAuthorityTest (baseline BATCH-02)",
+   "test_level": "REG",
+   "fixture": "",
+   "steps": "ManagementEndpointsSecurityTest, EventExtrasSecurityTest, BuyerEndpointsSecurityTest, CatalogWriteStaleAuthorityTest (baseline BATCH-02)",
+   "expected": "Không hồi quy so với baseline e9d5445; kết quả thực khi chạy ở WP03-09.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-REG-03",
+   "group": "REG",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-22"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "LifecycleIT, ReservationPaymentFlowIT",
+   "test_level": "REG",
+   "fixture": "",
+   "steps": "LifecycleIT, ReservationPaymentFlowIT",
+   "expected": "Không hồi quy so với baseline e9d5445; kết quả thực khi chạy ở WP03-09.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-REG-04",
+   "group": "REG",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-27"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "PaymentRecoveryIT, VnpayPaymentFlowIT (đường phục hồi tài chính không đổi)",
+   "test_level": "REG",
+   "fixture": "",
+   "steps": "PaymentRecoveryIT, VnpayPaymentFlowIT (đường phục hồi tài chính không đổi)",
+   "expected": "Không hồi quy so với baseline e9d5445; kết quả thực khi chạy ở WP03-09.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-REG-05",
+   "group": "REG",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [
+    "F03-18"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Web: npm run test:unit (13) + Playwright screen13–18, permissions",
+   "test_level": "REG",
+   "fixture": "",
+   "steps": "Web: npm run test:unit (13) + Playwright screen13–18, permissions",
+   "expected": "Không hồi quy so với baseline e9d5445; kết quả thực khi chạy ở WP03-09.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-REG-06",
+   "group": "REG",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [],
+   "decision_ids": [],
+   "primary": false,
+   "title": "docker compose --env-file .env.example config --quiet",
+   "test_level": "REG",
+   "fixture": "",
+   "steps": "docker compose --env-file .env.example config --quiet",
+   "expected": "Không hồi quy so với baseline e9d5445; kết quả thực khi chạy ở WP03-09.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-REG-07",
+   "group": "REG",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-02"
+   ],
+   "finding_ids": [
+    "F03-24"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Lỗi coupon/guest vẫn 409 (F03-24 không bị đổi ngoài ý muốn)",
+   "test_level": "REG",
+   "fixture": "",
+   "steps": "Lỗi coupon/guest vẫn 409 (F03-24 không bị đổi ngoài ý muốn)",
+   "expected": "Không hồi quy so với baseline e9d5445; kết quả thực khi chạy ở WP03-09.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-ERR-01",
+   "group": "ERR",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-02",
+    "AC-EVT-08-02"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "JSON hỏng/enum sai → 400 ErrorResponse",
+   "test_level": "MVC",
+   "fixture": "",
+   "steps": "JSON hỏng/enum sai → 400 ErrorResponse",
+   "expected": "Theo bảng hợp đồng lỗi (07-API-Validation-Error-Contract.md).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-ERR-02",
+   "group": "ERR",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [
+    "F03-08"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "page=abc/size=abc → 400",
+   "test_level": "MVC",
+   "fixture": "",
+   "steps": "page=abc/size=abc → 400",
+   "expected": "Theo bảng hợp đồng lỗi (07-API-Validation-Error-Contract.md).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-ERR-03",
+   "group": "ERR",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-02",
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-01",
+    "F03-02"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Bảng ánh xạ ngoại lệ → mã HTTP cho từng điểm ném của event/loại vé",
+   "test_level": "MVC",
+   "fixture": "",
+   "steps": "Bảng ánh xạ ngoại lệ → mã HTTP cho từng điểm ném của event/loại vé",
+   "expected": "Theo bảng hợp đồng lỗi (07-API-Validation-Error-Contract.md).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-ERR-04",
+   "group": "ERR",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-09-02"
+   ],
+   "finding_ids": [
+    "F03-12"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Upload quá lớn → 413 ErrorResponse",
+   "test_level": "MVC",
+   "fixture": "",
+   "steps": "Upload quá lớn → 413 ErrorResponse",
+   "expected": "Theo bảng hợp đồng lỗi (07-API-Validation-Error-Contract.md).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-OWN-01",
+   "group": "OWN",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-03"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Email chủ lấy từ JWT, trim, chữ thường",
+   "test_level": "MVC",
+   "fixture": "",
+   "steps": "Email chủ lấy từ JWT, trim, chữ thường",
+   "expected": "Ownership theo email; không migrate UUID (U-09).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-OWN-02",
+   "group": "OWN",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-01-03"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Event do ADMIN tạo thuộc ADMIN",
+   "test_level": "MVC",
+   "fixture": "",
+   "steps": "Event do ADMIN tạo thuộc ADMIN",
+   "expected": "Ownership theo email; không migrate UUID (U-09).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-OWN-03",
+   "group": "OWN",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-05-03"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Event không chủ chỉ ADMIN quản lý được",
+   "test_level": "MVC",
+   "fixture": "",
+   "steps": "Event không chủ chỉ ADMIN quản lý được",
+   "expected": "Ownership theo email; không migrate UUID (U-09).",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-FIN-01",
+   "group": "FIN",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-27",
+    "F03-22"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Tạo payment cho reservation của event đã CANCELLED (getPayableReservation)",
+   "test_level": "IT-PG",
+   "fixture": "CLK,PG16",
+   "steps": "Tạo payment cho reservation của event đã CANCELLED (getPayableReservation)",
+   "expected": "Bị từ chối (reservation không còn thanh toán được); không tạo payment_requests; không gọi nhà cung cấp.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-FIN-02",
+   "group": "FIN",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-27"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "IPN/sync thành công khi event đã CANCELLED, payment còn PENDING (VNPAY, isPayable=false)",
+   "test_level": "IT-PG",
+   "fixture": "CLK,PG16,VNPAY-sandbox-stub",
+   "steps": "IPN/sync thành công khi event đã CANCELLED, payment còn PENDING (VNPAY, isPayable=false)",
+   "expected": "settle chuyển REFUND_REQUIRED (trạng thái hiện có); không phát payment-completed; không phát hành vé; callback được ghi đủ (providerTxnNo, paidAt); vòng hoàn tiền hiện có nhận khoản này.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-FIN-03",
+   "group": "FIN",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-27"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "Confirm cho reservation có payment COMPLETED khi event CANCELLED; chạy cả từ listener và job phục hồi",
+   "test_level": "IT-PG",
+   "fixture": "CLK,PG16",
+   "steps": "Confirm cho reservation có payment COMPLETED khi event CANCELLED; chạy cả từ listener và job phục hồi",
+   "expected": "Không phát hành vé; không ném lỗi (không retry Kafka vô hạn); payment/vé RESERVED/quota không đổi; vé đã ISSUED trước hủy giữ nguyên.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  },
+  {
+   "test_case_id": "TC-FIN-04",
+   "group": "FIN",
+   "requirement_id": "CROSS",
+   "acceptance_criterion_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-27"
+   ],
+   "decision_ids": [],
+   "primary": false,
+   "title": "RB-1: payment COMPLETED, sau đó event bị hủy trước Confirm: khoản đã thu phải được theo dõi bền vững (COMPLETED→REFUND_REQUIRED hoặc quy trình đã duyệt)",
+   "test_level": "IT-PG",
+   "fixture": "CLK,PG16",
+   "steps": "RB-1: payment COMPLETED, sau đó event bị hủy trước Confirm: khoản đã thu phải được theo dõi bền vững (COMPLETED→REFUND_REQUIRED hoặc quy trình đã duyệt)",
+   "expected": "Chưa đạt được nếu không có BATCH-05; test đặt để ghi nhận khe hở và chặn phát hành chéo batch.",
+   "platform": "API;WEB",
+   "mobile": "DEFERRED (CR-SCOPE-001)",
+   "dependency": "RB-1: BATCH-05 / quyết định TL",
+   "baseline_evidence": "",
+   "execution_status": "NOT_RUN",
+   "evidence": null
+  }
+ ]
+}

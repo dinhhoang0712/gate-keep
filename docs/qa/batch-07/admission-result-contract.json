@@ -1,0 +1,157 @@
+{
+  "schema": "batch07-admission-result-contract/2",
+  "transport": "HTTP 200 with structured body for every business outcome (CheckinController javadoc); all rows persisted with outcome in checkin_records",
+  "outcomes": [
+    {
+      "code": "ACCEPTED",
+      "meaning": "first/next entry admitted",
+      "persisted": true,
+      "accepted_admission": true,
+      "replayable": true,
+      "client_retry": "same UUID returns same result",
+      "ui_message_vi": "Vé hợp lệ - cho vào"
+    },
+    {
+      "code": "DUPLICATE",
+      "meaning": "all entries used (business duplicate)",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": true,
+      "client_retry": "no",
+      "ui_message_vi": "Vé đã dùng hết lượt"
+    },
+    {
+      "code": "INVALID_SIGNATURE",
+      "meaning": "malformed/unsigned/bad signature",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": true,
+      "client_retry": "no",
+      "ui_message_vi": "Mã QR không hợp lệ"
+    },
+    {
+      "code": "WRONG_EVENT",
+      "meaning": "device scope differs from ticket event",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": true,
+      "client_retry": "no",
+      "ui_message_vi": "Vé không thuộc sự kiện của thiết bị"
+    },
+    {
+      "code": "EXPIRED_WINDOW",
+      "meaning": "server instant outside the half-open window [validFrom, validUntil) (nanosecond precision)",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": true,
+      "client_retry": "after opening time only with a NEW UUID",
+      "ui_message_vi": "Vé chưa đến giờ hoặc đã hết hạn"
+    },
+    {
+      "code": "TICKET_VOIDED",
+      "meaning": "ticket not ISSUED (allow-list), void/refund/transfer hold, REFUNDED payment; NOT used for a cancelled event",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": true,
+      "client_retry": "no",
+      "ui_message_vi": "Vé đã bị hủy, hoàn tiền hoặc chuyển nhượng"
+    },
+    {
+      "code": "DEVICE_NOT_FOUND",
+      "meaning": "key matches no device",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": false,
+      "client_retry": "no",
+      "ui_message_vi": "Khóa thiết bị không hợp lệ",
+      "note": "device authorisation precedes any replay lookup; row is audit-only and does not occupy the request identifier (V19)"
+    },
+    {
+      "code": "DEVICE_REVOKED",
+      "meaning": "device revoked",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": false,
+      "client_retry": "no",
+      "ui_message_vi": "Thiết bị đã bị thu hồi",
+      "note": "a revoked device can never read an earlier result (F7-03)"
+    },
+    {
+      "code": "EVENT_CANCELLED",
+      "meaning": "event status CANCELLED (accepted history is kept)",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": true,
+      "client_retry": "no",
+      "ui_message_vi": "Sự kiện đã bị hủy. Không cho vào cửa."
+    },
+    {
+      "code": "EVENT_NOT_ACTIVE",
+      "meaning": "event DRAFT, COMPLETED, or PUBLISHED with ends_at not after the server instant",
+      "persisted": true,
+      "accepted_admission": false,
+      "replayable": true,
+      "client_retry": "no",
+      "ui_message_vi": "Sự kiện chưa mở soát vé hoặc đã kết thúc."
+    }
+  ],
+  "target_protocol_errors": [
+    {
+      "http": 409,
+      "code": "CHECKIN_REQUEST_CONFLICT",
+      "meaning": "UUID reused by another device or with different canonical payload; body carries no ticketId/outcome",
+      "persisted": "audit via structured log only (no replay occupancy)",
+      "batch": "per-item error object"
+    },
+    {
+      "http": "5xx",
+      "meaning": "infrastructure failure: never reported as admission; client retries with same UUID"
+    }
+  ],
+  "gaps": [
+    "Financially protected ticket (refund hold) currently maps to TICKET_VOIDED",
+    "Replay of rejected outcomes not bound to device (F7-03)",
+    "No distinct code for temporary infrastructure failure (HTTP 5xx only)"
+  ],
+  "phase02_status": "IMPLEMENTED",
+  "protocol_errors": [
+    {
+      "http": 409,
+      "code": "CHECKIN_REQUEST_CONFLICT",
+      "when": "same idempotencyKey from another authenticated device, or same device with a different QR payload / clientCheckinAt",
+      "body": "no ticketId, no outcome"
+    },
+    {
+      "http": 400,
+      "when": "blank or > 4096 chars qrPayload, malformed JSON, non-UUID idempotencyKey"
+    },
+    {
+      "http": 429,
+      "code": "RATE_LIMITED",
+      "header": "Retry-After",
+      "when": "per-credential (hashed) or per-IP budget exceeded"
+    },
+    {
+      "batch_item_error": [
+        "CHECKIN_REQUEST_CONFLICT",
+        "TEMPORARY_FAILURE"
+      ],
+      "when": "per item inside /api/checkin/batch; other items unaffected"
+    }
+  ],
+  "server_check_order": [
+    "device authorised (unknown/revoked rejected before any replay)",
+    "replay or conflict (same device+fingerprint only)",
+    "signature/claims",
+    "device event scope",
+    "gate G shared -> event row -> ticket lock L6 -> device row L7",
+    "device ACTIVE",
+    "event exists/CANCELLED/not active",
+    "ticket exists, same event",
+    "window [from,until)",
+    "tickets.status = ISSUED",
+    "void hold / REFUNDED payment",
+    "entry count",
+    "insert ACCEPTED"
+  ]
+}

@@ -1,0 +1,14 @@
+eh-fc-demo-seed-1 Exited (0) 4 minutes ago
+fc-audit-service Up About a minute (healthy)
+fc-broker Up 7 minutes (healthy)
+fc-frontend Up About a minute (healthy)
+fc-identity-service Up 2 minutes (healthy)
+fc-kafka-provision Exited (0) 4 seconds ago
+fc-kafka-security-init Exited (0) About a minute ago
+fc-kafka-ui Up 25 minutes (healthy)
+fc-object-storage Up 7 minutes (healthy)
+fc-object-storage-provision Exited (0) About a minute ago
+fc-postgres Up 7 minutes (healthy)
+fc-postgres-provision Exited (0) About a minute ago
+fc-ticketing-platform Up 2 minutes (healthy)
+fc-zookeeper Up 27 minutes (healthy)

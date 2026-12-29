@@ -1,0 +1,18 @@
+invariant | violations
+ticket admitted more than max_entries (online+offline) | 0
+observation whose designation event differs from its event | 0
+ADMISSION observation tied to a ticket of another event | 0
+duplicate idempotency key in checkin_records | 0
+(4 rows)
+authoritative_outcome | kind | local_decision | count
+ACCEPTED | ADMISSION | PROVISIONAL_ADMIT | 1428
+RECORDED | OBSERVATION | NO_DECISION | 10
+INVALID_SIGNATURE | ADMISSION | PROVISIONAL_ADMIT | 10
+DUPLICATE | ADMISSION | PROVISIONAL_ADMIT | 10
+(4 rows)
+?column? | count
+designations ACTIVE | 20
+(1 row)
+?column? | count
+sync batches | 90
+(1 row)

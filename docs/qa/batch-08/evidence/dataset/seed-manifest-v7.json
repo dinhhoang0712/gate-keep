@@ -1,0 +1,97 @@
+{
+  "dataset": "offline-v7.0",
+  "web": "http://localhost:56173",
+  "generatedFor": "isolated qa-b08-live stack only",
+  "createdAt": "2026-12-16T17:49:51.924Z",
+  "events": [
+    {
+      "code": "A",
+      "name": "Offline gate A (active authority)",
+      "eventId": "990f3e60-04d9-4a59-b4a1-38a7abd3d354",
+      "deviceId": "ac613fab-7a20-4b60-99c0-d752d7f0ce32",
+      "transferredOldTicketId": null,
+      "transferredNewTicketId": null,
+      "voidedTicketId": "1caf3a15-4dba-4cb7-908a-c925bb7340b3",
+      "designationId": "91608599-bf8d-44e4-9eb5-497217bf9b95",
+      "tickets": 6,
+      "note": "ACTIVE authority, synchronised + conflicting + after-authority observations"
+    },
+    {
+      "code": "B",
+      "name": "Offline gate B (expired authority)",
+      "eventId": "99480294-f3c9-4837-af95-e0aa187f2524",
+      "deviceId": "86f77ea9-26ed-45f1-b478-2751bffc60d2",
+      "transferredOldTicketId": null,
+      "transferredNewTicketId": null,
+      "voidedTicketId": null,
+      "designationId": "2357949a-bd8c-46a1-a598-fa112d205f58",
+      "tickets": 3,
+      "note": "authority EXPIRED; late delivery before/after the boundary"
+    },
+    {
+      "code": "C",
+      "name": "Online-only gate C",
+      "eventId": "a781f84e-d366-41dc-a5b5-1e3eb64fd6a6",
+      "deviceId": "3cb416e7-7427-40cc-babb-19049728fd43",
+      "transferredOldTicketId": null,
+      "transferredNewTicketId": null,
+      "voidedTicketId": null,
+      "designationId": null,
+      "tickets": 3,
+      "note": "no offline authority; a previously admitted ticket and a wrong-event ticket"
+    },
+    {
+      "code": "D",
+      "name": "Revoked device gate D",
+      "eventId": "e606588d-e29e-4060-8beb-c628ea5f0343",
+      "deviceId": "cb7625c2-98a3-43b9-b7ee-732e12420551",
+      "transferredOldTicketId": null,
+      "transferredNewTicketId": null,
+      "voidedTicketId": null,
+      "designationId": "20ed25dd-4f8c-4d16-a369-9c29190b1300",
+      "tickets": 3,
+      "note": "device revoked; queue recovered for review, closed by cessation (E2)"
+    },
+    {
+      "code": "E",
+      "name": "Transfer and previously-admitted gate E",
+      "eventId": "cbcf8e12-75de-4c07-8572-fbaa68c83746",
+      "deviceId": "0b5d99f9-d311-4065-af24-13db581fd6ef",
+      "transferredOldTicketId": "e4aa1c57-825f-42ce-9ffc-6e0b0acbf4c5",
+      "transferredNewTicketId": "a299e534-e119-4898-9c20-6b3b5cbb1543",
+      "voidedTicketId": "1f2eb801-b9b2-4b06-81d6-f69101f9823e",
+      "designationId": "cf83cda8-9a79-430f-a629-d8a1544cbe6c",
+      "tickets": 3,
+      "note": "ticket transferred and ticket voided BEFORE device registration (D-15); a ticket admitted online is then claimed offline"
+    }
+  ],
+  "results": {
+    "syncA": [
+      "ACKED/ACCEPTED",
+      "ACKED/RECORDED",
+      "ACKED/RECORDED"
+    ],
+    "identityConflictHttp": 200,
+    "identityConflictItem": "CHECKIN_REQUEST_CONFLICT",
+    "syncB": [
+      "ACKED/ACCEPTED",
+      "ACKED/NOT_AUTHORIZED"
+    ],
+    "syncE": [
+      "ACKED/ACCEPTED",
+      "ACKED/TICKET_VOIDED",
+      "ACKED/DUPLICATE"
+    ],
+    "onlineE": 200,
+    "revokedBatchHttp": 403
+  },
+  "expected": {
+    "observations": 10,
+    "records": 9
+  },
+  "limitations": [
+    "pending observations exist only in a scanner browser queue (offline-lab pending)",
+    "financial restrictions: manual void before the snapshot; a void during an ACTIVE authority is refused by design; refunds/transfers are not seeded here",
+    "device keys are in the git-ignored private file only"
+  ]
+}

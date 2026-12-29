@@ -1,0 +1,565 @@
+{
+  "schema": "batch08-test-cases-delta/1",
+  "status": "PROPOSED_DELTA_NOT_APPLIED",
+  "base": "docs/qa/batch-08/test-cases.json (67 TC, unchanged)",
+  "note": "Definitions only. Nothing executed. No PASS. Applying this delta to test-cases.json requires TL approval.",
+  "modify": [
+    {
+      "tc_id": "TC-CHK-06-01",
+      "change": "assert PROVISIONAL label only after IndexedDB transaction oncomplete (I-IDB-1)",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-CHK-06-07",
+      "change": "clock confidence insufficient => NO_DECISION, online required (doc 33 section 3)",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-CHK-07-01",
+      "change": "acknowledgement is per item from results[]; ackedThroughSeq is derived only",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-CHK-07-04",
+      "change": "add: no retroactive acceptance from client timestamps; observation preserved",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S03",
+      "change": "replace clock bands with TL parameters (2s/5s/30s/2s, W_max 30min)",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S14",
+      "change": "refund claim during authorization: expected = refusal for voluntary kind; cancellation kind allowed",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S21",
+      "change": "become two-order deterministic harness (GAP-2)",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S29",
+      "change": "D-15 evidence matrix extended with scenarios S-1..S-16 of doc 32",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S32",
+      "change": "JWKS additive second key => keyring semantics with kid/status/verifyUntil",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S33",
+      "change": "revoked-device queue behaviour per D-B08-25",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S43",
+      "change": "Web Locks is an aid; correctness by unique constraints and writerToken",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S44",
+      "change": "add rule S0 and never-delete-by-max-seq",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S46",
+      "change": "rate limit sizing: exact new paths, trust-forwarded-for, item-weighted option",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-S51",
+      "change": "hardware-deferred (A7-0094) clock change; synthetic emulation covered by CLK-04/05",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "add": [
+    {
+      "tc_id": "TC-B08-P2-FIN-01",
+      "action": "ADD",
+      "area": "financial",
+      "title": "EXPIRED_WINDOW after local admission does not enable a voluntary refund/transfer/void",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "event with designated device; ticket valid_from passed; local admission synced after validUntil -> EXPIRED_WINDOW; then attempt voluntary refund claim, transfer, void",
+      "expected": "all three refused (PaymentNotRefundableException / transfer and void refusal); no checkin_records ACCEPTED row created",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-02",
+      "action": "ADD",
+      "area": "financial",
+      "title": "Revoked, expired, lost-device and storage-evicted authorities never establish usage",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "designation in REVOKED, EXPIRED, CLOSED+CESSATION; attempt voluntary refund",
+      "expected": "usageEstablishable false in every state; refusal",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-03",
+      "action": "ADD",
+      "area": "financial",
+      "title": "DUPLICATE after local admission keeps guards closed",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "two scans of single-entry ticket; second DUPLICATE",
+      "expected": "guards refuse; hasAcceptedAdmission true",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-04",
+      "action": "ADD",
+      "area": "financial",
+      "title": "GAP-2: refund claim versus designation/snapshot, both orders",
+      "level": "L4",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "two-order deterministic harness like Batch07ClosureConcurrencyIT; N>=25 rounds",
+      "expected": "never both (claim accepted without hold in snapshot) and (offline authority active); no deadlock",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-05",
+      "action": "ADD",
+      "area": "financial",
+      "title": "Event cancellation refund exception preserved",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "event cancelled with offline authority",
+      "expected": "cancellation refund allowed; stale offline admission synced as EVENT_CANCELLED conflict; no new ACCEPTED",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-06",
+      "action": "ADD",
+      "area": "financial",
+      "title": "GAP-1: D-15 uses ticket valid_from",
+      "level": "L3",
+      "classification": "CONDITIONAL",
+      "steps": "if a ticket-type validity edit path exists, shift type valid_from later than ticket valid_from",
+      "expected": "refusal still holds (test fails today if predicate keys on ticket_types.valid_from) - only if an edit path exists",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-FIN-07",
+      "action": "ADD",
+      "area": "financial",
+      "title": "No protected VNPay fixture mutated",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "run FIN-01..06 with synthetic data only",
+      "expected": "no row in protected VNPay tables changed",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-01",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Admission inside window with u<=5s",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "calibration u_cal=0.4s, E inside [vf+u, vu-u)",
+      "expected": "PROVISIONAL_ADMIT",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-02",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Calibration with u_cal>2s rejected",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "RTT 5s",
+      "expected": "calibration rejected; NO_DECISION",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-03",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Uncertainty growth to >5s stops admission",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "inject sum|D| >5s",
+      "expected": "UNCERTAIN; NO_DECISION; observation kept",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-04",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Wall rollback >2s",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "emulate Date.now -3s",
+      "expected": "CALIBRATION_LOST",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-05",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Wall jump forward / monotonic stall >2s (sleep emulation)",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "emulate",
+      "expected": "CALIBRATION_LOST; no claim performance.now advances in sleep",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-06",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Restart while offline",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "reload page offline",
+      "expected": "online-only until recalibration; queue preserved",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-07",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Interval crossing boundary",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "E+u>=vu",
+      "expected": "NO_DECISION",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-08",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Lease beyond W_max",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "m-m_lastContact>30min",
+      "expected": "NO_DECISION",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-09",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Timezone change",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "change TZ",
+      "expected": "no effect on decisions",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-CLK-10",
+      "action": "ADD",
+      "area": "clock",
+      "title": "Late sync not retroactively accepted from client timestamps",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "sync after validUntil with early clientCheckinAt",
+      "expected": "EXPIRED_WINDOW (PD-05)",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-01",
+      "action": "ADD",
+      "area": "authority",
+      "title": "State model invariants",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "try illegal transitions",
+      "expected": "rejected by CHECK/unique index",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-02",
+      "action": "ADD",
+      "area": "authority",
+      "title": "Revoke during disconnection",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "revoke server-side while device offline",
+      "expected": "state REVOKED UNRESOLVED; device keeps lease until leaseNotAfter; no remote-disable claim",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-03",
+      "action": "ADD",
+      "area": "authority",
+      "title": "Handover after CESSATION",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "close with CESSATION; designate replacement",
+      "expected": "allowed; new authorityEpoch; old epoch sync processed as ordinary scans + notice",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-AUT-04",
+      "action": "ADD",
+      "area": "authority",
+      "title": "Online vs offline decision table O-1..O-10",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "scripted",
+      "expected": "outcomes per doc 31 section 4.4",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-01",
+      "action": "ADD",
+      "area": "key",
+      "title": "Legacy QR kid accepted",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "existing kid ticket-service-key-1",
+      "expected": "valid",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-02",
+      "action": "ADD",
+      "area": "key",
+      "title": "VERIFY_ONLY historic key",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "after rotation",
+      "expected": "valid until verifyUntil",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-03",
+      "action": "ADD",
+      "area": "key",
+      "title": "Unknown kid",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kid not in bundle",
+      "expected": "offline NO_DECISION; server INVALID_SIGNATURE",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-04",
+      "action": "ADD",
+      "area": "key",
+      "title": "REVOKED kid",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kid revoked",
+      "expected": "server INVALID_SIGNATURE; offline after refresh",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-05",
+      "action": "ADD",
+      "area": "key",
+      "title": "kid/signature mismatch",
+      "level": "L1",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kid of key A with signature of key B",
+      "expected": "rejected",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-KEY-06",
+      "action": "ADD",
+      "area": "key",
+      "title": "No private key in any response, log or bundle",
+      "level": "L5",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "scan outputs",
+      "expected": "no private material",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-01",
+      "action": "ADD",
+      "area": "idb",
+      "title": "Commit-before-display",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "force transaction error",
+      "expected": "UI never shows recorded/permitted",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-02",
+      "action": "ADD",
+      "area": "idb",
+      "title": "Crash during SENDING",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kill page",
+      "expected": "SENDING_UNKNOWN then resend identical bytes",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-03",
+      "action": "ADD",
+      "area": "idb",
+      "title": "Unique constraints without locks",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "disable Web Locks, two tabs",
+      "expected": "unique idempotencyKey and seq; stale writerToken aborted",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-04",
+      "action": "ADD",
+      "area": "idb",
+      "title": "Eviction / clear",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "delete database between contacts",
+      "expected": "detected; designation UNRESOLVED; CESSATION path",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-05",
+      "action": "ADD",
+      "area": "idb",
+      "title": "Unsupported Web Locks",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "remove navigator.locks",
+      "expected": "offline authority not offered; online scanning works",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-IDB-06",
+      "action": "ADD",
+      "area": "idb",
+      "title": "Quota failure",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "fill storage",
+      "expected": "refused with warning; no partial row",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-01",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Rule S0",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "mix ADMIT/DENY/NO_DECISION in queue",
+      "expected": "only ADMIT sent to engine",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-02",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Per-item acknowledgement",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "batch with TEMPORARY_FAILURE in the middle",
+      "expected": "those items not acknowledged; later terminal items acknowledged individually; no max-seq deletion",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-03",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Same idempotency key different payload/device",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "V19",
+      "expected": "per-item CHECKIN_REQUEST_CONFLICT non-terminal",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-04",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Duplicate batch same digest",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "resend",
+      "expected": "stored results",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-05",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Same batch id different digest",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "resend altered",
+      "expected": "409; nothing processed",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-06",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Out of order / gap",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "send seq 5..10 before 1..4",
+      "expected": "adjudicated independently; watermark contiguous",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-07",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Revoked device",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "batch from revoked device",
+      "expected": "per D-B08-25",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-08",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Authority expired",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "batch after W_max",
+      "expected": "items adjudicated at server time, flagged",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-09",
+      "action": "ADD",
+      "area": "sync",
+      "title": "Client restart mid-sync",
+      "level": "L2",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "kill",
+      "expected": "recovered; no loss; no duplicate ACCEPTED",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-SYN-10",
+      "action": "ADD",
+      "area": "sync",
+      "title": "No connection held across items",
+      "level": "L4",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "sync 500 items with pool size small",
+      "expected": "no pool starvation",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "tc_id": "TC-B08-P2-AUD-01",
+      "action": "ADD",
+      "area": "audit",
+      "title": "Observation vs authoritative",
+      "level": "L3",
+      "classification": "MANDATORY_CANDIDATE",
+      "steps": "sync",
+      "expected": "OBSERVED event + separate authoritative result linked by causationId; no synchronous Audit dependency",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "failure_scenarios": "docs/qa/batch-08/failure-scenario-matrix.csv"
+}

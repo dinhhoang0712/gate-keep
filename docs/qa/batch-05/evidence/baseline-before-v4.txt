@@ -1,0 +1,6 @@
+payments|158
+tickets|399
+events|60
+types|190
+reservations|231
+120

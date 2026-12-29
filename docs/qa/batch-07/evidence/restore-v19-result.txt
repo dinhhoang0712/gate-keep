@@ -1,0 +1,6 @@
+checkin_records_pkey
+idx_checkin_records_accepted_entry
+idx_checkin_records_event_outcome
+idx_checkin_records_key_authenticated
+idx_checkin_records_idempotency_key
+10|0

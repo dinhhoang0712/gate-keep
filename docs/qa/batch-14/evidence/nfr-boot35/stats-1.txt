@@ -1,0 +1,9 @@
+b14-ticketing-platform 2.40% 520.3MiB / 768MiB
+b14-frontend 0.00% 5.051MiB / 256MiB
+b14-identity-service 0.39% 450MiB / 768MiB
+b14-audit-service 0.25% 243.3MiB / 768MiB
+b14-mailsink 0.00% 29.45MiB / 7.612GiB
+b14-broker 2.59% 430MiB / 1GiB
+b14-postgres 0.25% 272.7MiB / 768MiB
+b14-object-storage 0.18% 34.58MiB / 512MiB
+b14-zookeeper 0.18% 108.5MiB / 512MiB

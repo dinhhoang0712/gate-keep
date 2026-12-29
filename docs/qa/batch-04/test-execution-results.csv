@@ -1,0 +1,281 @@
+﻿test_case_id,requirement_id,acceptance_criterion_ids,execution_status,evidence,actual
+R01-01,FR-RES-01,AC-RES-01-01,PASS,CanonicalReservationApiIT#TC_RES_01_01* (1 test(s)),all mapped automated checks passed in the last run
+R01-02,FR-RES-01,AC-RES-01-01,PASS,Batch04ApiMatrixIT#R01_02_theReservationResponseHasTheContractedShapeAndNoQrPayload* (1 test(s)),all mapped automated checks passed in the last run
+R01-03,FR-RES-01,AC-RES-01-01,PASS,Batch04ApiMatrixIT#R01_03_aLaterPriceChangeDoesNotTouchTheHeldTicketsPrice* (1 test(s)),all mapped automated checks passed in the last run
+R01-04,FR-RES-01,AC-RES-01-02,PASS,CanonicalReservationApiIT#TC_RES_01_02* (1 test(s)),all mapped automated checks passed in the last run
+R01-05,FR-RES-01,AC-RES-01-02,PASS,Batch04ApiMatrixIT#R01_05_anUnverifiedBuyerOnASoldOutTypeIs403* (1 test(s)),all mapped automated checks passed in the last run
+R01-06,FR-RES-01,AC-RES-01-03,PASS,CanonicalReservationApiIT#TC_RES_01_03* (1 test(s)),all mapped automated checks passed in the last run
+R01-07,FR-RES-01,AC-RES-01-03,PASS,Batch04ClosureIT#R01_07_physicalTicketsNotBundlesAreComparedWithTheRemainingQuota* (1 test(s)),all mapped automated checks passed in the last run
+R01-08,FR-RES-01,AC-RES-01-03,PASS,Batch04ApiMatrixIT#R01_08_exactlyTheRemainingQuotaIsGrantedAndLeavesNone* (1 test(s)),all mapped automated checks passed in the last run
+R01-09,FR-RES-01,AC-RES-01-04,PASS,CanonicalReservationApiIT#TC_RES_01_04* (1 test(s)),all mapped automated checks passed in the last run
+R01-10,FR-RES-01,AC-RES-01-04,PASS,Batch04ApiMatrixIT#R01_10_aMalformedOrForgedJwtIs401* (1 test(s)),all mapped automated checks passed in the last run
+R01-11,FR-RES-01,AC-RES-01-05,PASS,CanonicalReservationApiIT#TC_RES_01_05* (1 test(s)),all mapped automated checks passed in the last run
+R01-12,FR-RES-01,AC-RES-01-05,PASS,Batch04ApiMatrixIT#R01_12_whenIdentityIsDownReserveIs503AndChangesNothing* (1 test(s)),all mapped automated checks passed in the last run
+R01-13,FR-RES-01,AC-RES-01-06,PASS,CanonicalReservationApiIT#TC_RES_01_06* (1 test(s)),all mapped automated checks passed in the last run
+R01-14,FR-RES-01,AC-RES-01-06,PASS,CanonicalReservationApiIT#TC_RES_01_06* (1 test(s));ReserveTicketApplicationServiceTest#aDraftEventIsHidden* (1 test(s)),all mapped automated checks passed in the last run
+R01-15,FR-RES-01,AC-RES-01-06,PASS,Batch04ApiMatrixIT#R01_15_aMalformedTicketTypeIdIs400* (1 test(s)),all mapped automated checks passed in the last run
+R01-16,FR-RES-01,AC-RES-01-07,PASS,CanonicalReservationApiIT#TC_RES_01_07* (1 test(s)),all mapped automated checks passed in the last run
+R01-17,FR-RES-01,AC-RES-01-07,PASS,CanonicalReservationApiIT#TC_RES_01_07* (1 test(s)),all mapped automated checks passed in the last run
+R01-18,FR-RES-01,AC-RES-01-07,PASS,Batch04ApiMatrixIT#R01_18_aClosedWindowIsJudgedBeforeTheCap* (1 test(s)),all mapped automated checks passed in the last run
+R01-19,FR-RES-01,AC-RES-01-07,PASS,Batch04ApiMatrixIT#R01_19_aMissingTicketTypeIsJudgedBeforeTheCap* (1 test(s)),all mapped automated checks passed in the last run
+R01-20,FR-RES-01,AC-RES-01-08,PASS,CanonicalReservationApiIT#TC_RES_02_02* (1 test(s)),all mapped automated checks passed in the last run
+R01-21,FR-RES-01,AC-RES-01-08,PASS,Batch04ApiMatrixIT#R01_21_shortQuotaWithAWaitlistEntryIs409AndTheEntryIsUntouched* (1 test(s)),all mapped automated checks passed in the last run
+R01-22,FR-RES-01,AC-RES-01-09,PASS,CanonicalReservationApiIT#TC_RES_01_09* (1 test(s)),all mapped automated checks passed in the last run
+R01-23,FR-RES-01,AC-RES-01-09,PASS,Batch04ApiMatrixIT#R01_23_aWaitlistEntryThatCannotFitDoesNotBlockAnOrdinaryBuyer* (1 test(s)),all mapped automated checks passed in the last run
+R01-24,FR-RES-01,AC-RES-01-09,PASS,Batch04ApiMatrixIT#R01_24_aFromWaitlistFlagInTheBodyCannotSkipThePriorityRule* (1 test(s)),all mapped automated checks passed in the last run
+R01-25,FR-RES-01,AC-RES-01-10,PASS,CanonicalReservationApiIT#TC_RES_01_10* (1 test(s)),all mapped automated checks passed in the last run
+R01-26,FR-RES-01,AC-RES-01-10,PASS,Batch04ApiMatrixIT#R01_26_anExhaustedCouponIs400* (1 test(s)),all mapped automated checks passed in the last run
+R01-27,FR-RES-01,AC-RES-01-10,PASS,Batch04ApiMatrixIT#R01_27_aCouponScopedToAnotherTicketTypeIs400* (1 test(s)),all mapped automated checks passed in the last run
+R01-28,FR-RES-01,AC-RES-01-10,PASS,Batch04ApiMatrixIT#R01_28_anInactiveOrExpiredCouponIs400* (1 test(s)),all mapped automated checks passed in the last run
+R01-29,FR-RES-01,AC-RES-01-10,PASS,Batch04ApiMatrixIT#R01_29_quotaIsJudgedBeforeACouponProblem* (1 test(s)),all mapped automated checks passed in the last run
+R01-30,FR-RES-01,AC-RES-01-11,PASS,CanonicalReservationApiIT#TC_RES_01_11* (1 test(s)),all mapped automated checks passed in the last run
+R01-31,FR-RES-01,AC-RES-01-11,PASS,Batch04ApiMatrixIT#R01_31_clientSuppliedPricesAreIgnored* (1 test(s)),all mapped automated checks passed in the last run
+R01-32,FR-RES-01,AC-RES-01-11,PASS,Batch04ApiMatrixIT#R01_32_aHolderEmailDifferentFromTheBuyerStillBelongsToTheJwtSubject* (1 test(s)),all mapped automated checks passed in the last run
+R01-33,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+R01-34,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+R01-35,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+R01-36,FR-RES-01,AC-RES-01-12,PASS,Batch04ApiMatrixIT#R01_36_anEventThatHasEndedIs409* (1 test(s)),all mapped automated checks passed in the last run
+R01-37,FR-RES-01,AC-RES-01-12,PASS,Batch04ApiMatrixIT#R01_37_aCancelledEventIs409* (1 test(s)),all mapped automated checks passed in the last run
+R01-38,FR-RES-01,,PASS,Batch04ApiMatrixIT#R01_38_badQuantitiesAre400* (1 test(s)),all mapped automated checks passed in the last run
+R01-39,FR-RES-01,,PASS,Batch04ApiMatrixIT#R01_39_blankHolderNameOrBadHolderEmailIs400* (1 test(s)),all mapped automated checks passed in the last run
+R01-40,FR-RES-01,,PASS,Batch04ApiMatrixIT#R01_40_aCouponCodeLongerThan40CharactersIs400* (1 test(s)),all mapped automated checks passed in the last run
+R01-41,FR-RES-01,,PASS,Batch04ApiMatrixIT#R01_41_authenticationIsJudgedBeforeTheBodyAndTheBodyBeforeEmailVerification* (1 test(s)),all mapped automated checks passed in the last run
+R02-01,FR-RES-02,AC-RES-02-01,PASS,CanonicalReservationApiIT#TC_RES_02_01* (1 test(s)),all mapped automated checks passed in the last run
+R02-02,FR-RES-02,AC-RES-02-01,PASS,Batch04ConcurrencyMatrixIT#R02_02_interleavedReserveAndCancelNeverLoseACounterUpdate* (1 test(s)),all mapped automated checks passed in the last run
+R02-03,FR-RES-02,AC-RES-02-02,PASS,CanonicalReservationApiIT#TC_RES_02_02* (1 test(s)),all mapped automated checks passed in the last run
+R02-04,FR-RES-02,AC-RES-02-02,PASS,Batch04ApiMatrixIT#R02_04_whenIssuedPlusReservedEqualsQuotaReserveIs409* (1 test(s)),all mapped automated checks passed in the last run
+R02-05,FR-RES-02,AC-RES-02-03,PASS,CanonicalReservationApiIT#TC_RES_02_03* (1 test(s));Batch04ReservationConcurrencyIT#tcRes0203* (1 test(s)),all mapped automated checks passed in the last run
+R02-06,FR-RES-02,AC-RES-02-03,PASS,Batch04ConcurrencyMatrixIT#R02_06_sixtyBuyersOfABundleTypeNeverExceedTheQuota* (1 test(s)),all mapped automated checks passed in the last run
+R02-07,FR-RES-02,AC-RES-02-03,PASS,Batch04ConcurrencyMatrixIT#R02_07_sixtyReserveThenImmediateCancelEndWithZeroReservedAndNoServerError* (1 test(s)),all mapped automated checks passed in the last run
+R02-08,FR-RES-02,AC-RES-02-03,PASS,Batch04ConcurrencyMatrixIT#R02_08_aFailureWhileWritingTheThirdTicketRollsEverythingBack* (1 test(s)),all mapped automated checks passed in the last run
+R02-09,FR-RES-02,AC-RES-02-03,PASS,Batch04ConcurrencyMatrixIT#R02_09_anOutboxFailureRollsBackTheWholeReservation* (1 test(s)),all mapped automated checks passed in the last run
+R02-10,FR-RES-02,AC-RES-02-03,PASS,Batch04ApiMatrixIT#R02_10_theDatabaseItselfRejectsCounterStatesThatBreakTheInvariants* (1 test(s)),all mapped automated checks passed in the last run
+R02-11,FR-RES-02,AC-RES-02-03,PASS,TicketTypeQuotaTest#R02_11_countsNearIntegerMaxDoNotLetAnOversizedRequestThrough* (1 test(s));TicketTypeQuotaTest#R02_11_ordinaryQuotaStillBehaves* (1 test(s)),all mapped automated checks passed in the last run
+R03-01,FR-RES-03,AC-RES-03-01,PASS,CanonicalReservationApiIT#TC_RES_03_01* (2 test(s));ReservationExpiryServiceTest#theBoundaryIsExclusive* (1 test(s)),all mapped automated checks passed in the last run
+R03-02,FR-RES-03,AC-RES-03-01,PASS,CanonicalReservationApiIT#TC_RES_03_01b* (1 test(s)),all mapped automated checks passed in the last run
+R03-03,FR-RES-03,AC-RES-03-01,PASS,ReservationExpiryServiceTest#theBoundaryIsExclusive* (1 test(s)),all mapped automated checks passed in the last run
+R03-04,FR-RES-03,AC-RES-03-01,PASS,CanonicalReservationApiIT#TC_RES_03_01* (2 test(s)),all mapped automated checks passed in the last run
+R03-05,FR-RES-03,AC-RES-03-01,PASS,Batch04ClosureIT#R03_05_afterAnExpiryReleasesTheQuotaThePromotionOffersItToTheFittingWaitingEntry* (1 test(s)),all mapped automated checks passed in the last run
+R03-06,FR-RES-03,AC-RES-03-02,PASS,CanonicalReservationApiIT#TC_RES_03_02* (1 test(s));Batch04ReservationConcurrencyIT#aPendingOrCompletedPaymentProtects* (1 test(s)),all mapped automated checks passed in the last run
+R03-07,FR-RES-03,AC-RES-03-02,PASS,CanonicalReservationApiIT#TC_RES_03_02* (1 test(s)),all mapped automated checks passed in the last run
+R03-08,FR-RES-03,AC-RES-03-02,PASS,Batch04ApiMatrixIT#R03_08_aFailedPaymentDoesNotProtectALapsedHold* (1 test(s)),all mapped automated checks passed in the last run
+R03-09,FR-RES-03,AC-RES-03-02,PASS,Batch04ApiMatrixIT#R03_09_refundRequiredNoLongerProtectsAnUnfulfilledHoldButItsPaymentRowIsPreserved* (1 test(s)),all mapped automated checks passed in the last run
+R03-10,FR-RES-03,AC-RES-03-02,PASS,Batch04ClosureIT#R03_10_aPendingPaymentPastItsOwnDeadlineStillProtectsTheHoldUntilItIsVerifiedFailed* (1 test(s)),all mapped automated checks passed in the last run
+R03-11,FR-RES-03,AC-RES-03-03,PASS,CanonicalReservationApiIT#TC_RES_03_03* (1 test(s));Batch04ReservationConcurrencyIT#expiryReleasesALapsedUnprotectedHoldExactlyOnce* (1 test(s)),all mapped automated checks passed in the last run
+R03-12,FR-RES-03,AC-RES-03-03,PASS,Batch04ConcurrencyMatrixIT#R03_12_twoExpiryWorkersOnTheSameHoldReleaseItOnce* (1 test(s)),all mapped automated checks passed in the last run
+R03-13,FR-RES-03,AC-RES-03-03,PASS,Batch04ConcurrencyMatrixIT#R03_13_expiryRacingConfirmEndsIssuedOrCancelledNeverBoth* (1 test(s)),all mapped automated checks passed in the last run
+R03-14,FR-RES-03,AC-RES-03-04,PASS,CanonicalReservationApiIT#TC_RES_03_04* (1 test(s)),all mapped automated checks passed in the last run
+R03-15,FR-RES-03,AC-RES-03-04,PASS,Batch04ApiMatrixIT#R03_08* (1 test(s)),all mapped automated checks passed in the last run
+R03-16,FR-RES-03,AC-RES-03-04,DEFERRED,,"not executed: Behaviour ""no provider record after the deadline"" belongs to payment reconciliation: BATCH-05 (online payment scope only). The in-scope half (a PENDING/COMPLETED payment protects the hold, a verified FAILED releases it) is executed by R03-06/R03-10/R03-15."
+R03-17,FR-RES-03,,PASS,ExpireReservationsJobTest#releasesEachCandidate* (1 test(s)),all mapped automated checks passed in the last run
+R03-18,FR-RES-03,,PASS,ExpireReservationsJobTest#pagesByAnchor* (1 test(s)),all mapped automated checks passed in the last run
+R03-19,FR-RES-03,,PASS,ExpireReservationsJobTest#pagesByAnchor* (1 test(s)),all mapped automated checks passed in the last run
+R03-20,FR-RES-03,AC-RES-03-02,PASS,Batch04ConcurrencyMatrixIT#R03_20_expiryRacingPaymentCreationIsConsistentNoLostMoneyNoLostQuota* (1 test(s)),all mapped automated checks passed in the last run
+R03-21,FR-RES-03,,PASS,Batch04ApiMatrixIT#R03_21_startingAPaymentExactlyAtExpiryIs409* (1 test(s)),all mapped automated checks passed in the last run
+R03-22,FR-RES-03,,PASS,Batch04ApiMatrixIT#R03_22_theExpirySelectionIsServedByTheDedicatedPartialIndexes* (1 test(s)),all mapped automated checks passed in the last run
+R04-01,FR-RES-04,AC-RES-04-01,PASS,CanonicalReservationApiIT#TC_RES_04_01* (1 test(s)),all mapped automated checks passed in the last run
+R04-02,FR-RES-04,AC-RES-04-01,PASS,Batch04ApiMatrixIT#R04_02_aBundleThatFitsExactlyUnderTheCapIsAccepted* (1 test(s)),all mapped automated checks passed in the last run
+R04-03,FR-RES-04,AC-RES-04-02,PASS,CanonicalReservationApiIT#TC_RES_04_02* (1 test(s)),all mapped automated checks passed in the last run
+R04-04,FR-RES-04,AC-RES-04-02,PASS,Batch04ApiMatrixIT#R04_04_aBundleThatWouldCrossTheCapIs429AndChangesNothing* (1 test(s)),all mapped automated checks passed in the last run
+R04-05,FR-RES-04,AC-RES-04-02,PASS,Batch04ApiMatrixIT#R04_05_aHoldWithAPendingPaymentStillCountsTowardsTheCap* (1 test(s)),all mapped automated checks passed in the last run
+R04-06,FR-RES-04,AC-RES-04-02,PASS,Batch04ApiMatrixIT#R04_06_aWaitlistOfferHoldCountsTowardsTheCap* (1 test(s)),all mapped automated checks passed in the last run
+R04-07,FR-RES-04,AC-RES-04-02,PASS,Batch04ApiMatrixIT#R04_07_issuedTicketsDoNotCountTowardsTheHeldTicketCap* (1 test(s)),all mapped automated checks passed in the last run
+R04-08,FR-RES-04,AC-RES-04-02,PASS,Batch04ReservationConcurrencyIT#sameAccountAcrossEventsAndTypes* (1 test(s)),all mapped automated checks passed in the last run
+R04-09,FR-RES-04,AC-RES-04-02,PASS,Batch04ApiMatrixIT#R04_09_aCancelledHoldReopensTheCap* (1 test(s)),all mapped automated checks passed in the last run
+R04-10,FR-RES-04,AC-RES-04-02,PASS,Batch04RateLimitIT#R04_10_theElevenththRequestWithinTheWindowIs429WithNoMutationAndOtherIpsAreIndependent* (1 test(s));Batch04RateLimitIT#R04_10_requestsProceedAgainAfterTheWindow* (1 test(s));Batch04RateLimitIT#R04_10_anAccountCapRefusalIsDistinguishableFromARateLimitRefusal* (1 test(s));Batch04RateLimitIT#R04_10_untrustedForwardedForCannotBeUsedToPickAnotherBucket* (1 test(s)),all mapped automated checks passed in the last run
+R04-11,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#R04_11_R04_12_twoParallelRequestsAtNineHeldAdmitExactlyOneAcrossTypesAndOnTheSameType* (1 test(s)),all mapped automated checks passed in the last run
+R04-12,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#R04_11_R04_12_twoParallelRequestsAtNineHeldAdmitExactlyOneAcrossTypesAndOnTheSameType* (1 test(s)),all mapped automated checks passed in the last run
+R04-13,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#R04_13_fiveParallelTabsAtEightHeldAdmitExactlyTwo* (1 test(s)),all mapped automated checks passed in the last run
+R04-14,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#R04_14_promotionRacingADirectReserveOfTheSameOwnerNeverExceedsTheCap* (1 test(s)),all mapped automated checks passed in the last run
+R04-15,FR-RES-04,AC-RES-04-03,PASS,Batch04ReservationConcurrencyIT#aRejectedReserveRollsBack* (1 test(s));Batch04ReservationConcurrencyIT#aBlockedAccountLockEndsInABoundedTemporaryFailure* (1 test(s)),all mapped automated checks passed in the last run
+R04-16,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#R04_16_theAccountLockKeyUsesTheNormalisedOwnerAndDifferentOwnersGetDifferentKeys* (1 test(s)),all mapped automated checks passed in the last run
+R04-17,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#R04_17_twoDifferentOwnersWhoseLockKeysCollideAreSerialisedWithoutDeadlockAndBothSucceed* (1 test(s)),all mapped automated checks passed in the last run
+R04-18,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#R04_18_aHeldAccountLockOfOneOwnerDoesNotBlockAnotherOwner* (1 test(s)),all mapped automated checks passed in the last run
+R05-01,FR-RES-05,AC-RES-05-01,PASS,CanonicalReservationApiIT#TC_RES_05_01* (1 test(s));Batch04ReservationConcurrencyIT#buyerCancelIsOwnerOnlyIdempotentAndRestoresInventory* (1 test(s)),all mapped automated checks passed in the last run
+R05-02,FR-RES-05,AC-RES-05-01,PASS,CanonicalReservationApiIT#TC_RES_05_01* (1 test(s)),all mapped automated checks passed in the last run
+R05-03,FR-RES-05,AC-RES-05-01,PASS,Batch04ApiMatrixIT#R05_03_aSuccessfulCancelIs204WithNoBody* (1 test(s)),all mapped automated checks passed in the last run
+R05-04,FR-RES-05,AC-RES-05-02,PASS,CanonicalReservationApiIT#TC_RES_05_02* (1 test(s));Batch04ReservationConcurrencyIT#aPendingOrCompletedPaymentProtects* (1 test(s)),all mapped automated checks passed in the last run
+R05-05,FR-RES-05,AC-RES-05-02,PASS,CanonicalReservationApiIT#TC_RES_05_02* (1 test(s)),all mapped automated checks passed in the last run
+R05-06,FR-RES-05,AC-RES-05-02,PASS,Batch04ApiMatrixIT#R05_06_anAlreadyIssuedReservationCannotBeCancelled* (1 test(s)),all mapped automated checks passed in the last run
+R05-07,FR-RES-05,AC-RES-05-02,PASS,Batch04ApiMatrixIT#R05_07_someoneElsesReservationLooksExactlyLikeAMissingOne* (1 test(s)),all mapped automated checks passed in the last run
+R05-08,FR-RES-05,AC-RES-05-02,PASS,Batch04ApiMatrixIT#R05_08_aNonexistentReservationIs404* (1 test(s)),all mapped automated checks passed in the last run
+R05-09,FR-RES-05,AC-RES-05-02,PASS,Batch04ClosureIT#R05_09_anAdminWhoDoesNotOwnTheReservationGetsTheSame404AsAnyoneElse* (1 test(s)),all mapped automated checks passed in the last run
+R05-10,FR-RES-05,AC-RES-05-02,PASS,Batch04ApiMatrixIT#R05_10_aFailedPaymentDoesNotBlockTheBuyerCancel* (1 test(s)),all mapped automated checks passed in the last run
+R05-11,FR-RES-05,AC-RES-05-02,PASS,Batch04ApiMatrixIT#R05_11_refundRequiredDoesNotBlockTheCancelAndTheObligationRemains* (1 test(s)),all mapped automated checks passed in the last run
+R05-12,FR-RES-05,AC-RES-05-02,PASS,Batch04ReservationConcurrencyIT#buyerCancelIsOwnerOnlyIdempotentAndRestoresInventory* (1 test(s)),all mapped automated checks passed in the last run
+R05-13,FR-RES-05,AC-RES-05-03,PASS,Batch04ConcurrencyMatrixIT#R05_13_R05_14_paymentCreationRacingBuyerCancelNeverBothWinRepeated* (1 test(s)),all mapped automated checks passed in the last run
+R05-14,FR-RES-05,AC-RES-05-03,PASS,Batch04ConcurrencyMatrixIT#R05_13_R05_14_paymentCreationRacingBuyerCancelNeverBothWinRepeated* (1 test(s)),all mapped automated checks passed in the last run
+R05-15,FR-RES-05,AC-RES-05-03,PASS,Batch04ConcurrencyMatrixIT#R05_15_buyerCancelRacingTheExpiryJobReleasesOnce* (1 test(s)),all mapped automated checks passed in the last run
+R05-16,FR-RES-05,AC-RES-05-03,PASS,Batch04ConcurrencyMatrixIT#R05_16_buyerCancelRacingConfirmIsConsistent* (1 test(s)),all mapped automated checks passed in the last run
+R05-17,FR-RES-05,AC-RES-05-03,PASS,Batch04ReservationConcurrencyIT#duplicateAndConcurrentCancellationReleaseExactlyOnce* (1 test(s)),all mapped automated checks passed in the last run
+R05-18,FR-RES-05,AC-RES-05-04,PASS,CanonicalReservationApiIT#TC_RES_05_04* (1 test(s));Batch04ReservationConcurrencyIT#anUnverifiedOwnerCanStillCancel* (1 test(s)),all mapped automated checks passed in the last run
+R05-19,FR-RES-05,AC-RES-05-04,PASS,Batch04ApiMatrixIT#R05_19_anUnverifiedOwnerIsStillRefusedANewReservation* (1 test(s)),all mapped automated checks passed in the last run
+R05-20,FR-RES-05,AC-RES-05-04,PASS,Batch04ApiMatrixIT#R05_20_whenIdentityIsDownCancelIs503AndChangesNothing* (1 test(s)),all mapped automated checks passed in the last run
+R05-21,FR-RES-05,AC-RES-05-01,PASS,Batch04ApiMatrixIT#R05_21_cancelWithoutATokenIs401* (1 test(s)),all mapped automated checks passed in the last run
+R05-22,FR-RES-05,AC-RES-05-01,PASS,Batch04ApiMatrixIT#R05_22_threeSequentialCancelsReleaseQuotaAndCouponOnce* (1 test(s)),all mapped automated checks passed in the last run
+R05-23,FR-RES-05,AC-RES-05-01,PASS,Batch04ApiMatrixIT#R05_23_cancellingAfterTheSystemAlreadyExpiredTheHoldIsASafeNoOp* (1 test(s)),all mapped automated checks passed in the last run
+R05-24,FR-RES-05,AC-RES-05-01,PASS,Batch04ApiMatrixIT#R05_24_cancellingAWaitlistOfferReleasesItAndTheSweepClosesTheEntry* (1 test(s)),all mapped automated checks passed in the last run
+R05-25,FR-RES-05,AC-RES-05-01,PASS,Batch04ClosureIT#R05_25_aFailureAfterTheTicketsWereMarkedCancelledRollsTheWholeCancelBack* (1 test(s)),all mapped automated checks passed in the last run
+DET-01,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_01_detailHasTheDocumentedSchema* (1 test(s)),all mapped automated checks passed in the last run
+DET-02,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_02_everyDerivedStateIsReportedCorrectly* (1 test(s)),all mapped automated checks passed in the last run
+DET-03,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_03_totalCentsSumsEveryTicketOfTheReservationEvenCancelledOnes* (1 test(s)),all mapped automated checks passed in the last run
+DET-04,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_04_detailReportsAParseableServerTimeAndIsNotCacheable* (1 test(s)),all mapped automated checks passed in the last run
+DET-05,FR-RES-05,,PASS,Batch04ConcurrencyMatrixIT#DET_05_aCancelOfferedByTheDetailButOvertakenByAPaymentIsRefusedWith409* (1 test(s)),all mapped automated checks passed in the last run
+DET-06,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_06_expiresAtRemainsAfterCancellation* (1 test(s)),all mapped automated checks passed in the last run
+DET-07,FR-RES-05,,PASS,Batch04ClosureIT#DET_07_aReservationWhoseTicketsWereTransferredVoidedOrRefundedIsFulfilledNotCancelled* (1 test(s)),all mapped automated checks passed in the last run
+DET-08,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_08_detailExposesNeitherGrossNorDiscountFields* (1 test(s)),all mapped automated checks passed in the last run
+DET-09,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_09_aMalformedReservationIdIs400* (1 test(s)),all mapped automated checks passed in the last run
+DET-10,FR-RES-05,,PASS,Batch04ClosureIT#DET_10_aDetailReadWhileTheHoldIsBeingCancelledIsNeverAMixOfBothStates* (1 test(s)),all mapped automated checks passed in the last run
+DET-11,FR-RES-05,,PASS,Batch04ApiMatrixIT#DET_11_aMissingIdAndSomeoneElsesIdGiveTheSame404Body* (1 test(s)),all mapped automated checks passed in the last run
+QTE-01,FR-TYP-02,AC-TYP-02-01,PASS,Batch04ApiMatrixIT#QTE_01_aBundleQuoteHasEveryDocumentedField* (1 test(s)),all mapped automated checks passed in the last run
+QTE-02,FR-TYP-02,AC-TYP-02-01,PASS,Batch04ApiMatrixIT#QTE_02_QTE_05_aQuoteChangesNoCounterCouponOrOutbox* (1 test(s)),all mapped automated checks passed in the last run
+QTE-03,FR-TYP-02,AC-TYP-02-01,PASS,Batch04ApiMatrixIT#QTE_03_percentAndFixedCouponsQuoteTheDocumentedAmounts* (1 test(s)),all mapped automated checks passed in the last run
+QTE-04,FR-TYP-02,AC-TYP-02-01,PASS,Batch04ApiMatrixIT#QTE_04_quoteAndReserveAgreeOnTotalsForManyInputs* (1 test(s)),all mapped automated checks passed in the last run
+QTE-05,FR-TYP-02,AC-TYP-02-01,PASS,Batch04ApiMatrixIT#QTE_02_QTE_05_aQuoteChangesNoCounterCouponOrOutbox* (1 test(s)),all mapped automated checks passed in the last run
+QTE-06,FR-TYP-02,AC-TYP-02-02,PASS,Batch04ApiMatrixIT#QTE_06_QTE_07_QTE_08_badQuantitiesAre400* (1 test(s)),all mapped automated checks passed in the last run
+QTE-07,FR-TYP-02,AC-TYP-02-02,PASS,Batch04ApiMatrixIT#QTE_06_QTE_07_QTE_08_badQuantitiesAre400* (1 test(s)),all mapped automated checks passed in the last run
+QTE-08,FR-TYP-02,AC-TYP-02-02,PASS,Batch04ApiMatrixIT#QTE_06_QTE_07_QTE_08_badQuantitiesAre400* (1 test(s)),all mapped automated checks passed in the last run
+QTE-09,FR-TYP-02,AC-TYP-02-02,PASS,CanonicalReservationApiIT#TC_TYP_02_02* (1 test(s)),all mapped automated checks passed in the last run
+QTE-10,FR-TYP-02,AC-TYP-02-02,PASS,Batch04ApiMatrixIT#QTE_10_QTE_11_unknownAndWrongTypeCouponsAre400* (1 test(s)),all mapped automated checks passed in the last run
+QTE-11,FR-TYP-02,AC-TYP-02-02,PASS,Batch04ApiMatrixIT#QTE_10_QTE_11_unknownAndWrongTypeCouponsAre400* (1 test(s)),all mapped automated checks passed in the last run
+QTE-12,FR-TYP-02,AC-TYP-02-03,PASS,Batch04ApiMatrixIT#QTE_12_QTE_15_afterAPriceChangeReserveChargesTheNewPriceAndItsTotalIsAuthoritative* (1 test(s)),all mapped automated checks passed in the last run
+QTE-13,FR-TYP-02,AC-TYP-02-03,PASS,Batch04ApiMatrixIT#QTE_13_aChangedCouponPolicyAppliesAtReserveTime* (1 test(s)),all mapped automated checks passed in the last run
+QTE-14,FR-TYP-02,AC-TYP-02-03,PASS,Batch04ApiMatrixIT#R01_28* (1 test(s)),all mapped automated checks passed in the last run
+QTE-15,FR-TYP-02,AC-TYP-02-03,PASS,Batch04ApiMatrixIT#QTE_12_QTE_15_afterAPriceChangeReserveChargesTheNewPriceAndItsTotalIsAuthoritative* (1 test(s)),all mapped automated checks passed in the last run
+QTE-16,FR-TYP-02,,PASS,Batch04ApiMatrixIT#QTE_16_QTE_17_QTE_18_QTE_20_hiddenOrUnavailableResourcesAreAnonymous404* (1 test(s)),all mapped automated checks passed in the last run
+QTE-17,FR-TYP-02,,PASS,Batch04ApiMatrixIT#QTE_16_QTE_17_QTE_18_QTE_20_hiddenOrUnavailableResourcesAreAnonymous404* (1 test(s)),all mapped automated checks passed in the last run
+QTE-18,FR-TYP-02,,PASS,Batch04ApiMatrixIT#QTE_16_QTE_17_QTE_18_QTE_20_hiddenOrUnavailableResourcesAreAnonymous404* (1 test(s)),all mapped automated checks passed in the last run
+QTE-19,FR-TYP-02,,PASS,Batch04ApiMatrixIT#QTE_19_aPublishedEventsQuoteIsPublicEvenWhenIdentityIsDown* (1 test(s)),all mapped automated checks passed in the last run
+QTE-20,FR-TYP-02,,PASS,Batch04ApiMatrixIT#QTE_16_QTE_17_QTE_18_QTE_20_hiddenOrUnavailableResourcesAreAnonymous404* (1 test(s)),all mapped automated checks passed in the last run
+PRC-01,FR-TYP-02,,PASS,PriceCalculatorTest#tcMon06CanonicalPd16Allocation* (1 test(s)),all mapped automated checks passed in the last run
+PRC-02,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_02_aSingleBundleOfThreeSplitsTheRemainderOverTheFirstTickets* (1 test(s)),all mapped automated checks passed in the last run
+PRC-03,FR-TYP-02,,PASS,PriceCalculatorTest#aReservationsTotalIsSplitAcrossAllItsTickets* (1 test(s)),all mapped automated checks passed in the last run
+PRC-04,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_04_anOrdinaryTicketHasNoRemainderToSpread* (1 test(s)),all mapped automated checks passed in the last run
+PRC-05,FR-TYP-02,,PASS,PriceCalculatorTest#freeReservationAllocatesZeroToEveryTicket* (1 test(s)),all mapped automated checks passed in the last run
+PRC-06,FR-TYP-02,,PASS,PriceCalculatorTest#percentDiscountRoundsDown* (1 test(s)),all mapped automated checks passed in the last run
+PRC-07,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_07_aFixedDiscountLargerThanThePriceLeavesNetZeroNeverNegative* (1 test(s)),all mapped automated checks passed in the last run
+PRC-08,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_08_aHundredPercentCouponProducesAFreeReservation* (1 test(s)),all mapped automated checks passed in the last run
+PRC-09,FR-TYP-02,,PASS,PriceCalculatorTest#percentDiscountNeverOverflows* (1 test(s)),all mapped automated checks passed in the last run
+PRC-10,FR-TYP-02,,PASS,PriceCalculatorTest#overflowIsAnErrorNotAWrongPrice* (1 test(s)),all mapped automated checks passed in the last run
+PRC-11,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_11_aNegativeStoredPriceIsRefusedNotPriced* (1 test(s)),all mapped automated checks passed in the last run
+PRC-12,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_12_tenThousandRandomInputsAlwaysSumExactlyAndDifferByAtMostOneCent* (1 test(s)),all mapped automated checks passed in the last run
+PRC-13,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_13_theExtraCentsAlwaysGoToTheLowestOrdinalsAndTheResultIsDeterministic* (1 test(s)),all mapped automated checks passed in the last run
+PRC-14,FR-TYP-02,,PASS,MigrationV16GuardIT#aConsistentDatasetMigrates* (1 test(s));Batch04ApiMatrixIT#R01_03* (1 test(s)),all mapped automated checks passed in the last run
+PRC-15,FR-TYP-02,,SUPERSEDED,PRC-01;PRC-03;PRC-05;SUP-XB18-01;SUP-XB18-02;SUP-XB18-03,"SUPERSEDED_WITH_JUSTIFICATION: the case reproduces the historical defect on code that no longer exists. The current PD-16 behaviour is verified by PRC-01, PRC-03, PRC-05, TC-MON-06 (calculator, persisted API allocation and the real Web bundle)."
+PRC-16,FR-TYP-02,,PASS,PriceCalculatorQaTest#PRC_16_anAmountAboveTheSupportedRangeIsAnErrorNotAWrongPrice* (1 test(s)),all mapped automated checks passed in the last run
+INT-01,FR-RES-02,,PASS,Batch04ConcurrencyMatrixIT#INT_01_aSingleUseCouponGoesToExactlyOneOfTwoConcurrentBuyers* (1 test(s)),all mapped automated checks passed in the last run
+INT-02,FR-RES-02,,PASS,Batch04ApiMatrixIT#R05_22* (1 test(s));CanonicalReservationApiIT#TC_RES_03_03* (1 test(s)),all mapped automated checks passed in the last run
+INT-03,FR-RES-02,,PASS,Batch04ConcurrencyMatrixIT#INT_03_leavingRacingPromotionDoesNotDeadlockAndEndsConsistent* (1 test(s)),all mapped automated checks passed in the last run
+INT-04,FR-RES-02,,PASS,WaitlistApplicationServiceTest#decliningAnOfferThatAPaymentProtects* (1 test(s)),all mapped automated checks passed in the last run
+INT-05,FR-RES-02,,PASS,WaitlistApplicationServiceTest#decliningAnOfferReleasesItsHeldTickets* (1 test(s));Batch04ApiMatrixIT#R05_24* (1 test(s)),all mapped automated checks passed in the last run
+INT-06,FR-RES-02,,PASS,WaitlistPromotionJobTest#INT_06* (4 test(s)),all mapped automated checks passed in the last run
+INT-07,FR-RES-02,,PASS,Batch04ConcurrencyMatrixIT#INT_07_directReserveRacingPromotionOverTheSameQuotaNeverOversells* (1 test(s)),all mapped automated checks passed in the last run
+INT-08,FR-RES-02,,PASS,Batch04ConcurrencyMatrixIT#INT_08_eventCancellationRacingAReserveLeavesNoHoldThatSurvivesTheCancel* (1 test(s)),all mapped automated checks passed in the last run
+INT-09,FR-RES-02,,PASS,Batch04ClosureIT#INT_09_anEventDateChangeRacingAReserveStaysConsistentWithTheTicketHistoryLock* (1 test(s)),all mapped automated checks passed in the last run
+INT-10,FR-RES-02,,PASS,Batch04ReservationConcurrencyIT#holdsOfACancelledEvent* (1 test(s)),all mapped automated checks passed in the last run
+INT-11,FR-RES-02,,PASS,Batch04ClosureIT#INT_11_INT_12_aCompletedPaymentOnACancelledEventIsRecordedForRefundNothingIsIssuedAndTheHoldIsThenReleasable* (1 test(s)),all mapped automated checks passed in the last run
+INT-12,FR-RES-02,,PASS,Batch04ClosureIT#INT_11_INT_12_aCompletedPaymentOnACancelledEventIsRecordedForRefundNothingIsIssuedAndTheHoldIsThenReleasable* (1 test(s)),all mapped automated checks passed in the last run
+INT-13,FR-RES-02,,PASS,Batch04ClosureIT#INT_13_aPaymentCompletedDeliveredTwiceIssuesTheTicketsOnce* (1 test(s)),all mapped automated checks passed in the last run
+INT-14,FR-RES-02,,PASS,Batch04ClosureIT#INT_14_aPaymentFailedDeliveredTwiceReleasesTheHoldOnce* (1 test(s)),all mapped automated checks passed in the last run
+INT-15,FR-RES-02,,PASS,Batch04ApiMatrixIT#R03_08* (1 test(s)),all mapped automated checks passed in the last run
+INT-16,FR-RES-02,,PASS,EventAdmissionContentionIT#cancelRacingPaymentInitiationStartsNoNewPaymentAfterTheCancellation* (1 test(s)),all mapped automated checks passed in the last run
+INT-17,FR-RES-02,,PASS,Batch04ConcurrencyMatrixIT#INT_17_aGuestInvitationRacingAReserveForTheLastTicketNeverOversells* (1 test(s)),all mapped automated checks passed in the last run
+INT-18,FR-RES-02,,PASS,Batch04ConcurrencyMatrixIT#INT_18_aMixedWorkloadOfEveryEntryPointFinishesWithConsistentCounters* (1 test(s)),all mapped automated checks passed in the last run
+DB-01,FR-RES-02,,PASS,MigrationV16GuardIT#* (5 test(s)),all mapped automated checks passed in the last run
+DB-02,FR-RES-02,,PASS,MigrationV16GuardIT#anUnsupportedTicketStatusStopsTheMigration* (1 test(s)),all mapped automated checks passed in the last run
+DB-03,FR-RES-02,,PASS,Batch04ApiMatrixIT#R02_10* (1 test(s)),all mapped automated checks passed in the last run
+DB-04,FR-RES-02,,PASS,Batch04ApiMatrixIT#R02_10* (1 test(s));MigrationV16GuardIT#anUnsupportedTicketStatusStopsTheMigration* (1 test(s)),all mapped automated checks passed in the last run
+DB-05,FR-RES-02,,PASS,Batch04ApiMatrixIT#R02_10* (1 test(s)),all mapped automated checks passed in the last run
+DB-06,FR-RES-02,,PASS,Batch04ApiMatrixIT#R03_22* (1 test(s)),all mapped automated checks passed in the last run
+DB-07,FR-RES-02,,PASS,Batch04ApiMatrixIT#R03_22* (1 test(s)),all mapped automated checks passed in the last run
+DB-08,FR-RES-02,,PASS,TicketTypeQuotaTest#R02_11* (2 test(s)),all mapped automated checks passed in the last run
+DB-09,FR-RES-02,,PASS,check:migrations-v1-v15-unchanged;MigrationV16GuardIT,git shows migrations V1..V15 byte-identical to HEAD (only V16 is new) and Flyway validates the whole chain on every IT start.
+DB-10,FR-RES-02,,PASS,check:v16-no-not-valid;evidence/dataset/migration-v16-main.json,V16 contains no NOT VALID constraint (comments stripped); constraints verified VALIDATED on the main database.
+DB-11,FR-RES-02,,PASS,MigrationV16GuardIT#aConsistentDatasetMigrates* (1 test(s)),all mapped automated checks passed in the last run
+DB-12,FR-RES-02,,PASS,manual:evidence/dataset/migration-v16-main.json;evidence/preflight-v16-main-readonly.txt,V16 was applied to the EXISTING main Docker volume under the approved backup/restore plan (manual evidence; no volume deleted or recreated). A topology upgrade of a different volume remains an ops activity under docs/postgres-migration.md.
+DB-13,FR-RES-02,,PASS,MigrationV16GuardIT#aConsistentDatasetMigrates* (1 test(s)),all mapped automated checks passed in the last run
+AUT-01,FR-RES-01,,PASS,BuyerEndpointsSecurityTest#reservationDetailAndBuyerCancelNeedALogin* (1 test(s)),all mapped automated checks passed in the last run
+AUT-02,FR-RES-01,,PASS,Batch04ApiMatrixIT#R01_10* (1 test(s));BuyerEndpointsSecurityTest#reservationDetailAndBuyerCancelNeedALogin* (1 test(s)),all mapped automated checks passed in the last run
+AUT-03,FR-RES-01,,PASS,BuyerEndpointsSecurityTest#reservationDetailAndBuyerCancelNeedALogin* (1 test(s));Batch04ApiMatrixIT#R05_21* (1 test(s)),all mapped automated checks passed in the last run
+AUT-04,FR-RES-01,,PASS,Batch04ApiMatrixIT#AUT_04_AUT_05_aLockedAccountCannotReadOrCancel* (1 test(s)),all mapped automated checks passed in the last run
+AUT-05,FR-RES-01,,PASS,Batch04ApiMatrixIT#AUT_04_AUT_05_aLockedAccountCannotReadOrCancel* (1 test(s)),all mapped automated checks passed in the last run
+AUT-06,FR-RES-01,,PASS,Batch04ApiMatrixIT#AUT_06_AUT_07_AUT_08_anUnverifiedOwnerReadsAnotherUserAndAdminGet404* (1 test(s)),all mapped automated checks passed in the last run
+AUT-07,FR-RES-01,,PASS,Batch04ApiMatrixIT#AUT_06_AUT_07_AUT_08_anUnverifiedOwnerReadsAnotherUserAndAdminGet404* (1 test(s)),all mapped automated checks passed in the last run
+AUT-08,FR-RES-01,,PASS,Batch04ApiMatrixIT#AUT_06_AUT_07_AUT_08_anUnverifiedOwnerReadsAnotherUserAndAdminGet404* (1 test(s)),all mapped automated checks passed in the last run
+AUT-09,FR-RES-01,,PASS,Batch04ApiMatrixIT#AUT_09_detailIs503WhenIdentityIsDown* (1 test(s)),all mapped automated checks passed in the last run
+AUT-10,FR-RES-01,,PASS,EventAuthorityRoutesTest#everyRoleBearingSecurityConfigRouteIsCoveredByTheCurrentAuthorityFilter* (1 test(s));BuyerEndpointsSecurityTest#reservationDetailAndBuyerCancelNeedALogin* (1 test(s)),all mapped automated checks passed in the last run
+AUT-11,FR-RES-01,,PASS,Batch04ApiMatrixIT#AUT_11_anUnverifiedBuyerCannotStartANewPaymentButKeepsAccessToAnExistingOne* (1 test(s)),all mapped automated checks passed in the last run
+W-01,FR-RES-01,,PASS,playwright:buyer#W-01 (1 test(s)),all mapped automated checks passed in the last run
+W-02,FR-RES-01,,PASS,playwright:buyer#W-02 (1 test(s)),all mapped automated checks passed in the last run
+W-03,FR-RES-01,,PASS,playwright:buyer#W-03 (1 test(s)),all mapped automated checks passed in the last run
+W-04,FR-RES-01,,PASS,playwright:buyer#W-04 (1 test(s)),all mapped automated checks passed in the last run
+W-05,FR-RES-01,,PASS,playwright:buyer#W-05 (1 test(s)),all mapped automated checks passed in the last run
+W-06,FR-RES-01,,PASS,playwright:buyer#W-06 (1 test(s)),all mapped automated checks passed in the last run
+W-07,FR-RES-01,,PASS,playwright:buyer#W-07 (1 test(s)),all mapped automated checks passed in the last run
+W-08,FR-RES-01,,PASS,playwright:buyer#W-08 (1 test(s)),all mapped automated checks passed in the last run
+W-09,FR-RES-01,,PASS,playwright:buyer#W-09 (1 test(s)),all mapped automated checks passed in the last run
+W-10,FR-RES-01,,PASS,playwright:buyer#W-10 (1 test(s)),all mapped automated checks passed in the last run
+W-11,FR-RES-01,,PASS,playwright:buyer#W-11 (1 test(s)),all mapped automated checks passed in the last run
+W-12,FR-RES-01,,PASS,playwright:buyer#W-12 (1 test(s)),all mapped automated checks passed in the last run
+W-13,FR-RES-01,,PASS,playwright:buyer#W-13 (1 test(s)),all mapped automated checks passed in the last run
+W-14,FR-RES-01,,PASS,playwright:buyer#the hold countdown follows the server clock (1 test(s)),all mapped automated checks passed in the last run
+W-15,FR-RES-01,,PASS,playwright:buyer#W-15 (2 test(s)),all mapped automated checks passed in the last run
+W-16,FR-RES-01,,PASS,playwright:buyer#checkout refreshes once on countdown expiry (1 test(s)),all mapped automated checks passed in the last run
+W-17,FR-RES-01,,PASS,playwright:buyer#checkout refreshes once on countdown expiry (1 test(s)),all mapped automated checks passed in the last run
+W-18,FR-RES-01,,PASS,playwright:buyer#W-18 (1 test(s)),all mapped automated checks passed in the last run
+W-19,FR-RES-01,,PASS,playwright:buyer#buyer cancels an unpaid hold from checkout (1 test(s)),all mapped automated checks passed in the last run
+W-20,FR-RES-01,,PASS,playwright:buyer#a conflicting cancel (1 test(s)),all mapped automated checks passed in the last run
+W-21,FR-RES-01,,PASS,playwright:buyer#W-21 (1 test(s)),all mapped automated checks passed in the last run
+W-22,FR-RES-01,,PASS,playwright:buyer#W-22 (1 test(s)),all mapped automated checks passed in the last run
+W-23,FR-RES-01,,PASS,playwright:buyer#W-23 (1 test(s)),all mapped automated checks passed in the last run
+W-24,FR-RES-01,,PASS,playwright:buyer#W-24 (3 test(s)),all mapped automated checks passed in the last run
+W-25,FR-RES-01,,PASS,playwright:buyer#W-25a (1 test(s));playwright:buyer#W-25b (1 test(s));playwright:buyer#W-25c (1 test(s));playwright:buyer#W-25d (1 test(s));playwright:b04journey#native cancel confirmation (1 test(s));playwright:buyer#W-25 (5 test(s)),all mapped automated checks passed in the last run
+W-26,FR-RES-01,,PASS,playwright:buyer#W-26 (1 test(s)),all mapped automated checks passed in the last run
+L-01,FR-RES-01,,PASS,playwright:b04web#buyer reserves through the UI (1 test(s)),all mapped automated checks passed in the last run
+L-02,FR-RES-01,,PASS,playwright:b04journey#L-02 (1 test(s)),all mapped automated checks passed in the last run
+L-03,FR-RES-01,,PASS,playwright:b04bundle#an expired hold is shown as ended (1 test(s)),all mapped automated checks passed in the last run
+TC-TYP-02-01,FR-TYP-02,AC-TYP-02-01,PASS,CanonicalReservationApiIT#TC_TYP_02_01* (1 test(s)),all mapped automated checks passed in the last run
+TC-TYP-02-02,FR-TYP-02,AC-TYP-02-02,PASS,CanonicalReservationApiIT#TC_TYP_02_02* (1 test(s)),all mapped automated checks passed in the last run
+TC-TYP-02-03,FR-TYP-02,AC-TYP-02-03,PASS,CanonicalReservationApiIT#TC_TYP_02_03* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-01,FR-RES-01,AC-RES-01-01,PASS,CanonicalReservationApiIT#TC_RES_01_01* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-02,FR-RES-01,AC-RES-01-02,PASS,CanonicalReservationApiIT#TC_RES_01_02* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-03,FR-RES-01,AC-RES-01-03,PASS,CanonicalReservationApiIT#TC_RES_01_03* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-04,FR-RES-01,AC-RES-01-04,PASS,CanonicalReservationApiIT#TC_RES_01_04* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-05,FR-RES-01,AC-RES-01-05,PASS,CanonicalReservationApiIT#TC_RES_01_05* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-06,FR-RES-01,AC-RES-01-06,PASS,CanonicalReservationApiIT#TC_RES_01_06* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-07,FR-RES-01,AC-RES-01-07,PASS,CanonicalReservationApiIT#TC_RES_01_07* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-08,FR-RES-01,AC-RES-01-08,PASS,CanonicalReservationApiIT#TC_RES_01_08* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-09,FR-RES-01,AC-RES-01-09,PASS,CanonicalReservationApiIT#TC_RES_01_09* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-10,FR-RES-01,AC-RES-01-10,PASS,CanonicalReservationApiIT#TC_RES_01_10* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-11,FR-RES-01,AC-RES-01-11,PASS,CanonicalReservationApiIT#TC_RES_01_11* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-01-12,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_RES_01_12* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-02-01,FR-RES-02,AC-RES-02-01,PASS,CanonicalReservationApiIT#TC_RES_02_01* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-02-02,FR-RES-02,AC-RES-02-02,PASS,CanonicalReservationApiIT#TC_RES_02_02* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-02-03,FR-RES-02,AC-RES-02-03,PASS,CanonicalReservationApiIT#TC_RES_02_03* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-03-01,FR-RES-03,AC-RES-03-01,PASS,CanonicalReservationApiIT#TC_RES_03_01* (2 test(s)),all mapped automated checks passed in the last run
+TC-RES-03-02,FR-RES-03,AC-RES-03-02,PASS,CanonicalReservationApiIT#TC_RES_03_02* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-03-03,FR-RES-03,AC-RES-03-03,PASS,CanonicalReservationApiIT#TC_RES_03_03* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-03-04,FR-RES-03,AC-RES-03-04,PASS,CanonicalReservationApiIT#TC_RES_03_04* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-04-01,FR-RES-04,AC-RES-04-01,PASS,CanonicalReservationApiIT#TC_RES_04_01* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-04-02,FR-RES-04,AC-RES-04-02,PASS,CanonicalReservationApiIT#TC_RES_04_02* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-04-03,FR-RES-04,AC-RES-04-03,PASS,CanonicalReservationApiIT#TC_RES_04_03* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-05-01,FR-RES-05,AC-RES-05-01,PASS,CanonicalReservationApiIT#TC_RES_05_01* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-05-02,FR-RES-05,AC-RES-05-02,PASS,CanonicalReservationApiIT#TC_RES_05_02* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-05-03,FR-RES-05,AC-RES-05-03,PASS,CanonicalReservationApiIT#TC_RES_05_03* (1 test(s)),all mapped automated checks passed in the last run
+TC-RES-05-04,FR-RES-05,AC-RES-05-04,PASS,CanonicalReservationApiIT#TC_RES_05_04* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB16-01,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB16-02,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB16-03,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB16-04,FR-RES-01,AC-RES-01-12,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB16-05,FR-RES-03,AC-RES-03-01,PASS,CanonicalReservationApiIT#TC_EVT_07_03* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB16-06,FR-RES-03,AC-RES-03-01,PASS,CanonicalReservationApiIT#TC_RES_03_01* (2 test(s));Batch04ReservationConcurrencyIT#expiryReleasesALapsedUnprotectedHoldExactlyOnce* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB18-01,FR-TYP-02,AC-TYP-02-01,PASS,PriceCalculatorTest#tcMon06CanonicalPd16Allocation* (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB18-02,FR-TYP-02,AC-TYP-02-01,PASS,Batch04ReservationConcurrencyIT#theCanonicalPd16AllocationIsPersistedAcrossTheWholeReservation* (1 test(s));playwright:b04bundle#bundle: quantity (1 test(s)),all mapped automated checks passed in the last run
+SUP-XB18-03,FR-TYP-02,AC-TYP-02-03,PASS,playwright:buyer#TC-MON-06 (Web) (1 test(s));playwright:b04bundle#PD-16 remainder (1 test(s)),all mapped automated checks passed in the last run
+SUP-LOCK-01,FR-RES-04,AC-RES-04-03,PASS,ReserveTicketApplicationServiceTest#takesTheAccountLockBeforeTheEventGate* (1 test(s)),all mapped automated checks passed in the last run
+SUP-LOCK-02,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#INT_07* (1 test(s));Batch04ConcurrencyMatrixIT#R04_14* (1 test(s)),all mapped automated checks passed in the last run
+SUP-LOCK-03,FR-RES-04,AC-RES-04-03,PASS,Batch04ReservationConcurrencyIT#aBlockedAccountLockEndsInABoundedTemporaryFailure* (1 test(s)),all mapped automated checks passed in the last run
+SUP-LOCK-04,FR-RES-04,AC-RES-04-03,PASS,Batch04ConcurrencyMatrixIT#INT_18* (1 test(s)),all mapped automated checks passed in the last run
+SUP-RFR-01,FR-RES-03,AC-RES-03-02,PASS,Batch04ApiMatrixIT#R03_09* (1 test(s)),all mapped automated checks passed in the last run
+SUP-RFR-02,FR-RES-05,AC-RES-05-02,PASS,Batch04ApiMatrixIT#R05_11* (1 test(s)),all mapped automated checks passed in the last run
+SUP-RFR-03,FR-RES-05,AC-RES-05-02,PASS,WaitlistApplicationServiceTest#decliningAnOfferThatAPaymentProtects* (1 test(s)),all mapped automated checks passed in the last run

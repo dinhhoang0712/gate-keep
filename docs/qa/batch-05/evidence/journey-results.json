@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-12T11:56:53.834Z",
+  "results": [
+    {
+      "name": "J1 login verified buyer",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "J2 capabilities offer MOCK only (no VNPAY)",
+      "ok": true,
+      "note": "[\"MOCK\"]"
+    },
+    {
+      "name": "J3 reservation created and Checkout opened",
+      "ok": true,
+      "note": "ab77c282-e3fa-4908-b22c-6aa4852a5fb8"
+    },
+    {
+      "name": "J4 mock notice shown",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "J5 no VNPay method offered",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "J6 successful simulated payment page",
+      "ok": true,
+      "note": "EventHub Trang chủ Soát vé Vé của tôi L Lê Thu Vy Đăng xuất Trang chủ / Kết quả thanh toán"
+    },
+    {
+      "name": "J7 buyer payment lookup MOCK/COMPLETED",
+      "ok": true,
+      "note": "MOCK/COMPLETED/"
+    },
+    {
+      "name": "J8 tickets issued exactly once",
+      "ok": true,
+      "note": "ISSUED"
+    },
+    {
+      "name": "J9 second initiation is idempotent: same payment, one row, one ticket",
+      "ok": true,
+      "note": "status=201 rows=1"
+    },
+    {
+      "name": "J10 admin payment lookup by reservation",
+      "ok": true,
+      "note": "rows=1"
+    },
+    {
+      "name": "J11 FREE checkout shows no mock notice and no method choice",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "J12 FREE completed without provider charge",
+      "ok": true,
+      "note": "FREE/COMPLETED/0"
+    }
+  ]
+}

@@ -1,0 +1,1485 @@
+{
+  "schema": "batch07-test-cases/1",
+  "generated_for_head": "01ad01fff18f9706ccfa13cce5d891aa7fbad530",
+  "note": "Phase 02: statuses live in test-execution-results.csv (PASS only where the listed methods were executed in this build). PASS_WITH_LIMITATION states the limitation. Scanner portal TCs TC-SCN-01..14 were added; the 47/82 counts are not forced.",
+  "count": 61,
+  "test_cases": [
+    {
+      "tc_id": "TC-CHK-01-01",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-01",
+      "title": "Organizer registers device for own event",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Organizer O owns event A",
+      "steps": "POST /api/checkin/devices {label,eventId:A} as O",
+      "expected": "201; body has one-time key; row ACTIVE eventId=A created_by=O; hash stored, plaintext absent in DB",
+      "dependencies": "",
+      "existing_candidates": "DeviceApplicationServiceTest#registerDeviceHashesTheGeneratedKeyAndReturnsTheRawKeyOnlyOnce",
+      "assertion_ids": [
+        "A7-0001",
+        "A7-0002",
+        "A7-0003"
+      ],
+      "mandatory_assertions": [
+        "A7-0001",
+        "A7-0002",
+        "A7-0003"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-01-02",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-02",
+      "title": "Organizer without eventId -> 403",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Organizer token",
+      "steps": "POST with eventId null",
+      "expected": "403; device count unchanged",
+      "dependencies": "",
+      "existing_candidates": "CheckinDeviceController:48 (no test found)",
+      "assertion_ids": [
+        "A7-0004"
+      ],
+      "mandatory_assertions": [
+        "A7-0004"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-01-03",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-03",
+      "title": "ADMIN global device then list shows null event, no key",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Admin token",
+      "steps": "register global; GET /api/checkin/devices",
+      "expected": "eventId null; response has no key/hash fields",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0005",
+        "A7-0006"
+      ],
+      "mandatory_assertions": [
+        "A7-0005",
+        "A7-0006"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-01-04",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-04",
+      "title": "Organizer A cannot register on organizer B's event -> 404",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-14",
+      "preconditions": "Two organizers",
+      "steps": "A registers for B's event",
+      "expected": "404; no device",
+      "dependencies": "OI-B07-03",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0007"
+      ],
+      "mandatory_assertions": [
+        "A7-0007"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-01-05",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-05",
+      "title": "ADMIN global registration 201 and key one-time",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Admin",
+      "steps": "register without eventId",
+      "expected": "201; second GET never returns key",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0008"
+      ],
+      "mandatory_assertions": [
+        "A7-0008"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-02-01",
+      "fr": "FR-CHK-02",
+      "ac": "AC-CHK-02-01",
+      "title": "List event devices, no secrets",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "2 devices on A",
+      "steps": "GET ?eventId=A",
+      "expected": "2 records, fields id,label,eventId,status,timestamps",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0009",
+        "A7-0010"
+      ],
+      "mandatory_assertions": [
+        "A7-0009",
+        "A7-0010"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-02-02",
+      "fr": "FR-CHK-02",
+      "ac": "AC-CHK-02-02",
+      "title": "Organizer list without eventId -> 403",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Organizer",
+      "steps": "GET without eventId",
+      "expected": "403 body without device data",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0011"
+      ],
+      "mandatory_assertions": [
+        "A7-0011"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-02-03",
+      "fr": "FR-CHK-02",
+      "ac": "AC-CHK-02-03",
+      "title": "ADMIN lists all devices",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Admin",
+      "steps": "GET",
+      "expected": "global + scoped; no key/hash",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0012"
+      ],
+      "mandatory_assertions": [
+        "A7-0012"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-02-04",
+      "fr": "FR-CHK-02",
+      "ac": "AC-CHK-02-04",
+      "title": "Organizer A list on B event -> 404",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Two organizers",
+      "steps": "GET ?eventId=B as A",
+      "expected": "404",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0013"
+      ],
+      "mandatory_assertions": [
+        "A7-0013"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-03-01",
+      "fr": "FR-CHK-03",
+      "ac": "AC-CHK-03-01",
+      "title": "Revoke then scan -> DEVICE_REVOKED; retry revoke safe",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-01;F7-02;F7-12",
+      "preconditions": "Active device on A",
+      "steps": "PATCH revoke; scan; PATCH revoke again",
+      "expected": "REVOKED; scan outcome DEVICE_REVOKED; revoked_at unchanged after retry",
+      "dependencies": "",
+      "existing_candidates": "DeviceApplicationServiceTest#revokeDeviceSetsStatusAndTimestamp",
+      "assertion_ids": [
+        "A7-0014",
+        "A7-0015",
+        "A7-0016"
+      ],
+      "mandatory_assertions": [
+        "A7-0014",
+        "A7-0015",
+        "A7-0016"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-03-02",
+      "fr": "FR-CHK-03",
+      "ac": "AC-CHK-03-02",
+      "title": "Other organizer revoke -> 404 state unchanged",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Two organizers",
+      "steps": "B revokes A's device",
+      "expected": "404; status ACTIVE",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0017"
+      ],
+      "mandatory_assertions": [
+        "A7-0017"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-03-03",
+      "fr": "FR-CHK-03",
+      "ac": "AC-CHK-03-03",
+      "title": "Revoked device submit (online precondition for offline sync)",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-13",
+      "preconditions": "Revoked device",
+      "steps": "batch of 3 from revoked key",
+      "expected": "each item DEVICE_REVOKED; audit rows exist; none ACCEPTED",
+      "dependencies": "BATCH-08 for offline queue part",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0018",
+        "A7-0019"
+      ],
+      "mandatory_assertions": [
+        "A7-0018",
+        "A7-0019"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-04-01",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "Valid scan accepted entryNo 1",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "Active device A, ISSUED ticket A in window",
+      "steps": "POST /api/checkin",
+      "expected": "200 ACCEPTED entryNo 1; one checkin_records ACCEPTED",
+      "dependencies": "",
+      "existing_candidates": "SubmitCheckinApplicationServiceTest#acceptsAFreshValidScanFromAnActiveDevice",
+      "assertion_ids": [
+        "A7-0020",
+        "A7-0021"
+      ],
+      "mandatory_assertions": [
+        "A7-0020",
+        "A7-0021"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-04-02",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-02",
+      "title": "Rejection matrix: tampered, wrong event, voided, invalid key",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-15",
+      "preconditions": "Fixtures per row",
+      "steps": "scan each",
+      "expected": "INVALID_SIGNATURE / WRONG_EVENT / TICKET_VOIDED / DEVICE_NOT_FOUND; no ACCEPTED",
+      "dependencies": "",
+      "existing_candidates": "SubmitCheckinApplicationServiceTest (5 rejection tests)",
+      "assertion_ids": [
+        "A7-0022",
+        "A7-0023"
+      ],
+      "mandatory_assertions": [
+        "A7-0022",
+        "A7-0023"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-04-03",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-03",
+      "title": "Boundaries and event states",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-05;F7-06",
+      "preconditions": "Injected Clock; events PUBLISHED/CANCELLED/DRAFT/COMPLETED",
+      "steps": "scan at vf-1ns, vf, vu-1ns, vu; per event state",
+      "expected": "vf accepted; vu EXPIRED_WINDOW; EVENT_CANCELLED; EVENT_NOT_ACTIVE",
+      "dependencies": "D-B07-02",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0024",
+        "A7-0025",
+        "A7-0026"
+      ],
+      "mandatory_assertions": [
+        "A7-0024",
+        "A7-0025",
+        "A7-0026"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-05-01",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-01",
+      "title": "maxEntries 2 two accepted",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "ticket me=2",
+      "steps": "two scans, new UUIDs",
+      "expected": "ACCEPTED entry1, entry2",
+      "dependencies": "",
+      "existing_candidates": "SubmitCheckinApplicationServiceTest#passesTheSignedMaxEntries...",
+      "assertion_ids": [
+        "A7-0027"
+      ],
+      "mandatory_assertions": [
+        "A7-0027"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-05-02",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-02",
+      "title": "Third scan DUPLICATE",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "two accepted",
+      "steps": "third scan",
+      "expected": "DUPLICATE; accepted count 2",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0028"
+      ],
+      "mandatory_assertions": [
+        "A7-0028"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-05-03",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-03",
+      "title": "10 devices barrier on N=2 ticket",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "10 active devices",
+      "steps": "CyclicBarrier, 10 threads",
+      "expected": "exactly 2 ACCEPTED, 8 DUPLICATE",
+      "dependencies": "",
+      "existing_candidates": "CheckinRecordConcurrencyIT",
+      "assertion_ids": [
+        "A7-0029",
+        "A7-0030",
+        "A7-0031"
+      ],
+      "mandatory_assertions": [
+        "A7-0029",
+        "A7-0030",
+        "A7-0031"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-08-01",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-01",
+      "title": "Audit for accepted, duplicate, invalid signature",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "three scans",
+      "expected": "3 rows; only ACCEPTED has entry_no",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0032",
+        "A7-0033"
+      ],
+      "mandatory_assertions": [
+        "A7-0032",
+        "A7-0033"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-08-02",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-02",
+      "title": "Exact replay adds no record",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-03",
+      "preconditions": "accepted scan",
+      "steps": "resubmit same device/payload/key",
+      "expected": "no new row; same response",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0034"
+      ],
+      "mandatory_assertions": [
+        "A7-0034"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-08-03",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-03",
+      "title": "Wrong key with used UUID",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-03;F7-04",
+      "preconditions": "scan X recorded by device A",
+      "steps": "unknown key reuses X",
+      "expected": "DEVICE_NOT_FOUND; old record not returned; A's replay of X still works",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0035",
+        "A7-0036",
+        "A7-0037"
+      ],
+      "mandatory_assertions": [
+        "A7-0035",
+        "A7-0036",
+        "A7-0037"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-09-01",
+      "fr": "FR-CHK-09",
+      "ac": "AC-CHK-09-01",
+      "title": "Same-device same-payload replay",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-03",
+      "preconditions": "accepted scan",
+      "steps": "retry",
+      "expected": "same outcome, entryNo, serverReceivedAt",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0038",
+        "A7-0039"
+      ],
+      "mandatory_assertions": [
+        "A7-0038",
+        "A7-0039"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-09-02",
+      "fr": "FR-CHK-09",
+      "ac": "AC-CHK-09-02",
+      "title": "Other device / changed payload -> 409",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-03",
+      "preconditions": "accepted scan by A",
+      "steps": "B uses X; A changes QR/time",
+      "expected": "409 protocol conflict body without ticketId/outcome",
+      "dependencies": "API delta",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0040",
+        "A7-0041"
+      ],
+      "mandatory_assertions": [
+        "A7-0040",
+        "A7-0041"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-09-03",
+      "fr": "FR-CHK-09",
+      "ac": "AC-CHK-09-03",
+      "title": "Revoked / unknown key replay",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-03;F7-13",
+      "preconditions": "X recorded by active A",
+      "steps": "revoked A, invalid key use X; batch variant",
+      "expected": "DEVICE_REVOKED/DEVICE_NOT_FOUND without leak; active replay unaffected",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0042",
+        "A7-0043"
+      ],
+      "mandatory_assertions": [
+        "A7-0042",
+        "A7-0043"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S01",
+      "fr": "FR-CHK-03",
+      "ac": "AC-CHK-03-01",
+      "title": "lastSeen save cannot undo revocation",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-01",
+      "preconditions": "Device ACTIVE",
+      "steps": "Thread 1 reads device and pauses; revoke commits; Thread 1 saves lastSeen",
+      "expected": "status remains REVOKED, revoked_at unchanged",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0044",
+        "A7-0045"
+      ],
+      "mandatory_assertions": [
+        "A7-0044",
+        "A7-0045"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S02",
+      "fr": "FR-CHK-03",
+      "ac": "AC-CHK-03-01",
+      "title": "Scan versus revoke linearisation",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-02",
+      "preconditions": "N>=25 rounds",
+      "steps": "randomised start; sample pg_locks",
+      "expected": "if revoke committed first -> DEVICE_REVOKED; no ACCEPTED committed after revoke commit timestamp; no deadlock",
+      "dependencies": "D-B07-03",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0046",
+        "A7-0047",
+        "A7-0048"
+      ],
+      "mandatory_assertions": [
+        "A7-0046",
+        "A7-0047"
+      ],
+      "supplementary_assertions": [
+        "A7-0048"
+      ],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S03",
+      "fr": "FR-CHK-09",
+      "ac": "AC-CHK-09-02",
+      "title": "Keyless/other-device replay leak",
+      "level": "L2 (Spring slice / unit)",
+      "classification": "MANDATORY",
+      "findings": "F7-03",
+      "preconditions": "",
+      "steps": "call without X-Device-Key with used UUID",
+      "expected": "structured DEVICE_NOT_FOUND, no old data",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0049"
+      ],
+      "mandatory_assertions": [
+        "A7-0049"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S04",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-03",
+      "title": "Parallel same idempotency key",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-04",
+      "preconditions": "",
+      "steps": "16 parallel posts same key/payload",
+      "expected": "one record; others replay; zero 500",
+      "dependencies": "D-B07-04",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0050",
+        "A7-0051"
+      ],
+      "mandatory_assertions": [
+        "A7-0050",
+        "A7-0051"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S06",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-03",
+      "title": "Event state outcomes incl. RESERVED/unissued ticket",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-06;F7-15",
+      "preconditions": "",
+      "steps": "scan per event/ticket state",
+      "expected": "per contract",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0052"
+      ],
+      "mandatory_assertions": [
+        "A7-0052"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S07",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-03",
+      "title": "Scan versus transfer",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "ISSUED ticket",
+      "steps": "race scan and transfer N>=25",
+      "expected": "exactly one: old QR ACCEPTED then transfer refused, or transfer then old QR TICKET_VOIDED; replacement QR admits once",
+      "dependencies": "",
+      "existing_candidates": "Batch06LifecycleIT",
+      "assertion_ids": [
+        "A7-0053",
+        "A7-0054"
+      ],
+      "mandatory_assertions": [
+        "A7-0053",
+        "A7-0054"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S08",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-03",
+      "title": "Scan versus manual VOID",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "race N>=25",
+      "expected": "consistent",
+      "dependencies": "",
+      "existing_candidates": "Batch06LifecycleIT#voidRacingCheckin...",
+      "assertion_ids": [
+        "A7-0055"
+      ],
+      "mandatory_assertions": [
+        "A7-0055"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-XB-CHK-RF-01",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-02",
+      "title": "Refund claim states block gate (XB-B07-01)",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "OI-B07-04",
+      "preconditions": "claim PENDING/SUBMITTING/CONFIRMED/FAILED fixtures via Provider Simulator",
+      "steps": "scan per state",
+      "expected": "blocked while claim active; admitted only after claim released",
+      "dependencies": "XB-B07-01",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0056",
+        "A7-0057"
+      ],
+      "mandatory_assertions": [
+        "A7-0056",
+        "A7-0057"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-XB-CHK-EC-01",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-03",
+      "title": "Cancelled event refuses admission",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-06",
+      "preconditions": "published event, issued ticket",
+      "steps": "cancel then scan; scan then cancel",
+      "expected": "EVENT_CANCELLED after commit",
+      "dependencies": "XB-B07-02;OI-B07-01",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0058"
+      ],
+      "mandatory_assertions": [
+        "A7-0058"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S10",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-03",
+      "title": "Scan versus event cancellation race",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "OI-B07-01",
+      "preconditions": "N>=25",
+      "steps": "race",
+      "expected": "outcome consistent with agreed commit-order rule",
+      "dependencies": "D-B07-05",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0059"
+      ],
+      "mandatory_assertions": [
+        "A7-0059"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S11",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-03",
+      "title": "Scans on different tickets in parallel",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "50 tickets x 10 devices",
+      "expected": "all single ACCEPTED; p95 recorded",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0060",
+        "A7-0061"
+      ],
+      "mandatory_assertions": [
+        "A7-0060"
+      ],
+      "supplementary_assertions": [
+        "A7-0061"
+      ],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S12",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "Payment/ownership safety: MOCK and FREE admitted, PENDING VNPay ticket not admissible, no fabricated refund",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "MOCK, FREE issued tickets; protected RESERVED ticket (read-only reference)",
+      "steps": "scan each",
+      "expected": "MOCK/FREE ACCEPTED; RESERVED has no QR -> cannot be scanned; protected payment fingerprint unchanged",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0062",
+        "A7-0063"
+      ],
+      "mandatory_assertions": [
+        "A7-0062",
+        "A7-0063"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S13",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-02",
+      "title": "QR attack matrix",
+      "level": "L2 (Spring slice / unit)",
+      "classification": "MANDATORY",
+      "findings": "F7-15",
+      "preconditions": "",
+      "steps": "alg none, truncated, wrong kid, bad base64, tid swap, eid swap, other-event QR, 3 parts with extra dot",
+      "expected": "INVALID_SIGNATURE / WRONG_EVENT as applicable, never exception",
+      "dependencies": "",
+      "existing_candidates": "TicketQrSignerTest",
+      "assertion_ids": [
+        "A7-0064",
+        "A7-0065"
+      ],
+      "mandatory_assertions": [
+        "A7-0064",
+        "A7-0065"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S15",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-01",
+      "title": "Input limits",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "F7-11",
+      "preconditions": "",
+      "steps": "oversized body, batch 501, null fields",
+      "expected": "400, no persistence",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0066"
+      ],
+      "mandatory_assertions": [
+        "A7-0066"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S16",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-01",
+      "title": "Log and response redaction",
+      "level": "L2 (Spring slice / unit)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "capture logs for scans",
+      "expected": "no raw key, no full QR in logs or error bodies",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0067"
+      ],
+      "mandatory_assertions": [
+        "A7-0067"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S17",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-01",
+      "title": "Admission history API authorisation and PII",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "F7-10",
+      "preconditions": "",
+      "steps": "owner, other organizer, admin, anonymous",
+      "expected": "200/404/403 per scope; no qrPayload; minimal PII",
+      "dependencies": "D-B07-07",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0068",
+        "A7-0069"
+      ],
+      "mandatory_assertions": [
+        "A7-0068",
+        "A7-0069"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S18",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-01",
+      "title": "DB integrity: unique accepted entry, FK-free history preserved",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "attempt duplicate insert, orphan rows untouched",
+      "expected": "constraint blocks; anomaly manifest hashes unchanged",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0070",
+        "A7-0071"
+      ],
+      "mandatory_assertions": [
+        "A7-0070",
+        "A7-0071"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S19",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "Persistence failure never reports ACCEPTED",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "fault-inject insert failure",
+      "expected": "5xx/structured error, no ACCEPTED row, client may retry",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0072"
+      ],
+      "mandatory_assertions": [
+        "A7-0072"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S20",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "Web scanner and device UI",
+      "level": "L5 (browser/Playwright)",
+      "classification": "MANDATORY",
+      "findings": "F7-07;F7-08;F7-09",
+      "preconditions": "route mocks + one live",
+      "steps": "network failure, revoked, duplicate, cancelled event, camera denied, organizer device screen, 375px viewport",
+      "expected": "no success banner without server ACCEPTED; Vietnamese messages; organizer can list own event devices",
+      "dependencies": "D-B07-06",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0073",
+        "A7-0074",
+        "A7-0075",
+        "A7-0076"
+      ],
+      "mandatory_assertions": [
+        "A7-0073",
+        "A7-0074"
+      ],
+      "supplementary_assertions": [
+        "A7-0075",
+        "A7-0076"
+      ],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S21",
+      "fr": "FR-CHK-08",
+      "ac": "AC-CHK-08-01",
+      "title": "Test isolation guard and Development fingerprints",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "run selected ITs with before/after Development fingerprint (when stack authorised)",
+      "expected": "guard active; Development DB/Kafka offsets unchanged",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0077",
+        "A7-0078"
+      ],
+      "mandatory_assertions": [
+        "A7-0077",
+        "A7-0078"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S22",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-05",
+      "title": "Dataset v6.0 validation",
+      "level": "L6 (isolated live stack)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "dry-run, preflight, apply (when authorised), validate, reconcile",
+      "expected": "manifest hashes match; no direct ACCEPTED SQL",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0079"
+      ],
+      "mandatory_assertions": [],
+      "supplementary_assertions": [
+        "A7-0079"
+      ],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-CHK-B07-S23",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-03",
+      "title": "Online admission workload",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "SUPPLEMENTARY",
+      "findings": "",
+      "preconditions": "isolated stack",
+      "steps": "single/sequential/10 devices/burst/revocation-under-load/mixed valid-invalid",
+      "expected": "p95<=2s, 5xx<=1%, 0 invariant violations (NFR-11)",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0080",
+        "A7-0081"
+      ],
+      "mandatory_assertions": [
+        "A7-0081"
+      ],
+      "supplementary_assertions": [
+        "A7-0080"
+      ],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-B07-D15",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-02",
+      "title": "D-15 guard preserved",
+      "level": "L3 (PostgreSQL Testcontainers)",
+      "classification": "MANDATORY",
+      "findings": "",
+      "preconditions": "",
+      "steps": "usageEstablishable fixtures with designated event devices",
+      "expected": "guard unchanged",
+      "dependencies": "D-15",
+      "existing_candidates": "PaymentRecoveryIT; Batch06LifecycleIT#D15_*",
+      "assertion_ids": [
+        "A7-0082"
+      ],
+      "mandatory_assertions": [
+        "A7-0082"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "test report + before/after Development fingerprint for any IT run",
+      "database_invariants": "at most one ACCEPTED per (ticket,entry_no); append-only checkin_records; voided_tickets/anomaly manifests unchanged"
+    },
+    {
+      "tc_id": "TC-SCN-01",
+      "fr": "FR-CHK-03",
+      "ac": "AC-CHK-03-01",
+      "title": "Online-only: network failure/5xx/429/timeout/malformed answer is unresolved, never an admission",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-07",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Online-only: network failure/5xx/429/timeout/malformed answer is unresolved, never an admission",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0083"
+      ],
+      "mandatory_assertions": [
+        "A7-0083"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-02",
+      "fr": "FR-CHK-09",
+      "ac": "AC-CHK-09-01",
+      "title": "Retry reuses the same logical request; server-admitted-but-response-lost never becomes a second admission",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-07",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Retry reuses the same logical request; server-admitted-but-response-lost never becomes a second admission",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0084"
+      ],
+      "mandatory_assertions": [
+        "A7-0084"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-03",
+      "fr": "FR-CHK-09",
+      "ac": "AC-CHK-09-02",
+      "title": "HTTP 409 renders a conflict and never admits",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-03",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "HTTP 409 renders a conflict and never admits",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0085"
+      ],
+      "mandatory_assertions": [
+        "A7-0085"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-04",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-02",
+      "title": "Every non-ACCEPTED outcome (incl. EVENT_CANCELLED / EVENT_NOT_ACTIVE) never shows the admit state",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-06",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Every non-ACCEPTED outcome (incl. EVENT_CANCELLED / EVENT_NOT_ACTIVE) never shows the admit state",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0086"
+      ],
+      "mandatory_assertions": [
+        "A7-0086"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-05",
+      "fr": "FR-CHK-01",
+      "ac": "AC-CHK-01-01",
+      "title": "Device credential is memory-only; legacy localStorage key purged; Disconnect clears",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-08",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Device credential is memory-only; legacy localStorage key purged; Disconnect clears",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0087"
+      ],
+      "mandatory_assertions": [
+        "A7-0087"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-06",
+      "fr": "FR-CHK-03",
+      "ac": "AC-CHK-03-01",
+      "title": "Revoked device is locked out of the portal immediately",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-01",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Revoked device is locked out of the portal immediately",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0088"
+      ],
+      "mandatory_assertions": [
+        "A7-0088"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-07",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "Image upload decodes locally (PNG/JPEG, size bound) and submits once",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-07",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Image upload decodes locally (PNG/JPEG, size bound) and submits once",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0089"
+      ],
+      "mandatory_assertions": [
+        "A7-0089"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-08",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "Camera permission denial / absence / secure-context and track release",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-07",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Camera permission denial / absence / secure-context and track release",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0090"
+      ],
+      "mandatory_assertions": [
+        "A7-0090"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-09",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "HID (wedge) Enter submission uses the same pipeline",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-07",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "HID (wedge) Enter submission uses the same pipeline",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0091"
+      ],
+      "mandatory_assertions": [
+        "A7-0091"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-10",
+      "fr": "FR-CHK-02",
+      "ac": "AC-CHK-02-01",
+      "title": "Organizer device UI: own events only, no global device, no cancelled events",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-09",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Organizer device UI: own events only, no global device, no cancelled events",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0092"
+      ],
+      "mandatory_assertions": [
+        "A7-0092"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-11",
+      "fr": "FR-CHK-02",
+      "ac": "AC-CHK-02-01",
+      "title": "Admission history page authorisation/filters",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-10",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Admission history page authorisation/filters",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0093"
+      ],
+      "mandatory_assertions": [
+        "A7-0093"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-12",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "LAN/HTTPS proxy exposes only the three scanner routes with a SAN-verified certificate",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-07",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "LAN/HTTPS proxy exposes only the three scanner routes with a SAN-verified certificate",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0094"
+      ],
+      "mandatory_assertions": [
+        "A7-0094"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-13",
+      "fr": "FR-CHK-04",
+      "ac": "AC-CHK-04-01",
+      "title": "Rate limit: per-credential budget, 429 + Retry-After, independent credentials",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "F7-11",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Rate limit: per-credential budget, 429 + Retry-After, independent credentials",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0095"
+      ],
+      "mandatory_assertions": [
+        "A7-0095"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    },
+    {
+      "tc_id": "TC-SCN-14",
+      "fr": "FR-CHK-05",
+      "ac": "AC-CHK-05-01",
+      "title": "Connection-pool safety under >= pool-size concurrent HTTP scans (open-in-view)",
+      "level": "L3/L5 (added in Phase 02)",
+      "classification": "MANDATORY",
+      "findings": "(found live)",
+      "preconditions": "see 21-Scanner-Portal.md",
+      "steps": "see executed methods",
+      "expected": "Connection-pool safety under >= pool-size concurrent HTTP scans (open-in-view)",
+      "dependencies": "",
+      "existing_candidates": "",
+      "assertion_ids": [
+        "A7-0096"
+      ],
+      "mandatory_assertions": [
+        "A7-0096"
+      ],
+      "supplementary_assertions": [],
+      "evidence_requirements": "executed test reports",
+      "database_invariants": "unchanged baseline fingerprints"
+    }
+  ]
+}

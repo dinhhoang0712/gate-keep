@@ -1,0 +1,14 @@
+risk_id,scenario,lock_path_observed,analysis,residual_risk,existing_evidence,planned_tc
+CR8-01,"designate vs designate (same event, two devices)",none today; unique partial index (event_id) open states,index serialises; loser 23505 must map to 409,LOW with index,none,TC-B08-S19
+CR8-02,designate vs terminate/replace (same event),proposed L1 FOR SHARE -> L7 FOR SHARE -> L8; terminate L7 -> L8 FOR UPDATE,one open row invariant by index + order L7->L8,MED until L8 position accepted,none,TC-B08-S20
+CR8-03,sync item vs online admission (same ticket),G shared -> L1 FOR SHARE -> L6 advisory -> L7 FOR SHARE (WIP tryAccept),"L6 serialises; unique (ticket_id,entry_no) backstop",LOW,CheckinRecordConcurrencyIT (WIP-modified; not executed here),TC-B08-S08
+CR8-04,certificate issuance/snapshot vs refund claim,refund: L2->L5->L6; issuance: none of those,snapshot may omit a ticket whose refund void has not committed; refund guard may pass before designation commits,HIGH (design gap),none,TC-B08-S21
+CR8-05,sync item vs transfer,L6 advisory shared by voidIfUnused and tryAccept,serialised by L6; transfer re-checks ACCEPTED under L6,LOW,BATCH-06 lock evidence (retained),TC-B08-S22
+CR8-06,sync item vs manual void,L6 via TicketUsagePort.voidIfUnused,serialised by L6,LOW,BATCH-06 doc 11 recorded void sharing no advisory lock with scan (F6-04); current VoidTicketApplicationService.java:74 calls voidIfUnused - re-verify in delta audit,TC-B08-S22
+CR8-07,sync item vs event cancellation,scan G shared; cancel G exclusive -> L1 FOR NO KEY UPDATE,serialised by G unless gate mode off,LOW (gate shared/exclusive); HIGH if off,BATCH-03 gate evidence (retained),TC-B08-S15
+CR8-08,sync item vs device revoke,L7 FOR SHARE (scan) vs revoke UPDATE row,linearised by row lock,LOW (WIP),B07 plan,TC-B08-S16
+CR8-09,two concurrent sync batches of one device,per-item L6/L7; unique key on idempotency_key; watermark by query,second sees KEY_CONFLICT then replay; watermark must not be an in-memory counter,MED,none,TC-B08-S23
+CR8-10,closing sync vs revoke,L7 then L8 FOR UPDATE,closure must re-check device ACTIVE under L7,MED,none,TC-B08-S25
+CR8-11,provisioning vs terminate,L8 FOR SHARE vs FOR UPDATE,certificate issued only for ACTIVE designation under lock,MED,none,TC-B08-S26
+CR8-12,last_seen update vs revoke,column-limited UPDATE (WIP),may wait briefly on row lock,LOW,B07,TC-CHK-06-07
+CR8-13,client: enqueue vs sync vs second tab,Web Locks per device,exclusive lock per queue,LOW,none,TC-B08-S43

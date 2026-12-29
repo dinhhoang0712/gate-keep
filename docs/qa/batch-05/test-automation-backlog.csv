@@ -1,0 +1,189 @@
+id,type,level,strategy,automation_class,owning_wp,blocked_by,state
+TC-PAY-01-01,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-01-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-01-03,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-01-04,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-01-05,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-02-01,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-02-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-02-03,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-02-04,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-03-01,HTTP,L1,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-03-02,HTTP,L1,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-03-03,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-06,,NOT_STARTED
+TC-PAY-03-04,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-04-01,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-04-02,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-04-03,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-05-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-05-02,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-02,,NOT_STARTED
+TC-PAY-05-03,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-06-01,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+TC-PAY-06-02,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+TC-PAY-06-03,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,OI-01,NOT_STARTED
+TC-PAY-06-04,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,OI-02,NOT_STARTED
+TC-PAY-06-05,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+TC-PAY-06-06,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-06-07,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-07-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+TC-PAY-07-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-04,,NOT_STARTED
+TC-PAY-07-03,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-04,,NOT_STARTED
+TC-PAY-08-01,PGIT,L1,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-08-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-08-03,CONC,L1,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-09-01,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-09-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-09-03,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+TC-PAY-10-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-10-02,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-10-03,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-02,,NOT_STARTED
+TC-PAY-10-04,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-10-05,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+TC-PAY-10-06,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+TC-PAY-10-07,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AU-01,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AU-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AU-03,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AU-04,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AU-05,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-AU-06,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-MN-01,FIN,L2,SQL reconciliation assertions inside IT,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-MN-02,UNIT,L1,JUnit 5 + Mockito,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-MN-03,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-MN-04,PGIT,L1,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,SUP-PR-01,NOT_STARTED
+SUP-PR-01,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-PR-02,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-SG-01,SIG,U,JUnit 5 vectors from official docs + independent recomputation,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-SG-02,SIG,U,JUnit 5 vectors from official docs + independent recomputation,AUTOMATED,WP05-03,SUP-SX-04,NOT_STARTED
+SUP-SG-03,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-SG-04,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-SG-05,SIG,U,JUnit 5 vectors from official docs + independent recomputation,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-CB-01,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-CB-02,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,OI-01,NOT_STARTED
+SUP-CB-03,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-CB-04,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-CB-05,CB,L2,IT with signed simulator callbacks,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-PV-01,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-02,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-03,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-04,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-05,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-06,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-07,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-08,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-PV-09,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RC-01,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RC-02,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RC-03,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RC-04,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RC-05,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RC-06,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RC-07,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-IV-01,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-02,,NOT_STARTED
+SUP-IV-02,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-02,,NOT_STARTED
+SUP-IV-03,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-02,,NOT_STARTED
+SUP-IV-04,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-02,,NOT_STARTED
+SUP-FF-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-07,,NOT_STARTED
+SUP-FF-02,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-07,LEGACY PaymentRecoveryIT,NOT_STARTED
+SUP-FF-03,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RS-01,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RS-02,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RS-03,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-02,,NOT_STARTED
+SUP-RS-04,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-04,LEGACY CanonicalLateIpnIT,NOT_STARTED
+SUP-RS-05,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RT-01,REC,L2,IT invoking reconcile() with fake provider and controllable Clock,AUTOMATED,WP05-02,,NOT_STARTED
+SUP-EC-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-EC-02,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-01,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-02,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-03,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-04,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-05,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-06,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-07,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-08,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,XB-B06-01,NOT_STARTED
+SUP-RF-09,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-10,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,XB-B07-01,NOT_STARTED
+SUP-RF-11,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-12,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-13,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-14,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,OI-03,NOT_STARTED
+SUP-RF-15,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-16,FIN,L2,SQL reconciliation assertions inside IT,AUTOMATED,WP05-07,,NOT_STARTED
+SUP-FC-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-05,,NOT_STARTED
+SUP-FC-02,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-05,,NOT_STARTED
+SUP-FC-03,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-FC-04,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-01,,NOT_STARTED
+SUP-FC-05,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-FC-06,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-FC-07,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-05,,NOT_STARTED
+SUP-FC-08,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-05,,NOT_STARTED
+SUP-PE-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,,NOT_STARTED
+SUP-PE-02,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,,NOT_STARTED
+SUP-ENV-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,,NOT_STARTED
+SUP-ENV-02,MIG,L2,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-ENV-03,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-03,,NOT_STARTED
+SUP-ENV-04,FIN,L2,SQL reconciliation assertions inside IT,AUTOMATED,WP05-03,XB-B11-01,NOT_STARTED
+SUP-CP-01,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-CP-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-CP-03,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-03,,NOT_STARTED
+SUP-CP-04,LEGACY,L1,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LK-01,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-07,,NOT_STARTED
+SUP-LK-02,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-02,,NOT_STARTED
+SUP-LK-03,FAULT,L2,IT with injected DB/outbox/Kafka/provider faults,AUTOMATED,WP05-07,,NOT_STARTED
+SUP-LK-04,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-07,,NOT_STARTED
+SUP-LK-05,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-02,XB-B12-01,NOT_STARTED
+SUP-AD-01,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AD-02,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AD-03,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AD-04,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-AD-05,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-05,,NOT_STARTED
+SUP-WB-01,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-06,,NOT_STARTED
+SUP-WB-02,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-06,,NOT_STARTED
+SUP-WB-03,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-06,,NOT_STARTED
+SUP-WB-04,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-06,,NOT_STARTED
+SUP-WB-05,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-06,,NOT_STARTED
+SUP-WB-06,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-06,,NOT_STARTED
+SUP-WB-07,LIVEWEB,LW,Playwright live spec (isolated stack),AUTOMATED,WP05-08,WEB04-19,NOT_STARTED
+SUP-SX-01,SANDBOX,L3,MANUAL_ASSISTED: Playwright drives up to the provider page; operator enters card/OTP; automated assertions afterwards,MANUAL_ASSISTED,WP05-08,,NOT_STARTED
+SUP-SX-02,SANDBOX,L3,MANUAL_ASSISTED: Playwright drives up to the provider page; operator enters card/OTP; automated assertions afterwards,MANUAL_ASSISTED,WP05-08,OI-06,NOT_STARTED
+SUP-SX-03,SANDBOX,L3,MANUAL_ASSISTED: Playwright drives up to the provider page; operator enters card/OTP; automated assertions afterwards,MANUAL_ASSISTED,WP05-08,,NOT_STARTED
+SUP-SX-04,SANDBOX,L3,MANUAL_ASSISTED: Playwright drives up to the provider page; operator enters card/OTP; automated assertions afterwards,MANUAL_ASSISTED,WP05-08,OI-05;OI-08,NOT_STARTED
+SUP-SX-05,SANDBOX,L3,MANUAL_ASSISTED: Playwright drives up to the provider page; operator enters card/OTP; automated assertions afterwards,MANUAL_ASSISTED,WP05-08,,NOT_STARTED
+SUP-SX-06,SANDBOX,L3,MANUAL_ASSISTED: Playwright drives up to the provider page; operator enters card/OTP; automated assertions afterwards,MANUAL_ASSISTED,WP05-08,OI-08,NOT_STARTED
+SUP-SX-07,SANDBOX,L3,MANUAL_ASSISTED: Playwright drives up to the provider page; operator enters card/OTP; automated assertions afterwards,MANUAL_ASSISTED,WP05-08,,NOT_STARTED
+SUP-SX-08,OPS,OPS,MANUAL procedure,MANUAL,WP05-08,,NOT_STARTED
+SUP-SX-09,OPS,OPS,MANUAL procedure,MANUAL,WP05-08,OI-06,NOT_STARTED
+SUP-MG-01,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-02,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-03,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-04,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-05,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-06,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-07,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-08,MIG,MIG,Testcontainers one DB per scenario,AUTOMATED,WP05-01,,NOT_STARTED
+SUP-MG-09,OPS,OPS,MANUAL procedure,MANUAL,WP05-01,G3,NOT_STARTED
+SUP-LG-01,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-02,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-03,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-04,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-05,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-06,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-07,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-08,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-09,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-10,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-11,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-12,LEGACY,LEGACY,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-10,,NOT_STARTED
+SUP-LG-13,LEGACY,UNIT,"Existing suite re-run, unchanged",LEGACY_RERUN,WP05-07,,NOT_STARTED
+SUP-SEC-01,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-07,,NOT_STARTED
+SUP-SEC-02,OPS,OPS,MANUAL procedure,MANUAL,WP05-08,,NOT_STARTED
+SUP-DS-01,OPS,OPS,MANUAL procedure,MANUAL,WP05-09,,NOT_STARTED
+SUP-DS-02,OPS,OPS,MANUAL procedure,MANUAL,WP05-09,,NOT_STARTED
+SUP-RS-06,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RS-07,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-17,CONC,L2,"IT with CyclicBarrier, repeated rounds, real PostgreSQL",AUTOMATED,WP05-04,,NOT_STARTED
+SUP-RF-18,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,XB-B07-01,NOT_STARTED
+SUP-RF-19,HTTP,L2,HTTP IT over real filter chain and PostgreSQL,AUTOMATED,WP05-04,,NOT_STARTED
+SUP-FC-09,PGIT,L2,Spring Boot IT + Testcontainers PG16 (+Kafka),AUTOMATED,WP05-04,,NOT_STARTED
+SUP-MN-05,FIN,L2,SQL reconciliation assertions inside IT,AUTOMATED,WP05-03,,NOT_STARTED

@@ -1,0 +1,832 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.batch06.config.mjs"
+    ],
+    "configFile": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\playwright.batch06.config.mjs",
+    "rootDir": "D:/Dev/project/reliable-event-ticketing/frontend/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Dev/project/reliable-event-ticketing/frontend/tmp/batch06-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Dev/project/reliable-event-ticketing/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/batch06-.*\\.spec\\.mjs/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tmp\\batch06-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests",
+        "snapshotDir": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "channel": "msedge",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "tmp/batch06-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5173 --strictPort",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "batch06-live-transfer.live.spec.mjs",
+      "file": "batch06-live-transfer.live.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BATCH-06 actual live browser verification",
+          "file": "batch06-live-transfer.live.spec.mjs",
+          "line": 71,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-UIB-03 buyer transfers through the browser; chain A->B->C then the third transfer is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                        "line": 71,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4995,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:53:59.984Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                            "line": 71,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d7f2e93f23cb2271c295-c7eec128ccc69b9c6ebe",
+              "file": "batch06-live-transfer.live.spec.mjs",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "TC-UIB-01 every state a buyer can see renders without a QR when unusable (live data: TRANSFERRED history, cancelled-event ISSUED)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                        "line": 71,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:10.925Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                            "line": 71,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d7f2e93f23cb2271c295-8951c5f88ec5963625b7",
+              "file": "batch06-live-transfer.live.spec.mjs",
+              "line": 161,
+              "column": 3
+            },
+            {
+              "title": "TC-UIA-01 admin ticket management lists status badges and never exposes a QR",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                        "line": 71,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1173,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:12.176Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                            "line": 71,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d7f2e93f23cb2271c295-ae63b2e95a7767b4b1a6",
+              "file": "batch06-live-transfer.live.spec.mjs",
+              "line": 185,
+              "column": 3
+            },
+            {
+              "title": "TC-UIA-03 admin financial queue shows the non-financial closure of the cancelled-event order (cases exist after cancellation)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                        "line": 71,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1607,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:13.359Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                            "line": 71,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d7f2e93f23cb2271c295-17c58acf4188dfbe537f",
+              "file": "batch06-live-transfer.live.spec.mjs",
+              "line": 198,
+              "column": 3
+            },
+            {
+              "title": "TC-UIA-04 buyer and organizer cannot use the admin financial screen or API",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                        "line": 71,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:14.977Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\Dev\\project\\reliable-event-ticketing\\frontend\\tests\\batch06-live-transfer.live.spec.mjs",
+                            "line": 71,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d7f2e93f23cb2271c295-05944b25c36f973bbdcb",
+              "file": "batch06-live-transfer.live.spec.mjs",
+              "line": 221,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "batch06-tickets.live.spec.mjs",
+      "file": "batch06-tickets.live.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BATCH-06 live (real backend, Dataset v5.0)",
+          "file": "batch06-tickets.live.spec.mjs",
+          "line": 41,
+          "column": 6,
+          "specs": [
+            {
+              "title": "buyer: current holder after one transfer sees an enabled Transfer action with deadline and remaining count",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1030,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:16.003Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-a30a4ead5caef72f7afb",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "buyer: end of a two-transfer chain cannot transfer again (server-derived capability)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1082,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:17.053Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-a8e1806a242f2dddf9eb",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "buyer: previous owner keeps a historical TRANSFERRED ticket with no QR and a neutral reason; new owner holds a usable one",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 214,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:18.145Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-95094c878605322ed2f8",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "buyer: ticket of a cancelled event hides the QR and offers neither transfer nor resend",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 132,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:18.373Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-9e8f39301e60c346c6e6",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 92,
+              "column": 3
+            },
+            {
+              "title": "admin: ticket list offers only VOID (reason required); no manual REFUNDED action; direct REFUNDED and used-ticket VOID are rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1683,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:18.524Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-579bf59d77a368a91bba",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "admin: non-financial disposition of the cancelled-event MOCK order is visible in the financial case history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 176,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:20.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-5bc0913c2e5f80cb3c5a",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 136,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "BATCH-06 UI mapping [route-mock] - not backend evidence",
+          "file": "batch06-tickets.live.spec.mjs",
+          "line": 154,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[route-mock] the transfer dialog maps the stable server code to Vietnamese text, not by matching English strings",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1198,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:20.409Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-ff17ce73ead9499ed9ce",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 155,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "BATCH-06 UI states [route-mock] - not backend evidence",
+          "file": "batch06-tickets.live.spec.mjs",
+          "line": 184,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[route-mock] refund-in-progress and non-financial notices; transfer disabled; no QR",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 873,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:21.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-52da95c54b859279b0e8",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 186,
+              "column": 3
+            },
+            {
+              "title": "[route-mock] responsive 360px: no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1012,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:22.500Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-b91566c941e52d3c3253",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 199,
+              "column": 5
+            },
+            {
+              "title": "[route-mock] responsive 768px: no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 862,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:23.523Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-b4531381dc1c3dee0b5f",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 199,
+              "column": 5
+            },
+            {
+              "title": "[route-mock] responsive 1280px: no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 953,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:24.398Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-657f6f8e2cd21bd639d4",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 199,
+              "column": 5
+            },
+            {
+              "title": "[route-mock] empty and error states",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:54:25.359Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ed255fae99e4ff3abf2b-b5cb163a385fd38cee41",
+              "file": "batch06-tickets.live.spec.mjs",
+              "line": 210,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T16:53:59.049Z",
+    "duration": 27736.078999999998,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

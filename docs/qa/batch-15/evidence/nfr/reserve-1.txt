@@ -1,0 +1,51 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:cancel}
+    ✓ 'p(95)<=2000' p(95)=813.4ms
+
+    http_req_duration{name:pay}
+    ✓ 'p(95)<=2000' p(95)=793.35ms
+
+    http_req_duration{name:reserve}
+    ✓ 'p(95)<=2000' p(95)=981.33ms
+
+    server_errors
+    ✓ 'rate<=0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 200     7.126046/s
+    checks_succeeded...: 100.00% 200 out of 200
+    checks_failed......: 0.00%   0 out of 200
+
+    ✓ login ok
+
+    CUSTOM
+    reserve_201....................: 1254   44.680306/s
+    reserve_409....................: 346    12.328059/s
+    server_errors..................: 0.00%  0 out of 3400
+
+    HTTP
+    http_req_duration..............: avg=321.42ms med=255.43ms p(95)=847.97ms p(99)=1.49s    max=1.93s   
+      { expected_response:true }...: avg=321.42ms med=255.43ms p(95)=847.97ms p(99)=1.49s    max=1.93s   
+      { name:cancel }..............: avg=305.25ms med=251.08ms p(95)=813.4ms  p(99)=897.86ms max=915.26ms
+      { name:pay }.................: avg=318.09ms med=258.69ms p(95)=793.35ms p(99)=1.09s    max=1.91s   
+      { name:reserve }.............: avg=361.88ms med=288.24ms p(95)=981.33ms p(99)=1.58s    max=1.93s   
+    http_req_failed................: 0.00%  0 out of 3227
+    http_reqs......................: 3227   114.978746/s
+
+    EXECUTION
+    iteration_duration.............: avg=642.38ms med=536.85ms p(95)=1.59s    p(99)=2.01s    max=2.92s   
+    iterations.....................: 1600   57.008365/s
+    vus............................: 38     min=0         max=60
+    vus_max........................: 60     min=60        max=60
+
+    NETWORK
+    data_received..................: 3.3 MB 119 kB/s
+    data_sent......................: 2.8 MB 100 kB/s
+
+
+

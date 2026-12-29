@@ -1,0 +1,160 @@
+{
+  "decisions": [
+    {
+      "id": "D-01",
+      "title": "Uncertain provider outcomes never settle FAILED",
+      "status": "APPROVED",
+      "summary": "Only authoritative definitive failure evidence may settle FAILED/release inventory. Expiry, timeout, NOT_FOUND, PENDING, missing callback, signature failure and ambiguous responses stay protected and unresolved with durable alerts. No NOT_FOUND exception (provider semantics unverified). Codes 04 and 07 are conservative-unresolved."
+    },
+    {
+      "id": "D-02",
+      "title": "State model separation",
+      "status": "APPROVED",
+      "summary": "Payment statuses unchanged (5). Separate reconciliation_state, refund_state and financial-case state as columns/tables; no new payment status."
+    },
+    {
+      "id": "D-03",
+      "title": "Financial cases and dispositions",
+      "status": "APPROVED_WITH_REVISION",
+      "summary": "payment_financial_cases + append-only payment_dispositions. Deduplication by (payment, case_type, dedup_key) among non-closed cases, not one-case-per-payment. Real VNPay obligations close only on provider-confirmed evidence; ADMIN notes never close them."
+    },
+    {
+      "id": "D-04",
+      "title": "Provider event history",
+      "status": "APPROVED",
+      "summary": "payment_provider_events: sanitized metadata + fingerprint; event identity defined by provider-supplied identifiers, not by txnRef alone."
+    },
+    {
+      "id": "D-05",
+      "title": "MOCK/FREE obligations",
+      "status": "APPROVED",
+      "summary": "Canonical BA overrides handoff wording: no fictitious refunds; MOCK REFUND_REQUIRED may receive an audited non-financial disposition; never set REFUNDED."
+    },
+    {
+      "id": "D-06",
+      "title": "Refund eligibility and safe execution",
+      "status": "APPROVED_WITH_REQUIRED_SAFETY",
+      "summary": "Eligibility validated before any provider command; durable claim before external call; provider call outside locks; ambiguous outcome preserves the claim and reconciles; never a new request id blindly."
+    },
+    {
+      "id": "D-07",
+      "title": "Durable reconciliation",
+      "status": "APPROVED",
+      "summary": "Persisted schedule/claim fields; 60 s start, 5 min alert, fast first 30 min, ~60 min until 24 h, follow-up queue after; SKIP LOCKED claiming; crash recovery; no reliance on JVM synchronized."
+    },
+    {
+      "id": "D-08",
+      "title": "Provider environment",
+      "status": "APPROVED",
+      "summary": "Explicit provider_environment attribution; legacy VNPAY rows are UNKNOWN_LEGACY, never inferred from current settings."
+    },
+    {
+      "id": "D-09",
+      "title": "Lock hierarchy preserved",
+      "status": "APPROVED",
+      "summary": "No replacement architecture. Transitive G acquisition verified (lockShared). No universal deadlock-freedom claim."
+    },
+    {
+      "id": "D-10",
+      "title": "Issued-ticket event-cancellation obligations",
+      "status": "APPROVED (scope split)",
+      "summary": "BATCH-05 owns case detection and durable obligation; BATCH-06 owns lifecycle/lineage; COMPLETED is not blindly reclassified."
+    },
+    {
+      "id": "D-11",
+      "title": "Payment methods",
+      "status": "APPROVED_FOR_DESIGN",
+      "summary": "Bounded provider registry inside the Payment module; server-controlled capabilities; initiation flag separate from recovery/lookup."
+    },
+    {
+      "id": "D-12",
+      "title": "Buyer lookup provider-independent",
+      "status": "APPROVED_FOR_DESIGN",
+      "summary": "Fix F-16; owner authorization and Current Authority preserved; no ADMIN bypass."
+    },
+    {
+      "id": "D-13",
+      "title": "Admin financial APIs",
+      "status": "APPROVED_FOR_DESIGN",
+      "summary": "List/search/pagination, detail, case queue, acknowledge, dispositions; no arbitrary state mutation."
+    },
+    {
+      "id": "D-14",
+      "title": "Monetary limits (XB-11)",
+      "status": "APPROVED_FOR_DESIGN",
+      "summary": "Provider-specific eligibility using documented 12-digit vnp_Amount; internal 1/100 VND unchanged; checked arithmetic; no rounding."
+    },
+    {
+      "id": "D-15",
+      "title": "Voluntary refund eligibility when offline admission is possible",
+      "status": "DECIDED_BY_TECHNICAL_LEAD",
+      "summary": "The 15-minute offline-device idle rule is REJECTED as a refund eligibility criterion (final). Eligibility is conservative and structural: a voluntary refund is blocked before any provider submission when ticket usage cannot be established - any event-scoped designated device (BRule-012) exists once admission has opened, a usage record exists, lineage/transfer or an active refund claim exists. Device revocation, inactive status, window end and elapsed time do NOT prove offline scans were synchronised and do not close the uncertainty (mandatory further correction before G5-C). 15 minutes is kept only as an operational warning. The full BATCH-08 offline lifecycle is not implemented."
+    }
+  ],
+  "open_items": [
+    {
+      "id": "OI-01",
+      "description": "Definitive-failure policy for VNPay outcomes",
+      "owner": "TL",
+      "category": "IMPLEMENTATION_DECIDED",
+      "disposition": "TL approved conservative authoritative settlement: only verified internally-consistent success settles; 04/07, conflicting codes, NOT_FOUND, timeout, invalid signature and unknown outcomes stay unresolved; 02-listed IPN code list used only as documented test vectors; TransactionStatus 02 may be definitive only under a verified consistent contract (Sandbox-gated); window expiry never releases protected inventory",
+      "status": "RESOLVED_BY_TL"
+    },
+    {
+      "id": "OI-02",
+      "description": "Anchor for the '5 minutes unresolved' alert",
+      "owner": "TL",
+      "category": "IMPLEMENTATION_DECIDED",
+      "disposition": "Implemented with uncertainty_since (first unresolved observation) as anchor; recorded in 02; revisitable at final acceptance",
+      "status": "RESOLVED_BY_DESIGN_DEFAULT"
+    },
+    {
+      "id": "OI-03",
+      "description": "Automatic refund submission vs PD-03",
+      "owner": "TL",
+      "category": "IMPLEMENTATION_DECIDED",
+      "disposition": "Automatic provider refund commands default OFF behind a flag; ADMIN-triggered refund is the supported path (F-19)",
+      "status": "RESOLVED_BY_DESIGN_DEFAULT"
+    },
+    {
+      "id": "OI-04",
+      "description": "Polling cadence after 24 h",
+      "owner": "TL",
+      "category": "IMPLEMENTATION_DECIDED",
+      "disposition": "Bounded follow-up queue, 6 h cadence, configurable",
+      "status": "RESOLVED_BY_DESIGN_DEFAULT"
+    },
+    {
+      "id": "OI-05",
+      "description": "querydr/refund checksum interoperability",
+      "owner": "PO+QA",
+      "category": "SANDBOX_ACTIVATION_AND_FINAL_ACCEPTANCE",
+      "disposition": "TL: not an implementation blocker; implement by official field ordering with deterministic vectors; interoperability proven only during the authorized Sandbox stage; signature verification never disabled",
+      "status": "OPEN_SANDBOX_DEPENDENCY"
+    },
+    {
+      "id": "OI-06",
+      "description": "IPN URL / Return URL registration and consistency",
+      "owner": "PO",
+      "category": "SANDBOX_ACTIVATION",
+      "disposition": "Not an implementation blocker; Return URL path/CORS fix and merchant IPN configuration required before activation",
+      "status": "OPEN_SANDBOX_BLOCKER"
+    },
+    {
+      "id": "OI-07",
+      "description": "Manual external refund evidence flow",
+      "owner": "TL",
+      "category": "FUTURE_OBLIGATION",
+      "disposition": "Implemented as EXTERNAL_REFUND_RECORDED disposition requiring evidence text; never sets REFUNDED without provider confirmation; ADMIN may only close the case as MANUALLY_RECONCILED",
+      "status": "RESOLVED_BY_DESIGN_DEFAULT"
+    },
+    {
+      "id": "OI-08",
+      "description": "Merchant querydr/refund enablement and IP whitelist",
+      "owner": "PO",
+      "category": "SANDBOX_ACTIVATION",
+      "disposition": "Not an implementation blocker; determined during Sandbox activation",
+      "status": "OPEN_SANDBOX_BLOCKER"
+    }
+  ]
+}

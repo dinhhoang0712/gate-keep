@@ -1,0 +1,2655 @@
+{
+  "baseline_hash": "19f3ad2a90a410e93a017c5a9b1d27df50119d44ac776da35e530f23b6a5e401",
+  "status_rule": "All planned tests remain NOT_RUN until executed.",
+  "test_cases": [
+    {
+      "test_case_id": "TC-IDN-01-01",
+      "parent_planned_tc_id": "TC-IDN-01-01",
+      "requirement_id": "FR-IDN-01",
+      "acceptance_criterion_id": "AC-IDN-01-01",
+      "finding_ids": [
+        "GAP-IDN-001"
+      ],
+      "title": "Register a new USER with normalized email",
+      "objective": "Verify successful registration creates one ACTIVE unverified USER and verification intent.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Email is unused; outbox is isolated; no live email sender."
+      ],
+      "test_data": "a@example.test; password P@ssw0rd; fullName '  Linh Nguyen  '.",
+      "steps": [
+        "POST /api/user/register with valid fields.",
+        "Read user, user_roles, user_tokens, and outbox by test email.",
+        "Inspect response for secrets."
+      ],
+      "expected_http": "201; response omits password/hash and raw token.",
+      "expected_database_state": "One ACTIVE USER with normalized email, trimmed name, email_verified=false; one hashed verification token and one outbox intent.",
+      "expected_ui_state": "Web/Mobile show registration success and verification guidance; no authenticated ADMIN role.",
+      "no_mutation_assertions": [
+        "No duplicate user or extra role is created."
+      ],
+      "cleanup": "Delete isolated user and dependent test rows.",
+      "automation_target": "Identity MockMvc/PostgreSQL integration; Web and Mobile registration component tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-01-02",
+      "parent_planned_tc_id": "TC-IDN-01-02",
+      "requirement_id": "FR-IDN-01",
+      "acceptance_criterion_id": "AC-IDN-01-02",
+      "finding_ids": [
+        "GAP-IDN-001"
+      ],
+      "title": "Reject duplicate email case-insensitively",
+      "objective": "Verify normalized duplicate registration returns conflict without a second account.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "a@example.test already exists."
+      ],
+      "test_data": "Submit A@example.test with otherwise valid registration data.",
+      "steps": [
+        "Record current matching user count and outbox count.",
+        "POST /api/user/register using case-variant email.",
+        "Query user, roles, token, and outbox state."
+      ],
+      "expected_http": "409 Conflict.",
+      "expected_database_state": "Original account remains unchanged; no second user, token, or outbox event.",
+      "expected_ui_state": "Clients show duplicate-account error and preserve entered fields without creating a session.",
+      "no_mutation_assertions": [
+        "No user/role/token/outbox mutation."
+      ],
+      "cleanup": "Remove isolated fixture.",
+      "automation_target": "Identity API integration plus Web/Mobile duplicate registration tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-01-03",
+      "parent_planned_tc_id": "TC-IDN-01-03",
+      "requirement_id": "FR-IDN-01",
+      "acceptance_criterion_id": "AC-IDN-01-03",
+      "finding_ids": [
+        "GAP-IDN-001"
+      ],
+      "title": "Reject registration boundaries before mutation",
+      "objective": "Cover blank name, 7-character password, over-limit fields, and forged ADMIN input.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Unused test email; isolated DB/outbox."
+      ],
+      "test_data": "Name lengths 0/121; email lengths 254/255; password lengths 7/8/128/129; roles=[ADMIN].",
+      "steps": [
+        "Submit each invalid boundary independently.",
+        "Submit the valid-boundary request with forged ADMIN role.",
+        "Query all user/token/outbox rows for the test identities."
+      ],
+      "expected_http": "Invalid inputs 400; valid boundary follows AC-IDN-01-01.",
+      "expected_database_state": "No row for rejected requests; accepted request has only USER role and normalized values.",
+      "expected_ui_state": "Clients prevent or explain invalid input; forged role is never exposed as a capability.",
+      "no_mutation_assertions": [
+        "Rejected registration creates no user, token, role, or outbox row."
+      ],
+      "cleanup": "Delete isolated valid fixture.",
+      "automation_target": "Identity HTTP boundary tests; Web/Mobile validation unit tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-01",
+      "parent_planned_tc_id": "TC-IDN-02-01",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-01",
+      "finding_ids": [
+        "GAP-IDN-002"
+      ],
+      "title": "Login with verified ACTIVE account",
+      "objective": "Verify token claims and configured default access-token expiry.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Verified ACTIVE account with known password and zero failures."
+      ],
+      "test_data": "admin-a@example.test; valid password; configured access expiry 900 seconds.",
+      "steps": [
+        "POST /api/user/login.",
+        "Decode access JWT without logging token.",
+        "Check claims and persisted refresh hash."
+      ],
+      "expected_http": "200 with Bearer access and refresh token pair.",
+      "expected_database_state": "One active hashed refresh token; failed counter remains zero.",
+      "expected_ui_state": "Web/Mobile install the session and render current profile/roles.",
+      "no_mutation_assertions": [
+        "No raw credential is persisted or logged."
+      ],
+      "cleanup": "Revoke/delete isolated session and account.",
+      "automation_target": "Identity API JWT contract test; Web/Mobile auth-context tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-02",
+      "parent_planned_tc_id": "TC-IDN-02-02",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-02",
+      "finding_ids": [
+        "GAP-IDN-002"
+      ],
+      "title": "Reject incorrect password without issuing tokens",
+      "objective": "Verify 401 behavior and persisted failed-attempt update.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "ACTIVE account; below lock threshold."
+      ],
+      "test_data": "Known email and incorrect password.",
+      "steps": [
+        "Record failure counter and token count.",
+        "POST /api/user/login with wrong password.",
+        "Read account and refresh-token state."
+      ],
+      "expected_http": "401; no access or refresh token body.",
+      "expected_database_state": "Failure counter advances once; account remains ACTIVE below threshold; no new token.",
+      "expected_ui_state": "Clients display generic credential error and stay unauthenticated.",
+      "no_mutation_assertions": [
+        "No session/token is created."
+      ],
+      "cleanup": "Reset isolated account fixture.",
+      "automation_target": "Identity API integration; Web/Mobile login error tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-03",
+      "parent_planned_tc_id": "TC-IDN-02-03",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-03",
+      "finding_ids": [
+        "GAP-IDN-002",
+        "GAP-IDN-011"
+      ],
+      "title": "Lock after five consecutive failed logins",
+      "objective": "Verify threshold, locked status, and no token issuance on subsequent correct password.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "ACTIVE account with zero failures; lockout policy decision applied to fixture if ADMIN."
+      ],
+      "test_data": "Five bad passwords followed by correct password.",
+      "steps": [
+        "Submit five failed login requests sequentially.",
+        "Read status/counter and refresh tokens.",
+        "Submit correct password after threshold."
+      ],
+      "expected_http": "First five return 401; subsequent login returns 423.",
+      "expected_database_state": "Counter reaches threshold and status LOCKED; no token issued on sixth request; refresh revocation follows approved policy.",
+      "expected_ui_state": "Client shows locked-account guidance and does not install credentials.",
+      "no_mutation_assertions": [
+        "Correct-password attempt after lock does not create a session."
+      ],
+      "cleanup": "Restore or delete isolated account fixture.",
+      "automation_target": "PostgreSQL Identity integration for ordinary-account threshold lockout; final-ADMIN behavior is covered by the approved CR-IDN-001 cases.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-04",
+      "parent_planned_tc_id": "TC-IDN-02-04",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-04",
+      "finding_ids": [
+        "GAP-IDN-002",
+        "GAP-IDN-012"
+      ],
+      "title": "Allow ACTIVE unverified user to log in with restricted verification state",
+      "objective": "Verify unverified login works while new purchase-gated actions remain restricted.",
+      "priority": "P1",
+      "test_level": "CROSS_SERVICE_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "ACTIVE unverified USER with valid password."
+      ],
+      "test_data": "unverified@example.test; protected identity profile; public event; resend verification; logout.",
+      "steps": [
+        "Login and inspect email_verified=false claim/current state.",
+        "GET public event and own profile.",
+        "Attempt a verification-gated new reservation/payment action.",
+        "Request resend and logout."
+      ],
+      "expected_http": "Login/profile/public/resend/logout succeed per contract; gated business action 403.",
+      "expected_database_state": "Login creates session; denied business action creates no reservation/payment.",
+      "expected_ui_state": "Both clients show unverified notice and retain only allowed capabilities.",
+      "no_mutation_assertions": [
+        "Denied gated action creates no business record."
+      ],
+      "cleanup": "Delete isolated account and dependent rows.",
+      "automation_target": "Cross-service API integration; Web and native capability tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-03-01",
+      "parent_planned_tc_id": "TC-IDN-03-01",
+      "requirement_id": "FR-IDN-03",
+      "acceptance_criterion_id": "AC-IDN-03-01",
+      "finding_ids": [
+        "GAP-IDN-003",
+        "GAP-IDN-004"
+      ],
+      "title": "Rotate refresh token using current role state",
+      "objective": "Verify successful rotation mints claims from current roles and consumes old credential.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "ACTIVE account; one valid refresh token; role changed after original issue."
+      ],
+      "test_data": "Old refresh token hash; current role set ORGANIZER.",
+      "steps": [
+        "POST /api/user/refresh once.",
+        "Inspect new JWT claims and refresh persistence.",
+        "Retry old token."
+      ],
+      "expected_http": "First call 200 with current roles; reuse 401.",
+      "expected_database_state": "Old token revoked once; one new active refresh token.",
+      "expected_ui_state": "Clients replace token pair without retaining the old refresh token.",
+      "no_mutation_assertions": [
+        "No second pair is issued from consumed credential."
+      ],
+      "cleanup": "Revoke/delete test sessions.",
+      "automation_target": "Identity API integration; Web/Mobile refresh tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-03-02",
+      "parent_planned_tc_id": "TC-IDN-03-02",
+      "requirement_id": "FR-IDN-03",
+      "acceptance_criterion_id": "AC-IDN-03-02",
+      "finding_ids": [
+        "GAP-IDN-003",
+        "GAP-IDN-004"
+      ],
+      "title": "Reject expired and revoked refresh credentials",
+      "objective": "Verify flow-specific 401 and no replacement pair.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "One expired and one revoked refresh fixture."
+      ],
+      "test_data": "Refresh token expiring before captured now; revoked token.",
+      "steps": [
+        "POST refresh with expired token.",
+        "POST refresh with revoked token.",
+        "Compare token row counts."
+      ],
+      "expected_http": "401 for both credentials.",
+      "expected_database_state": "No new refresh token; old rows unchanged.",
+      "expected_ui_state": "Clients clear unusable session and return to sign-in.",
+      "no_mutation_assertions": [
+        "No token pair or user-state mutation."
+      ],
+      "cleanup": "Delete isolated token rows.",
+      "automation_target": "Identity HTTP contract test and auth-client failure tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-03-03",
+      "parent_planned_tc_id": "TC-IDN-03-03",
+      "requirement_id": "FR-IDN-03",
+      "acceptance_criterion_id": "AC-IDN-03-03",
+      "finding_ids": [
+        "GAP-IDN-003"
+      ],
+      "title": "Allow only one concurrent refresh winner",
+      "objective": "Prove single-use rotation under competing database transactions.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "One active refresh token and two independent HTTP workers/connections."
+      ],
+      "test_data": "Same raw refresh token submitted by both workers.",
+      "steps": [
+        "Synchronize both workers after owner lookup with barrier.",
+        "Release both into conditional consume.",
+        "Wait for both commits and query tokens."
+      ],
+      "expected_http": "Exactly one 200 and one 401.",
+      "expected_database_state": "Old token consumed once; exactly one new active refresh token pair.",
+      "expected_ui_state": "Client single-flight layer queues concurrent requests behind one refresh.",
+      "no_mutation_assertions": [
+        "No duplicate active refresh pair."
+      ],
+      "cleanup": "Delete isolated account/session.",
+      "automation_target": "PostgreSQL 16 barrier integration plus client single-flight test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-04-01",
+      "parent_planned_tc_id": "TC-IDN-04-01",
+      "requirement_id": "FR-IDN-04",
+      "acceptance_criterion_id": "AC-IDN-04-01",
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "title": "Logout confirms server revoke and clears client session",
+      "objective": "Verify server refresh revocation and local guest transition after 204.",
+      "priority": "P1",
+      "test_level": "CROSS_PLATFORM_COMPONENT",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Authenticated session with active refresh token."
+      ],
+      "test_data": "Active refresh credential; server responds 204.",
+      "steps": [
+        "Invoke logout from Web and Mobile clients.",
+        "Observe server token row and client storage/context.",
+        "Attempt refresh with old credential."
+      ],
+      "expected_http": "Logout 204; later refresh 401.",
+      "expected_database_state": "Refresh token revoked; no new token.",
+      "expected_ui_state": "Local tokens/profile cleared and guest route shown; confirmation only after 204.",
+      "no_mutation_assertions": [
+        "No new session is created during logout."
+      ],
+      "cleanup": "Delete isolated account and session.",
+      "automation_target": "Identity API plus Web browser and native storage/context tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-04-02",
+      "parent_planned_tc_id": "TC-IDN-04-02",
+      "requirement_id": "FR-IDN-04",
+      "acceptance_criterion_id": "AC-IDN-04-02",
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "title": "Revoked refresh token cannot create a session",
+      "objective": "Confirm refresh after logout stays rejected.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Refresh token has been revoked by successful logout."
+      ],
+      "test_data": "Previously active raw refresh token.",
+      "steps": [
+        "POST refresh using revoked token.",
+        "Inspect response and token rows."
+      ],
+      "expected_http": "401 with no token pair.",
+      "expected_database_state": "No new active refresh token.",
+      "expected_ui_state": "Unauthenticated client remains at guest state.",
+      "no_mutation_assertions": [
+        "No session mutation beyond prior revoke."
+      ],
+      "cleanup": "Delete isolated rows.",
+      "automation_target": "Identity API integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-04-03",
+      "parent_planned_tc_id": "TC-IDN-04-03",
+      "requirement_id": "FR-IDN-04",
+      "acceptance_criterion_id": "AC-IDN-04-03",
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "title": "Repeat logout for revoked or expired well-formed token",
+      "objective": "Verify logout idempotency and accurate local state.",
+      "priority": "P1",
+      "test_level": "API_AND_CLIENT_COMPONENT",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Token is revoked or expired but syntactically well-formed; client session already cleared."
+      ],
+      "test_data": "Revoked and expired refresh credentials; logout API responds 204.",
+      "steps": [
+        "Call logout twice with each fixture.",
+        "Check response and ensure clients clear local credentials once."
+      ],
+      "expected_http": "204 for each well-formed logout; refresh remains unusable.",
+      "expected_database_state": "No new token; existing revocation timestamp remains stable or is not widened.",
+      "expected_ui_state": "Guest state; no false error or server-revoke claim without 204.",
+      "no_mutation_assertions": [
+        "No token creation or unrelated user update."
+      ],
+      "cleanup": "Delete test rows.",
+      "automation_target": "API idempotency and Web/Mobile logout state tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-04-04",
+      "parent_planned_tc_id": "TC-IDN-04-04",
+      "requirement_id": "FR-IDN-04",
+      "acceptance_criterion_id": "AC-IDN-04-04",
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "title": "Reject missing or malformed logout credential",
+      "objective": "Verify 400 and no false confirmation.",
+      "priority": "P1",
+      "test_level": "API_AND_CLIENT_COMPONENT",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "No valid server session required."
+      ],
+      "test_data": "Missing refreshToken, empty string, malformed token shape.",
+      "steps": [
+        "POST logout for each invalid body.",
+        "Inspect API response and client state."
+      ],
+      "expected_http": "400 for missing/malformed input.",
+      "expected_database_state": "No token row changes.",
+      "expected_ui_state": "Local session clears if user initiated sign-out; message says server revocation unconfirmed.",
+      "no_mutation_assertions": [
+        "No success confirmation and no database mutation."
+      ],
+      "cleanup": "None beyond isolated client storage reset.",
+      "automation_target": "API contract and Web/Mobile logout tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-04-05",
+      "parent_planned_tc_id": "TC-IDN-04-05",
+      "requirement_id": "FR-IDN-04",
+      "acceptance_criterion_id": "AC-IDN-04-05",
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "title": "Handle uncertain persistence during logout honestly",
+      "objective": "Verify server does not claim revoke success and clients still terminate local session.",
+      "priority": "P0",
+      "test_level": "FAULT_INJECTION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Persistence adapter can fail before commit; client is authenticated."
+      ],
+      "test_data": "Logout with injected database exception/network timeout/5xx.",
+      "steps": [
+        "Invoke logout while persistence failure is injected.",
+        "Check server response and token state.",
+        "Observe Web and Mobile local cleanup/message."
+      ],
+      "expected_http": "Non-204 server failure; never report success without committed revoke.",
+      "expected_database_state": "Either token remains active or transaction outcome is uncertain; no false assertion of revoke.",
+      "expected_ui_state": "Local tokens cleared; accessible local-only sign-out message; no session restore.",
+      "no_mutation_assertions": [
+        "No false server-revoked confirmation."
+      ],
+      "cleanup": "Remove fault injection and isolated session.",
+      "automation_target": "Service fault-injection test plus Web/native component tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-05-01",
+      "parent_planned_tc_id": "TC-IDN-05-01",
+      "requirement_id": "FR-IDN-05",
+      "acceptance_criterion_id": "AC-IDN-05-01",
+      "finding_ids": [
+        "GAP-IDN-006"
+      ],
+      "title": "Consume valid email verification token",
+      "objective": "Verify single-use token and current verification state.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "ACTIVE unverified user and valid unexpired verification token."
+      ],
+      "test_data": "Raw token only in test memory; associated hash stored.",
+      "steps": [
+        "POST email verify with token.",
+        "Read user and token rows.",
+        "Issue/retrieve new auth token and inspect verification state."
+      ],
+      "expected_http": "204.",
+      "expected_database_state": "email_verified=true; token consumed once; no raw token persisted.",
+      "expected_ui_state": "Clients show verified confirmation.",
+      "no_mutation_assertions": [
+        "No unrelated role/password/session mutation."
+      ],
+      "cleanup": "Delete isolated user/token/outbox.",
+      "automation_target": "Identity API and Web/Mobile verify flow tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-05-02",
+      "parent_planned_tc_id": "TC-IDN-05-02",
+      "requirement_id": "FR-IDN-05",
+      "acceptance_criterion_id": "AC-IDN-05-02",
+      "finding_ids": [
+        "GAP-IDN-006"
+      ],
+      "title": "Reject invalid or expired verification token",
+      "objective": "Ensure invalid verification credentials do not change account state.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "User is unverified; invalid and expired token fixtures exist."
+      ],
+      "test_data": "Unknown raw token and expired EMAIL_VERIFICATION token.",
+      "steps": [
+        "POST verify using each token.",
+        "Read user and token rows."
+      ],
+      "expected_http": "400 for each token.",
+      "expected_database_state": "User remains unverified; no token consumption on rejected request.",
+      "expected_ui_state": "Client shows invalid/expired link guidance.",
+      "no_mutation_assertions": [
+        "No user, token, or outbox mutation."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity API contract test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-05-03",
+      "parent_planned_tc_id": "TC-IDN-05-03",
+      "requirement_id": "FR-IDN-05",
+      "acceptance_criterion_id": "AC-IDN-05-03",
+      "finding_ids": [
+        "GAP-IDN-006"
+      ],
+      "title": "Reject reuse of consumed verification token",
+      "objective": "Verify a consumed token cannot grant a new state transition or token.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Token has already verified the account successfully."
+      ],
+      "test_data": "Previously consumed verification token.",
+      "steps": [
+        "Record current verified state and token count.",
+        "POST verify again with consumed token.",
+        "Check user/token/outbox state."
+      ],
+      "expected_http": "400 invalid/reused credential.",
+      "expected_database_state": "User remains verified; no new token or outbox record.",
+      "expected_ui_state": "Client does not imply another verification capability was granted.",
+      "no_mutation_assertions": [
+        "No additional token or user-state mutation."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity API integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-06-01",
+      "parent_planned_tc_id": "TC-IDN-06-01",
+      "requirement_id": "FR-IDN-06",
+      "acceptance_criterion_id": "AC-IDN-06-01",
+      "finding_ids": [],
+      "title": "Resend verification for authenticated unverified user",
+      "objective": "Verify resend targets the authenticated user's email only.",
+      "priority": "P2",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Authenticated ACTIVE unverified user; service credential context isolated."
+      ],
+      "test_data": "User A JWT; user B exists as a non-target control.",
+      "steps": [
+        "POST resend with no email body or caller-supplied alternate email.",
+        "Inspect verification token and outbox intent."
+      ],
+      "expected_http": "204.",
+      "expected_database_state": "New hashed verification token/outbox event for A only; prior active verification token invalidated.",
+      "expected_ui_state": "Client shows resend accepted without exposing another address.",
+      "no_mutation_assertions": [
+        "User B receives no token or email intent."
+      ],
+      "cleanup": "Delete isolated users and outbox rows.",
+      "automation_target": "Identity API plus Web/Mobile resend tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-06-02",
+      "parent_planned_tc_id": "TC-IDN-06-02",
+      "requirement_id": "FR-IDN-06",
+      "acceptance_criterion_id": "AC-IDN-06-02",
+      "finding_ids": [],
+      "title": "Reject anonymous verification resend",
+      "objective": "Verify resend endpoint requires authenticated user.",
+      "priority": "P1",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "No bearer token."
+      ],
+      "test_data": "Anonymous POST to resend endpoint.",
+      "steps": [
+        "Record outbox count.",
+        "POST resend without JWT.",
+        "Check outbox and token state."
+      ],
+      "expected_http": "401.",
+      "expected_database_state": "No token or outbox change.",
+      "expected_ui_state": "Anonymous client receives sign-in requirement.",
+      "no_mutation_assertions": [
+        "No email intent is created."
+      ],
+      "cleanup": "None.",
+      "automation_target": "Spring Security MockMvc test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-06-03",
+      "parent_planned_tc_id": "TC-IDN-06-03",
+      "requirement_id": "FR-IDN-06",
+      "acceptance_criterion_id": "AC-IDN-06-03",
+      "finding_ids": [],
+      "title": "Rate-limit verification resend at sixth request",
+      "objective": "Verify per-IP threshold and no mutation for throttled attempt.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Rate limit configured as five requests per 60 seconds; fixed test clock/IP."
+      ],
+      "test_data": "Same source IP; six authenticated resend attempts within one window.",
+      "steps": [
+        "Submit first five requests and count outbox intents.",
+        "Submit sixth request.",
+        "Compare token/outbox counts."
+      ],
+      "expected_http": "First five 204; sixth 429.",
+      "expected_database_state": "No new token/outbox event for sixth request.",
+      "expected_ui_state": "Client shows wait/retry guidance.",
+      "no_mutation_assertions": [
+        "Throttled request makes no resend mutation."
+      ],
+      "cleanup": "Clear rate limiter and fixtures.",
+      "automation_target": "Identity rate-limit API integration with fixed clock.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-07-01",
+      "parent_planned_tc_id": "TC-IDN-07-01",
+      "requirement_id": "FR-IDN-07",
+      "acceptance_criterion_id": "AC-IDN-07-01",
+      "finding_ids": [],
+      "title": "Request password reset for existing email",
+      "objective": "Verify accepted reset request creates one hashed one-time token and outbox intent.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Known account exists; outbox isolated."
+      ],
+      "test_data": "Registered email normalized form.",
+      "steps": [
+        "POST password forgot.",
+        "Inspect response and reset token/outbox records without exposing raw token in logs."
+      ],
+      "expected_http": "204.",
+      "expected_database_state": "One active hashed PASSWORD_RESET token and one outbox event for valid request.",
+      "expected_ui_state": "Generic reset-request confirmation.",
+      "no_mutation_assertions": [
+        "No password/session change at request time."
+      ],
+      "cleanup": "Delete isolated token/outbox/account.",
+      "automation_target": "Identity API integration and client recovery tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-07-02",
+      "parent_planned_tc_id": "TC-IDN-07-02",
+      "requirement_id": "FR-IDN-07",
+      "acceptance_criterion_id": "AC-IDN-07-02",
+      "finding_ids": [],
+      "title": "Keep unknown-email reset response indistinguishable",
+      "objective": "Prevent account enumeration and avoid phantom credential state.",
+      "priority": "P1",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Unknown valid email; compare with known-email response."
+      ],
+      "test_data": "unknown@example.test and control registered email.",
+      "steps": [
+        "Submit forgot-password for both addresses.",
+        "Compare status/body shape and query unknown address records."
+      ],
+      "expected_http": "204 with same public response shape for both.",
+      "expected_database_state": "Unknown email has no user, reset token, or outbox event.",
+      "expected_ui_state": "Same generic confirmation for both addresses.",
+      "no_mutation_assertions": [
+        "Unknown email creates no account/token/outbox."
+      ],
+      "cleanup": "Delete known control fixture.",
+      "automation_target": "Identity API security test plus Web/Mobile recovery component tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-07-03",
+      "parent_planned_tc_id": "TC-IDN-07-03",
+      "requirement_id": "FR-IDN-07",
+      "acceptance_criterion_id": "AC-IDN-07-03",
+      "finding_ids": [
+        "GAP-IDN-007"
+      ],
+      "title": "Validate forgot-password email and throttle boundary",
+      "objective": "Cover malformed email, 254/255 limit, and sixth request rate limit.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Fixed clock/IP and rate limiter reset."
+      ],
+      "test_data": "Email lengths 254 and 255 after normalization; malformed email; six valid requests in 60 seconds.",
+      "steps": [
+        "Submit valid 254, over-limit 255, and malformed email cases.",
+        "Submit six requests from same IP in one window.",
+        "Compare counters/outbox."
+      ],
+      "expected_http": "Valid 254 accepted with uniform 204; 255/malformed 400; sixth valid request 429.",
+      "expected_database_state": "Invalid and throttled requests create no token/outbox; valid known account may create one intent per accepted request policy.",
+      "expected_ui_state": "Clients show validation and rate-limit guidance without account enumeration.",
+      "no_mutation_assertions": [
+        "No state mutation for invalid or rate-limited requests."
+      ],
+      "cleanup": "Clear rate limiter and test data.",
+      "automation_target": "Identity API boundary/rate-limit tests; client validation tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-08-01",
+      "parent_planned_tc_id": "TC-IDN-08-01",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-01",
+      "finding_ids": [
+        "GAP-IDN-008",
+        "GAP-IDN-009"
+      ],
+      "title": "Reset locked account with valid reset token",
+      "objective": "Verify reset updates password, unlocks account, and revokes prior refresh sessions.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "LOCKED user with active reset token and multiple prior refresh sessions."
+      ],
+      "test_data": "Valid reset token and compliant new password.",
+      "steps": [
+        "POST password reset.",
+        "Login with new password.",
+        "Try all prior refresh tokens."
+      ],
+      "expected_http": "Reset 204; new password login succeeds; old refresh attempts return 401.",
+      "expected_database_state": "Password encoded; status ACTIVE; failure count zero; reset token consumed; old sessions revoked.",
+      "expected_ui_state": "Client can return to login and install only a newly issued session.",
+      "no_mutation_assertions": [
+        "No raw token/password persisted."
+      ],
+      "cleanup": "Delete isolated account and tokens.",
+      "automation_target": "Identity PostgreSQL API integration and Web/Mobile reset flows.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-08-02",
+      "parent_planned_tc_id": "TC-IDN-08-02",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-02",
+      "finding_ids": [
+        "GAP-IDN-009"
+      ],
+      "title": "Reject expired reset token without state change",
+      "objective": "Verify expired credential maps to 400 and does not mutate password/status.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "User has expired PASSWORD_RESET token."
+      ],
+      "test_data": "Expired token and candidate compliant password.",
+      "steps": [
+        "Snapshot password hash, status, token/session rows.",
+        "POST reset with expired token.",
+        "Compare snapshot."
+      ],
+      "expected_http": "400.",
+      "expected_database_state": "All snapshotted state unchanged.",
+      "expected_ui_state": "Client shows expired-link recovery route.",
+      "no_mutation_assertions": [
+        "Token is not newly consumed; password and sessions unchanged."
+      ],
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity API integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-08-03",
+      "parent_planned_tc_id": "TC-IDN-08-03",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-03",
+      "finding_ids": [
+        "GAP-IDN-009"
+      ],
+      "title": "Prevent reset replay from changing password or revoking new session",
+      "objective": "Verify consumed reset token replay has no effect on a legitimate later session.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "First reset succeeded; user then established a new legitimate refresh session."
+      ],
+      "test_data": "Consumed reset token; second different password; new post-reset refresh token.",
+      "steps": [
+        "Snapshot new session row and current password hash.",
+        "Replay consumed token with different password.",
+        "Attempt refresh with new session."
+      ],
+      "expected_http": "Replay 400; new session refresh succeeds.",
+      "expected_database_state": "Password remains first-reset value; new session remains active; old reset token stays consumed.",
+      "expected_ui_state": "Client shows invalid/used link without logging out new session.",
+      "no_mutation_assertions": [
+        "Replay does not update password or revoke any post-reset session."
+      ],
+      "cleanup": "Delete isolated rows.",
+      "automation_target": "PostgreSQL Identity integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-08-04",
+      "parent_planned_tc_id": "TC-IDN-08-04",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-04",
+      "finding_ids": [
+        "GAP-IDN-009"
+      ],
+      "title": "Reject unknown reset token",
+      "objective": "Verify invalid token returns 400 and changes no credential state.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Target account exists with known state; raw token has no matching hash."
+      ],
+      "test_data": "Unknown reset token; compliant candidate password.",
+      "steps": [
+        "Snapshot account and sessions.",
+        "POST reset with unknown token.",
+        "Compare persisted state."
+      ],
+      "expected_http": "400.",
+      "expected_database_state": "Password/status/counter/session rows unchanged.",
+      "expected_ui_state": "Client shows invalid-link guidance.",
+      "no_mutation_assertions": [
+        "No token, credential, or session mutation."
+      ],
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity API integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-08-05",
+      "parent_planned_tc_id": "TC-IDN-08-05",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-05",
+      "finding_ids": [
+        "GAP-IDN-009"
+      ],
+      "title": "Allow exactly one concurrent reset winner",
+      "objective": "Prove conditional reset-token consume controls password/session mutation.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "One active reset token; two independent transactions; password encoder deterministic only for verification."
+      ],
+      "test_data": "Same reset token; distinct new passwords A and B; existing refresh sessions.",
+      "steps": [
+        "Synchronize workers after token owner lookup.",
+        "Release both to conditional consume.",
+        "Read final hash and refresh rows in fresh transaction."
+      ],
+      "expected_http": "Exactly one 204 and one 400.",
+      "expected_database_state": "Exactly one candidate password verifies; reset token consumed once; all pre-reset sessions revoked.",
+      "expected_ui_state": "Losing client sees used-link response and cannot claim its password won.",
+      "no_mutation_assertions": [
+        "No mixed password/session state."
+      ],
+      "cleanup": "Delete isolated user/token/session.",
+      "automation_target": "PostgreSQL 16 barrier integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-08-06",
+      "parent_planned_tc_id": "TC-IDN-08-06",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-06",
+      "finding_ids": [
+        "GAP-IDN-008"
+      ],
+      "title": "Reject reset password outside 8..128 before token consumption",
+      "objective": "Verify invalid boundaries do not consume token or revoke sessions.",
+      "priority": "P1",
+      "test_level": "API_AND_CLIENT_BOUNDARY",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Valid unused reset token, known password/status, active refresh session."
+      ],
+      "test_data": "Password lengths 7, 8, 128, 129 Unicode code points; ASCII and multibyte cases.",
+      "steps": [
+        "Submit each boundary independently with same valid-token fixture reset between cases.",
+        "Read password hash, used_at, status, and refresh tokens."
+      ],
+      "expected_http": "7/129 return 400; 8/128 accepted if all encoder compatibility vectors pass.",
+      "expected_database_state": "Rejected cases preserve hash, token used_at, status, and sessions; accepted boundary consumes and resets atomically.",
+      "expected_ui_state": "Web/Mobile show matching length rule and preserve password exactly.",
+      "no_mutation_assertions": [
+        "Invalid input is rejected before token consumption/session revocation."
+      ],
+      "cleanup": "Delete isolated account and tokens.",
+      "automation_target": "Identity API boundary and Web/Mobile form tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-08-07",
+      "parent_planned_tc_id": "TC-IDN-08-07",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-07",
+      "finding_ids": [
+        "GAP-IDN-009"
+      ],
+      "title": "Reset revokes all prior refresh sessions",
+      "objective": "Verify credential change invalidates every existing refresh session.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "User has three active refresh sessions and valid reset token."
+      ],
+      "test_data": "Three hashed refresh-token fixtures; valid new password.",
+      "steps": [
+        "POST reset.",
+        "Attempt refresh using each old raw token.",
+        "Query all session rows."
+      ],
+      "expected_http": "Reset 204; each old refresh attempt 401.",
+      "expected_database_state": "All old sessions revoked in same transaction; reset token consumed; password updated.",
+      "expected_ui_state": "Clients require a fresh login/session.",
+      "no_mutation_assertions": [
+        "No unrelated account fields change."
+      ],
+      "cleanup": "Delete test account/session rows.",
+      "automation_target": "Identity PostgreSQL integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-09-01",
+      "parent_planned_tc_id": "TC-IDN-09-01",
+      "requirement_id": "FR-IDN-09",
+      "acceptance_criterion_id": "AC-IDN-09-01",
+      "finding_ids": [
+        "GAP-IDN-010"
+      ],
+      "title": "Return exact self-profile projection",
+      "objective": "Ensure profile contains only six approved fields for JWT subject.",
+      "priority": "P1",
+      "test_level": "API_CONTRACT",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "User A authenticated; user B exists with distinct fields."
+      ],
+      "test_data": "JWT subject A; query has no override.",
+      "steps": [
+        "GET /api/user/me.",
+        "Assert JSON property set exactly equals approved list.",
+        "Compare values to A and check B is absent."
+      ],
+      "expected_http": "200.",
+      "expected_database_state": "Read-only; no account mutation.",
+      "expected_ui_state": "Clients render current user's approved profile fields only.",
+      "no_mutation_assertions": [
+        "No credentials, failed-login count, createdAt, or other user data returned."
+      ],
+      "cleanup": "Delete isolated users.",
+      "automation_target": "JSON contract integration and Web/Mobile profile tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-09-02",
+      "parent_planned_tc_id": "TC-IDN-09-02",
+      "requirement_id": "FR-IDN-09",
+      "acceptance_criterion_id": "AC-IDN-09-02",
+      "finding_ids": [
+        "GAP-IDN-010",
+        "GAP-IDN-012"
+      ],
+      "title": "Require valid JWT for self profile",
+      "objective": "Verify missing/expired credentials return 401 without profile disclosure.",
+      "priority": "P1",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "User profile fixture exists."
+      ],
+      "test_data": "No Authorization header; expired JWT.",
+      "steps": [
+        "GET /api/user/me anonymously.",
+        "Repeat with expired token.",
+        "Check response bodies."
+      ],
+      "expected_http": "401 for both.",
+      "expected_database_state": "No mutation.",
+      "expected_ui_state": "Client redirects to login or guest state without stale profile.",
+      "no_mutation_assertions": [
+        "No profile fields are returned."
+      ],
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity Security MockMvc test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-09-03",
+      "parent_planned_tc_id": "TC-IDN-09-03",
+      "requirement_id": "FR-IDN-09",
+      "acceptance_criterion_id": "AC-IDN-09-03",
+      "finding_ids": [
+        "GAP-IDN-010"
+      ],
+      "title": "Ignore alternate identity query input",
+      "objective": "Prevent a caller from selecting another user's profile.",
+      "priority": "P1",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "A and B exist; valid JWT belongs to A."
+      ],
+      "test_data": "GET /api/user/me?email=user-b@example.test and alternate ID query.",
+      "steps": [
+        "Issue request with alternate-user parameters.",
+        "Inspect response or validation error.",
+        "Assert B data absent."
+      ],
+      "expected_http": "200 with A only, or 400 if unsupported input is explicitly rejected.",
+      "expected_database_state": "Read-only.",
+      "expected_ui_state": "Client profile remains A.",
+      "no_mutation_assertions": [
+        "No B data or mutation."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity API contract/security test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-10-01",
+      "parent_planned_tc_id": "TC-IDN-10-01",
+      "requirement_id": "FR-IDN-10",
+      "acceptance_criterion_id": "AC-IDN-10-01",
+      "finding_ids": [
+        "GAP-IDN-012",
+        "GAP-IDN-013"
+      ],
+      "title": "Page ADMIN user list without duplicates",
+      "objective": "Verify default page, page size, stable paging, and detail lookup.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB"
+      ],
+      "preconditions": [
+        "ACTIVE ADMIN; exactly 21 synthetic users."
+      ],
+      "test_data": "No page params; then page=1,size=20; detail valid UUID.",
+      "steps": [
+        "Request default list and assert page 0/size20.",
+        "Request page 1,size20 and compare IDs.",
+        "Request detail for one listed ID.",
+        "Request sizes 100 and 101."
+      ],
+      "expected_http": "200 for list/detail; size 101 is clamped to 100 under proposed contract.",
+      "expected_database_state": "Read-only; no user changes.",
+      "expected_ui_state": "Admin UI displays 20 then 1 without duplicates; effective page metadata is clear.",
+      "no_mutation_assertions": [
+        "Listing and detail create no data."
+      ],
+      "cleanup": "Delete synthetic fixture users.",
+      "automation_target": "Identity API pagination integration and Web admin-users tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-10-02",
+      "parent_planned_tc_id": "TC-IDN-10-02",
+      "requirement_id": "FR-IDN-10",
+      "acceptance_criterion_id": "AC-IDN-10-02",
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "title": "Deny USER and ORGANIZER admin lookup",
+      "objective": "Verify current insufficient roles cannot read list/detail.",
+      "priority": "P0",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB"
+      ],
+      "preconditions": [
+        "USER and ORGANIZER have valid current tokens; admin data fixture exists."
+      ],
+      "test_data": "Both identities call list and detail endpoints.",
+      "steps": [
+        "Call list/detail as USER and ORGANIZER.",
+        "Assert 403 and no sensitive body.",
+        "Verify application use case is not invoked."
+      ],
+      "expected_http": "403 for all four calls.",
+      "expected_database_state": "Read-only; no mutation.",
+      "expected_ui_state": "Admin data is not shown; clients present access-denied state.",
+      "no_mutation_assertions": [
+        "No user details are disclosed."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity Security MockMvc integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-10-03",
+      "parent_planned_tc_id": "TC-IDN-10-03",
+      "requirement_id": "FR-IDN-10",
+      "acceptance_criterion_id": "AC-IDN-10-03",
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "title": "Distinguish malformed and absent admin user IDs",
+      "objective": "Verify 400 for malformed UUID and 404 for absent well-formed UUID.",
+      "priority": "P2",
+      "test_level": "API_CONTRACT",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Current ACTIVE ADMIN token."
+      ],
+      "test_data": "Malformed UUID string; generated absent UUID.",
+      "steps": [
+        "GET admin detail with malformed ID.",
+        "GET admin detail with absent UUID.",
+        "Check persistence counts."
+      ],
+      "expected_http": "400 malformed; 404 absent.",
+      "expected_database_state": "No mutation.",
+      "expected_ui_state": "Admin UI shows invalid/not-found result distinctly.",
+      "no_mutation_assertions": [
+        "No user is created."
+      ],
+      "cleanup": "None.",
+      "automation_target": "Identity controller integration test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-11-01",
+      "parent_planned_tc_id": "TC-IDN-11-01",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-01",
+      "finding_ids": [
+        "GAP-IDN-011",
+        "GAP-IDN-012"
+      ],
+      "title": "Grant ORGANIZER and enforce refreshed role",
+      "objective": "Verify role change audit and new authority after refresh.",
+      "priority": "P1",
+      "test_level": "CROSS_SERVICE_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Admin A and target B ACTIVE; B initially USER; existing JWT and refresh token."
+      ],
+      "test_data": "PATCH target roles to include ORGANIZER; create event as B after refresh.",
+      "steps": [
+        "Admin A updates B role.",
+        "Read audit record.",
+        "Refresh B session and inspect claims/current authority.",
+        "Create event as B; then test ownership boundaries."
+      ],
+      "expected_http": "Role update succeeds; refreshed B can create event; current authority reflects role.",
+      "expected_database_state": "Role rows and one audit record match before/after; refresh rotation is single-use.",
+      "expected_ui_state": "Admin sees saved role; B sees organizer capability after re-auth/refresh.",
+      "no_mutation_assertions": [
+        "B's old JWT gains no privilege from stale claims."
+      ],
+      "cleanup": "Delete event and fixtures.",
+      "automation_target": "Identity+Ticketing cross-service PostgreSQL integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-11-02",
+      "parent_planned_tc_id": "TC-IDN-11-02",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-02",
+      "finding_ids": [
+        "GAP-IDN-011",
+        "GAP-IDN-012"
+      ],
+      "title": "Reject unauthorized self-escalation and unknown role",
+      "objective": "Verify caller authorization and role validation are independent.",
+      "priority": "P0",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "USER has valid token; target's current role set recorded."
+      ],
+      "test_data": "USER requests ADMIN role; current ADMIN submits unknown role code.",
+      "steps": [
+        "PATCH as USER to set ADMIN.",
+        "PATCH as ADMIN with unknown role.",
+        "Read role/audit tables."
+      ],
+      "expected_http": "403 for USER; 400 for unknown role.",
+      "expected_database_state": "Target roles unchanged; no success audit rows.",
+      "expected_ui_state": "No privilege appears in client.",
+      "no_mutation_assertions": [
+        "Unauthorized/invalid mutations make no changes."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity controller/service integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-11-03",
+      "parent_planned_tc_id": "TC-IDN-11-03",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-03",
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "title": "Reject removal of last ACTIVE ADMIN role",
+      "objective": "Verify invariant conflict is atomic and does not write success audit.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Exactly one ACTIVE ADMIN; second admin unavailable/absent; target is final admin."
+      ],
+      "test_data": "Role update removes ADMIN from final active admin.",
+      "steps": [
+        "Snapshot roles and audit count.",
+        "PATCH role removal.",
+        "Read roles and audit count in fresh transaction."
+      ],
+      "expected_http": "409 Conflict.",
+      "expected_database_state": "Target retains ADMIN and ACTIVE status; no success audit row.",
+      "expected_ui_state": "Admin sees conflict and is told another active administrator is required.",
+      "no_mutation_assertions": [
+        "Rejected mutation leaves role/audit state unchanged."
+      ],
+      "cleanup": "Delete isolated account.",
+      "automation_target": "Identity PostgreSQL integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-11-04",
+      "parent_planned_tc_id": "TC-IDN-11-04",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-04",
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "title": "Reject stale ADMIN JWT after role revocation",
+      "objective": "Verify subsequent protected requests use current role state.",
+      "priority": "P0",
+      "test_level": "CROSS_SERVICE_SECURITY_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "B has ADMIN JWT; another current ADMIN removes B's ADMIN role."
+      ],
+      "test_data": "Old signed JWT for B; admin user list and Ticketing admin payment lookup paths.",
+      "steps": [
+        "Revoke B's role and commit.",
+        "Use old JWT on Identity admin list/detail/mutation.",
+        "Use same JWT on Ticketing admin payment lookup.",
+        "Inspect data and mutation state."
+      ],
+      "expected_http": "403 on each protected admin route.",
+      "expected_database_state": "Role remains revoked; no admin mutation or payment access.",
+      "expected_ui_state": "Clients show forbidden/session-authority update; no restricted data displayed.",
+      "no_mutation_assertions": [
+        "No admin read payload or write is performed."
+      ],
+      "cleanup": "Restore fixture role or delete identities.",
+      "automation_target": "Identity+Ticketing integration with live authority endpoint.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-11-05",
+      "parent_planned_tc_id": "TC-IDN-11-05",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-05",
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "title": "Serialize concurrent role and status changes",
+      "objective": "Prove last-ACTIVE-ADMIN invariant across independent mutations.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Two ACTIVE ADMINs; two independent transactions; barrier before shared advisory lock."
+      ],
+      "test_data": "Concurrent removal/lock operations targeting different admin accounts.",
+      "steps": [
+        "Start both admin mutation requests and rendezvous before lock acquisition.",
+        "Release barrier; wait for commits/conflict.",
+        "Query active admin count and audit rows in new transaction."
+      ],
+      "expected_http": "One conflicting operation returns 409 when combined changes would remove all active admins.",
+      "expected_database_state": "At least one ACTIVE ADMIN; each committed mutation has one audit row; rejected mutation none.",
+      "expected_ui_state": "Conflicting operator sees 409 and refreshed current list.",
+      "no_mutation_assertions": [
+        "No committed state has zero ACTIVE ADMIN."
+      ],
+      "cleanup": "Delete isolated fixture.",
+      "automation_target": "PostgreSQL 16 deterministic barrier integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-12-01",
+      "parent_planned_tc_id": "TC-IDN-12-01",
+      "requirement_id": "FR-IDN-12",
+      "acceptance_criterion_id": "AC-IDN-12-01",
+      "finding_ids": [
+        "GAP-IDN-011",
+        "GAP-IDN-012"
+      ],
+      "title": "Lock and unlock a non-final account",
+      "objective": "Verify lock blocks login/refresh and unlock restores eligible login.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB"
+      ],
+      "preconditions": [
+        "ADMIN and target ACTIVE user; target has refresh token."
+      ],
+      "test_data": "Status PATCH to LOCKED then ACTIVE; existing credentials.",
+      "steps": [
+        "Admin locks target; attempt login and refresh.",
+        "Admin unlocks target.",
+        "Login with correct password."
+      ],
+      "expected_http": "PATCH success; login/refresh locked behavior rejected; after unlock login 200.",
+      "expected_database_state": "Status transitions and audit rows recorded; lock revokes old refresh sessions; unlock reset follows BA.",
+      "expected_ui_state": "Admin sees status; target cannot use locked session and can sign in after unlock.",
+      "no_mutation_assertions": [
+        "Lock/unlock does not delete profile, tickets, or purchase history."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity API integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-12-02",
+      "parent_planned_tc_id": "TC-IDN-12-02",
+      "requirement_id": "FR-IDN-12",
+      "acceptance_criterion_id": "AC-IDN-12-02",
+      "finding_ids": [
+        "GAP-IDN-011",
+        "GAP-IDN-012"
+      ],
+      "title": "Deny ORGANIZER from locking another account",
+      "objective": "Verify only current ADMIN can mutate account status.",
+      "priority": "P0",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "ORGANIZER current token and target ACTIVE."
+      ],
+      "test_data": "PATCH target status LOCKED.",
+      "steps": [
+        "Record status and audit count.",
+        "Send PATCH as ORGANIZER.",
+        "Read state."
+      ],
+      "expected_http": "403.",
+      "expected_database_state": "Target remains ACTIVE; no audit row.",
+      "expected_ui_state": "No apparent status change.",
+      "no_mutation_assertions": [
+        "No status, refresh token, or audit mutation."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity Security integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-12-03",
+      "parent_planned_tc_id": "TC-IDN-12-03",
+      "requirement_id": "FR-IDN-12",
+      "acceptance_criterion_id": "AC-IDN-12-03",
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "title": "Reject old access JWT after account lock",
+      "objective": "Verify locked account cannot access restricted reads or writes using existing JWT.",
+      "priority": "P0",
+      "test_level": "CROSS_SERVICE_SECURITY_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "B has issued JWT and owned restricted data; admin locks B."
+      ],
+      "test_data": "Old JWT against Identity profile/admin-sensitive path and Ticketing protected write/read.",
+      "steps": [
+        "Lock account and commit.",
+        "Use old JWT for profile/restricted read and protected Ticketing write.",
+        "Check responses and all relevant tables."
+      ],
+      "expected_http": "403 on protected operations.",
+      "expected_database_state": "No Ticketing or Identity mutation; lock audit exists; refresh tokens revoked.",
+      "expected_ui_state": "Client shows locked/forbidden state and does not expose cached restricted response.",
+      "no_mutation_assertions": [
+        "No protected data or write succeeds."
+      ],
+      "cleanup": "Delete all isolated domain fixtures.",
+      "automation_target": "Cross-service Identity+Ticketing PostgreSQL integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-12-04",
+      "parent_planned_tc_id": "TC-IDN-12-04",
+      "requirement_id": "FR-IDN-12",
+      "acceptance_criterion_id": "AC-IDN-12-04",
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "title": "Reject locking the final ACTIVE ADMIN",
+      "objective": "Verify status mutation preserves invariant and audit state.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Exactly one ACTIVE ADMIN."
+      ],
+      "test_data": "Status change final admin ACTIVE→LOCKED.",
+      "steps": [
+        "Snapshot target and audit count.",
+        "PATCH status LOCKED.",
+        "Read target, refresh tokens, and audit."
+      ],
+      "expected_http": "409.",
+      "expected_database_state": "Target ACTIVE; refresh tokens unchanged; no success audit.",
+      "expected_ui_state": "Admin gets conflict guidance and no false locked status.",
+      "no_mutation_assertions": [
+        "Rejected transition does not revoke sessions or mutate audit."
+      ],
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity PostgreSQL integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-12-05",
+      "parent_planned_tc_id": "TC-IDN-12-05",
+      "requirement_id": "FR-IDN-12",
+      "acceptance_criterion_id": "AC-IDN-12-05",
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "title": "Race role removal against account lock",
+      "objective": "Verify shared serialization protects final ACTIVE ADMIN across mixed mutations.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Two ACTIVE ADMIN accounts; synchronized role/status transactions."
+      ],
+      "test_data": "One request removes ADMIN from A; one locks B, with equivalent test direction reversed.",
+      "steps": [
+        "Start independent requests and rendezvous before advisory lock.",
+        "Release both and await completion.",
+        "Query ADMIN count, statuses, roles, and audit."
+      ],
+      "expected_http": "At least one conflicting request returns 409.",
+      "expected_database_state": "At least one ACTIVE ADMIN remains; successful mutation/audit are paired.",
+      "expected_ui_state": "Operator receives conflict and latest admin roster.",
+      "no_mutation_assertions": [
+        "No serial ordering yields zero ACTIVE ADMIN."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "PostgreSQL 16 barrier integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-PAY-09-01",
+      "parent_planned_tc_id": "TC-PAY-09-01",
+      "requirement_id": "FR-PAY-09",
+      "acceptance_criterion_id": "AC-PAY-09-01",
+      "finding_ids": [
+        "GAP-PAY-001",
+        "GAP-IDN-012"
+      ],
+      "title": "ADMIN reads provider-independent payment record",
+      "objective": "Verify both lookup identifiers return stored payment across providers without state change.",
+      "priority": "P1",
+      "test_level": "API_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Current ACTIVE ADMIN; persisted FREE, MOCK, and VNPAY-shaped records."
+      ],
+      "test_data": "Payment ID and reservation ID for each provider/state fixture.",
+      "steps": [
+        "Lookup by payment ID and reservation ID.",
+        "Compare fields/history to persisted records.",
+        "Compare before/after payment state and provider call counter."
+      ],
+      "expected_http": "200 for existing records.",
+      "expected_database_state": "Read-only; state/timestamps unchanged; only actually persisted alert/history may be projected.",
+      "expected_ui_state": "Admin sees accurate result and explicit empty/unresolved history state.",
+      "no_mutation_assertions": [
+        "Provider call count zero; no settlement/refund/payment write."
+      ],
+      "cleanup": "Delete isolated payment fixtures and history rows.",
+      "automation_target": "Ticketing payment API integration plus Web/Mobile admin lookup tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-PAY-09-02",
+      "parent_planned_tc_id": "TC-PAY-09-02",
+      "requirement_id": "FR-PAY-09",
+      "acceptance_criterion_id": "AC-PAY-09-02",
+      "finding_ids": [
+        "GAP-IDN-012",
+        "GAP-PAY-001"
+      ],
+      "title": "Deny non-admin and stale-admin payment lookup",
+      "objective": "Verify current ADMIN authority is required and no payment data leaks.",
+      "priority": "P0",
+      "test_level": "CROSS_SERVICE_SECURITY_INTEGRATION",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "USER, ORGANIZER, and formerly ADMIN identities; current authority endpoint available."
+      ],
+      "test_data": "Each identity calls lookup by payment and reservation ID; stale ADMIN token after revoke.",
+      "steps": [
+        "Call both lookups as USER and ORGANIZER.",
+        "Revoke old ADMIN role and replay old JWT on both lookups.",
+        "Check body and use-case invocation."
+      ],
+      "expected_http": "403 for every call.",
+      "expected_database_state": "No mutation.",
+      "expected_ui_state": "Payment details are not displayed; forbidden state is clear.",
+      "no_mutation_assertions": [
+        "No restricted payment payload or provider interaction."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Ticketing security integration through real Identity authority service.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-PAY-09-03",
+      "parent_planned_tc_id": "TC-PAY-09-03",
+      "requirement_id": "FR-PAY-09",
+      "acceptance_criterion_id": "AC-PAY-09-03",
+      "finding_ids": [
+        "GAP-PAY-001"
+      ],
+      "title": "Reject malformed and absent payment identifiers without provider call",
+      "objective": "Verify 400/404 split and read-only behavior.",
+      "priority": "P1",
+      "test_level": "API_CONTRACT_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Current ACTIVE ADMIN; provider stub records calls."
+      ],
+      "test_data": "Malformed UUID and well-formed absent payment/reservation IDs.",
+      "steps": [
+        "Call each route with malformed identifier.",
+        "Call each route with absent UUID.",
+        "Inspect provider call count and payment state."
+      ],
+      "expected_http": "400 malformed; 404 absent.",
+      "expected_database_state": "No mutation.",
+      "expected_ui_state": "Admin UI presents invalid input versus missing payment distinctly.",
+      "no_mutation_assertions": [
+        "Provider calls remain zero."
+      ],
+      "cleanup": "None.",
+      "automation_target": "Ticketing controller/service integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-TOKEN-01",
+      "parent_planned_tc_id": "TC-IDN-03-03",
+      "requirement_id": "FR-IDN-03",
+      "acceptance_criterion_id": "AC-IDN-03-03",
+      "finding_ids": [
+        "GAP-IDN-003"
+      ],
+      "title": "Rollback refresh consumption after token issuance failure",
+      "objective": "Ensure partial failure cannot consume old token while leaving no replacement pair.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_ROLLBACK",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Valid active refresh token; injectable failure after consume before replacement persistence/commit."
+      ],
+      "test_data": "One active raw refresh token; failure injected at new-token insert.",
+      "steps": [
+        "Snapshot token state.",
+        "Invoke refresh with failure injection.",
+        "Read token rows in new transaction.",
+        "Remove fault and retry old token."
+      ],
+      "expected_http": "First request 5xx; retry after fault removal succeeds once.",
+      "expected_database_state": "First transaction rolls back consume and insertion; retry creates one pair.",
+      "expected_ui_state": "Client treats uncertain 5xx safely and single-flights retry policy; does not report new session before success.",
+      "no_mutation_assertions": [
+        "No partial token pair or consumed token after rolled-back transaction."
+      ],
+      "cleanup": "Delete isolated session.",
+      "automation_target": "Identity PostgreSQL fault-injection test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-TOKEN-02",
+      "parent_planned_tc_id": "TC-IDN-05-03",
+      "requirement_id": "FR-IDN-05",
+      "acceptance_criterion_id": "AC-IDN-05-03",
+      "finding_ids": [
+        "GAP-IDN-006"
+      ],
+      "title": "Race two email-verification consumes",
+      "objective": "Prove only one concurrent request consumes the same verification token.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "One valid verification token; two independent transactions."
+      ],
+      "test_data": "Same raw verification token in both requests.",
+      "steps": [
+        "Synchronize workers before conditional consume.",
+        "Release barrier and wait for both outcomes.",
+        "Read token and user rows in a fresh transaction."
+      ],
+      "expected_http": "Exactly one 204 and one 400.",
+      "expected_database_state": "Token consumed once; email_verified changes once; no duplicate token/outbox event.",
+      "expected_ui_state": "One client sees success; other sees already-used link.",
+      "no_mutation_assertions": [
+        "Losing request performs no additional state mutation."
+      ],
+      "cleanup": "Delete isolated fixture.",
+      "automation_target": "PostgreSQL 16 barrier integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-LOCKOUT-01",
+      "parent_planned_tc_id": "TC-IDN-02-03",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-03",
+      "finding_ids": [
+        "GAP-IDN-002",
+        "GAP-IDN-011"
+      ],
+      "title": "Preserve all concurrent failed-login increments",
+      "objective": "Verify no read-modify-write lost update under PostgreSQL contention.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "ACTIVE non-admin account at zero failures; five separate requests/connections."
+      ],
+      "test_data": "Five invalid-password login requests for same normalized email.",
+      "steps": [
+        "Pause requests after password mismatch before counter update.",
+        "Release all through a barrier.",
+        "Wait for transactions and query persisted status/counter.",
+        "Try correct password."
+      ],
+      "expected_http": "Each bad attempt 401; subsequent correct attempt 423.",
+      "expected_database_state": "Counter reaches threshold; account LOCKED; no token issued after lock.",
+      "expected_ui_state": "No client receives authenticated state.",
+      "no_mutation_assertions": [
+        "No lost increment or token pair."
+      ],
+      "cleanup": "Delete fixture.",
+      "automation_target": "PostgreSQL 16 deterministic barrier integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-LOCKOUT-02",
+      "parent_planned_tc_id": "TC-IDN-02-03",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-03",
+      "finding_ids": [
+        "GAP-IDN-002"
+      ],
+      "title": "Serialize successful login reset against failed login",
+      "objective": "Establish deterministic ordering of concurrent successful/failed attempts.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "ACTIVE account with prior failures below threshold; separate good and bad request transactions."
+      ],
+      "test_data": "One correct password and four concurrent incorrect attempts.",
+      "steps": [
+        "Pause both good and bad requests before acquiring user-row lock.",
+        "Release via barrier and record lock acquisition order.",
+        "Wait for completion; inspect counter, status, sessions."
+      ],
+      "expected_http": "Successful request may return 200 only if serialized while ACTIVE; failures return 401; if threshold wins first then good login returns 423.",
+      "expected_database_state": "Final state matches observed serialization order; no lost updates and no token issued after LOCKED.",
+      "expected_ui_state": "Only successful live session is installed; locked response clears pending auth.",
+      "no_mutation_assertions": [
+        "No token for an account that became LOCKED before issuance."
+      ],
+      "cleanup": "Delete fixture.",
+      "automation_target": "PostgreSQL 16 barrier integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-ADMIN-AUDIT-01",
+      "parent_planned_tc_id": "TC-IDN-11-03",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-03",
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "title": "Persist actor, target, action, and before/after audit values",
+      "objective": "Verify durable audit captures authorized role/status change without secrets.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Two ACTIVE ADMINs; actor and target stable UUIDs; additive audit migration applied."
+      ],
+      "test_data": "Actor A changes target B from USER to ORGANIZER; audit fixture scans secret markers.",
+      "steps": [
+        "Perform authorized role update.",
+        "Read audit row in a new transaction.",
+        "Inspect fields and serialized before/after values."
+      ],
+      "expected_http": "Successful role update response.",
+      "expected_database_state": "Exactly one durable row with actor/target/action/before/after/server time; roles match after state.",
+      "expected_ui_state": "Admin sees update success without exposing audit secrets.",
+      "no_mutation_assertions": [
+        "No password/hash/token/service credential in audit."
+      ],
+      "cleanup": "Delete target/actor fixtures and audit test rows.",
+      "automation_target": "Identity PostgreSQL audit integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-ADMIN-AUDIT-02",
+      "parent_planned_tc_id": "TC-IDN-12-01",
+      "requirement_id": "FR-IDN-12",
+      "acceptance_criterion_id": "AC-IDN-12-01",
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "title": "Rollback status and refresh revocation when audit insert fails",
+      "objective": "Prove status change, refresh revocation, and audit append share a transaction.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_ROLLBACK",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Non-final ACTIVE user with active refresh token; injectable audit insert failure."
+      ],
+      "test_data": "Status ACTIVE→LOCKED; audit persistence failure injected.",
+      "steps": [
+        "Snapshot status/session/audit.",
+        "Request status lock.",
+        "Read all state after transaction failure."
+      ],
+      "expected_http": "Server failure; no success response.",
+      "expected_database_state": "User remains ACTIVE; refresh token remains unchanged; no audit row.",
+      "expected_ui_state": "Admin receives failure and retains accurate status.",
+      "no_mutation_assertions": [
+        "No partial lock or session revocation."
+      ],
+      "cleanup": "Delete fixtures and clear injected constraint/failure.",
+      "automation_target": "Identity PostgreSQL transaction rollback test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-AUTH-01",
+      "parent_planned_tc_id": "TC-IDN-11-04",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-04",
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "title": "Require both user JWT and Ticketing service credential",
+      "objective": "Protect internal current-authority endpoint from unauthorized callers.",
+      "priority": "P0",
+      "test_level": "API_SECURITY_INTEGRATION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Internal authority endpoint deployed in isolated test network."
+      ],
+      "test_data": "Valid user JWT with missing, wrong, and valid service credential.",
+      "steps": [
+        "Call endpoint without service credential.",
+        "Call with invalid credential.",
+        "Call with both valid credentials."
+      ],
+      "expected_http": "401 for first two; 200 or account-specific denial for valid pair.",
+      "expected_database_state": "Read-only.",
+      "expected_ui_state": "No internal authority payload exposed to clients.",
+      "no_mutation_assertions": [
+        "No state mutation; no secret in logs."
+      ],
+      "cleanup": "Rotate/discard synthetic credential.",
+      "automation_target": "Identity security integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-AUTH-02",
+      "parent_planned_tc_id": "TC-IDN-11-04",
+      "requirement_id": "FR-IDN-11",
+      "acceptance_criterion_id": "AC-IDN-11-04",
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "title": "Return minimal current authority projection",
+      "objective": "Verify endpoint returns current status/roles/verification only and uses signed subject.",
+      "priority": "P0",
+      "test_level": "API_CONTRACT_SECURITY",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Valid service credential; current Identity user exists."
+      ],
+      "test_data": "JWT subject A; request body attempts to name user B.",
+      "steps": [
+        "Call endpoint with valid paired credentials and forged body subject.",
+        "Inspect response fields and database access.",
+        "Search response for sensitive markers."
+      ],
+      "expected_http": "200 for ACTIVE subject A.",
+      "expected_database_state": "Read-only.",
+      "expected_ui_state": "Not exposed to Web/Mobile.",
+      "no_mutation_assertions": [
+        "No user B data, credentials, tokens, or profile fields returned."
+      ],
+      "cleanup": "Delete fixtures.",
+      "automation_target": "Identity endpoint contract/security test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-AUTH-03",
+      "parent_planned_tc_id": "TC-IDN-12-03",
+      "requirement_id": "FR-IDN-12",
+      "acceptance_criterion_id": "AC-IDN-12-03",
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "title": "Fail protected Ticketing request closed on Identity outage",
+      "objective": "Verify 503 and no stale JWT role fallback when authority is unavailable.",
+      "priority": "P0",
+      "test_level": "CROSS_SERVICE_FAULT_INJECTION",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Ticketing receives valid old ADMIN JWT; Identity authority client can be forced to timeout/5xx/malformed body."
+      ],
+      "test_data": "Protected admin payment lookup and protected manager write; public browse control.",
+      "steps": [
+        "Force Identity timeout and call protected routes.",
+        "Repeat with 5xx and malformed response.",
+        "Call public browse during outage.",
+        "Inspect use-case calls and data."
+      ],
+      "expected_http": "Protected routes 503; public browse remains 200.",
+      "expected_database_state": "No protected business mutation.",
+      "expected_ui_state": "Client shows temporary service unavailability and no cached privileged result.",
+      "no_mutation_assertions": [
+        "No use case invoked and no fallback to JWT roles."
+      ],
+      "cleanup": "Restore Identity client and fixtures.",
+      "automation_target": "Ticketing cross-service fault integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-LOGOUT-01",
+      "parent_planned_tc_id": "TC-IDN-04-05",
+      "requirement_id": "FR-IDN-04",
+      "acceptance_criterion_id": "AC-IDN-04-05",
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "title": "Clear local session after network and server logout failures",
+      "objective": "Verify local cleanup and honest notification on network/5xx/timeout.",
+      "priority": "P0",
+      "test_level": "CROSS_PLATFORM_COMPONENT",
+      "platform": [
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Web localStorage and Mobile secure storage contain access/refresh tokens."
+      ],
+      "test_data": "Logout API outcomes network failure, timeout, and HTTP 500.",
+      "steps": [
+        "Trigger logout once for each outcome on Web and Mobile.",
+        "Await completion and inspect storage, auth context, navigation, notices.",
+        "Restart app/session restoration path."
+      ],
+      "expected_http": "No successful server result; simulated network/5xx outcomes remain unconfirmed.",
+      "expected_database_state": "Server state treated as uncertain; client does not claim remote revoke.",
+      "expected_ui_state": "Local guest state; accurate local-only sign-out notice; no restored tokens.",
+      "no_mutation_assertions": [
+        "No raw token in notices/logs; no false server confirmation."
+      ],
+      "cleanup": "Clear test storage and mocks.",
+      "automation_target": "Web component/browser tests; native mocked secure-storage tests for Android/iOS.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-LOGOUT-02",
+      "parent_planned_tc_id": "TC-IDN-04-05",
+      "requirement_id": "FR-IDN-04",
+      "acceptance_criterion_id": "AC-IDN-04-05",
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "title": "Logout during pending refresh and duplicate taps",
+      "objective": "Verify logout is single-flight and cannot reinstall tokens from a pending refresh.",
+      "priority": "P0",
+      "test_level": "CROSS_PLATFORM_COMPONENT",
+      "platform": [
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Refresh promise is paused; session active; logout action available."
+      ],
+      "test_data": "Two logout taps and one in-flight 401 refresh response.",
+      "steps": [
+        "Start protected requests to trigger refresh and hold response.",
+        "Invoke logout twice.",
+        "Release refresh response after local cleanup.",
+        "Inspect tokens/context/navigation."
+      ],
+      "expected_http": "At most one logout call; refresh result is discarded after logout.",
+      "expected_database_state": "Server token revoke outcome is separately observed.",
+      "expected_ui_state": "Guest state remains; no token reinstall or double notification.",
+      "no_mutation_assertions": [
+        "No stale session restoration."
+      ],
+      "cleanup": "Clear storage and mocks.",
+      "automation_target": "Web and Mobile auth-context concurrency tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-PAY-ADMIN-01",
+      "parent_planned_tc_id": "TC-PAY-09-01",
+      "requirement_id": "FR-PAY-09",
+      "acceptance_criterion_id": "AC-PAY-09-01",
+      "finding_ids": [
+        "GAP-PAY-001"
+      ],
+      "title": "Read persisted payment alert/disposition without provider or payment mutation",
+      "objective": "Verify only actual durable history is projected and lookup remains read-only.",
+      "priority": "P1",
+      "test_level": "POSTGRESQL_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "BATCH-05 history source schema exists and has actual persisted fixtures; otherwise this case is dependency-blocked."
+      ],
+      "test_data": "Payment with persisted unresolved alert and disposition/evidence; provider stub with invocation counter.",
+      "steps": [
+        "Snapshot payment/history rows.",
+        "Lookup by payment ID and reservation ID.",
+        "Compare projected history and snapshots; inspect provider call count."
+      ],
+      "expected_http": "200 for both identifiers when source is available.",
+      "expected_database_state": "Exact persisted history returned; payment and history rows unchanged.",
+      "expected_ui_state": "Admin sees recorded history with actual state/time and no fabricated claims.",
+      "no_mutation_assertions": [
+        "Provider calls zero; no payment/history writes."
+      ],
+      "cleanup": "Delete isolated payment/history rows.",
+      "automation_target": "Ticketing PostgreSQL integration after BATCH-05 source contract.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-CLIENT-01",
+      "parent_planned_tc_id": "TC-IDN-03-03",
+      "requirement_id": "FR-IDN-03",
+      "acceptance_criterion_id": "AC-IDN-03-03",
+      "finding_ids": [
+        "GAP-IDN-003"
+      ],
+      "title": "Coalesce concurrent client refresh attempts",
+      "objective": "Ensure concurrent unauthorized requests share one refresh operation and do not reuse the consumed credential.",
+      "priority": "P1",
+      "test_level": "CLIENT_CONCURRENCY",
+      "platform": [
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Authenticated client with valid access/refresh pair; API mock can synchronize responses."
+      ],
+      "test_data": "Three protected calls receive 401 together; one refresh endpoint response returns a rotated pair.",
+      "steps": [
+        "Trigger three protected calls and release 401 responses together.",
+        "Count refresh requests and observe queued retries.",
+        "Repeat with refresh failure and inspect local auth state."
+      ],
+      "expected_http": "One refresh request per client session; queued resource retries use the new access token.",
+      "expected_database_state": "In server integration, one old token is consumed and one replacement pair is active.",
+      "expected_ui_state": "Successful case retains session; failure clears session once and returns original auth failures.",
+      "no_mutation_assertions": [
+        "No duplicate refresh request or raw-token logging."
+      ],
+      "cleanup": "Clear client storage and API mocks.",
+      "automation_target": "Frontend axios interceptor unit tests and Mobile API/session unit tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-LOCKOUT-03",
+      "parent_planned_tc_id": "TC-IDN-02-03",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-03",
+      "finding_ids": [
+        "GAP-IDN-002",
+        "GAP-IDN-011"
+      ],
+      "title": "Throttle final ACTIVE ADMIN after five failed passwords",
+      "objective": "Prove CR-IDN-001 preserves the invariant while bounding final-admin password login.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_POLICY_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Exactly one ACTIVE ADMIN with zero failures, an existing refresh session, and a controllable server clock."
+      ],
+      "test_data": "Five failed password attempts at a fixed time followed by one attempt during the 15-minute throttle.",
+      "steps": [
+        "Submit five wrong passwords.",
+        "Inspect status, Retry-After, token issuance and existing sessions.",
+        "Repeat login during the throttle and verify the original expiry is unchanged."
+      ],
+      "expected_http": "Threshold and repeated attempt return 429 with Retry-After; no token is issued.",
+      "expected_database_state": "ADMIN remains ACTIVE; fixed 15-minute throttle is set and not extended; prior session remains unchanged.",
+      "expected_ui_state": "Admin remains recognized as ACTIVE but password login is temporarily unavailable.",
+      "no_mutation_assertions": [
+        "No token issuance, no attacker-triggered refresh revocation, and no throttle extension."
+      ],
+      "cleanup": "Delete isolated account and policy fixture.",
+      "automation_target": "Identity PostgreSQL controlled-clock integration for approved CR-IDN-001 behavior.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-PASSWORD-01",
+      "parent_planned_tc_id": "TC-IDN-08-06",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-06",
+      "finding_ids": [
+        "GAP-IDN-008"
+      ],
+      "title": "Verify password encoder ASCII and Unicode compatibility vectors",
+      "objective": "Establish exact versioned encoding and non-normalizing Unicode behavior.",
+      "priority": "P0",
+      "test_level": "UNIT_COMPATIBILITY",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Proposed encoder format pinned and existing BCrypt implementation available."
+      ],
+      "test_data": "ASCII password, composed/decomposed Unicode pair, multibyte string, legacy BCrypt hash, exact UTF-8 byte vectors.",
+      "steps": [
+        "Encode and verify each vector.",
+        "Verify composed/decomposed strings remain distinct when code points differ.",
+        "Verify legacy BCrypt hash then run upgrade path.",
+        "Compare stored marker and ensure raw password absent."
+      ],
+      "expected_http": "Not an HTTP case; valid vector verification succeeds, wrong vector fails.",
+      "expected_database_state": "Only encoded versioned hash is stored; legacy upgrade occurs only after successful authentication.",
+      "expected_ui_state": "No visible change except correct login outcome.",
+      "no_mutation_assertions": [
+        "No plaintext/password material in persistence or logs."
+      ],
+      "cleanup": "Discard ephemeral vectors and test hashes.",
+      "automation_target": "Identity encoder unit and compatibility tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-PASSWORD-02",
+      "parent_planned_tc_id": "TC-IDN-08-06",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-06",
+      "finding_ids": [
+        "GAP-IDN-008"
+      ],
+      "title": "Accept password policy boundaries through 128 Unicode code points",
+      "objective": "Verify accepted password lengths and encoder support for long UTF-8 values.",
+      "priority": "P0",
+      "test_level": "API_AND_ENCODER_BOUNDARY",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Encoder format and code-point contract approved."
+      ],
+      "test_data": "Passwords at 8 and 128 Unicode code points, including multibyte UTF-8 at maximum length.",
+      "steps": [
+        "Register/reset using each valid boundary.",
+        "Login using exact same code-point sequences.",
+        "Check encoded format and compare password acceptance across Web/Mobile helpers."
+      ],
+      "expected_http": "Accepted boundary succeeds under the relevant flow contract.",
+      "expected_database_state": "Versioned hash verifies exact input; no truncation or collisions for shared-prefix vector.",
+      "expected_ui_state": "Both clients accept the same valid boundary and preserve exact string.",
+      "no_mutation_assertions": [
+        "No silent truncation or normalization."
+      ],
+      "cleanup": "Delete isolated accounts and hashes.",
+      "automation_target": "Identity API plus Web/Mobile validation tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-PASSWORD-03",
+      "parent_planned_tc_id": "TC-IDN-08-06",
+      "requirement_id": "FR-IDN-08",
+      "acceptance_criterion_id": "AC-IDN-08-06",
+      "finding_ids": [
+        "GAP-IDN-008"
+      ],
+      "title": "Prevent long UTF-8 password prefix collisions and preserve legacy login",
+      "objective": "Prove passwords sharing the first 72 UTF-8 bytes remain distinct and legacy BCrypt remains verifiable.",
+      "priority": "P0",
+      "test_level": "UNIT_COMPATIBILITY",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Versioned encoder implementation available in isolated unit context."
+      ],
+      "test_data": "Two passwords sharing first 72 UTF-8 bytes but differing afterward; legacy BCrypt fixture.",
+      "steps": [
+        "Encode first long password and verify it.",
+        "Attempt verification using second long password.",
+        "Verify legacy BCrypt value then assert one-way upgrade on successful login."
+      ],
+      "expected_http": "Wrong long password fails authentication; correct and legacy correct password succeed.",
+      "expected_database_state": "Hash scheme marker is correct; upgrade preserves account and sessions according to login transaction.",
+      "expected_ui_state": "Client receives generic wrong-password response for nonmatching value.",
+      "no_mutation_assertions": [
+        "No raw password logged or persisted; no truncation equivalence."
+      ],
+      "cleanup": "Discard hash fixtures.",
+      "automation_target": "Identity encoder security tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-01-04",
+      "parent_planned_tc_id": "TC-IDN-01-04",
+      "requirement_id": "FR-IDN-01",
+      "acceptance_criterion_id": "AC-IDN-01-04",
+      "finding_ids": [
+        "CR-IDN-002"
+      ],
+      "title": "Accept ASCII and multibyte password at 8 code points",
+      "objective": "Verify server policy counts Unicode code points rather than bytes.",
+      "priority": "P0",
+      "test_level": "API_AND_CLIENT_BOUNDARY",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Isolated registration fixtures."
+      ],
+      "test_data": "ASCII `abcdefgh` and multibyte `éééééééé`. ",
+      "steps": [
+        "Register each exact password.",
+        "Login with each exact value.",
+        "Compare Web/Mobile helper results."
+      ],
+      "expected_http": "Both register and login succeed; clients accept both exact 8-code-point values.",
+      "expected_database_state": "One USER per registration; no transformed credential stored.",
+      "expected_ui_state": "All clients preserve the exact password string.",
+      "no_mutation_assertions": "No rejected mutation or normalization.",
+      "cleanup": "Delete isolated accounts.",
+      "automation_target": "Identity API and Web/Mobile validation suites.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-01-05",
+      "parent_planned_tc_id": "TC-IDN-01-05",
+      "requirement_id": "FR-IDN-01",
+      "acceptance_criterion_id": "AC-IDN-01-05",
+      "finding_ids": [
+        "CR-IDN-002"
+      ],
+      "title": "Count supplementary characters as code points",
+      "objective": "Verify supplementary Unicode characters count once each.",
+      "priority": "P0",
+      "test_level": "API_AND_CLIENT_BOUNDARY",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Isolated registration fixtures."
+      ],
+      "test_data": "Eight supplementary-plane characters, e.g. emoji sequence with no variation selectors.",
+      "steps": "Register then login using exact input.",
+      "expected_http": "Both succeed at the 8-code-point minimum.",
+      "expected_database_state": "Credential verifies exact UTF-8 input.",
+      "expected_ui_state": "Clients do not reject valid input due to UTF-16 code-unit count.",
+      "no_mutation_assertions": "No silent truncation.",
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity API plus Web/Mobile unit tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-01-06",
+      "parent_planned_tc_id": "TC-IDN-01-06",
+      "requirement_id": "FR-IDN-01",
+      "acceptance_criterion_id": "AC-IDN-01-06",
+      "finding_ids": [
+        "CR-IDN-002"
+      ],
+      "title": "Do not normalize composed and decomposed passwords",
+      "objective": "Prove canonical-equivalent Unicode sequences remain distinct credentials.",
+      "priority": "P0",
+      "test_level": "ENCODER_COMPATIBILITY",
+      "platform": [
+        "API"
+      ],
+      "preconditions": [
+        "Two isolated accounts or one account with paired verification attempts."
+      ],
+      "test_data": "Composed `é` versus decomposed `e` + combining acute, padded to valid lengths.",
+      "steps": "Register with composed; login composed; attempt decomposed; separately register/login decomposed.",
+      "expected_http": "Exact registered string succeeds; alternate sequence fails.",
+      "expected_database_state": "Stored encoded verifier corresponds only to exact supplied sequence.",
+      "expected_ui_state": "Generic credential failure; no normalization notice leak.",
+      "no_mutation_assertions": "No password normalization or unwanted account mutation.",
+      "cleanup": "Delete fixtures and ephemeral vectors.",
+      "automation_target": "Identity encoder/API tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-01-07",
+      "parent_planned_tc_id": "TC-IDN-01-07",
+      "requirement_id": "FR-IDN-01",
+      "acceptance_criterion_id": "AC-IDN-01-07",
+      "finding_ids": [
+        "CR-IDN-002"
+      ],
+      "title": "Enforce password maximum at 128 code points",
+      "objective": "Verify acceptance at 128 and rejection at 129 without partial writes.",
+      "priority": "P0",
+      "test_level": "API_AND_CLIENT_BOUNDARY",
+      "platform": [
+        "API",
+        "WEB",
+        "MOBILE"
+      ],
+      "preconditions": [
+        "Isolated user and outbox snapshots."
+      ],
+      "test_data": "ASCII and multibyte test values at 128 and 129 code points.",
+      "steps": "Register with each boundary; snapshot rows/outbox after rejection.",
+      "expected_http": "128 accepted; 129 returns 400.",
+      "expected_database_state": "No user/token/outbox for rejected input.",
+      "expected_ui_state": "Web and Mobile show the same boundary.",
+      "no_mutation_assertions": "Rejected value causes zero account/outbox mutation.",
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity API and client validation tests.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-05",
+      "parent_planned_tc_id": "TC-IDN-02-05",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-05",
+      "finding_ids": [
+        "CR-IDN-001"
+      ],
+      "title": "Lock ordinary ADMIN when another ACTIVE ADMIN remains",
+      "objective": "Verify automatic admin lockout obeys shared invariant serialization.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Two ACTIVE ADMINs; threshold counter seeded safely."
+      ],
+      "test_data": "Five consecutive wrong passwords for target A.",
+      "steps": "Submit failures through fifth attempt; inspect status/count/security event/admin count.",
+      "expected_http": "Ordinary failure responses follow contract; after threshold target is 423 locked.",
+      "expected_database_state": "Target LOCKED; another ACTIVE ADMIN remains; sanitized security event exists.",
+      "expected_ui_state": "No successful session installed.",
+      "no_mutation_assertions": "No secrets in security event; no zero-admin state.",
+      "cleanup": "Delete isolated fixtures.",
+      "automation_target": "PostgreSQL 16 deterministic Identity integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-06",
+      "parent_planned_tc_id": "TC-IDN-02-06",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-06",
+      "finding_ids": [
+        "CR-IDN-001"
+      ],
+      "title": "Throttle final ACTIVE ADMIN for 15 minutes",
+      "objective": "Verify threshold preserves final ADMIN status/session and rejects password login.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_POLICY_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Exactly one ACTIVE ADMIN with a known existing refresh session and controllable clock."
+      ],
+      "test_data": "Five sequential incorrect password attempts at a controlled time.",
+      "steps": "Apply threshold; inspect response, retry header, account/session rows, and token response.",
+      "expected_http": "Threshold returns 429 with Retry-After representing 15 minutes.",
+      "expected_database_state": "ADMIN remains ACTIVE; existing refresh session unchanged; no token issued.",
+      "expected_ui_state": "No new session or false locked state.",
+      "no_mutation_assertions": "No token issuance and no session revocation due solely to attacker attempts.",
+      "cleanup": "Delete isolated fixture.",
+      "automation_target": "Identity PostgreSQL controlled-clock policy test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-07",
+      "parent_planned_tc_id": "TC-IDN-02-07",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-07",
+      "finding_ids": [
+        "CR-IDN-001"
+      ],
+      "title": "Do not extend final-admin throttle or revoke existing sessions",
+      "objective": "Verify repeat requests return remaining duration without changing fixed expiry.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_POLICY_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Final ADMIN already throttled; controlled server clock and session fixture."
+      ],
+      "test_data": "Requests at start+1m and start+14m.",
+      "steps": "Call password login during throttle; compare Retry-After and persisted expiry; inspect sessions.",
+      "expected_http": "429 each time; Retry-After decreases from original deadline.",
+      "expected_database_state": "Throttle expiry unchanged; no failure-window extension; existing sessions remain.",
+      "expected_ui_state": "User sees timed wait; no new authenticated state.",
+      "no_mutation_assertions": "Repeat attempts cannot extend throttle or revoke sessions.",
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity API/database tests with injected Clock.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-08",
+      "parent_planned_tc_id": "TC-IDN-02-08",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-08",
+      "finding_ids": [
+        "CR-IDN-001"
+      ],
+      "title": "Reset final-admin failure window at throttle expiry",
+      "objective": "Verify deterministic fresh window after fixed throttle deadline.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_POLICY_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Final ADMIN throttle and deterministic clock."
+      ],
+      "test_data": "One request immediately before expiry, one exactly at expiry, then four further wrong attempts.",
+      "steps": "At expiry call with wrong password; inspect counter; submit four more wrong attempts; submit fifth.",
+      "expected_http": "Before expiry 429; at expiry ordinary wrong attempt 401; next four are 401; fifth new-window attempt reaches policy threshold.",
+      "expected_database_state": "Expiry clears old counter before evaluating; new window contains precisely new attempts.",
+      "expected_ui_state": "UI exits countdown at expiry; current response reflects credentials.",
+      "no_mutation_assertions": "No stale failure carryover or early lock.",
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity controlled-clock PostgreSQL test.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-09",
+      "parent_planned_tc_id": "TC-IDN-02-09",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-09",
+      "finding_ids": [
+        "CR-IDN-001"
+      ],
+      "title": "Password reset clears final-admin throttle and failures",
+      "objective": "Verify successful authorized reset restores password login eligibility.",
+      "priority": "P0",
+      "test_level": "API_AND_DATABASE_INTEGRATION",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Final ADMIN throttled; valid single-use reset token."
+      ],
+      "test_data": "Valid new password and reset token.",
+      "steps": "Complete reset; inspect failure/throttle state; login with new password.",
+      "expected_http": "Reset 204 then login 200.",
+      "expected_database_state": "Failure counter zero and throttle null; established reset revocation behavior applies.",
+      "expected_ui_state": "Client may authenticate with new password.",
+      "no_mutation_assertions": "No stale throttle remains.",
+      "cleanup": "Delete fixture.",
+      "automation_target": "Identity API/PostgreSQL reset integration.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_case_id": "TC-IDN-02-10",
+      "parent_planned_tc_id": "TC-IDN-02-10",
+      "requirement_id": "FR-IDN-02",
+      "acceptance_criterion_id": "AC-IDN-02-10",
+      "finding_ids": [
+        "CR-IDN-001"
+      ],
+      "title": "Serialize automatic lockout against admin mutation",
+      "objective": "Prove all writers reducing active admin count share one PostgreSQL guard.",
+      "priority": "P0",
+      "test_level": "POSTGRESQL_CONCURRENCY",
+      "platform": [
+        "API",
+        "DATABASE"
+      ],
+      "preconditions": [
+        "Two ACTIVE ADMINs; separate transactions and controlled barrier."
+      ],
+      "test_data": "Fifth failed password for one admin races with role removal/status lock on the other.",
+      "steps": "Pause both before invariant guard; release barrier; inspect rows, audit, sessions.",
+      "expected_http": "Conflicting mutation returns 409; other result follows policy.",
+      "expected_database_state": "At least one ACTIVE ADMIN remains; rollback effects are absent for loser.",
+      "expected_ui_state": "No incorrect success state.",
+      "no_mutation_assertions": "No partial role/status/audit/session mutation.",
+      "cleanup": "Delete fixtures.",
+      "automation_target": "PostgreSQL 16 independent-transaction barrier test.",
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+id,component,class,required_extension,evidence,uncertainty,phase02_closure_note
+CR-01,SubmitCheckinApplicationService.submit,REUSE_WITH_EXTENSION,provenance passthrough only,READ,port signature ruling D-B08-04,unchanged from Phase 02 first pass
+CR-02,submitCheckinBatch,REUSE_WITH_EXTENSION,per-item path reused by sync service; /batch shape unchanged,READ,none,unchanged from Phase 02 first pass
+CR-03,CheckinRecordRepositoryAdapter.tryAccept,REUSE_AS_IS,none,READ,lock position of new offline lock,unchanged from Phase 02 first pass
+CR-04,Request fingerprint v1,REUSE_AS_IS,byte-stable clientCheckinAt,READ,freeze,unchanged from Phase 02 first pass
+CR-05,V19 idempotency indexes,REUSE_AS_IS,none,READ,B07 not accepted,unchanged from Phase 02 first pass
+CR-06,TicketQrVerifier,REQUIRES_REDESIGN,kid keyring (rotation only),READ,catalog boundary,unchanged from Phase 02 first pass
+CR-07,RsaKeyProvider/JwksController,REQUIRES_REDESIGN,multi-key JWKS (rotation only),READ,catalog boundary,unchanged from Phase 02 first pass
+CR-08,TicketUsageAdapter D-15,REUSE_WITH_EXTENSION,closure exit + observed marker (gated),READ,A7-0056 outstanding,unchanged from Phase 02 first pass
+CR-09,RegisterDeviceApplicationService,REUSE_AS_IS,none,READ,,unchanged from Phase 02 first pass
+CR-10,RevokeDeviceApplicationService,B07_BLOCKER,durable revoked_by is B07; hook TERMINATING,READ,CLOSURE-05,unchanged from Phase 02 first pass
+CR-11,CheckinDeviceController/ManagementAccess,REUSE_AS_IS,reuse ownership guard,SRC,CheckinDeviceController read in Phase 02 closure; no designation endpoint exists; revoke 404-for-not-yours,CheckinDeviceController read in Phase 02 closure; no designation endpoint exists; revoke 404-for-not-yours
+CR-12,CheckinHistoryController,REUSE_WITH_EXTENSION,additive source/offlineSeq,SRC,CheckinHistoryController read; device routes return 401 for revoked/unknown (differs from scan path); no offline fields,CheckinHistoryController read; device routes return 401 for revoked/unknown (differs from scan path); no offline fields
+CR-13,RateLimitFilter,REUSE_WITH_EXTENSION,rules for sync/provisioning,SRC,"RateLimitFilter read; exact URIs only, 1500/IP and 300/device per 60s, in memory; new paths uncovered","RateLimitFilter read; exact URIs only, 1500/IP and 300/device per 60s, in memory; new paths uncovered"
+CR-14,CheckinOutcome/AcceptResult,REUSE_AS_IS,no new authoritative outcome,READ,,unchanged from Phase 02 first pass
+CR-15,voided_tickets + REFUNDED check,REUSE_AS_IS,snapshot source,READ,,unchanged from Phase 02 first pass
+CR-16,Outbox,REUSE_WITH_EXTENSION,only if new event names approved,DOC,shared contract,unchanged from Phase 02 first pass
+CR-17,Checkin.jsx/checkinService.js,REUSE_WITH_EXTENSION,offline mode behind designation,SRC,"Checkin.jsx/checkinService.js read; online only, memory key, unresolved retry rule","Checkin.jsx/checkinService.js read; online only, memory key, unresolved retry rule"
+CR-18,checkinStore.js,REQUIRES_REDESIGN,replace by eventhub-gate-v2,READ,,unchanged from Phase 02 first pass
+CR-19,checkinCrypto.verifyOffline,REQUIRES_REDESIGN,"PROVISIONAL decisions, bundle, clock",READ,,unchanged from Phase 02 first pass
+CR-20,checkinPwa.js/checkin-sw.js,REUSE_WITH_EXTENSION,"update deferral, schema handshake",READ,,unchanged from Phase 02 first pass
+CR-21,designation/bundle/closure/ledger,B08_NEW_COMPONENT,"docs 04,05,10,28",,,unchanged from Phase 02 first pass
+CR-22,queue + state machine + multi-tab,B08_NEW_COMPONENT,doc 27,,PoC,unchanged from Phase 02 first pass
+CR-23,audit source rows (consumer side),B08_NEW_COMPONENT,doc 28 s5,,owner design unread,unchanged from Phase 02 first pass
+CR-24,TicketUsageAdapter predicate keyed on ticket_types.valid_from (GAP-1),REUSE_WITH_EXTENSION,hardening: use tickets.valid_from (B06/B07 obligation XB-B08-P2C-01),SRC,validity-edit path unverified,new in Phase 02 closure
+CR-25,Lease/heartbeat + server time endpoint,B08_NEW_COMPONENT,additive endpoint (D-B08-35),,not created,new in Phase 02 closure

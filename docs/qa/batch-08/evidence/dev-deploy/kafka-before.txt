@@ -1,0 +1,74 @@
+## topics
+__consumer_offsets
+audit.events.dlt.v1
+audit.events.identity.v1
+audit.events.ticketing.v1
+email-verification-requested
+email-verification-requested.DLT
+password-reset-requested
+password-reset-requested.DLT
+payment-completed
+payment-completed.DLT
+payment-failed
+payment-failed.DLT
+payment-refunded
+payment-refunded.DLT
+ticket-issued
+ticket-issued.DLT
+ticket-resend-requested
+ticket-resend-requested.DLT
+ticket-reserved
+ticket-reserved.DLT
+ticket-voided
+ticket-voided.DLT
+waitlist-offered
+waitlist-offered.DLT
+## acls
+	(principal=User:audit-service op=DESCRIBE ALLOW
+	(principal=User:audit-service op=READ ALLOW
+	(principal=User:audit-service op=READ ALLOW) 
+	(principal=User:audit-service op=WRITE ALLOW) 
+	(principal=User:identity-service op=DESCRIBE ALLOW
+	(principal=User:identity-service op=WRITE ALLOW
+	(principal=User:identity-service op=WRITE ALLOW) 
+	(principal=User:ticketing-platform op=DESCRIBE ALLOW
+	(principal=User:ticketing-platform op=DESCRIBE ALLOW) 
+	(principal=User:ticketing-platform op=READ ALLOW
+	(principal=User:ticketing-platform op=READ ALLOW) 
+	(principal=User:ticketing-platform op=WRITE ALLOW
+	(principal=User:ticketing-platform op=WRITE ALLOW) 
+ 	(principal=User:audit-service op=DESCRIBE ALLOW
+ 	(principal=User:audit-service op=READ ALLOW) 
+ 	(principal=User:kafka-ui op=DESCRIBE ALLOW) 
+ 	(principal=User:ticketing-platform op=DESCRIBE ALLOW
+ 	(principal=User:ticketing-platform op=READ ALLOW
+ 	(principal=User:ticketing-platform op=READ ALLOW) 
+ 	(principal=User:ticketing-platform op=WRITE ALLOW
+Current ACLs for resource `ResourcePattern(resourceType=CLUSTER, name=kafka-cluster, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=GROUP, name=*, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=GROUP, name=audit-service-ingest, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=GROUP, name=ticketing-platform-, patternType=PREFIXED)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=*, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=audit.events.dlt.v1, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=audit.events.identity.v1, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=audit.events.ticketing.v1, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=email-verification-requested, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=email-verification-requested.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=password-reset-requested, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=password-reset-requested.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=payment-completed, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=payment-completed.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=payment-failed, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=payment-failed.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=payment-refunded, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=payment-refunded.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-issued, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-issued.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-resend-requested, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-resend-requested.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-reserved, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-reserved.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-voided, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=ticket-voided.DLT, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=waitlist-offered, patternType=LITERAL)`: 
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=waitlist-offered.DLT, patternType=LITERAL)`: 

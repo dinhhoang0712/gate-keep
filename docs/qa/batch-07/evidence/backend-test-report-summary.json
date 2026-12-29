@@ -1,0 +1,587 @@
+{
+  "generated_at_utc": "2026-12-13T09:36:52Z",
+  "build": "01ad01f+dirty",
+  "total": {
+    "passed": 848,
+    "failed": 0,
+    "skipped": 0
+  },
+  "classes": {
+    "CancelReservationApplicationServiceTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "ConfirmReservationApplicationServiceTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CouponApplicationServiceTest": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "EventAccessApplicationServiceTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "EventApplicationServiceTest": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "GetReservationPaymentApplicationServiceTest": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "InviteGuestsApplicationServiceTest": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "RefundReservationApplicationServiceTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "ResendTicketApplicationServiceTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "ReservationExpiryServiceTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "ReserveTicketApplicationServiceTest": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TicketAvailabilityServiceTest": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TicketQueryApplicationServiceTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TransferTicketApplicationServiceTest": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "VoidTicketApplicationServiceTest": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "WaitlistApplicationServiceTest": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "WaitlistPromotionServiceTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PriceCalculatorQaTest": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PriceCalculatorTest": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TicketTypeQuotaTest": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "ExpireReservationsJobTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "WaitlistPromotionJobTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "RsaKeyProviderTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TicketQrSignerTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "BuyerEndpointsSecurityTest": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CatalogWriteStaleAuthorityTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TicketResponseTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "EventApiContractTest": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "EventAuthorityRoutesTest": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "EventExtrasSecurityTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "ManagementEndpointsSecurityTest": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "DeviceApplicationServiceTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "SubmitCheckinApplicationServiceTest": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TicketEmailDeliveryIntegrationTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CreatePaymentRequestApplicationServiceTest": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "GetAdminPaymentApplicationServiceTest": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "OnlinePaymentApplicationServiceTest": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PaymentCapabilitiesTest": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PaymentRefundBoundaryTest": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "VnpayAmountPolicyTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "VnpaySyncLoadHarnessTest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PaymentRequestSettlementRepositoryTest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PaymentSyncTransactionIntegrationTest": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "VnpayGatewayTest": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "VnpayQueryRetryPropertyTest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "VnpaySignerTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "AdminPaymentControllerTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CurrentAuthoritySecurityTest": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PaymentControllerTest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "PaymentInitiationVerificationTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CsvWriterTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "IdBatchCursorTest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CurrentAuthorityClientBoundedFailureTest": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CurrentAuthorityClientTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CurrentAuthorityFilterTest": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "CorrelationIdFilterTest": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "RateLimitFilterTest": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "InfrastructureIsolationTest": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "TicketingPlatformApplicationTests": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "unit"
+    },
+    "Batch04ApiMatrixIT": {
+      "passed": 70,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch04ClosureIT": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch04ConcurrencyMatrixIT": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch04RateLimitIT": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch04ReservationConcurrencyIT": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch04RoutePolicyIT": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch06ClosureIT": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch06LifecycleIT": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch06MessagingIT": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch07AdmissionIT": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch07ClosureConcurrencyIT": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch07HttpIT": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "Batch07RateLimitIT": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CanonicalConcurrencyIT": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CanonicalConcurrencyMatrixIT": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CanonicalEventApiIT": {
+      "passed": 85,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CanonicalEventImageIT": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CanonicalLateIpnIT": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CanonicalReservationApiIT": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CanonicalUploadLimitIT": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "CheckinRecordConcurrencyIT": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "EventAdmissionContentionIT": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "EventImageStorageIT": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "EventLifecyclePostgresIT": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "LifecycleIT": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "MigrationV14GuardIT": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "MigrationV15StorageIT": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "MigrationV16GuardIT": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "MigrationV17GuardIT": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "MigrationV18LineageIT": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "MigrationV19CheckinIdempotencyIT": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "TicketEmailKafkaIT": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "PaymentProviderRegistryIT": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "PaymentRecoveryIT": {
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "ReservationPaymentFlowIT": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "S3StorageAdapterRustFsIT": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    },
+    "VnpayPaymentFlowIT": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "IT"
+    }
+  }
+}

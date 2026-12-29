@@ -1,0 +1,122 @@
+{
+  "batch": "BATCH-09",
+  "checkpoint": "FINAL-CLOSURE-HANDOFF",
+  "date": "2026-12-17",
+  "baseline": {
+    "head": "e686de8",
+    "workingTreeDirty": true,
+    "devFlywayTicketing": "V26",
+    "migrationV27Used": false
+  },
+  "executed": [
+    {
+      "kind": "unit",
+      "tests": 58,
+      "result": "PASS"
+    },
+    {
+      "kind": "it-postgres",
+      "classes": [
+        "Batch04ApiMatrixIT",
+        "Batch04ConcurrencyMatrixIT"
+      ],
+      "tests": 94,
+      "result": "PASS"
+    },
+    {
+      "kind": "unit",
+      "classes": [
+        "WaitlistControllerVerifiedEmailTest"
+      ],
+      "tests": 2,
+      "result": "PASS"
+    },
+    {
+      "kind": "it-postgres",
+      "classes": [
+        "Batch09CouponBundleWaitlistIT",
+        "Wp1205AuditIT"
+      ],
+      "tests": 26,
+      "result": "PASS"
+    },
+    {
+      "kind": "frontend",
+      "lint": "clean",
+      "unit": "75/75",
+      "build": "OK",
+      "npmCi": "NOT_EXECUTED"
+    },
+    {
+      "kind": "playwright-live-isolated",
+      "tests": 6,
+      "result": "PASS"
+    },
+    {
+      "kind": "dataset-v8",
+      "apply": "OK",
+      "validate": "PASS x2 identical",
+      "rerun": "idempotent"
+    },
+    {
+      "kind": "contract",
+      "module": "audit-contract",
+      "tests": 77,
+      "result": "PASS"
+    },
+    {
+      "kind": "it-postgres",
+      "classes": [
+        "Batch09WaitlistApiIT",
+        "Batch09CouponBundleWaitlistIT",
+        "Wp1205AuditIT",
+        "LifecycleIT"
+      ],
+      "tests": 35,
+      "result": "PASS",
+      "note": "run on a copy of the tree without the BATCH-10 notification tests that do not compile in the shared tree"
+    },
+    {
+      "kind": "live-isolated",
+      "check": "coupon_id in real Audit Service; old events lack key; no duplicates; 0 ingestion failures; 0 raw codes",
+      "result": "PASS",
+      "file": "docs/qa/batch-09/evidence/audit-coupon-id-live.txt"
+    },
+    {
+      "kind": "live-isolated",
+      "check": "S9 natural offer expiry EXPIRED + inventory/outbox/audit",
+      "result": "PASS",
+      "file": "docs/qa/batch-09/evidence/dataset/s9-offer-expiry-evidence.txt"
+    }
+  ],
+  "evidenceFiles": [
+    "docs/qa/batch-09/evidence/dataset/seed-manifest-v8.json",
+    "docs/qa/batch-09/evidence/dataset/seed-journal-v8.json",
+    "docs/qa/batch-09/evidence/dataset/validate-run-1.json",
+    "docs/qa/batch-09/evidence/dataset/validate-run-2.json",
+    "docs/qa/batch-09/evidence/audit-coupon-id-live.txt",
+    "docs/qa/batch-09/evidence/dataset/s9-offer-expiry-evidence.txt"
+  ],
+  "notExecuted": [
+    "full reactor regression (deferred to the combined BATCH-09+BATCH-10 gate)",
+    "real process kill/restart (rollback test is NOT equivalent)",
+    "real Kafka redelivery of waitlist-offered (integrated gate with BATCH-10)",
+    "audit-service module tests rerun (contract-level + live ingestion only)"
+  ],
+  "redGreen": "No RED evidence exists for the coupon boundary test; not claimed.",
+  "isolatedStack": {
+    "project": "qa-b09-live",
+    "state": "REMOVED via scripts/qa-b09-live.ps1 -Action down"
+  },
+  "devTouched": false,
+  "staged_or_committed": false,
+  "vnpay": "off",
+  "forceOutcome": "off (test-only MOCK hook in Batch09/Wp1205 ITs only)",
+  "status": "READY_FOR_INTEGRATED_BACKEND_VERIFICATION",
+  "sharedFilesChanged": [
+    "backend/audit-contract/src/main/resources/contract/payload-allowlist.json",
+    "backend/audit-contract/src/test/java/com/ticketing/audit/contract/ReservationCouponIdContractTest.java",
+    "docs/design/centralized-audit/07-Audit-Event-Catalog.md"
+  ],
+  "openIntegrationIssue": "F-B09-08: shared tree test-compile red because of BATCH-10 in-progress notification refactor"
+}

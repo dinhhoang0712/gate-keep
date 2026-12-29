@@ -1,0 +1,9 @@
+== audit-service.json {"CRITICAL":2} os: alpine 3.24.4
+CRITICAL org.springframework:spring-webmvc@6.2.19 2 CVE CVE-2026-47884,CVE-2026-47890 | fixed: 7.0.9
+== identity-service.json {"CRITICAL":2} os: alpine 3.24.4
+CRITICAL org.springframework:spring-webmvc@6.2.19 2 CVE CVE-2026-47884,CVE-2026-47890 | fixed: 7.0.9
+== reliable-event-ticketing-frontend.json {} os: alpine 3.24.2
+== ticketing-platform.json {"HIGH":2,"CRITICAL":2} os: alpine 3.24.4
+CRITICAL org.springframework:spring-webmvc@6.2.19 2 CVE CVE-2026-47884,CVE-2026-47890 | fixed: 7.0.9
+HIGH     org.apache.httpcomponents.core5:httpcore5@5.3.6 1 CVE CVE-2026-54399 | fixed: 5.4.3 5.5-beta2
+HIGH     org.apache.httpcomponents.core5:httpcore5-h2@5.3.6 1 CVE CVE-2026-54428 | fixed: 5.4.3 5.5-beta2

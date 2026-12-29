@@ -1,0 +1,55 @@
+{
+  "schema": "batch07-progress/2",
+  "phase": "02",
+  "head": "e686de8",
+  "status": "ACCEPTED_WITH_DEFERRED_HARDWARE_VERIFICATION",
+  "deferred_hardware": [
+    "A7-0090",
+    "A7-0094"
+  ],
+  "integration_evidence": [
+    "docs/design/centralized-audit/phase12-batch12b-final-closure-report-vi.md (WP12-10: 1159 tests, 0 failures)",
+    "docs/design/centralized-audit/phase13-auth3-deployment-report-vi.md (smoke 74/74)",
+    "docs/design/centralized-audit/phase13-auth6-final-report-vi.md (cutover)"
+  ],
+  "updated_at_utc": "2026-12-16T18:34:04Z",
+  "tc_counts": {
+    "PASS": 59,
+    "PASS_WITH_LIMITATION": 2
+  },
+  "assertions": 96,
+  "backend_tests": {
+    "passed": 848,
+    "failed": 0,
+    "skipped": 0,
+    "note": "848 = full regression of 2026-12-13 (pre-audit tree, c29082601bfe9094). Final-closure 2026-12-16: focused re-run on current tree 66 IT + 19 unit passed, 0 failed; no full reactor regression (deferred WP12-10)."
+  },
+  "findings": {
+    "F7-01": "CLOSED",
+    "F7-02": "CLOSED",
+    "F7-03": "CLOSED",
+    "F7-04": "CLOSED",
+    "F7-05": "CLOSED",
+    "F7-06": "CLOSED",
+    "F7-07": "CLOSED",
+    "F7-08": "CLOSED",
+    "F7-09": "CLOSED",
+    "F7-10": "CLOSED",
+    "F7-11": "CLOSED",
+    "F7-12": "CLOSED",
+    "F7-13": "CLOSED",
+    "F7-14": "CLOSED_WITH_LIMITATION",
+    "F7-15": "CLOSED",
+    "F7-16": "CLOSED"
+  },
+  "migrations_created_by_batch07": [
+    "V19__checkin_idempotency_scoping.sql"
+  ],
+  "migrations_by_other_sessions": [
+    "V20",
+    "V21",
+    "V22",
+    "V23"
+  ],
+  "git": "nothing staged, committed, tagged or pushed"
+}

@@ -1,0 +1,6 @@
+# BATCH-07 defect found by the Virtual Scanner Lab (live) and reproduced by Batch07HttpIT#concurrentHttpScansNeverStarveTheConnectionPool
+# Pre-fix build (JDBC adapters without @Transactional under open-in-view): excerpt of the failing Failsafe run, 2026-12-13T06:06Z
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 68.86 s <<< FAILURE! -- in com.ticketing.Batch07HttpIT
+java.util.concurrent.ExecutionException: jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.DataAccessResourceFailureException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 30007ms (total=10, active=10, idle=0, waiting=11)] [n/a]
+Caused by: jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.DataAccessResourceFailureException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 30007ms (total=10, active=10, idle=0, waiting=11)] [n/a]
+# After the fix: Batch07HttpIT 7/7 pass (see backend-test-report-summary.json)

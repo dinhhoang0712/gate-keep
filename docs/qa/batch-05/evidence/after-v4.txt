@@ -1,0 +1,9 @@
+payments|304
+tickets|753
+events|60
+types|200
+reservations|436
+FREE|COMPLETED|46
+MOCK|COMPLETED|229
+MOCK|FAILED|28
+VNPAY|PENDING|1

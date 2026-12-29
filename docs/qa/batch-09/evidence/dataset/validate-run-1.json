@@ -1,0 +1,78 @@
+{
+  "result": "PASS",
+  "problems": [],
+  "info": {
+    "music/thuong": {
+      "quota": 100,
+      "issued": 5,
+      "remaining": 95
+    },
+    "music/giadinh": {
+      "quota": 40,
+      "issued": 4,
+      "remaining": 36
+    },
+    "music/nhom": {
+      "quota": 6,
+      "issued": 6,
+      "remaining": 0
+    },
+    "tech/thamdu": {
+      "quota": 3,
+      "issued": 3,
+      "remaining": 0
+    },
+    "food/ngay": {
+      "quota": 1,
+      "issued": 0,
+      "remaining": 0
+    },
+    "coupon/TRINH20": {
+      "redeemed": 1,
+      "max": 100,
+      "active": true
+    },
+    "coupon/GIAM50K": {
+      "redeemed": 1,
+      "max": 50,
+      "active": true
+    },
+    "coupon/HETHAN10": {
+      "redeemed": 0,
+      "max": null,
+      "active": true
+    },
+    "coupon/DUNGMOT": {
+      "redeemed": 1,
+      "max": 1,
+      "active": true
+    },
+    "coupon/CHIGIADINH": {
+      "redeemed": 1,
+      "max": 30,
+      "active": true
+    },
+    "coupon/TANGBAN100": {
+      "redeemed": 1,
+      "max": 5,
+      "active": true
+    },
+    "coupon/TAMDUNG": {
+      "redeemed": 0,
+      "max": 20,
+      "active": false
+    },
+    "sixPack": {
+      "issued": 6
+    },
+    "waitlist": {
+      "giahuy:f1f3a902": "CONVERTED",
+      "thanhmai:d9de91fd": "WAITING",
+      "hoanglong:75f9d2d4": "CANCELLED",
+      "ducthinh:c16ea3ea": "OFFERED"
+    },
+    "s9": [
+      "OFFERED"
+    ]
+  }
+}

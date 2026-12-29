@@ -1,0 +1,10 @@
+observation whose designation event differs from its event|0
+duplicate idempotency key in checkin_records|0
+ADMISSION observation tied to a ticket of another event|0
+ticket admitted more than max_entries (online+offline)|0
+ACCEPTED|ADMISSION|PROVISIONAL_ADMIT|820
+RECORDED|OBSERVATION|NO_DECISION|10
+DUPLICATE|ADMISSION|PROVISIONAL_ADMIT|10
+INVALID_SIGNATURE|ADMISSION|PROVISIONAL_ADMIT|10
+designations ACTIVE|10
+sync batches|70

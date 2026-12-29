@@ -1,0 +1,441 @@
+{
+  "gates": [
+    {
+      "id": "G0",
+      "name": "Design freeze",
+      "criteria": "Technical Lead approves this Detailed Design and decision register; no production code before G0"
+    },
+    {
+      "id": "G1",
+      "name": "QA baseline frozen",
+      "criteria": "validate_batch05_artifacts.py passes; every AC traced; all TC NOT_RUN"
+    },
+    {
+      "id": "G2",
+      "name": "Backend and migration verified in isolation",
+      "criteria": "Testcontainers only: MigrationV17GuardIT, Level 1 and Level 2 suites, BATCH-02/03/04 regression green; main database untouched"
+    },
+    {
+      "id": "G3",
+      "name": "Main database migration",
+      "criteria": "Separate approval: read-only preflight, verified backup, identified application process, then Flyway V17; not part of G2"
+    },
+    {
+      "id": "G4",
+      "name": "Web complete",
+      "criteria": "Lint, unit, build, mocked and live isolated Web suites green against hardened backend"
+    },
+    {
+      "id": "G5",
+      "name": "Sandbox activation",
+      "criteria": "All hardening gates (G2, G3, G4) passed; Project Owner actions done; TL approves enabling vnpay and the restricted callback exposure"
+    },
+    {
+      "id": "G6",
+      "name": "Dataset extension",
+      "criteria": "Sandbox evidence exists; dataset manifest and dry-run approved; additive apply and validate"
+    },
+    {
+      "id": "G7",
+      "name": "Final acceptance",
+      "criteria": "All mandatory TC executed with evidence; findings dispositioned; acceptance record"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP05-00",
+      "title": "Design freeze and decision register approval",
+      "owner_role": "TL",
+      "depends_on": [],
+      "gate": "G0",
+      "deliverables": [
+        "Technical Lead approval of decisions D-01..D-14 and open items OI-01..OI-08",
+        "Confirm FR-to-batch mapping"
+      ],
+      "test_cases": [],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-QA0",
+      "title": "QA baseline freeze and artifact validator",
+      "owner_role": "QA",
+      "depends_on": [
+        "WP05-00"
+      ],
+      "gate": "G1",
+      "deliverables": [
+        "Frozen QA artifacts",
+        "validate_batch05_artifacts.py passing in CI-equivalent local run"
+      ],
+      "test_cases": [],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-01",
+      "title": "V17 migration (guard-and-fail) and isolated migration verification",
+      "owner_role": "BE/DB",
+      "depends_on": [
+        "WP05-00",
+        "WP05-QA0"
+      ],
+      "gate": "G2",
+      "deliverables": [
+        "V17__payment_reconciliation_and_financial_cases.sql",
+        "MigrationV17GuardIT",
+        "Read-only main-DB preflight script (not executed)"
+      ],
+      "test_cases": [
+        "SUP-FC-04",
+        "SUP-ENV-02",
+        "SUP-MG-01",
+        "SUP-MG-02",
+        "SUP-MG-03",
+        "SUP-MG-04",
+        "SUP-MG-05",
+        "SUP-MG-06",
+        "SUP-MG-07",
+        "SUP-MG-08",
+        "SUP-MG-09"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-02",
+      "title": "Durable reconciliation engine, claims, schedule, alert creation (D-01, D-07)",
+      "owner_role": "BE",
+      "depends_on": [
+        "WP05-01"
+      ],
+      "gate": "G2",
+      "deliverables": [
+        "Reconciliation claim/schedule repository methods",
+        "Classification of provider outcomes per 02-State-Machine",
+        "Alert/case creation",
+        "Removal of deadline-failure branch"
+      ],
+      "test_cases": [
+        "TC-PAY-05-02",
+        "TC-PAY-06-01",
+        "TC-PAY-06-02",
+        "TC-PAY-06-03",
+        "TC-PAY-06-04",
+        "TC-PAY-06-05",
+        "TC-PAY-10-03",
+        "TC-PAY-10-06",
+        "SUP-PV-01",
+        "SUP-PV-02",
+        "SUP-PV-03",
+        "SUP-PV-04",
+        "SUP-PV-05",
+        "SUP-PV-06",
+        "SUP-PV-07",
+        "SUP-PV-08",
+        "SUP-PV-09",
+        "SUP-RC-01",
+        "SUP-RC-02",
+        "SUP-RC-03",
+        "SUP-RC-04",
+        "SUP-RC-05",
+        "SUP-RC-06",
+        "SUP-RC-07",
+        "SUP-IV-01",
+        "SUP-IV-02",
+        "SUP-IV-03",
+        "SUP-IV-04",
+        "SUP-RS-01",
+        "SUP-RS-02",
+        "SUP-RS-03",
+        "SUP-RT-01",
+        "SUP-LK-02",
+        "SUP-LK-05"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-03",
+      "title": "Provider registry/capabilities, IPN/query hardening, provider events, environment, amount limits (D-04, D-08, D-11, D-14)",
+      "owner_role": "BE",
+      "depends_on": [
+        "WP05-01"
+      ],
+      "gate": "G2",
+      "deliverables": [
+        "PaymentProviderRegistry and capabilities",
+        "IPN/query hardening incl. TmnCode",
+        "payment_provider_events writer",
+        "provider_environment",
+        "VNPAY amount eligibility"
+      ],
+      "test_cases": [
+        "TC-PAY-01-01",
+        "TC-PAY-01-02",
+        "TC-PAY-01-03",
+        "TC-PAY-01-04",
+        "TC-PAY-02-01",
+        "TC-PAY-02-03",
+        "TC-PAY-04-01",
+        "TC-PAY-04-02",
+        "TC-PAY-04-03",
+        "TC-PAY-05-01",
+        "TC-PAY-05-03",
+        "TC-PAY-06-07",
+        "TC-PAY-08-01",
+        "TC-PAY-08-02",
+        "TC-PAY-08-03",
+        "TC-PAY-10-01",
+        "TC-PAY-10-02",
+        "TC-PAY-10-04",
+        "TC-PAY-10-05",
+        "SUP-AU-05",
+        "SUP-MN-01",
+        "SUP-MN-02",
+        "SUP-MN-03",
+        "SUP-MN-04",
+        "SUP-SG-01",
+        "SUP-SG-02",
+        "SUP-SG-03",
+        "SUP-SG-04",
+        "SUP-SG-05",
+        "SUP-CB-01",
+        "SUP-CB-02",
+        "SUP-CB-03",
+        "SUP-CB-04",
+        "SUP-CB-05",
+        "SUP-PE-01",
+        "SUP-PE-02",
+        "SUP-ENV-01",
+        "SUP-ENV-03",
+        "SUP-ENV-04",
+        "SUP-CP-01",
+        "SUP-CP-02",
+        "SUP-CP-03",
+        "SUP-MN-05"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-04",
+      "title": "Refund eligibility, durable claim, safe execution, transfer/check-in boundaries (D-05, D-06, D-10)",
+      "owner_role": "BE",
+      "depends_on": [
+        "WP05-01",
+        "WP05-03"
+      ],
+      "gate": "G2",
+      "deliverables": [
+        "RefundEligibilityService",
+        "Durable refund claim and recovery",
+        "RefundClaimGuardPort for transfer and check-in",
+        "Event-cancel case detection hook"
+      ],
+      "test_cases": [
+        "TC-PAY-07-01",
+        "TC-PAY-07-02",
+        "TC-PAY-07-03",
+        "SUP-FF-03",
+        "SUP-RS-04",
+        "SUP-RS-05",
+        "SUP-EC-01",
+        "SUP-EC-02",
+        "SUP-RF-01",
+        "SUP-RF-02",
+        "SUP-RF-03",
+        "SUP-RF-04",
+        "SUP-RF-05",
+        "SUP-RF-06",
+        "SUP-RF-07",
+        "SUP-RF-08",
+        "SUP-RF-09",
+        "SUP-RF-10",
+        "SUP-RF-11",
+        "SUP-RF-12",
+        "SUP-RF-13",
+        "SUP-RF-14",
+        "SUP-RF-15",
+        "SUP-RS-06",
+        "SUP-RS-07",
+        "SUP-RF-17",
+        "SUP-RF-18",
+        "SUP-RF-19",
+        "SUP-FC-09"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-05",
+      "title": "Buyer lookup fix, Admin financial APIs, cases and dispositions (D-03, D-12, D-13)",
+      "owner_role": "BE/API",
+      "depends_on": [
+        "WP05-02",
+        "WP05-04"
+      ],
+      "gate": "G2",
+      "deliverables": [
+        "Provider-independent buyer lookup",
+        "Admin list/detail/case/disposition APIs",
+        "Route-list updates and matrix tests"
+      ],
+      "test_cases": [
+        "TC-PAY-01-05",
+        "TC-PAY-02-02",
+        "TC-PAY-02-04",
+        "TC-PAY-03-01",
+        "TC-PAY-03-02",
+        "TC-PAY-03-04",
+        "TC-PAY-06-06",
+        "TC-PAY-09-01",
+        "TC-PAY-09-02",
+        "TC-PAY-09-03",
+        "TC-PAY-10-07",
+        "SUP-AU-01",
+        "SUP-AU-02",
+        "SUP-AU-03",
+        "SUP-AU-04",
+        "SUP-AU-06",
+        "SUP-FC-01",
+        "SUP-FC-02",
+        "SUP-FC-03",
+        "SUP-FC-05",
+        "SUP-FC-06",
+        "SUP-FC-07",
+        "SUP-FC-08",
+        "SUP-AD-01",
+        "SUP-AD-02",
+        "SUP-AD-03",
+        "SUP-AD-04",
+        "SUP-AD-05"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-06",
+      "title": "Web: payment methods, states, reconciliation/refund messaging, Admin screens",
+      "owner_role": "FE",
+      "depends_on": [
+        "WP05-05"
+      ],
+      "gate": "G4",
+      "deliverables": [
+        "Checkout method selection and statusDetail rendering",
+        "PaymentResult states",
+        "Admin payment and case screens"
+      ],
+      "test_cases": [
+        "TC-PAY-03-03",
+        "SUP-WB-01",
+        "SUP-WB-02",
+        "SUP-WB-03",
+        "SUP-WB-04",
+        "SUP-WB-05",
+        "SUP-WB-06"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-07",
+      "title": "VNPay simulator and deterministic Level 1/2 integration suites",
+      "owner_role": "QA/BE",
+      "depends_on": [
+        "WP05-02",
+        "WP05-03",
+        "WP05-04",
+        "WP05-05"
+      ],
+      "gate": "G2",
+      "deliverables": [
+        "In-process signed VNPay simulator",
+        "Level 1/2 suites",
+        "Superseded-test rewrites"
+      ],
+      "test_cases": [
+        "SUP-FF-01",
+        "SUP-FF-02",
+        "SUP-RF-16",
+        "SUP-LK-01",
+        "SUP-LK-03",
+        "SUP-LK-04",
+        "SUP-LG-13",
+        "SUP-SEC-01"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-08",
+      "title": "Restricted IPN connectivity, Sandbox activation, Level 3 and live Web (replaces WEB04-19)",
+      "owner_role": "QA/OPS",
+      "depends_on": [
+        "WP05-06",
+        "WP05-07"
+      ],
+      "gate": "G5",
+      "deliverables": [
+        "Restricted IPN proxy/tunnel runbook execution",
+        "Level 3 scenarios",
+        "Live Web spec replacing WEB04-19"
+      ],
+      "test_cases": [
+        "SUP-WB-07",
+        "SUP-SX-01",
+        "SUP-SX-02",
+        "SUP-SX-03",
+        "SUP-SX-04",
+        "SUP-SX-05",
+        "SUP-SX-06",
+        "SUP-SX-07",
+        "SUP-SX-08",
+        "SUP-SX-09",
+        "SUP-SEC-02"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-09",
+      "title": "Standard Dataset v4.0 extension",
+      "owner_role": "DATA",
+      "depends_on": [
+        "WP05-08"
+      ],
+      "gate": "G6",
+      "deliverables": [
+        "Dataset v4.0 manifest, dry-run, apply, validate"
+      ],
+      "test_cases": [
+        "SUP-DS-01",
+        "SUP-DS-02"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    },
+    {
+      "id": "WP05-10",
+      "title": "Final QA, regression, acceptance record",
+      "owner_role": "QA/TL",
+      "depends_on": [
+        "WP05-09"
+      ],
+      "gate": "G7",
+      "deliverables": [
+        "Full regression",
+        "Acceptance record",
+        "Handoff to BATCH-06/07/11/14"
+      ],
+      "test_cases": [
+        "SUP-PR-01",
+        "SUP-PR-02",
+        "SUP-CP-04",
+        "SUP-LG-01",
+        "SUP-LG-02",
+        "SUP-LG-03",
+        "SUP-LG-04",
+        "SUP-LG-05",
+        "SUP-LG-06",
+        "SUP-LG-07",
+        "SUP-LG-08",
+        "SUP-LG-09",
+        "SUP-LG-10",
+        "SUP-LG-11",
+        "SUP-LG-12"
+      ],
+      "forbidden_before_gate": "Production implementation is not authorized until G0 approval"
+    }
+  ]
+}

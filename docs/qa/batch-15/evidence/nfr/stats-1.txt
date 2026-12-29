@@ -1,0 +1,9 @@
+b15-mailsink 0.00% 31.95MiB / 7.612GiB
+b15-frontend 0.00% 4.984MiB / 256MiB
+b15-audit-service 4.29% 232MiB / 768MiB
+b15-ticketing-platform 5.78% 509.8MiB / 768MiB
+b15-identity-service 2.52% 458.1MiB / 768MiB
+b15-broker 8.65% 492.6MiB / 1GiB
+b15-postgres 7.29% 214.4MiB / 768MiB
+b15-object-storage 0.03% 28.54MiB / 512MiB
+b15-zookeeper 0.09% 99.19MiB / 512MiB

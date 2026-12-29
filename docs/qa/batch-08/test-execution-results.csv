@@ -1,0 +1,151 @@
+tc_id,status,build_fingerprint,test_methods,executed_at_utc,executor,evidence_path,evidence_sha256,notes
+TC-CHK-01-06,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationIT#secondDesignationReturns409AndKeepsOneOpenRow,,,,,Phase 01 definition only
+TC-CHK-01-07,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationIT#designateThenProvisionIssuesCertificateAndSnapshot,,,,,Phase 01 definition only
+TC-CHK-06-01,NOT_EXECUTED,01ad01f+dirty,offline-scanner.spec#validQrOfflineIsProvisionalAndPersisted,,,,,Phase 01 definition only
+TC-CHK-06-02,NOT_EXECUTED,01ad01f+dirty,offlineVerifier.test#missingCertificateOrBadSignatureNeverProvisional,,,,,Phase 01 definition only
+TC-CHK-06-03,NOT_EXECUTED,01ad01f+dirty,offline-restart.spec#legacyConflictQueueSurvivesRestartAndStaysProvisional,,,,,Phase 01 definition only
+TC-CHK-06-04,NOT_EXECUTED,01ad01f+dirty,offline-scanner.spec#nonDesignatedDeviceOfflineRequiresOnline,,,,,Phase 01 definition only
+TC-CHK-06-05,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationSecurityIT#deviceKeyCannotDesignateItself,,,,,Phase 01 definition only
+TC-CHK-06-06,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationIT#replacementRefusedWhileOldAuthorityTerminating,,,,,Phase 01 definition only
+TC-CHK-06-07,NOT_EXECUTED,01ad01f+dirty,offline-scanner.spec#knownCancellationOrRevocationPreventsProvisional,,,,,Phase 01 definition only
+TC-CHK-07-01,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#threeQueuedScansReturnThreeOutcomesInOrder,,,,,Phase 01 definition only
+TC-CHK-07-02,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#lostResponseRetryReplaysStoredResult,,,,,Phase 01 definition only
+TC-CHK-07-03,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#twoQueuedScansSameTicketAcceptedThenDuplicate,,,,,Phase 01 definition only
+TC-CHK-07-04,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#lateSyncReturnsExpiredWindowAndKeepsClientTime,,,,,Phase 01 definition only
+TC-CHK-07-05,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#conflictingQueuesFollowCommitOrderAndNeverEnableSecondAuthority,,,,,Phase 01 definition only
+TC-B08-S01,NOT_EXECUTED,01ad01f+dirty,offlineVerifier.test#qrMatrix,,,,,Phase 01 definition only
+TC-B08-S02,NOT_EXECUTED,01ad01f+dirty,offlineCertificate.test#certMatrix,,,,,Phase 01 definition only
+TC-B08-S03,NOT_EXECUTED,01ad01f+dirty,clockGuard.test#detectsBackwardAndDriftingClock,,,,,Phase 01 definition only
+TC-B08-S04,NOT_EXECUTED,01ad01f+dirty,offline-restart.spec#hundredQueuedScansSurviveRestart,,,,,Phase 01 definition only
+TC-B08-S05,NOT_EXECUTED,01ad01f+dirty,offline-queue.spec#abortedTransactionShowsNoProvisional,,,,,Phase 01 definition only
+TC-B08-S06,NOT_EXECUTED,01ad01f+dirty,checkin-sw.spec#shellAvailableOfflineScopedAndApiNeverCached,,,,,Phase 01 definition only
+TC-B08-S07,NOT_EXECUTED,01ad01f+dirty,checkin-sw.spec#navigationTimeoutFallsBackToCachedShell,,,,,Phase 01 definition only
+TC-B08-S08,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#onlineScanThenLateOfflineItemIsDuplicate,,,,,Phase 01 definition only
+TC-B08-S09,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#reusedKeyDifferentPayloadIsPerItemConflict,,,,,Phase 01 definition only
+TC-B08-S10,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#mixedBatchIsolatesFailuresAndMapsByKey,,,,,Phase 01 definition only
+TC-B08-S11,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#batchBoundaries,,,,,Phase 01 definition only
+TC-B08-S12,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialIT#transferBeforeWindowThenStaleOfflineScan,,,,,Phase 01 definition only
+TC-B08-S13,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialIT#voidBeforeSyncGivesTicketVoided,,,,,Phase 01 definition only
+TC-B08-S14,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialIT#voluntaryRefundBlockedInvoluntaryAdjudicated,,,,,Phase 01 definition only
+TC-B08-S15,NOT_EXECUTED,01ad01f+dirty,OfflineSyncKafkaIT#cancelledEventItemsAreEventCancelled,,,,,Phase 01 definition only
+TC-B08-S16,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#revokedDeviceItemsAreAuditedNeverAccepted,,,,,Phase 01 definition only
+TC-B08-S17,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#backdatedClientTimeNeverChangesOutcome,,,,,Phase 01 definition only
+TC-B08-S18,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#nonDesignatedSyncFlaggedNoClosure,,,,,Phase 01 definition only
+TC-B08-S19,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationConcurrencyIT#exactlyOneWins,,,,,Phase 01 definition only
+TC-B08-S20,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationConcurrencyIT#designateVsTerminate,,,,,Phase 01 definition only
+TC-B08-S21,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialConcurrencyIT#provisionVsRefundClaim,,,,,Phase 01 definition only
+TC-B08-S22,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialConcurrencyIT#syncVsTransferVoid,,,,,Phase 01 definition only
+TC-B08-S23,NOT_EXECUTED,01ad01f+dirty,OfflineSyncConcurrencyIT#concurrentBatchesSameItems,,,,,Phase 01 definition only
+TC-B08-S24,NOT_EXECUTED,01ad01f+dirty,offline-queue.spec#quotaExceededStopsProvisionalKeepsQueue,,,,,Phase 01 definition only
+TC-B08-S25,NOT_EXECUTED,01ad01f+dirty,OfflineClosureConcurrencyIT#closingVsRevoke,,,,,Phase 01 definition only
+TC-B08-S26,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationConcurrencyIT#provisionVsTerminate,,,,,Phase 01 definition only
+TC-B08-S27,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#watermarkRequiresContiguousSequence,,,,,Phase 01 definition only
+TC-B08-S28,NOT_EXECUTED,01ad01f+dirty,OfflineClosureIT#closureRulesAndRoles,,,,,Phase 01 definition only
+TC-B08-S29,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialIT#nonEvidenceNeverRelaxesD15,,,,,Phase 01 definition only
+TC-B08-S30,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialIT#protectedPaymentFixtureUntouched,,,,,Phase 01 definition only
+TC-B08-S31,NOT_EXECUTED,01ad01f+dirty,OfflineProvisionIT#refusalsAndNoSecretsInCertificate,,,,,Phase 01 definition only
+TC-B08-S32,NOT_EXECUTED,01ad01f+dirty,JwksOfflineKeyIT#secondKeyAdditiveQrUnaffected,,,,,Phase 01 definition only
+TC-B08-S33,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#revokedDeviceBatchIsEvidenceOnly,,,,,Phase 01 definition only
+TC-B08-S34,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#sameSeqDifferentKeyIsConflict,,,,,Phase 01 definition only
+TC-B08-S35,NOT_EXECUTED,01ad01f+dirty,MigrationM8IT#upgradesPopulatedPreviousSchema,,,,,Phase 01 definition only
+TC-B08-S36,NOT_EXECUTED,01ad01f+dirty,OfflineFinancialIT#legacyDeviceKeepsD15UntilCessation,,,,,Phase 01 definition only
+TC-B08-S37,NOT_EXECUTED,01ad01f+dirty,OfflineSyncKafkaIT#voidMessageLagDoesNotChangeAdjudication,,,,,Phase 01 definition only
+TC-B08-S38,NOT_EXECUTED,01ad01f+dirty,offline-scanner.spec#provisionalNeverLooksConfirmed,,,,,Phase 01 definition only
+TC-B08-S39,NOT_EXECUTED,01ad01f+dirty,offline-sync-ui.spec#progressFailuresRetry,,,,,Phase 01 definition only
+TC-B08-S40,NOT_EXECUTED,01ad01f+dirty,offline-device-ui.spec#revokedKeepsQueueDisconnectCannotDelete,,,,,Phase 01 definition only
+TC-B08-S41,NOT_EXECUTED,01ad01f+dirty,offline-device-ui.spec#expiredCertificateRefusesThenRefreshes,,,,,Phase 01 definition only
+TC-B08-S42,NOT_EXECUTED,01ad01f+dirty,offline-sync-ui.spec#flappingNetworkNoLossNoDuplicate,,,,,Phase 01 definition only
+TC-B08-S43,NOT_EXECUTED,01ad01f+dirty,offline-queue.spec#twoTabsSerialiseEnqueueAndSync,,,,,Phase 01 definition only
+TC-B08-S44,NOT_EXECUTED,01ad01f+dirty,syncProtocol.test#ackRules,,,,,Phase 01 definition only
+TC-B08-S45,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationSecurityIT#authorizationMatrix,,,,,Phase 01 definition only
+TC-B08-S46,NOT_EXECUTED,01ad01f+dirty,RateLimitFilterTest#syncPathIsLimitedPerRequestNotPerItem,,,,,Phase 01 definition only
+TC-B08-S47,NOT_EXECUTED,01ad01f+dirty,offlineMessages.test#everyStateHasVietnameseMessage,,,,,Phase 01 definition only
+TC-B08-S48,NOT_EXECUTED,01ad01f+dirty,OfflineDesignationIT#redesignatingActiveDeviceIsIdempotent,,,,,Phase 01 definition only
+TC-B08-S49,NOT_EXECUTED,01ad01f+dirty,"PHONE-ANDROID-01 (manual protocol, doc 17)",,,,,Phase 01 definition only
+TC-B08-S50,NOT_EXECUTED,01ad01f+dirty,"PHONE-IOS-01 (manual protocol, doc 17)",,,,,Phase 01 definition only
+TC-B08-S51,NOT_EXECUTED,01ad01f+dirty,PHONE-CLOCK-01 (manual protocol),,,,,Phase 01 definition only
+TC-B08-S52,NOT_EXECUTED,01ad01f+dirty,OfflineSyncIT#eventEndedItemsEventNotActive,,,,,Phase 01 definition only
+TC-B08-S53,NOT_EXECUTED,01ad01f+dirty,docs lint (manual review),,,,,Phase 01 definition only
+TC-B08-P2-FIN-01,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-FIN-02,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-FIN-03,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-FIN-04,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-FIN-05,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-FIN-06,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-FIN-07,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-CLK-01,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-02,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-03,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-04,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-05,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-06,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-07,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-08,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:D-B08-35
+TC-B08-P2-CLK-09,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,"Client model unit test (node) and, for 04/05/06, Edge emulation; no OS clock change, no real sleep"
+TC-B08-P2-CLK-10,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-AUT-01,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-AUT-02,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-AUT-03,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-AUT-04,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-KEY-01,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,Client verifier only (node + Edge); server verifier not exercised
+TC-B08-P2-KEY-02,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,Client verifier only (node + Edge); server verifier not exercised
+TC-B08-P2-KEY-03,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,Client verifier only (node + Edge); server verifier not exercised
+TC-B08-P2-KEY-04,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,Client verifier only (node + Edge); server verifier not exercised
+TC-B08-P2-KEY-05,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/offline.test.mjs,477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3,Client verifier only (node + Edge); server verifier not exercised
+TC-B08-P2-KEY-06,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-IDB-01,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-IDB-02,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/poc-batch08/poc-batch08.spec.mjs,61542d83d77c5e3a0cb94e38677ad3836c838f69994a79a258e6f7deb750cc7c,Edge desktop only; see PoC-02/04 limits
+TC-B08-P2-IDB-03,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/poc-batch08/poc-batch08.spec.mjs,61542d83d77c5e3a0cb94e38677ad3836c838f69994a79a258e6f7deb750cc7c,Edge desktop only; see PoC-02/04 limits
+TC-B08-P2-IDB-04,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-IDB-05,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/poc-batch08/poc-batch08.spec.mjs,61542d83d77c5e3a0cb94e38677ad3836c838f69994a79a258e6f7deb750cc7c,Edge desktop only; see PoC-02/04 limits
+TC-B08-P2-IDB-06,PASS_WITH_LIMITATION,e686de8+dirty,,2026-12-16T12:20:23Z,SESSION-B08,frontend/tests/poc-batch08/poc-batch08.spec.mjs,61542d83d77c5e3a0cb94e38677ad3836c838f69994a79a258e6f7deb750cc7c,Edge desktop only; see PoC-02/04 limits
+TC-B08-P2-SYN-01,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-02,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-03,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-04,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-05,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-06,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-07,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:D-B08-25
+TC-B08-P2-SYN-08,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-09,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-SYN-10,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P2-AUD-01,NOT_EXECUTED,01ad01f+dirty,,,,,,Phase 02 delta integrated; pending:
+TC-B08-P4-F821-01,PASS,e686de8+dirty,node --test tests/checkinPwa.test.mjs (2/2); fails on pre-fix plugin,2026-12-16T13:00:00Z,SESSION-B08,,,Vite API production build in a temp dir
+TC-B08-P4-LOCK-01,PASS,e686de8+dirty,"Batch08OfflineAuthorityIT 9/9 (void/transfer both orders, rollback, gate off, D-15 open-window); mutation check: removing the void gate line fails the 3 void-order tests",2026-12-16T13:00:00Z,SESSION-B08,,,"Testcontainers PostgreSQL, production services, pg_locks ordering"
+TC-B08-P4-LOCK-02,PASS,e686de8+dirty,PaymentRecoveryIT#refundClaimInFlightAndOfflineActivationSerialiseInBothOrders and #anOpenWindowTicket... (re-run after test fix),2026-12-16T13:00:00Z,SESSION-B08,,,Testcontainers PostgreSQL
+TC-B08-P4-LOCK-03,PASS,e686de8+dirty,"Batch06ClosureIT lock-order probes (4/4) with the new G,L1 prefix",2026-12-16T13:00:00Z,SESSION-B08,,,Testcontainers PostgreSQL
+TC-B08-P4-MIG-01,PASS,e686de8+dirty,"MigrationV24OfflineAuthorityIT 2/2 (V23->V24 data md5 unchanged, fresh migrate+validate, invariants, failed-migration recovery)",2026-12-16T13:00:00Z,SESSION-B08,,,Testcontainers PostgreSQL; V25 covered by every IT booting Flyway validate (no dedicated upgrade test: UNVERIFIED for V24->V25 data preservation)
+TC-B08-P4-SYN-01,PASS,e686de8+dirty,"Batch08OfflineSyncIT 12/12: Rule S0, replay/conflict, watermark/gaps, revoked device, epoch/designation refusal, REVOKED reconcile + CLOSED refusal, lease, bundle JWS (pinned key, 503 without key), authority discovery",2026-12-16T13:00:00Z,SESSION-B08,,,MockMvc over real security chain + PostgreSQL
+TC-B08-P4-REG-01,PASS,e686de8+dirty,Batch07HttpIT 9/9 after GlobalExceptionHandler/SecurityConfig edits,2026-12-16T13:00:00Z,SESSION-B08,,,focused regression only; NO full regression run
+TC-B08-P4-FE-01,PASS,e686de8+dirty,node --test tests/offlineSession.test.mjs 9/9 (fake API + in-memory queue); npm run test:unit 73/73; eslint clean; npm run build ok,2026-12-16T13:00:00Z,SESSION-B08,,,in-memory queue is a fake; real IndexedDB queue covered by PoC B-*
+TC-B08-P4-E2E-01,PASS,e686de8+dirty,"tests/batch08-offline-scanner.spec.mjs 4/4 on Edge, Firefox and WebKit (route-mocked API)",2026-12-16T13:00:00Z,SESSION-B08,,,"desktop browsers only, NOT Android/iOS evidence; not a live backend run"
+TC-B08-P4-POC-FF,PARTIAL,e686de8+dirty,PoC suite on Firefox 13/14 pass; B-10 fails (needs a Chromium-only CDP storage override),2026-12-16T13:00:00Z,SESSION-B08,,,"expected limitation, not a product defect"
+TC-B08-P4-POC-WK,PARTIAL,e686de8+dirty,"PoC suite on WebKit 12/14 pass; FAIL: B-10 (Chromium-only CDP override, expected) and G-1..G-6 (service worker offline/update scenario on WebKit: cause NOT investigated, UNVERIFIED)",2026-12-16T13:30:00Z,SESSION-B08,,,Desktop WebKit only; not iOS device evidence
+TC-B08-P5-IT-BACKEND,PASS,e686de8+dirty,"Batch08OfflineAuthorityIT 9, Batch08OfflineSyncIT 19, Batch08OfflineAuditEmissionIT 2, Batch08OfflineAuditRealRecorderIT 2, MigrationV24OfflineAuthorityIT 2, Batch06ClosureIT 13, Batch07HttpIT 9, PaymentRecoveryIT 43, DomainOfCatalogTest 1 = 100/100 (Testcontainers PostgreSQL)",2026-12-17T01:00:00Z,SESSION-B08,,,B06 lock-order tests unchanged. V25->V26 upgrade data-preservation test NOT written (NOT_EXECUTED)
+TC-B08-P5-AUDIT-REAL,PASS_WITH_LIMITATION,e686de8+dirty,"Batch08OfflineAuditRealRecorderIT 2/2: real JdbcAuditRecorder + EnvelopeVerifier accept every AE-OFF envelope (domain OFFLINE, device actor, OBSERVED), no secret/QR/PII, DENIED recorded durably, no audit-only admission",2026-12-17T01:00:00Z,SESSION-B08,,,Audit Service/Kafka-unavailable behaviour not exercised in this phase; AE-OFF-012 recovery event not emitted
+TC-B08-P5-LIVE-EDGE,PASS,e686de8+dirty,"LIVE-1..4 on Edge against the isolated qa-b08-live stack (real backends, PostgreSQL, Kafka, NGINX production build, no API mocks): 4/4. LIVE-1 includes central Audit Service timelines (OFFLINE_DESIGNATION, SYNC_BATCH) with AE-OFF facts",2026-12-17T01:00:00Z,SESSION-B08,,,Frontend image packaged from a host-built production bundle (container npm ci cannot reach the registry in this environment)
+TC-B08-P5-LIVE-FF,PASS,e686de8+dirty,LIVE-1..4 on Firefox: 4/4 on the same stack,2026-12-17T01:00:00Z,SESSION-B08,,,desktop browser only; not Android/iOS evidence
+TC-B08-P5-LIVE-WK,PARTIAL,e686de8+dirty,WebKit: LIVE-3 and LIVE-4 pass; LIVE-1 and LIVE-2 stall in the offline-emulated scan sequence (no assertion failure),2026-12-17T01:00:00Z,SESSION-B08,,,cause attributed to Playwright WebKit offline emulation but NOT proven; offline admission on WebKit/iOS is therefore NOT_EXECUTED as live evidence
+TC-B08-P5-DATASET-V7,PASS,e686de8+dirty,"seed-offline-dataset-v7.mjs apply+validate on the isolated stack: 4 events, 4 devices, 7 observations, 5 engine records; invariants PASS (one open authority, no over-admission, no cross-linking, claims never admissions)",2026-12-17T01:00:00Z,SESSION-B08,,,pending observations exist only in a browser queue (Lab); refunds/transfers not seeded
+TC-B08-P5-LAB,PASS,e686de8+dirty,offline-lab.mjs list/run revoked executed (wraps LIVE scenarios),2026-12-17T01:00:00Z,SESSION-B08,,,thin driver over the live specs
+TC-B08-P5-FE-UNIT,PASS,e686de8+dirty,npm run lint clean; npm run test:unit 74/74,2026-12-17T01:00:00Z,SESSION-B08,,,
+TC-B08-P6-TIME,PASS,e686de8+dirty,"offline.test.mjs TIME (boundaries, future start, expiry, invalid calibration, negative uncertainty) + Batch08OfflineSyncIT (notAfter not extended, authority/lease unchanged by bundle issue)",2026-12-17T03:00:00Z,SESSION-B08,,,Found+fixed: negative uncertainty widened acceptance (F8-27)
+TC-B08-P6-AUDIT-012,PASS,e686de8+dirty,"Batch08OfflineAuditRealRecorderIT recovery test (rejected, replay, distinct batch) + live LIVE-3: one OFFLINE_OBSERVATIONS_RECOVERED in ledger and once in central Audit Service",2026-12-17T03:00:00Z,SESSION-B08,,,Emission default ON; no event for rejected recovery (catalog defines SUCCESS only)
+TC-B08-P6-OUTAGE,PASS,e686de8+dirty,"Live OUT-1 Kafka down, OUT-2 Audit Service down, OUT-3a/3b ledger write failure (isolated stack): durable ledger, backlog delivered once, no duplicate admission, rollback on mandatory ledger failure",2026-12-17T03:00:00Z,SESSION-B08,,,Edge only; API-driven fault injection on this stack only
+TC-B08-P6-MIG-V26,PASS,e686de8+dirty,"MigrationV26OfflineReconciliationIT: populated V25 -> V26, byte-identical pre-V26 columns, relationships, defaults, constraints, Flyway validate",2026-12-17T03:00:00Z,SESSION-B08,,,Isolated Testcontainers; shared Development untouched
+TC-B08-P6-WEBKIT,PASS_WITH_LIMITATION,e686de8+dirty,Live LIVE-1..4 WebKit 4/4 after F8-24 fix; PoC 43 pass / 2 skipped (Chromium-only B-10) on Edge+Firefox+WebKit incl. SW G-0..G-6,2026-12-17T03:00:00Z,SESSION-B08,,,Desktop engine only; no iOS/Android device evidence
+TC-B08-P6-LIVE-FINAL,PASS,e686de8+dirty,"LIVE-1..4 on Edge, Firefox, WebKit against the image built by the unmodified frontend/Dockerfile; batch08-offline-scanner.spec 5/5 on 3 engines",2026-12-17T03:00:00Z,SESSION-B08,,,"test:hardware:browser script references a missing spec (pre-existing, not run)"
+TC-B08-P6-BUILD,PASS,e686de8+dirty,npm run lint clean; test:unit 75/75; npm run build OK; Docker build of frontend/Dockerfile succeeded (15 s),2026-12-17T03:00:00Z,SESSION-B08,,,F8-25 intermittent stall NOT reproduced in the final run
+TC-B08-P6-DATASET-V7,PASS,e686de8+dirty,"seed-offline-dataset-v7 apply+validate: 5 events, 6 devices, 10 observations, 9 engine records; transferred/voided-before-device (D-15), previously-admitted, stale claim -> TICKET_VOIDED, DUPLICATE, revoked/expired/after-authority, recovery, OBSERVED audit fact per claim",2026-12-17T03:00:00Z,SESSION-B08,,,Refund not seedable (VNPay refund disabled by MOCK-only release decision); pending observations via Lab
+TC-B08-P6-LAB,PASS,e686de8+dirty,"offline-lab run pending, flush (persistent profile), revoked executed; basic/lost-response/expired covered by the same live specs",2026-12-17T03:00:00Z,SESSION-B08,,,Edge only
+TC-B08-P6-BACKEND-FOCUSED,PASS,e686de8+dirty,"Batch08 Authority 9, Sync 19, AuditEmission 2, AuditRealRecorder 3, MigrationV24 2, MigrationV26 1, Batch06ClosureIT 13, Batch07HttpIT 9, DomainOfCatalogTest 1 = 59/59",2026-12-17T03:00:00Z,SESSION-B08,,,PaymentRecoveryIT 43/43 from Phase 05 reused (lock/refund code unchanged); single final integrated backend regression is REGISTERED as an obligation
+TC-B08-FINAL-REGRESSION,PASS,acceptance-b08 snapshot (manifest evidence/acceptance-snapshot-b08-manifest.txt),"mvnw clean verify -Pintegration-tests: run 1 (whole reactor): audit-contract, audit-service, identity-service SUCCESS; ticketing unit 370 with 1 failure (F8-29). Run 2 (-pl ticketing-platform -am after the fix): audit-contract 74, ticketing unit 370/370, integration 569/569 = BUILD SUCCESS (25 min)",2026-12-17T05:00:00Z,SESSION-B08,,,audit-service and identity-service reused from run 1 (their files are unchanged by the fix); this is the single final integrated regression plus one fix re-run
+TC-B08-FINAL-FRONTEND,PASS,acceptance-b08 snapshot,"npm ci, lint clean, test:unit 75/75, build OK",2026-12-17T05:00:00Z,SESSION-B08,,,"Playwright live suites were run on the working tree final artifact (Phase 06), not re-run on the snapshot"
+TC-B08-DEV-DEPLOY,PASS,ticketing-platform:b08 / audit-service:b08 / frontend:b08,"Backup+restore verified (3 DBs); Flyway validated 26, applied V24-V26; row counts identical except flyway history 23->26; all containers healthy",2026-12-17T07:00:00Z,SESSION-B08,evidence/dev-deploy/baseline-before.txt;baseline-after.txt;dev-build.log,,identity-service stays dev-rev2 (unchanged)
+TC-B08-DEV-LIVE-1..4,PASS,Dev http://localhost:5173,"batch08-live.live.spec.mjs LIVE-1..4 against Dev (B08_TARGET=dev): Edge 4/4, Firefox 4/4, WebKit 4/4 (desktop engines, not device evidence)",2026-12-17T07:00:00Z,SESSION-B08,,,OUT-* fault injection deliberately NOT run on Dev
+TC-B08-DEV-PURCHASE,PASS,Dev,"FREE purchase -> ISSUED -> online check-in ACCEPTED, replay same key ACCEPTED entry 1, second scan DUPLICATE; MOCK purchase COMPLETED (idempotent payment re-call) -> ACCEPTED/DUPLICATE; MOCK FAILED (random success-rate) -> ticket CANCELLED as documented",2026-12-17T07:00:00Z,SESSION-B08,,,Buyer = verified admin account
+TC-B08-DEV-STALE-ADMIN,PASS,Dev,Throwaway user promoted to ADMIN then demoted: stale token gets 403 on /api/checkin/offline/designations and on event create; no token 401; device key on admin route 401,2026-12-17T07:00:00Z,SESSION-B08,,,F8-29 fix live
+TC-B08-DEV-AUDIT,PASS,Dev,ticketing audit_source_event 1342 = PUBLISHED 1342 = audit_events(ticketing) 1342; event_id+fingerprint differences 0; ingestion failures 0; OFFLINE domain actions incl. AE-OFF-012 present,2026-12-17T07:00:00Z,SESSION-B08,evidence/dev-deploy/baseline-after.txt,,
+TC-B08-DEV-D15,PASS,Dev,ACCEPTED beyond maxEntries = 0; historical payments unchanged (deltas only from labelled LIVE-B08/Dataset v7 test activity); LIVE-1 asserts USAGE_UNCERTAIN void/transfer after device registration,2026-12-17T07:00:00Z,SESSION-B08,,,
+TC-B08-DEV-SW,PASS_WITH_LIMITATION,Dev,"Edge desktop: service worker /checkin-sw.js registered, gate cache present, offline reload serves the shell, API not cached",2026-12-17T07:00:00Z,SESSION-B08,,,Desktop browser only; mobile lifecycle DEFERRED
+TC-B08-DEV-DATASET-V7,PASS,Dev,"Dataset v7 apply (5 events, 6 devices) + validate PASS + re-apply refused; Lab pending+flush PASS on Dev",2026-12-17T07:00:00Z,SESSION-B08,dataset/seed-manifest-v7-dev.json,,"First apply attempt aborted at the reserve step (unverified buyer): 5 partial events cancelled + 4 devices revoked (no deletion), seeder fixed"

@@ -1,0 +1,18 @@
+B07-CLOSURE-EVIDENCE V19 index: CREATE UNIQUE INDEX idx_checkin_records_key_authenticated ON public.checkin_records USING btree (idempotency_key) WHERE ((outcome)::text <> ALL ((ARRAY['DEVICE_NOT_FOUND'::character varying, 'DEVICE_REVOKED'::character varying])::text[]))
+B07-CLOSURE-EVIDENCE idempotency concurrency: 5 rounds x 12 requests (identical + cross-device + conflicting payload): only records or 409, one row per identifier
+B07-CLOSURE-EVIDENCE idempotency matrix: cases 1-7 + legacy verified at service level (HTTP mapping covered by Batch07HttpIT)
+B07-CLOSURE-EVIDENCE log-redaction: 9 log events captured across accepted/replay/unknown/tampered/conflict/revoked scans; no key, hash or QR payload found
+B07-CLOSURE-EVIDENCE scan-vs-cancel final: both commit orders observed deterministically
+B07-CLOSURE-EVIDENCE scan-vs-cancel/cancel-first scan waits for the event-row/gate lock (G/L1) waiter.waitEvent=Lock/advisory blockers=1 waiterStatement="SELECT pg_advisory_xact_lock_shared($1, $2)"
+B07-CLOSURE-EVIDENCE scan-vs-cancel/scan-first cancellation waits for the admission (G/L1) waiter.waitEvent=Lock/advisory blockers=1 waiterStatement="SELECT 1 FROM (SELECT pg_advisory_xact_lock($1, $2)) AS gate"
+B07-CLOSURE-EVIDENCE scan-vs-revoke final: both commit orders observed deterministically
+B07-CLOSURE-EVIDENCE scan-vs-revoke/revoke-first scan waits for the exclusive device-row lock (L7) waiter.waitEvent=Lock/transactionid blockers=1 waiterStatement="UPDATE checkin_devices SET last_seen_at = $1 WHERE device_id = $2 AND "
+B07-CLOSURE-EVIDENCE scan-vs-revoke/scan-first revocation waits for the shared device-row lock (L7) waiter.waitEvent=Lock/transactionid blockers=1 waiterStatement="UPDATE checkin_devices SET status = 'REVOKED', revoked_at = $1 WHERE d"
+B07-CLOSURE-EVIDENCE scan-vs-transfer/orderA final: admission=ACCEPTED transfer=ALREADY_USED ticket=ISSUED successors=0 commitOrder=admission,transfer(rejected)
+B07-CLOSURE-EVIDENCE scan-vs-transfer/orderA transfer waits for the admission's per-ticket lock (L6) waiter.waitEvent=Lock/advisory blockers=1 waiterStatement="SELECT pg_advisory_xact_lock(hashtextextended($1, 0))"
+B07-CLOSURE-EVIDENCE scan-vs-transfer/orderB final: oldScan=TICKET_VOIDED old=TRANSFERRED successor=ISSUED acceptedOld=0 commitOrder=transfer,scan(rejected)
+B07-CLOSURE-EVIDENCE scan-vs-transfer/orderB scan waits for the transfer's per-ticket lock (L6) waiter.waitEvent=Lock/advisory blockers=1 waiterStatement="SELECT pg_advisory_xact_lock(hashtextextended($1, 0))"
+B07-CLOSURE-EVIDENCE scan-vs-void/orderA final: admission=ACCEPTED void=ALREADY_USED ticket=ISSUED voidedRows=0 commitOrder=admission,void(rejected)
+B07-CLOSURE-EVIDENCE scan-vs-void/orderA void waits for the admission's per-ticket lock (L6) waiter.waitEvent=Lock/advisory blockers=1 waiterStatement="SELECT pg_advisory_xact_lock(hashtextextended($1, 0))"
+B07-CLOSURE-EVIDENCE scan-vs-void/orderB final: void committed first, scan=TICKET_VOIDED acceptedRows=0 voidedRows=1 retry=InvalidTicketStatusTransition
+B07-CLOSURE-EVIDENCE scan-vs-void/orderB scan waits for the void's per-ticket lock (L6) waiter.waitEvent=Lock/advisory blockers=1 waiterStatement="SELECT pg_advisory_xact_lock(hashtextextended($1, 0))"

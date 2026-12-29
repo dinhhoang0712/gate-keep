@@ -1,0 +1,9 @@
+node v20.20.1 npm 10.8.2 registry https://registry.npmjs.org/
+
+added 216 packages in 10s
+
+real	0m10.938s
+user	0m0.107s
+sys	0m0.244s
+package-lock.json: byte-identical before/after (cmp); git status of package-lock.json: clean; package.json diff: only test:unit/test:screen15 script lists (added tests/checkinScanner.test.mjs); no dependency change
+npm run lint: clean | test:unit: 39 pass / 0 fail | build: OK | Playwright regression config: 147 passed, 1 skipped | live batch07: 11 passed

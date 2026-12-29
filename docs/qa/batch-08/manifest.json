@@ -1,0 +1,444 @@
+{
+  "schema": "batch08-manifest/1",
+  "batch": "BATCH-08",
+  "phase": "PHASE_03_POC_AND_INCREMENTAL_IMPLEMENTATION",
+  "head": "e686de8d30b041d60a3f7c389b4629e34deaedda",
+  "hash_policy": "sha256 over bytes with CRLF normalised to LF (same as BATCH-07 manifest)",
+  "ba_baseline": {
+    "requirements.json": "19f3ad2a90a410e93a017c5a9b1d27df50119d44ac776da35e530f23b6a5e401",
+    "machine-readable-ac.json": "6350bc5c43f4e31f1d5b80108cae927649b9ba5b3b5fabc9db8bd9ea69a235b9",
+    "20-Policy-Decisions.md": "3e55edd7109196fe8c32ff2d5e53684a8401a8255a600c4b65d2a5198763e36b",
+    "06-Acceptance.md": "0b9f02b9c87a51aca5a1dee2f977c2c86e26f0983c79f6afd30152eb64658fee"
+  },
+  "note": "Phase 03: PoC wave 1 executed (Edge desktop + isolated PostgreSQL model); offline client modules added; 17 TCs PASS_WITH_LIMITATION; production code untouched.",
+  "files": [
+    {
+      "path": "docs/design/batch-08/00-Baseline-and-Handoff.md",
+      "sha256": "1c2287902db4cdfd1945e1e4260352e3460dd9e1c549f90cba0edd037bfd70a3"
+    },
+    {
+      "path": "docs/design/batch-08/01-Requirement-Inventory.md",
+      "sha256": "2959dbd943bd0fa4e5af61717f9fd981c2870d14043b8fea38c19951f903a993"
+    },
+    {
+      "path": "docs/design/batch-08/02-Business-Rules.md",
+      "sha256": "2eb25c42d43d699ac03d504154ea08d5e3c065ed60036c77cab5c6944ad248a6"
+    },
+    {
+      "path": "docs/design/batch-08/03-Current-System-Audit.md",
+      "sha256": "f5d5a6677778505ac45de6d3998d074ebd5bfd7ec55102fef6f2909c5724e450"
+    },
+    {
+      "path": "docs/design/batch-08/04-Offline-Authorization-Design.md",
+      "sha256": "8f46db3e9d8a4e9e4e679072e3a7237ff46668bfa2c592c3bd7b22fd17d9dfb5"
+    },
+    {
+      "path": "docs/design/batch-08/05-Certificate-Design.md",
+      "sha256": "f705c414fd2c7f72260f15ee895d2d2cc06f87b51dc01f2747a391acc41d549c"
+    },
+    {
+      "path": "docs/design/batch-08/06-Offline-QR-Verification.md",
+      "sha256": "a9abd597da7f651d7e97c7bddc0fb1365a780c931be2854008ebadc0b69b109c"
+    },
+    {
+      "path": "docs/design/batch-08/07-PWA-Architecture.md",
+      "sha256": "2f43f085a11f5dc845205ca8e2a2a4849db457d5a9c836db037ad6d438b94259"
+    },
+    {
+      "path": "docs/design/batch-08/08-Local-Storage-Model.md",
+      "sha256": "1f3036f3f1e4e2b81ba0febd6683d7678ccc22ec9ab94ed875caa1e8cb33680f"
+    },
+    {
+      "path": "docs/design/batch-08/09-Scan-Queue-Design.md",
+      "sha256": "90318ff66155f0a8fb34d363a45beeeffb57627d84b733f74a8e8ed24b693e2a"
+    },
+    {
+      "path": "docs/design/batch-08/10-Synchronization-Protocol.md",
+      "sha256": "b41b4bcc88e2ee5efc00e77f02fd7abf44b797a4e14c4c431229b16a3e6532a6"
+    },
+    {
+      "path": "docs/design/batch-08/11-Conflict-Resolution.md",
+      "sha256": "4fe16bc69767646d5e2d3e65a1efefe2d45ff63936e561516202492c61e9305d"
+    },
+    {
+      "path": "docs/design/batch-08/12-Financial-Safety-D15.md",
+      "sha256": "c6c8c9fab69a12f2ed0e6c65de76024ee6cc8a290cd073ff8c002475371f32fc"
+    },
+    {
+      "path": "docs/design/batch-08/13-Concurrency-and-Locking.md",
+      "sha256": "042e167fe9e361d7026b13133ef4aea1ac09985e8e4effa04b940c2d63e6cf73"
+    },
+    {
+      "path": "docs/design/batch-08/14-Database-Migration-Proposal.md",
+      "sha256": "6a00f0ffcebb40d5a37cf11a7efe8473459c30b832714332c484644b7b261b69"
+    },
+    {
+      "path": "docs/design/batch-08/15-API-Contract-Proposal.md",
+      "sha256": "39f9d16d80f08b46915790f44fcb028052da6264f66380c488d08e3a0188c538"
+    },
+    {
+      "path": "docs/design/batch-08/16-Offline-Scanner-UX.md",
+      "sha256": "ae86e3df5b2c80cc7a4fd61666afd5d770bf1468b30b16f79e5a5cb817872758"
+    },
+    {
+      "path": "docs/design/batch-08/17-QA-Test-Plan.md",
+      "sha256": "8aa474329c9702d403aa214f7042b3951eea862d0c4125a06deb031e291f70bd"
+    },
+    {
+      "path": "docs/design/batch-08/18-Dataset-v7-Plan.md",
+      "sha256": "c73b7767e6378c1870aaa3e0eb8c888b43e87e5bb1bd3ba9f90d51a979aebfae"
+    },
+    {
+      "path": "docs/design/batch-08/19-BATCH-07-Dependency-Register.md",
+      "sha256": "aaf0e5089f92e53d7ec1f49aa7592d96053b2b5f466e4498040557afa816a64b"
+    },
+    {
+      "path": "docs/design/batch-08/20-Cross-Batch-Obligations.md",
+      "sha256": "2ba4513e9bf6ab291053db798e6d169777d295a603b106acea148b8d370ad99b"
+    },
+    {
+      "path": "docs/design/batch-08/21-Decision-Register.md",
+      "sha256": "5dee6daeb5b067f9b6b1f87bfd594ed5b1899b9a287eca144eeccb11e2d5c5a5"
+    },
+    {
+      "path": "docs/design/batch-08/22-Implementation-Work-Packages.md",
+      "sha256": "2e10bdad3db61411c8e4e83f492446f2d7d1adc6f753b82148a4ecb20f04e718"
+    },
+    {
+      "path": "docs/design/batch-08/23-Phase02-Handoff-Audit-and-Reuse-Matrix.md",
+      "sha256": "18a7a9496302e54cd8bcd1da93cc62d03610d7d90b31d9bbb1112aa5734519d7"
+    },
+    {
+      "path": "docs/design/batch-08/24-ADR-Offline-Consistency-and-Conflict-Tables.md",
+      "sha256": "1c8f1e90894206b88a712513b7cfcfe84c83c6e4d721aa94645df863d841c1ef"
+    },
+    {
+      "path": "docs/design/batch-08/25-ADR-Authority-Handover-Crypto-and-Clock.md",
+      "sha256": "581f7aa63ad8fb0f3af9385d704bb8f8bf9ee8e42b8828e59eef822425e3dccd"
+    },
+    {
+      "path": "docs/design/batch-08/26-PWA-Technology-Evaluation.md",
+      "sha256": "182e9768ad3cd59eb199722b0f92bf203b0bb18f3ad653f3977f2aeea7e8f116"
+    },
+    {
+      "path": "docs/design/batch-08/27-IndexedDB-Durability-Queue-and-MultiTab.md",
+      "sha256": "528460e609202c782a66e78aab8b662e5c88a2b7f152c83cfb62a07041afe9cd"
+    },
+    {
+      "path": "docs/design/batch-08/28-Sync-Protocol-v2-and-Backend-Integration.md",
+      "sha256": "d14b75962aeb68fd38310c0f3502b7fcb89163a1af788c5321ef5a76d7ab9aa8"
+    },
+    {
+      "path": "docs/design/batch-08/29-Threat-Model-PoC-QA-and-Dataset-v7.md",
+      "sha256": "dd5a21e073da5103f429ae973dee3a40f3c0f8958a367f33ab9ea6c267712a1e"
+    },
+    {
+      "path": "docs/design/batch-08/30-Revised-Work-Packages-and-TL-Decisions.md",
+      "sha256": "46e1549781a3802bb6da0456b2e1a8a3af87ef2bcc223ee5caa9a9290aeaa34b"
+    },
+    {
+      "path": "docs/design/batch-08/31-Phase-02-Technical-Lead-Closure.md",
+      "sha256": "0a49b9e5342f63dadff19028ee989a4494c2382037e384e153a6f7b23484c122"
+    },
+    {
+      "path": "docs/design/batch-08/32-Financial-Safety-And-Offline-Uncertainty.md",
+      "sha256": "a78e2146a89a8649ee73f603ce2303ca76a95250aa7a52fae4a87ec73c0f1b0e"
+    },
+    {
+      "path": "docs/design/batch-08/33-Clock-Skew-And-Key-Lifecycle-Revision.md",
+      "sha256": "f239477ed37a1a61335d2aae67333d7a99d3150ec556df541f90d59158b1beee"
+    },
+    {
+      "path": "docs/design/batch-08/34-PoC-Readiness-And-Decision-Register.md",
+      "sha256": "f471eed73edf81770467cbd9e2678b87d507a513e5cfaa419e3d596e7892ca89"
+    },
+    {
+      "path": "docs/design/batch-08/35-Phase-03-Prerequisite-Rulings-and-Locking-Design.md",
+      "sha256": "f0f89fd587f0cf25c7b8dbd8ed870499f61354b7da46634363f82209105ee8fb"
+    },
+    {
+      "path": "docs/design/batch-08/36-Phase-03-PoC-and-Implementation-Report-vi.md",
+      "sha256": "af39bd23e135b02b243b9b1ff49c231f934b2d63671cc2865aa0ff785c4d479e"
+    },
+    {
+      "path": "docs/design/batch-08/README.md",
+      "sha256": "306e05576f8c58178054e8fc8ac5196cafd24c64401f8eaf42e52ef778d85c09"
+    },
+    {
+      "path": "docs/design/batch-08/final-report-vi.md",
+      "sha256": "5d09fa1903ea08faed0211965f6f3466652cd51866bfa067cd9907f2c01f34fd"
+    },
+    {
+      "path": "docs/qa/batch-08/acceptance-criteria-matrix.csv",
+      "sha256": "0afe5c974ccc5ad95c828395d11b7e75db6d739c4407be49e74e19bbb0b28c79"
+    },
+    {
+      "path": "docs/qa/batch-08/adr-register.csv",
+      "sha256": "5181656d0281770548d5b5f3c4ce1e8a941e3ce1c47f9cd4efecd012d7c02a12"
+    },
+    {
+      "path": "docs/qa/batch-08/assertion-coverage-matrix.csv",
+      "sha256": "28aafff67998f71a90ff40646943314943f6db5f442c9f973aeacf171317df46"
+    },
+    {
+      "path": "docs/qa/batch-08/component-reuse-matrix.csv",
+      "sha256": "f9bf9adf90cdac0b580920d4c4b320a7d94bad83869b6520c4d338d9eb135b4d"
+    },
+    {
+      "path": "docs/qa/batch-08/concurrency-risk-matrix.csv",
+      "sha256": "4da55c081a2183c7c45638355d90c91f226c316f73d22d47080f4396ff7cb2fe"
+    },
+    {
+      "path": "docs/qa/batch-08/cross-batch-obligations.csv",
+      "sha256": "86ff70b289706d36e235d93f85704118768ea74a59a7abe2f752ca90506cb791"
+    },
+    {
+      "path": "docs/qa/batch-08/dataset-v7-fixtures.json",
+      "sha256": "a0d9d0a1dd877216f1ba1980ac9c50fa3d998efec8c7e41d3efc9ded538659b7"
+    },
+    {
+      "path": "docs/qa/batch-08/decision-register.csv",
+      "sha256": "167b468293970471ecbe785f1239bcc0c5e2b2574b7f26625b8bac56b341fbb2"
+    },
+    {
+      "path": "docs/qa/batch-08/dependency-register.csv",
+      "sha256": "41ea3f0e703ce6d19ecd246983088c2b29ffad2acec1cb88c35961601350f679"
+    },
+    {
+      "path": "docs/qa/batch-08/failure-scenario-matrix.csv",
+      "sha256": "bd530019db41c65084ae9658ce2f78bfa700bdfc6ce000a73ae935fec9e2306e"
+    },
+    {
+      "path": "docs/qa/batch-08/findings.csv",
+      "sha256": "d4abb25aa17050e4e6dbc9215f68ee63f3f04e433870b4fe48958b65d3a4d4e8"
+    },
+    {
+      "path": "docs/qa/batch-08/implementation-evidence.csv",
+      "sha256": "9e3cdf5db776f24ef2e279e56899d9c29d99099ad67bb093eb7eb6aa44fa3443"
+    },
+    {
+      "path": "docs/qa/batch-08/offline-state-transitions.json",
+      "sha256": "553af56826d1a4d3ec9a2cda6dac3efe134311391592682e9c90e4b33db4f814"
+    },
+    {
+      "path": "docs/qa/batch-08/open-issues.csv",
+      "sha256": "fe6df0554ed3b5c237ad771248e6844c3c672ff37bfb213db911d52eaad3e0a7"
+    },
+    {
+      "path": "docs/qa/batch-08/poc-plan.json",
+      "sha256": "425945abff83ef2ad3efd6127d9a5dff4401ae3374b6f9aa8dee122ab6bfa112"
+    },
+    {
+      "path": "docs/qa/batch-08/progress.json",
+      "sha256": "b1b698958cb6a8351342229ed77ece8a9e46b48f04e8c9f5241495604b6ea55a"
+    },
+    {
+      "path": "docs/qa/batch-08/requirement-traceability.csv",
+      "sha256": "dc8ed253e702dfcd6635744c43fd3c086bfd6d3fbb0a88a2cc6243e5c200317f"
+    },
+    {
+      "path": "docs/qa/batch-08/requirements-inventory.csv",
+      "sha256": "f16f911f0d41b0dbcb98aa51ea37c1105ed6595451085ff5c9a5ca70fb838a6a"
+    },
+    {
+      "path": "docs/qa/batch-08/sync-contract-proposal.json",
+      "sha256": "2b03a14292de551df2d801a0d372eea89522cb4a098abad459a042ed9568bd03"
+    },
+    {
+      "path": "docs/qa/batch-08/test-cases-delta-proposal.json",
+      "sha256": "123b9c340133256cadde07d8493275f21183afe5bcbf128b5872785bec8d9eb9"
+    },
+    {
+      "path": "docs/qa/batch-08/test-cases.json",
+      "sha256": "275391882fc258c94f5b65d8cee9cdc37b87d4abc2c1e2447c26336b3f790fba"
+    },
+    {
+      "path": "docs/qa/batch-08/test-execution-results.csv",
+      "sha256": "5431c27c4b0d2e571ed8c063ba31d4bdecfacde47f8f0f64ef490f6e0b324904"
+    },
+    {
+      "path": "frontend/playwright.poc-batch08.config.mjs",
+      "sha256": "438be89fe3da0ddb9182ba8e91eb9b1ed787683b2894c0e4bf8dfd6f2e9a1609"
+    },
+    {
+      "path": "frontend/src/offline/admission.js",
+      "sha256": "936b5d47cd16e1233fca5f53cf02d5ccc3f34ba169e9675a4facb7c9ceefff87"
+    },
+    {
+      "path": "frontend/src/offline/authority.js",
+      "sha256": "08681fe91799edf25ed45d1c5ed9941e673f4aace3846cd3ba83b8544be622e1"
+    },
+    {
+      "path": "frontend/src/offline/clockPolicy.js",
+      "sha256": "4a07fcac553814332099bbffa9d32e5cdf50292c6eb62665156c9bde36196e5c"
+    },
+    {
+      "path": "frontend/src/offline/queue.js",
+      "sha256": "a41690274232ccd7bf7a18518d7402407290dd0752579ffde98eec76596e4b0e"
+    },
+    {
+      "path": "frontend/src/offline/syncCore.js",
+      "sha256": "8cfcb39445c275b6c404d4407a5a23b88963bf7275c62791beaba346b1720840"
+    },
+    {
+      "path": "frontend/src/offline/tabGuard.js",
+      "sha256": "c2a82ba238bc0e4b2ff886423757bb5930294efe1455f5255ad9a054d11809fc"
+    },
+    {
+      "path": "frontend/src/offline/trustBundle.js",
+      "sha256": "498f93c4b3b415a0980f0c6a948a7f24f502a18603ce6cde389cfd9dcb0bd395"
+    },
+    {
+      "path": "frontend/tests/offline.test.mjs",
+      "sha256": "477321119c00f4abb920c7dc6e7861d20c40330b47bdf527a04f813fc75a97a3"
+    },
+    {
+      "path": "frontend/tests/offlineFixtures.mjs",
+      "sha256": "7d6890f3009a6a6365f0f9c6ee28c630b708ed903752c3cc015ddef140aa6422"
+    },
+    {
+      "path": "frontend/tests/poc-batch08/lab/lab.html",
+      "sha256": "3dca8c000f0ebc5f251f1da981a5c6834f4b2a4b0b59367e45b85cbfdb975881"
+    },
+    {
+      "path": "frontend/tests/poc-batch08/poc-batch08.spec.mjs",
+      "sha256": "61542d83d77c5e3a0cb94e38677ad3836c838f69994a79a258e6f7deb750cc7c"
+    },
+    {
+      "path": "frontend/tests/poc-batch08/server.mjs",
+      "sha256": "ba45f3b060710df6774eea03f592a852283b8170bf60be7bd1272110fb1ed107"
+    },
+    {
+      "path": "poc/batch-08/pg-gate/pg-poc-evidence.json",
+      "sha256": "317f15a8c9a4eab851b3128c5d36722375cf2fc70d813e9710398a38965e13d6"
+    },
+    {
+      "path": "poc/batch-08/pg-gate/run_pg_poc.py",
+      "sha256": "357a9a9834e6b6316ed18a6ed2d7cd9ef395ab5dce91f583757d4cbe45e973f8"
+    }
+  ],
+  "qa_files": [
+    {
+      "path": "docs/qa/batch-08/acceptance-criteria-matrix.csv",
+      "sha256": "0afe5c974ccc5ad95c828395d11b7e75db6d739c4407be49e74e19bbb0b28c79"
+    },
+    {
+      "path": "docs/qa/batch-08/adr-register.csv",
+      "sha256": "5181656d0281770548d5b5f3c4ce1e8a941e3ce1c47f9cd4efecd012d7c02a12"
+    },
+    {
+      "path": "docs/qa/batch-08/assertion-coverage-matrix.csv",
+      "sha256": "28aafff67998f71a90ff40646943314943f6db5f442c9f973aeacf171317df46"
+    },
+    {
+      "path": "docs/qa/batch-08/component-reuse-matrix.csv",
+      "sha256": "f9bf9adf90cdac0b580920d4c4b320a7d94bad83869b6520c4d338d9eb135b4d"
+    },
+    {
+      "path": "docs/qa/batch-08/concurrency-risk-matrix.csv",
+      "sha256": "4da55c081a2183c7c45638355d90c91f226c316f73d22d47080f4396ff7cb2fe"
+    },
+    {
+      "path": "docs/qa/batch-08/cross-batch-obligations.csv",
+      "sha256": "86ff70b289706d36e235d93f85704118768ea74a59a7abe2f752ca90506cb791"
+    },
+    {
+      "path": "docs/qa/batch-08/decision-register.csv",
+      "sha256": "103430fde60e4e3dacf88e5491da29ca5f48694b38761c79fcbea0bc73aeee81"
+    },
+    {
+      "path": "docs/qa/batch-08/dependency-register.csv",
+      "sha256": "41ea3f0e703ce6d19ecd246983088c2b29ffad2acec1cb88c35961601350f679"
+    },
+    {
+      "path": "docs/qa/batch-08/failure-scenario-matrix.csv",
+      "sha256": "bd530019db41c65084ae9658ce2f78bfa700bdfc6ce000a73ae935fec9e2306e"
+    },
+    {
+      "path": "docs/qa/batch-08/findings.csv",
+      "sha256": "7ad3fe2ac7089357939bfd1e88ec57daf661c53a10cd49cfd219375a500e9439"
+    },
+    {
+      "path": "docs/qa/batch-08/implementation-evidence.csv",
+      "sha256": "9e3cdf5db776f24ef2e279e56899d9c29d99099ad67bb093eb7eb6aa44fa3443"
+    },
+    {
+      "path": "docs/qa/batch-08/open-issues.csv",
+      "sha256": "fe6df0554ed3b5c237ad771248e6844c3c672ff37bfb213db911d52eaad3e0a7"
+    },
+    {
+      "path": "docs/qa/batch-08/requirement-traceability.csv",
+      "sha256": "1dd567a8ec74a3bcca495ea757bdd4453a8d8b4465e2e9bb9ec1fd0914d41521"
+    },
+    {
+      "path": "docs/qa/batch-08/requirements-inventory.csv",
+      "sha256": "f16f911f0d41b0dbcb98aa51ea37c1105ed6595451085ff5c9a5ca70fb838a6a"
+    },
+    {
+      "path": "docs/qa/batch-08/test-execution-results.csv",
+      "sha256": "d70638e74acbca75e39de2773b8d43eed4e1cd4307487016a6450cbe1277c583"
+    },
+    {
+      "path": "docs/qa/batch-08/dataset-v7-fixtures.json",
+      "sha256": "a0d9d0a1dd877216f1ba1980ac9c50fa3d998efec8c7e41d3efc9ded538659b7"
+    },
+    {
+      "path": "docs/qa/batch-08/offline-state-transitions.json",
+      "sha256": "553af56826d1a4d3ec9a2cda6dac3efe134311391592682e9c90e4b33db4f814"
+    },
+    {
+      "path": "docs/qa/batch-08/poc-plan.json",
+      "sha256": "bf2ee1992c06705cb91d68a802982b4e5d218ff161004ff228b01b96fd33cdbb"
+    },
+    {
+      "path": "docs/qa/batch-08/progress.json",
+      "sha256": "6de7bef6a4b4babc2280a75579c07b9b182384ead129e0dfc3384ca2c5addac6"
+    },
+    {
+      "path": "docs/qa/batch-08/sync-contract-proposal.json",
+      "sha256": "2b03a14292de551df2d801a0d372eea89522cb4a098abad459a042ed9568bd03"
+    },
+    {
+      "path": "docs/qa/batch-08/test-cases-delta-proposal.json",
+      "sha256": "123b9c340133256cadde07d8493275f21183afe5bcbf128b5872785bec8d9eb9"
+    },
+    {
+      "path": "docs/qa/batch-08/test-cases.json",
+      "sha256": "51522fb08d3a15da8cf7f190824fc7f601bebfb7ab124b863e8db9590beb07d8"
+    }
+  ],
+  "phase05_update": {
+    "updated_at_utc": "2026-12-17T01:00:00Z",
+    "status": "EXECUTED_AWAITING_TL_REVIEW",
+    "not_self_approved": true,
+    "registers_updated": [
+      "requirement-traceability.csv",
+      "decision-register.csv",
+      "findings.csv",
+      "test-execution-results.csv",
+      "progress.json"
+    ],
+    "evidence": "test-execution-results.csv TC-B08-P5-*"
+  },
+  "phase06_update": {
+    "updated_at_utc": "2026-12-17T03:00:00Z",
+    "status": "READY_FOR_FINAL_INTEGRATION_VERIFICATION (recommended, not self-approved)",
+    "evidence": "test-execution-results.csv TC-B08-P6-*"
+  },
+  "phase07_update": {
+    "added": [
+      "evidence/dev-deploy/baseline-after.txt",
+      "evidence/dataset/seed-manifest-v7-dev.json",
+      "docs/design/batch-08/42-Dev-Deployment-Report-vi.md"
+    ],
+    "changed": [
+      "backend/ticketing-platform/scripts/seed-offline-dataset-v7.mjs",
+      "tools/scanner-lab/offline-lab.mjs",
+      "frontend/tests/b08LiveSupport.mjs",
+      "frontend/tests/batch08-live.live.spec.mjs",
+      "frontend/tests/batch08-lab.live.spec.mjs",
+      "frontend/playwright.b08-live.config.mjs"
+    ],
+    "note": "test/tooling only; no production code changed after the acceptance snapshot"
+  }
+}

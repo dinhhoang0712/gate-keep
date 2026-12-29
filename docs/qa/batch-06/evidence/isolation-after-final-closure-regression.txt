@@ -1,0 +1,14 @@
+voided_tickets|346
+checkin_records|10
+payment_requests|326
+tickets|793
+reservations(distinct)|458
+outbox_events|1822
+events|76
+tickets_md5|e503c660da03ea8d51ce3b2f7b8c34df
+payments_md5|ba1c2537b96f45ceb18924ce3c19f7a4
+kafka_end_offset ticket-reserved 11617
+kafka_end_offset ticket-issued 1711
+kafka_end_offset ticket-voided 346
+kafka_end_offset payment-completed 399
+kafka_end_offset payment-failed 43

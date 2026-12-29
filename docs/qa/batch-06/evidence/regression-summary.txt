@@ -1,0 +1,7 @@
+BATCH-06 final regression summary (generated from surefire/failsafe reports and the Maven log)
+[INFO] Tests run: 336, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 422, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  18:05 min
+Command: ./mvnw -B -ntp verify -Pintegration-tests (unit/slice 336 + integration 422 = 758)
+After this run only test code changed (+2 BuyerEndpointsSecurityTest void tests; focused run 15/15 passed).

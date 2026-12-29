@@ -1,0 +1,156 @@
+{
+  "obligations": [
+    {
+      "id": "XB-02",
+      "description": "Pending payment reconciled; collected funds become durable REFUND_REQUIRED",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-02",
+      "primary_tc": "TC-PAY-06-01"
+    },
+    {
+      "id": "XB-03",
+      "description": "RB-1: COMPLETED then event cancelled before confirm; state transition or approved process",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-04",
+      "primary_tc": "SUP-EC-01"
+    },
+    {
+      "id": "XB-07",
+      "description": "Idempotent mid-way cancellation job (AC-EVT-10-02)",
+      "owner": "BATCH-05/BATCH-04",
+      "status": "OPEN",
+      "work_package": "WP05-02",
+      "primary_tc": "SUP-RC-06"
+    },
+    {
+      "id": "XB-11",
+      "description": "VNPay-specific amount limits",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-03",
+      "primary_tc": "SUP-MN-03"
+    },
+    {
+      "id": "XB-19",
+      "description": "Refund execution and reconciliation for REFUND_REQUIRED (VNPay only per canonical; MOCK disposition)",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-04",
+      "primary_tc": "TC-PAY-07-01"
+    },
+    {
+      "id": "R03-16",
+      "description": "No provider record after the deadline",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-02",
+      "primary_tc": "SUP-PV-04"
+    },
+    {
+      "id": "F04-22",
+      "description": "Stuck PENDING keeps counting towards the account cap",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-02",
+      "primary_tc": "SUP-IV-03"
+    },
+    {
+      "id": "F04-23",
+      "description": "Cancelled-event holds and payment protection",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-04",
+      "primary_tc": "SUP-EC-01"
+    },
+    {
+      "id": "F04-26",
+      "description": "REFUND_REQUIRED releases hold, obligation preserved (D-15-prime)",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-02",
+      "primary_tc": "SUP-IV-04"
+    },
+    {
+      "id": "WEB04-19",
+      "description": "Replace hybrid evidence with real online-payment integration",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-08",
+      "primary_tc": "SUP-WB-07"
+    },
+    {
+      "id": "WP-08B",
+      "description": "Durable alert/risk history and ADMIN disposition projection (BATCH-02 deferred)",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-05",
+      "primary_tc": "TC-PAY-09-01"
+    },
+    {
+      "id": "FR-PAY-09",
+      "description": "History portions of AC-PAY-09-01",
+      "owner": "BATCH-05",
+      "status": "OPEN",
+      "work_package": "WP05-05",
+      "primary_tc": "TC-PAY-09-01"
+    },
+    {
+      "id": "XB-16",
+      "description": "Event schedule/price window pricing obligation",
+      "owner": "BATCH-04",
+      "status": "CLOSED_VERIFIED",
+      "work_package": "-",
+      "primary_tc": "SUP-PR-02"
+    },
+    {
+      "id": "XB-18",
+      "description": "Bundle allocation obligation",
+      "owner": "BATCH-04",
+      "status": "CLOSED_VERIFIED",
+      "work_package": "-",
+      "primary_tc": "SUP-PR-01"
+    },
+    {
+      "id": "XB-B06-01",
+      "description": "Refund eligibility needs ticket lineage/usage semantics beyond minimum guard",
+      "owner": "BATCH-06",
+      "status": "HANDOFF",
+      "work_package": "WP05-04",
+      "primary_tc": "SUP-RF-08"
+    },
+    {
+      "id": "XB-B07-01",
+      "description": "Check-in must refuse scans while a refund claim is active",
+      "owner": "BATCH-07",
+      "status": "HANDOFF",
+      "work_package": "WP05-04",
+      "primary_tc": "SUP-RF-10"
+    },
+    {
+      "id": "XB-B11-01",
+      "description": "Revenue reporting must use provider_environment=VNPAY_PRODUCTION only",
+      "owner": "BATCH-11",
+      "status": "HANDOFF",
+      "work_package": "WP05-03",
+      "primary_tc": "SUP-ENV-04"
+    },
+    {
+      "id": "XB-B14-01",
+      "description": "New admin payment routes added to the three hand-maintained route lists with executable matrix",
+      "owner": "BATCH-14",
+      "status": "HANDOFF",
+      "work_package": "WP05-05",
+      "primary_tc": "SUP-AU-06"
+    },
+    {
+      "id": "XB-B12-01",
+      "description": "OSIV unchanged; new payment paths audited for pre-lock entity loads",
+      "owner": "BATCH-12",
+      "status": "HANDOFF",
+      "work_package": "WP05-02",
+      "primary_tc": "SUP-LK-05"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "batch08-sync-contract/1",
+  "status": "PROPOSAL_NOT_APPROVED (D-B08-04)",
+  "route": "POST /api/checkin/offline/sync",
+  "auth": "X-Device-Key",
+  "request": {
+    "batchId": "uuid",
+    "designationId": "uuid",
+    "certId": "uuid",
+    "fromSeq": "int64",
+    "toSeq": "int64",
+    "closing": "boolean",
+    "chainHead": "hex64|null",
+    "items": {
+      "min": 1,
+      "max": 500,
+      "item": {
+        "idempotencyKey": "uuid",
+        "qrPayload": "string<=4096",
+        "clientCheckinAt": "ISO-8601 exact string",
+        "seq": "int64",
+        "prevHash": "hex64",
+        "hash": "hex64"
+      }
+    }
+  },
+  "response": {
+    "batchId": "uuid",
+    "items": "same order; each {idempotencyKey, outcome,... | error}",
+    "watermark": "int64",
+    "gaps": "[seq]",
+    "closure": "null|{state}"
+  },
+  "item_errors": [
+    "CHECKIN_REQUEST_CONFLICT",
+    "TEMPORARY_FAILURE",
+    "OFFLINE_SEQ_CONFLICT"
+  ],
+  "item_notices": [
+    "OFFLINE_NOT_DESIGNATED"
+  ],
+  "canonical_limits": {
+    "batch_items": "1..500 (PD-13)"
+  },
+  "identity": "unchanged: idempotencyKey + device + fingerprint (BATCH-07)",
+  "server_authority": "serverReceivedAt per item decides window; clientCheckinAt never changed"
+}

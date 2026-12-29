@@ -1,0 +1,998 @@
+[ {
+  "path" : "void",
+  "blockerLevel" : "L2",
+  "pathPid" : 66,
+  "heldByPath" : [ ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "tuple",
+    "mode" : "AccessExclusiveLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+}, {
+  "path" : "void",
+  "blockerLevel" : "T",
+  "pathPid" : 67,
+  "heldByPath" : [ "L2" ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : null
+  }, {
+    "locktype" : "tuple",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+}, {
+  "path" : "void",
+  "blockerLevel" : "L6",
+  "pathPid" : 67,
+  "heldByPath" : [ "L2", "T" ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests_reservation_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices_api_key_hash_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_checkin_records_accepted_entry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_records"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_refund_active"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_pr_refund_request_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "ticket_types"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "ticket_types_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_recon_due"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_checkin_records_event_outcome"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_records_idempotency_key_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_records_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests_payment_request_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_ticket_types_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_payment_requests_txn_ref"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_env_status"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_payment_requests_pending"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_claim_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "ticket_types_ticket_type_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_payment_outstanding_refunds"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices_device_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : null
+  }, {
+    "locktype" : "advisory",
+    "mode" : "ExclusiveLock",
+    "granted" : false,
+    "classid" : 3629169213,
+    "objid" : 1380305656,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+}, {
+  "path" : "void",
+  "blockerLevel" : "C",
+  "pathPid" : 67,
+  "heldByPath" : [ "L2", "T", "L6" ],
+  "pgLocksOfPath" : [ {
+    "locktype" : "advisory",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "classid" : 1406010537,
+    "objid" : 747936359,
+    "relation" : null
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices_api_key_hash_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_checkin_records_accepted_entry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pd_case"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pfc_queue"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_records"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_checkin_records_event_outcome"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_records_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_dispositions"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_records_idempotency_key_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_recon_due"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "ticket_types_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pfc_payment"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "ticket_types"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_financial_cases"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_pr_refund_request_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_ticket_types_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_dispositions_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_payment_requests_txn_ref"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_env_status"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_financial_cases_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_payment_requests_pending"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests_payment_request_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "uq_pfc_open_dedup"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_refund_active"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_pr_claim_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "ticket_types_ticket_type_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "idx_payment_outstanding_refunds"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "payment_requests_reservation_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "AccessShareLock",
+    "granted" : true,
+    "relation" : "checkin_devices_device_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "voided_tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowExclusiveLock",
+    "granted" : true,
+    "relation" : "voided_tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "payment_financial_cases"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_transferred_from"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reservation"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_event"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_pfc_payment"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_ticket_type"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_tickets_one_issued_per_lineage"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "payment_financial_cases_pkey"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "tickets_ticket_id_key"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_root"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_owner"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_expiry"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_pfc_queue"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "idx_tickets_reserved_id"
+  }, {
+    "locktype" : "relation",
+    "mode" : "RowShareLock",
+    "granted" : true,
+    "relation" : "uq_pfc_open_dedup"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ExclusiveLock",
+    "granted" : true,
+    "relation" : null
+  }, {
+    "locktype" : "tuple",
+    "mode" : "AccessExclusiveLock",
+    "granted" : true,
+    "relation" : "payment_financial_cases"
+  }, {
+    "locktype" : "transactionid",
+    "mode" : "ShareLock",
+    "granted" : false,
+    "relation" : null
+  } ],
+  "outcome" : "COMPLETED"
+} ]

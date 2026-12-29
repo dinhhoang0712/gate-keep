@@ -1,0 +1,304 @@
+{
+ "log": [
+  {
+   "t": 0,
+   "m": "A: alerts before",
+   "ServiceDown": "inactive",
+   "OutboxBacklog": "inactive",
+   "DatabasePoolSaturated": "inactive"
+  },
+  {
+   "t": 1,
+   "m": "A: audit-service stopped"
+  },
+  {
+   "t": 101,
+   "m": "A: ServiceDown ->",
+   "state": "firing"
+  },
+  {
+   "t": 102,
+   "m": "A: audit-service started"
+  },
+  {
+   "t": 147,
+   "m": "A: ServiceDown ->",
+   "state": "inactive"
+  },
+  {
+   "t": 151,
+   "m": "B: broker stopped",
+   "outboxPendingBefore": 0
+  },
+  {
+   "t": 153,
+   "m": "B: purchases during the outage",
+   "responses": 360,
+   "p50ms": 254,
+   "p95ms": 553,
+   "maxMs": 975,
+   "codes": {
+    "reserve 201": 180,
+    "pay 201": 180
+   }
+  },
+  {
+   "t": 153,
+   "m": "B: outbox backlog grows while broker is down",
+   "pending": 360
+  },
+  {
+   "t": 419,
+   "m": "B: OutboxBacklog ->",
+   "state": "firing"
+  },
+  {
+   "t": 419,
+   "m": "B: alerts at peak",
+   "ServiceDown": "inactive",
+   "OutboxBacklog": "firing",
+   "DatabasePoolSaturated": "inactive"
+  },
+  {
+   "t": 420,
+   "m": "B: broker started"
+  },
+  {
+   "t": 430,
+   "m": "B: outbox drained",
+   "seconds": 11,
+   "pending": 0
+  },
+  {
+   "t": 460,
+   "m": "B: OutboxBacklog ->",
+   "state": "inactive"
+  },
+  {
+   "t": 468,
+   "m": "B: completed payments still without an issued ticket",
+   "count": 0
+  }
+ ],
+ "samples": [
+  {
+   "t": 151,
+   "hikariActive": 0,
+   "hikariPending": 0,
+   "outboxAge": 0,
+   "pending": 14
+  },
+  {
+   "t": 162,
+   "hikariActive": 10,
+   "hikariPending": 46,
+   "outboxAge": 0.731398,
+   "pending": 360
+  },
+  {
+   "t": 172,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 15.531625,
+   "pending": 360
+  },
+  {
+   "t": 182,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 15.531625,
+   "pending": 360
+  },
+  {
+   "t": 192,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 30.526427,
+   "pending": 360
+  },
+  {
+   "t": 203,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 45.526713,
+   "pending": 360
+  },
+  {
+   "t": 213,
+   "hikariActive": 0,
+   "hikariPending": 0,
+   "outboxAge": 60.524593,
+   "pending": 360
+  },
+  {
+   "t": 223,
+   "hikariActive": 0,
+   "hikariPending": 0,
+   "outboxAge": 60.524593,
+   "pending": 360
+  },
+  {
+   "t": 233,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 75.524718,
+   "pending": 360
+  },
+  {
+   "t": 243,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 90.524786,
+   "pending": 392
+  },
+  {
+   "t": 253,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 90.524786,
+   "pending": 392
+  },
+  {
+   "t": 264,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 105.520592,
+   "pending": 392
+  },
+  {
+   "t": 274,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 120.524696,
+   "pending": 392
+  },
+  {
+   "t": 284,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 120.524696,
+   "pending": 392
+  },
+  {
+   "t": 294,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 135.522986,
+   "pending": 392
+  },
+  {
+   "t": 304,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 150.524549,
+   "pending": 424
+  },
+  {
+   "t": 315,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 150.524549,
+   "pending": 424
+  },
+  {
+   "t": 325,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 165.526572,
+   "pending": 424
+  },
+  {
+   "t": 335,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 180.514054,
+   "pending": 424
+  },
+  {
+   "t": 345,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 180.514054,
+   "pending": 424
+  },
+  {
+   "t": 355,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 195.517608,
+   "pending": 424
+  },
+  {
+   "t": 365,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 210.516605,
+   "pending": 456
+  },
+  {
+   "t": 376,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 210.516605,
+   "pending": 456
+  },
+  {
+   "t": 386,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 225.515248,
+   "pending": 456
+  },
+  {
+   "t": 396,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 240.519068,
+   "pending": 456
+  },
+  {
+   "t": 406,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 240.519068,
+   "pending": 456
+  },
+  {
+   "t": 416,
+   "hikariActive": 2,
+   "hikariPending": 0,
+   "outboxAge": 255.511362,
+   "pending": 456
+  },
+  {
+   "t": 427,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 270.509632,
+   "pending": 488
+  },
+  {
+   "t": 437,
+   "hikariActive": 1,
+   "hikariPending": 0,
+   "outboxAge": 270.509632,
+   "pending": 0
+  },
+  {
+   "t": 447,
+   "hikariActive": 2,
+   "hikariPending": 0,
+   "outboxAge": 0,
+   "pending": 0
+  },
+  {
+   "t": 457,
+   "hikariActive": 0,
+   "hikariPending": 0,
+   "outboxAge": 0,
+   "pending": 0
+  }
+ ],
+ "maxHikariActive": 10,
+ "maxHikariPending": 46
+}

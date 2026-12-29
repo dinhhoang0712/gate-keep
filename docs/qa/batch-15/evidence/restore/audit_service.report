@@ -1,0 +1,8 @@
+dump sha256 82a3218f9be35e52bddc150c342da48069299819e65b8ac2ba85d5f9cc0a4da2 size 1929684 bytes
+schema (owners/privileges verbatim, CHECK deparse normalised): IDENTICAL (287 lines)
+constraints: 33 = 33 OK
+indexes: 29 = 29 OK
+sequences: 3 = 3 OK
+triggers: 7 = 7 OK
+flyway history (version, checksum, success): IDENTICAL (4 rows, latest 4)
+row counts: IDENTICAL across 8 tables (16934 rows)

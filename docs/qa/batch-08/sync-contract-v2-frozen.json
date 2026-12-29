@@ -1,0 +1,58 @@
+{
+  "schema": "batch08-sync-contract/2",
+  "status": "FROZEN_FOR_IMPLEMENTATION (TL Phase 04 ruling, D-B08-04 approved in principle). Changes need a TL-approved amendment.",
+  "route": "POST /api/checkin/offline/sync",
+  "auth": "X-Device-Key (same device authentication as /api/checkin). Authentication happens BEFORE any replay lookup (V19 rule): an unknown or revoked key never reveals whether a batch/item exists.",
+  "removed_from_proposal": ["prevHash", "hash", "chainHead", "fromSeq", "toSeq", "certId (replaced by designationId + authorityEpoch)"],
+  "deferred": ["device observation signatures and hash chain (D-B08-07)"],
+  "request": {
+    "batchId": "uuid, client generated, stable across retries of the same batch",
+    "designationId": "uuid, the authority the observations were made under",
+    "authorityEpoch": "int >= 1, fencing token copied from the trust bundle",
+    "closing": "boolean, true on the closing synchronisation (evidence E1 candidate)",
+    "items": {
+      "min": 1, "max": 500,
+      "item": {
+        "idempotencyKey": "uuid, stable observation identity; global scope as in V19",
+        "seq": "int64 >= 1, strictly increasing per designation on the device",
+        "kind": "ADMISSION | OBSERVATION (client claim, validated against localDecision)",
+        "localDecision": "PROVISIONAL_ADMIT | PROVISIONAL_DENY | NO_DECISION",
+        "localReason": "string <= 40",
+        "qrPayload": "string <= 4096",
+        "clientCheckinAt": "ISO-8601 instant, client claim, never used to decide the window"
+      }
+    }
+  },
+  "rule_S0": {
+    "only_PROVISIONAL_ADMIT_enters_the_admission_engine": true,
+    "client_decision_alone_is_not_sufficient": "the engine re-verifies signature, event, ticket, window (serverReceivedAt), financial state and idempotency",
+    "other_observations": "stored durably as OBSERVED client claims (never ACCEPTED, never a checkin_records row), acknowledged RECORDED after commit",
+    "kind_mismatch": "kind=ADMISSION with localDecision != PROVISIONAL_ADMIT is treated as an observation; kind=OBSERVATION with PROVISIONAL_ADMIT is rejected NOT_ELIGIBLE per item"
+  },
+  "response_200": {
+    "batchId": "uuid",
+    "serverReceivedAt": "ISO-8601 instant",
+    "items": "same order as the request; each {idempotencyKey, seq, status: ACKED | RETRY | REJECTED, outcome?, error?}",
+    "watermark": "highest contiguous seq durably processed; INFORMATIONAL, never permission to delete",
+    "gaps": "[seq] missing below the highest received seq",
+    "authority": "{state, epoch, leaseNotAfter}"
+  },
+  "item_status": {
+    "ACKED": "durably processed; outcome is the authoritative engine outcome (ACCEPTED, DUPLICATE, EXPIRED_WINDOW, TICKET_VOIDED, EVENT_CANCELLED, EVENT_NOT_ACTIVE, WRONG_EVENT, INVALID_SIGNATURE, ...) or RECORDED for observations",
+    "RETRY": "TEMPORARY_FAILURE: nothing was committed for this item; the client keeps it and retries with the same idempotencyKey",
+    "REJECTED": "terminal protocol error for this item: CHECKIN_REQUEST_CONFLICT (same key, different fingerprint or device) or OFFLINE_SEQ_CONFLICT; the client keeps the item BLOCKED for reconciliation, never deletes it"
+  },
+  "batch_level_errors": {
+    "401 DEVICE_NOT_FOUND": "unknown key; nothing stored",
+    "403 DEVICE_REVOKED": "batch rejected, NOTHING processed, client keeps every unacknowledged item (BLOCKED) and shows the reconciliation workflow",
+    "403 AUTHORITY_NOT_ACTIVE": "designation unknown for this device, wrong event, GRANTED (never activated), CLOSED, or epoch mismatch: batch rejected as above. A REVOKED or EXPIRED designation is still ALLOWED to synchronise (reconciliation of observations made while it was valid; the engine re-decides each item with serverReceivedAt); only a revoked DEVICE is refused (TL Phase 04 refinement)",
+    "409 BATCH_CONFLICT": "same batchId with a different item digest",
+    "400": "validation (size, malformed ids, > 500 items)",
+    "413/429": "size / rate limit"
+  },
+  "idempotency": "item identity = idempotencyKey; replay with the same device and fingerprint returns the stored outcome; any other combination is CHECKIN_REQUEST_CONFLICT. Replaying a whole batch is safe.",
+  "fingerprint": "SHA-256('v1\\n' + deviceId + '\\n' + qrPayload + '\\n' + clientCheckinAt in micros) as BATCH-07 V19, extended with kind and localDecision only for observations",
+  "revoked_device_workflow": "reject batch -> client BLOCKED + banner -> operator opens the reconciliation view -> closing evidence E1 only after the observations are acknowledged on a re-authorised device, otherwise E2 cessation; observations are never silently discarded",
+  "limits": {"items": 500, "body_bytes": 2000000, "note": "PoC-08 NGINX sizing NOT_EXECUTED"},
+  "audit": "admissions go through the existing checkin_records insert path and its AE-ADM audit; offline provenance rides in the admission request (D-B08-32); observations audit AE-OFF-007 (OBSERVED, actor DEVICE) after SESSION-AUDIT applies the catalog delta"
+}

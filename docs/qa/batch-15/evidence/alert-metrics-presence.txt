@@ -1,0 +1,26 @@
+# Metric presence on the running b15 services (lines per metric family in /actuator/prometheus)
+== m-b15-audit-service
+http_server_requests_seconds_count=0
+hikaricp_connections_pending=1
+outbox_pending_oldest_age_seconds=0
+audit_ledger_oldest_pending_seconds=0
+kafka_consumer_fetch_manager_records_lag_max=0
+notification_pending_oldest_age_seconds=0
+notification_delivery_failed_total=0
+== m-b15-identity-service
+http_server_requests_seconds_count=0
+hikaricp_connections_pending=1
+outbox_pending_oldest_age_seconds=1
+audit_ledger_oldest_pending_seconds=1
+kafka_consumer_fetch_manager_records_lag_max=0
+notification_pending_oldest_age_seconds=0
+notification_delivery_failed_total=0
+== m-b15-ticketing-platform
+http_server_requests_seconds_count=0
+hikaricp_connections_pending=1
+outbox_pending_oldest_age_seconds=1
+audit_ledger_oldest_pending_seconds=1
+kafka_consumer_fetch_manager_records_lag_max=10
+notification_pending_oldest_age_seconds=1
+notification_delivery_failed_total=1
+(http_server_requests_seconds_count appears after the first request served since the restart)

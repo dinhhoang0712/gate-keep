@@ -1,0 +1,128 @@
+{
+  "web": "http://localhost:58173",
+  "steps": {
+    "catalog": {
+      "events": {
+        "music": {
+          "eventId": "e78a0f3b-e329-4bcd-88f7-9ba82386e9a8",
+          "name": "Đêm nhạc Trịnh Công Sơn - Sài Gòn 2027"
+        },
+        "tech": {
+          "eventId": "26badb5c-5b51-4d36-989e-112616946427",
+          "name": "Hội thảo Chuyển đổi số - Đà Nẵng 2027"
+        },
+        "food": {
+          "eventId": "446793e9-7a8b-4832-bb5e-2903407db051",
+          "name": "Lễ hội Ẩm thực Cố đô - Huế 2027"
+        }
+      },
+      "types": {
+        "music/thuong": "80908955-efe6-4cbe-8280-c681b3884836",
+        "music/giadinh": "6c7298e2-324b-47f2-b2ed-c5f3993f9a20",
+        "music/nhom": "ea445932-d8e9-4dc7-9977-65d8d4d86ea5",
+        "tech/thamdu": "ba0daadb-aff9-4f24-983a-a81e90476b2c",
+        "food/ngay": "a1b0fe83-bb6b-4e7a-8f17-d52752516d0e"
+      }
+    },
+    "coupons": {
+      "TRINH20": "c0b98a61-497d-49d9-989b-23aac8b67c92",
+      "GIAM50K": "ca2144ef-10cb-4856-a40a-9028b248e7c6",
+      "HETHAN10": "6d99a2d7-0119-4c5f-a258-20d7fd062287",
+      "DUNGMOT": "1a967589-5991-4f19-8662-720e3b74b437",
+      "CHIGIADINH": "b8ad1eb5-8579-4a9e-b30e-e71c50547cc2",
+      "TANGBAN100": "c0292f40-476b-43da-8744-4cc767b597d0",
+      "TAMDUNG": "fc6096be-1329-44b4-aedf-a7e1810f7d18"
+    },
+    "purchaseTrinh20": {
+      "reservationId": "91cdc731-8144-48e4-9a45-67d0f0cca722",
+      "total": 720000,
+      "discount": 180000,
+      "ticketCount": 2,
+      "priceSum": 720000,
+      "attempts": 1,
+      "method": "MOCK"
+    },
+    "purchaseGiam50k": {
+      "reservationId": "0465c164-89ec-4364-9e06-9e73723f07f9",
+      "total": 400000,
+      "discount": 50000,
+      "ticketCount": 1,
+      "priceSum": 400000,
+      "attempts": 1,
+      "method": "MOCK"
+    },
+    "purchaseDungmot": {
+      "reservationId": "e7a317fe-117a-4e3e-8a80-19c718e8f217",
+      "total": 382500,
+      "discount": 67500,
+      "ticketCount": 1,
+      "priceSum": 382500,
+      "attempts": 1,
+      "method": "MOCK"
+    },
+    "purchaseFree": {
+      "reservationId": "b93509dd-5073-400d-a78c-312ccdcc7eae",
+      "total": 0,
+      "discount": 450000,
+      "ticketCount": 1,
+      "priceSum": 0,
+      "attempts": 1,
+      "method": "FREE"
+    },
+    "familyPurchase": {
+      "reservationId": "9589e901-c431-44a6-a727-e128ff37a421",
+      "total": 1125000,
+      "discount": 375000,
+      "ticketCount": 4,
+      "priceSum": 1125000,
+      "attempts": 1,
+      "method": "MOCK"
+    },
+    "sixPackSale": {
+      "reservationId": "6db9555f-e047-4700-a393-fdb2e1d110b3",
+      "total": 2100000,
+      "discount": 0,
+      "ticketCount": 6,
+      "priceSum": 2100000,
+      "attempts": 1,
+      "method": "MOCK"
+    },
+    "cancelledHold": {
+      "reservationId": "86230f4f-6dce-4c32-b49a-18c7d0dd81db"
+    },
+    "techBuyA": {
+      "reservationId": "2c4b538f-65bb-4001-a3b1-cdee08e2816b",
+      "total": 300000,
+      "discount": 0,
+      "ticketCount": 1,
+      "priceSum": 300000,
+      "attempts": 2,
+      "method": "MOCK"
+    },
+    "techBuyB": {
+      "reservationId": "be42be1c-757c-4ef8-b970-ec1e3c0d5851",
+      "total": 300000,
+      "discount": 0,
+      "ticketCount": 1,
+      "priceSum": 300000,
+      "attempts": 1,
+      "method": "MOCK"
+    },
+    "techSeats": {
+      "holdReservationId": "dd4e6f41-e567-4b5b-b1d4-e3d2a35bc6de"
+    },
+    "techWaitlist": {
+      "w1": "f1f3a902-8605-4a28-a695-02f057007fd8",
+      "w2": "d9de91fd-6e07-4075-ba5a-81a21237bdce",
+      "w3": "75f9d2d4-16a0-4565-a3aa-9dffed6401da"
+    },
+    "techOffer": {
+      "reservationId": "a4dd9416-9896-4c5f-bf59-c455c0e983ed",
+      "status": "CONVERTED"
+    },
+    "expiryOffer": {
+      "entryId": "c16ea3ea-e100-4d48-95e2-8b77bcc30374",
+      "note": "left unpaid on purpose: becomes EXPIRED by itself after the hold lapses"
+    }
+  }
+}

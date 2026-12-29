@@ -1,0 +1,40 @@
+tc_id,evidence_status,executed_by_test,result,executed_on,coverage_note
+SUP-LG-01,REGRESSION_PASS,CanonicalLateIpnIT (2),PASS,2026-12-12,suite re-run after V17 and settlement rewrite; fixtures unchanged apart from signed TmnCode
+SUP-LG-02,REGRESSION_PASS,PaymentRecoveryIT (21 incl. 10 BATCH-05 tests),PASS,2026-12-12,F-04 tests rewritten per D-01 (see SUP-LG-13)
+SUP-LG-04,REGRESSION_PASS,CanonicalConcurrencyMatrixIT (6),PASS,2026-12-12,full IT sweep excluding EventAdmissionContentionIT
+SUP-LG-05,REGRESSION_PASS,CanonicalReservationApiIT (33),PASS,2026-12-12,3 fixtures updated for V17 constraints (completed_at / VNPAY identity)
+SUP-LG-06,REGRESSION_PASS,Batch04ReservationConcurrencyIT (14),PASS,2026-12-12,fixtures updated for chk_pr_completed_at
+SUP-LG-07,REGRESSION_PASS,Batch04ClosureIT (14),PASS,2026-12-12,fixtures updated for chk_pr_completed_at
+SUP-LG-08,REGRESSION_PASS,Batch04RoutePolicyIT (5) + EventAuthorityRoutesTest,PASS,2026-12-12,capabilities route added to CurrentAuthorityFilter after route-policy test caught the omission
+SUP-LG-09,REGRESSION_PASS,MigrationV16GuardIT (5),PASS,2026-12-12,V16 guard unchanged
+SUP-LG-10,REGRESSION_PASS,VnpayPaymentFlowIT (4),PASS,2026-12-12,
+SUP-LG-03,NOT_RUN,EventAdmissionContentionIT,NOT_RUN,,168 s suite deferred to batch closure
+SUP-LG-11,NOT_RUN,Playwright MOCK journey,NOT_RUN,,Web work not started
+SUP-LG-12,NOT_RUN,Web and Identity regression,NOT_RUN,,Web work not started
+SUP-LG-13,PARTIAL_EVIDENCE,PaymentRecoveryIT D-01 rewrites,PASS,2026-12-12,superseded F-04 tests rewritten not deleted; other superseded cases still to review
+SUP-RC-01,PARTIAL_EVIDENCE,PaymentRecoveryIT#anAbandonedClaimIsRecoveredAndTwoWorkersClaimDisjointRows,PASS,2026-12-12,single JVM; true two-instance run not executed
+SUP-RC-02,PARTIAL_EVIDENCE,PaymentRecoveryIT#anAbandonedClaimIsRecoveredAndTwoWorkersClaimDisjointRows,PASS,2026-12-12,
+SUP-RF-01,PARTIAL_EVIDENCE,PaymentRecoveryIT#refundNeedsAReason...,PASS,2026-12-12,
+SUP-RF-19,PARTIAL_EVIDENCE,PaymentRecoveryIT#refundNeedsAReason...; AdminPaymentControllerTest,PASS,2026-12-12,blank/oversized/missing body -> 400; Web form and docs not yet updated
+SUP-RF-02,PARTIAL_EVIDENCE,PaymentRecoveryIT#refundNeedsAReason...,PASS,2026-12-12,inside-24h refusal executed; exact inclusive boundary not asserted
+SUP-RF-03,PARTIAL_EVIDENCE,PaymentRecoveryIT#refundNeedsAReason...,PASS,2026-12-12,used ticket refused before any provider command
+SUP-RF-07,PARTIAL_EVIDENCE,PaymentRecoveryIT#anActiveRefundClaimBlocksTransferAndScan...; TransferTicketApplicationServiceTest,PASS,2026-12-12,
+SUP-RF-09,PARTIAL_EVIDENCE,PaymentRecoveryIT#aRefundRacingAScanNeverRefundsAnAdmittedTicketNorAdmitsARefundedOne (4 rounds),PASS,2026-12-12,real PostgreSQL; limited rounds
+SUP-RF-10,PARTIAL_EVIDENCE,PaymentRecoveryIT#anActiveRefundClaimBlocksTransferAndScan...,PASS,2026-12-12,scan refused through voided_tickets (deviation 1)
+SUP-RF-11,PARTIAL_EVIDENCE,PaymentRecoveryIT#anActiveRefundClaimBlocksTransferAndScan...,PASS,2026-12-12,no idle-in-transaction payment lock and NOWAIT ticket lock succeeds during provider call
+SUP-RF-12,NOT_RUN,,NOT_RUN,,definitive rejection path covered only by unit tests
+SUP-RS-06,PARTIAL_EVIDENCE,PaymentRecoveryIT#aRefundRacingTheEventCancellationLeavesAConsistentLedger (3 rounds); #cancellingAnEventOpensOneObligationCase...,PASS,2026-12-12,
+SUP-FC-01,PARTIAL_EVIDENCE,PaymentRecoveryIT#financialCasesAreDeduplicated...,PASS,2026-12-12,
+SUP-FC-03,PARTIAL_EVIDENCE,PaymentRecoveryIT#adminFinancialApisFilterAcknowledge...,PASS,2026-12-12,acknowledge idempotent; buyer 403 and anonymous 401
+SUP-FC-04,PARTIAL_EVIDENCE,PaymentRecoveryIT#financialCasesAreDeduplicated...; #adminFinancialApis...,PASS,2026-12-12,append-only trigger executed
+SUP-FC-06,PARTIAL_EVIDENCE,PaymentRecoveryIT#adminFinancialApis...,PASS,2026-12-12,NON_FINANCIAL_CLOSE on VNPAY -> 409; EXTERNAL_REFUND_RECORDED needs evidence and never writes REFUNDED
+SUP-FC-07,PARTIAL_EVIDENCE,PaymentRecoveryIT#aVerifiedSuccessWithAnotherAmount...,PASS,2026-12-12,
+SUP-LK-03,PARTIAL_EVIDENCE,read-only code audit + PaymentRecoveryIT in-flight refund test,PASS,2026-12-12,
+MN-V17-GUARD,PARTIAL_EVIDENCE,MigrationV17GuardIT (9) + preflight + restore rehearsal + Flyway application on main DB 2026-12-12 + post-migration verification,PASS,2026-12-12,applied and verified; runtime Playwright regression still pending
+SUP-LK-01,PARTIAL_EVIDENCE,PaymentRecoveryIT#mixedWorkloadLockObservation (pg_stat_database + blocked-session sampler),PASS,2026-12-12,"rounds=3 samples=221 maxBlockedSessions=2 waitingLockTypes=[advisory, transactionid] deadlocksDelta=0 threadFailures=0; observation of those rounds only, not proof of absence of deadlock"
+SUP-RF-18,PARTIAL_EVIDENCE,PaymentRecoveryIT (3 offline-authority tests),PASS,2026-12-12,D-15: refused 409 while any event-scoped designated device exists once admission opened (recency, revocation and window end ignored as proof); repeated ADMIN request stays refused with 0 provider calls; global (event-less) device does not block
+SUP-RF-15,PARTIAL_EVIDENCE,PaymentRecoveryIT (3 crash windows: before claim commit / after claim before provider call / after provider call before outcome),PASS,2026-12-12,simulated crash points inside one JVM; no real process kill
+SUP-RS-07,PARTIAL_EVIDENCE,PaymentRecoveryIT (refund response vs reconciliation race),PASS,2026-12-12,
+SUP-FC-09,PARTIAL_EVIDENCE,PaymentRecoveryIT (FREE/guest produce no financial case),PASS,2026-12-12,
+SUP-MN-03,PARTIAL_EVIDENCE,VnpayAmountPolicyTest (4) + CreatePaymentRequestApplicationServiceTest (17),PASS,2026-12-12,protocol limits only; merchant per-transaction limits unverified (OI-08)
+SUP-RF-13,PARTIAL_EVIDENCE,VnpayGatewayTest#refundLookupNotFoundNeverConfirmsOrRejectsTheAttempt + PaymentRecoveryIT (lost-ack refund; crash window 3; repeated ADMIN request),PASS,2026-12-12,F-09 business level: durable claim kept; ambiguous outcome stays UNCONFIRMED with a case; repeated ADMIN request sends no second command (provider calls = 1); reconciliation lookup confirms; restart windows never resend blindly

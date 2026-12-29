@@ -1,0 +1,5 @@
+Dataset v8 scenario S9 (offer left unpaid) - observed on qa-b09-live, read-only queries, no data edited.
+offered_at 2026-12-17T05:35:13Z, hold deadline 05:45:13Z; checked 05:53:56Z -> entry status EXPIRED ("offer not paid in time").
+tickets of the offer reservation: CANCELLED / "reservation expired"; ticket type "Vé Ngày": quota 1, issued 0, reserved 0 (no oversell, quota returned).
+outbox: exactly 1 waitlist-offered event for the entry. Audit (source ledger): WAITING -> OFFERED -> EXPIRED (3 WAITLIST_ENTRY_CHANGED, SUCCESS) and 1 RESERVATION_EXPIRED_OR_CANCELLED reason RESERVATION_EXPIRED.
+Consistency query over all ticket types: 0 rows with issued+reserved>quota or reserved<0.

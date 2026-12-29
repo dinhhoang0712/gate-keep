@@ -1,0 +1,99 @@
+{
+  "schema": "batch08-progress/1",
+  "phase": "PHASE_07_DEV_DEPLOYED_AND_VERIFIED",
+  "head": "e686de8",
+  "status": "PROPOSED_ACCEPTED_WITH_DEFERRED_DEPENDENCIES_AWAITING_OWNER_TL",
+  "tests_executed": "limited (client/Edge/model level)",
+  "production_source_changed": false,
+  "migrations_created": 0,
+  "database_modified": true,
+  "findings": {
+    "P0": 1,
+    "P1": 5,
+    "P2": 9,
+    "P3": 5
+  },
+  "test_cases_defined": 111,
+  "test_cases_mandatory": 14,
+  "assertions_defined": 202,
+  "assertions_executed": 0,
+  "decisions_proposed": 21,
+  "fr_total": 2,
+  "ac_batch08": 14,
+  "working_tree_paths_at_fingerprint": 63,
+  "fingerprinted_files": 56,
+  "b07_in_progress_files": 24,
+  "blockers": [
+    "BATCH-07 not accepted; delta audit required",
+    "Technical Lead decisions D-B08-01..06,11,15..19",
+    "Standard Dataset v6.0 not delivered",
+    "HTTPS for phones (D-B08-11)"
+  ],
+  "poc_execution_activated": true,
+  "production_implementation": "NOT_AUTHORIZED",
+  "b07_status": "READY_FOR_FINAL_INTEGRATION_VERIFICATION (peer message; not finally accepted)",
+  "tc_status_counts": {
+    "NOT_EXECUTED": 94,
+    "PASS_WITH_LIMITATION": 17
+  },
+  "findings_added": [
+    "F8-21",
+    "F8-22",
+    "F8-23",
+    "F8-24",
+    "F8-25",
+    "F8-26",
+    "F8-27",
+    "F8-28",
+    "F8-29",
+    "F8-30"
+  ],
+  "decisions_added": [
+    "D-B08-39",
+    "D-B08-40",
+    "D-B08-41",
+    "D-B08-42"
+  ],
+  "updated_at_utc": "2026-12-17T07:00:00Z",
+  "phase05": {
+    "live_e2e": "Edge 4/4, Firefox 4/4, WebKit 2/4 (limitation)",
+    "backend_focused_it": "100/100",
+    "dataset_v7": "applied+validated on isolated stack",
+    "self_approval": "none - stops at TL review"
+  },
+  "phase06": {
+    "live_final": "Edge/Firefox/WebKit 4/4 each",
+    "outage": "OUT-1..3 pass (Edge)",
+    "backend_focused": "59/59",
+    "poc": "43 pass/2 skipped",
+    "dataset_v7": "5 events 10 observations 9 records PASS",
+    "recommended_status": "READY_FOR_FINAL_INTEGRATION_VERIFICATION",
+    "self_approval": "none",
+    "obligation": "single final integrated backend regression on the stable BATCH-08 baseline"
+  },
+  "final_regression": {
+    "status": "PASS",
+    "snapshot": "D:/Dev/project/reliable-event-ticketing-acceptance-b08",
+    "tests": "ticketing 370 unit + 569 IT; audit-contract 74",
+    "finding": "F8-29 fixed"
+  },
+  "dev_deployment": {
+    "migrations_applied": [
+      "V24",
+      "V25",
+      "V26"
+    ],
+    "images": [
+      "ticketing-platform:b08",
+      "audit-service:b08",
+      "reliable-event-ticketing-frontend:b08"
+    ],
+    "identity_unchanged": "identity-service:dev-rev2",
+    "backups": "D:/Dev/project-backups/batch08-pre-deploy (restore verified)",
+    "live": "LIVE-1..4 Edge/Firefox/WebKit PASS on Dev",
+    "dataset_v7": "applied+validated (5 events)",
+    "hardware": "DEFERRED",
+    "self_approved": false,
+    "batch09_started": false
+  }
+}

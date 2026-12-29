@@ -1,0 +1,303 @@
+{
+  "schema": "batch07-manifest/2",
+  "batch": "BATCH-07",
+  "phase": "final (accepted by Technical Lead within Development scope)",
+  "head": "e686de8",
+  "hash_policy": "sha256 over LF-normalised bytes",
+  "ba_baseline": "unchanged",
+  "generated_at_utc": "2026-12-16T18:34:04Z",
+  "files": [
+    {
+      "path": "docs/design/batch-07/00-Baseline-and-Handoff.md",
+      "sha256": "c17bdface742c94ecdc99e5f11b80b9b85f10d42a2c6f002d29c8e33c98422e0"
+    },
+    {
+      "path": "docs/design/batch-07/01-Requirement-Inventory.md",
+      "sha256": "4314af58ac94d5ad0b6ee8012c4743daf69620f311020f7e4a0000e9ddaa4e42"
+    },
+    {
+      "path": "docs/design/batch-07/02-Business-Rules-and-Policy-Audit.md",
+      "sha256": "7cf3488d026fb1c6d070e39a32b836cde182ce880b7a75ef4f866cd652c3d6d6"
+    },
+    {
+      "path": "docs/design/batch-07/03-Backend-System-Audit.md",
+      "sha256": "04414f20f8c5afd8e2d41493286b42e8fed993d39347c65763523f49fd5af198"
+    },
+    {
+      "path": "docs/design/batch-07/04-Frontend-System-Audit.md",
+      "sha256": "8f6f21b9fc94b5aaa892404b0ffa2b291eaef5c42085163f7bab71aa24adead2"
+    },
+    {
+      "path": "docs/design/batch-07/05-Database-Integrity-Audit.md",
+      "sha256": "f613402f44f8eb4a05111ddfad4e78191c4ed5ce5d58c343749a66027cd9912e"
+    },
+    {
+      "path": "docs/design/batch-07/06-Device-State-Machine.md",
+      "sha256": "a6fe09aa67a7f721221cdf0ed9365a196af8050584a193d85e774bbaac3401c7"
+    },
+    {
+      "path": "docs/design/batch-07/07-Device-Authentication-and-Authorization.md",
+      "sha256": "832afc81cca5d157379128e9ab85ed87bcc8840ca9d1053d6b65792c737d9034"
+    },
+    {
+      "path": "docs/design/batch-07/08-QR-Verification-Design.md",
+      "sha256": "738b7d2ec53dde0dca72683c19467f9ff0a58a9370a260e0f20d2fd39f847650"
+    },
+    {
+      "path": "docs/design/batch-07/09-Online-Admission-Technical-Design.md",
+      "sha256": "6ed228c03624b69b3d76cbfb4121d6a2fabf66af23e3ccdfc688d4f6aeddbea6"
+    },
+    {
+      "path": "docs/design/batch-07/10-Idempotency-and-Duplicate-Prevention.md",
+      "sha256": "305943d018b450dbbe16cea77ebbc60c3da148c77c35c807d9f56c1b7815d23c"
+    },
+    {
+      "path": "docs/design/batch-07/11-Concurrency-and-Locking.md",
+      "sha256": "b12e39661c75f261ed3af2c90abdd9fefb8437001868f281639c287ae57e0e0d"
+    },
+    {
+      "path": "docs/design/batch-07/12-Financial-and-Ticket-Safety.md",
+      "sha256": "bee6110dc35ace66ded8cda075a5d497087f71eb9122ba3a8d790b1a44199f7a"
+    },
+    {
+      "path": "docs/design/batch-07/13-Offline-Boundary-and-Cross-Batch-Dependencies.md",
+      "sha256": "060c6adbb7ccece7ed3f9dfdb2f758fb317f150fb752b0f6caa19e46f24fbe58"
+    },
+    {
+      "path": "docs/design/batch-07/14-API-Contract-Delta.md",
+      "sha256": "541298fa34bcff83e19001b3f12d2e5b8b830cf4bf951168ae8cd7a351e93c1b"
+    },
+    {
+      "path": "docs/design/batch-07/15-Web-Scanner-and-Device-UI.md",
+      "sha256": "f1f6e2a244ee043685b3d6647b8fe448f22056adf2b38daa79fad43de4756d9d"
+    },
+    {
+      "path": "docs/design/batch-07/16-Migration-Proposal.md",
+      "sha256": "5e0be9fb119da437d6e4737d71b8ca3be9d4fe0cd5d2b64c4bd16b5005dda0a4"
+    },
+    {
+      "path": "docs/design/batch-07/17-QA-Test-Plan.md",
+      "sha256": "9025156608b8210a8fc962abd04cb0534321828c4b0e3a8f6f38a985c73f1164"
+    },
+    {
+      "path": "docs/design/batch-07/18-Dataset-v6-Plan.md",
+      "sha256": "97915458c8b93a297264aefd9b807d0136b024056c60c007348696c520d2d656"
+    },
+    {
+      "path": "docs/design/batch-07/19-Implementation-Work-Packages.md",
+      "sha256": "9f34fbd804cffd3d88fddddabb2569496132e611fbf9bc4f4f64a93bb07841ad"
+    },
+    {
+      "path": "docs/design/batch-07/20-Decision-Register.md",
+      "sha256": "ca1b1d00cc7736b78fe240fcbecc41fbabdbf8ce783de7264f104d435cccf768"
+    },
+    {
+      "path": "docs/design/batch-07/21-Scanner-Portal.md",
+      "sha256": "31f4f6ece3779da113ed66ffab19666fb8620a7b8d0eb27d28640830e6edbf03"
+    },
+    {
+      "path": "docs/design/batch-07/22-Virtual-Scanner-Lab.md",
+      "sha256": "63ff8cb85ba4bf10475be6ecbd8e0b80d706182c30bb9acbc88698226fd9bd4e"
+    },
+    {
+      "path": "docs/design/batch-07/23-Dataset-v6-Result.md",
+      "sha256": "aa8db3e04001f4c98d1ee6396b39cb4e4bdbca94f5dca315b6a832f36d66e6bb"
+    },
+    {
+      "path": "docs/design/batch-07/24-Test-Isolation-and-Evidence.md",
+      "sha256": "0e6b61c48f3bacf17ec86cc5b40cb53e8e6713674f57112b92329aa515a49902"
+    },
+    {
+      "path": "docs/design/batch-07/25-BATCH-08-Handoff.md",
+      "sha256": "a60afec4ffaaaed8c4c95b7fde9611f52b560cfa2cf05c2caf6fbf478910bf6b"
+    },
+    {
+      "path": "docs/design/batch-07/26-Closure-Technical-Lead-Review.md",
+      "sha256": "c6fb67956e750fd22efdc269c42f616d1ff4cb8e1e57af63cf1d4a294e832824"
+    },
+    {
+      "path": "docs/design/batch-07/README.md",
+      "sha256": "223361fcacd65e5bc8268cf66abb743cdcdfb95f739ce032baf7f649ff85f0ef"
+    },
+    {
+      "path": "docs/design/batch-07/final-report-vi.md",
+      "sha256": "8984c364b83ff87e90dc98cce0d1c5f9c69ccf0123c3ca957df116f93bfccd78"
+    },
+    {
+      "path": "docs/design/batch-07/scanner-lan-https-demo-vi.md",
+      "sha256": "fb152152e18a9cceaf73cb0e2b4e6dc0c6a5387090591bc62789fe1fb15ef69a"
+    },
+    {
+      "path": "docs/qa/batch-07/acceptance-criteria-matrix.csv",
+      "sha256": "4d5edfb842ac4ca8f95f47ff15868465b4e51fa7ec20f92fcff20b1a3c54a8e9"
+    },
+    {
+      "path": "docs/qa/batch-07/admission-result-contract.json",
+      "sha256": "30711a4bb05975045cdb7349aa35cfdd154887875639b4761e229235262e965c"
+    },
+    {
+      "path": "docs/qa/batch-07/assertion-coverage-matrix.csv",
+      "sha256": "d7219244acb4f5b4a49bc0c33812b719f4ac7d9c4a14c3ecd7d40c727ebf836c"
+    },
+    {
+      "path": "docs/qa/batch-07/concurrency-risk-matrix.csv",
+      "sha256": "dcba762503cf5ce0d8aaa5ca527ce2a5b6231923113c47d9ef48f8182f8a2ecc"
+    },
+    {
+      "path": "docs/qa/batch-07/cross-batch-obligations.csv",
+      "sha256": "700b24ca1cd2bb9e3a460dc737c1b820f61b16922498c10175729be6d1335e41"
+    },
+    {
+      "path": "docs/qa/batch-07/device-state-transitions.json",
+      "sha256": "f790521f8f0d2fbd347a36f09e5fb367ad2a363589aa2bdbca4188f112a80ed3"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/after-closure-fingerprint.txt",
+      "sha256": "06925c36bdd04567460b4c92acbb3c66e53e39a6e10ba8796e3f68c53f13837d"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/after-closure-subset-check.txt",
+      "sha256": "346296c898a90726de8e447d1abdb29e66b4557890392e8175315cfb4545e44e"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/after-full-regression.txt",
+      "sha256": "ef6b715fe6711d538a293b6a498e2ced60a858a94a3e8a5017e528b793494db5"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/after-subset-check.txt",
+      "sha256": "346296c898a90726de8e447d1abdb29e66b4557890392e8175315cfb4545e44e"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/backend-test-report-summary.json",
+      "sha256": "cee062839abf3b1939ad2b50e0e6a5d9ac1240b0923640a6a015007ca32676ef"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/baseline-after-v19.txt",
+      "sha256": "5aa38865367576430968c1fe64692c104f7ea09f68d89e69e33ab7870e64e927"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/baseline-before.txt",
+      "sha256": "708e67db3350969da994d71c4129f9b5591520f49997ac610fe7c94eec70020b"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/baseline-readonly.sql",
+      "sha256": "57bc469f0181502d5b6c1bc335aeb20615ce2ccab263c6d03e6ed977b2fd06b9"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/baseline-subset-check.sql",
+      "sha256": "de7d24c179f7e2a4c7e47e67ba0d16f8f50a1bfba8ba71a89be8f1aad99f9538"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/baseline-subset-result.txt",
+      "sha256": "346296c898a90726de8e447d1abdb29e66b4557890392e8175315cfb4545e44e"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/before-full-regression.txt",
+      "sha256": "2b8dabdd9892ec7352070fafc6f3e66e6bb7896721928ecc69e8e741b37d3d9e"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/closure-concurrency-evidence.txt",
+      "sha256": "b86c780154f40ebd8374a8db25d66672809a1e71fcb1321add3346137ebb38f8"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/dataset/seed-manifest-v6.json",
+      "sha256": "1b606f1ae9b6c5b5c2945ecc3409fcc055207efda0ad1fa876b0358f5c3bd139"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/dev-db-delta-final.txt",
+      "sha256": "5ead9defc15999b954f6f4e437dfa8b972c41bd50a64eab9de84aa4a68922c9a"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/dev-db-delta-result.txt",
+      "sha256": "f594047a4f5dc131dfc7eb5f52b342371bdb2d288cb0c8517d89c101718dd794"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/dev-db-delta.sql",
+      "sha256": "29358720b4bb9a06f7922970656dc99c371b3f539a5b2ecc99937db6d838a4e4"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/final-closure-focused-run.txt",
+      "sha256": "fe299c4c7defae238c174bd6b735c184093ce3cd54721d571a00e092ccfda257"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/fixture-provenance.txt",
+      "sha256": "d5bad353a4f74843e964f31f2c0d8d9e789a2fbd1eee18ebf2dfed4d41ffaaf2"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/flaky-TC_EVT_06_S1-reproduction.txt",
+      "sha256": "a970f721208e63a72a457408c306e29fc4eb87ed274a8f1d046db0afabb32891"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/full-regression-class-results.txt",
+      "sha256": "2a1feb27892f7bd259bd377b171f3e645470604e135853068c52ba9db5579e50"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/manifest-ids.txt",
+      "sha256": "62c08575ec7c805e16c4b8a89a8ebf125c9c66ddbf5c941c18261ba94db93db9"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/npm-ci-result.txt",
+      "sha256": "bc6380bbf22eea9b6f56a0e477e0508054f5276e67681c74ddfd10ba9e7bfe26"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/phase02-status.json",
+      "sha256": "e2f40eafb5ae2b37ccee025c9c3569b21d5205213592e83eaf8c3d82694ecc18"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/pool-starvation-reproduction.txt",
+      "sha256": "14876ca2af8697432f47b58f1bc0ef82d896fbd71fe02b4f7fd699b736b03219"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/restore-check-fingerprint.txt",
+      "sha256": "708e67db3350969da994d71c4129f9b5591520f49997ac610fe7c94eec70020b"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/restore-v19-result.txt",
+      "sha256": "a818fcf70c49118e3f9d33436b33bd5dfe77f05b3e805fb98b203b1a9e58e195"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/scanner-lab-report.json",
+      "sha256": "32e861c550936b8a9c392ce82e0b41e9fcf502c9657133caff86b4e28db158aa"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/voided-matching-now.txt",
+      "sha256": "fc28e20f7fbd50368f4e16a8d12f64316a56573afe3f6243ec4f529850a2ffdd"
+    },
+    {
+      "path": "docs/qa/batch-07/evidence/voided-no-ticket-now.txt",
+      "sha256": "62c08575ec7c805e16c4b8a89a8ebf125c9c66ddbf5c941c18261ba94db93db9"
+    },
+    {
+      "path": "docs/qa/batch-07/findings.csv",
+      "sha256": "ac4d5b5bad7b6b5439578afc0f64fe12e2cda719a8d4f09e5152906131f07ca2"
+    },
+    {
+      "path": "docs/qa/batch-07/implementation-evidence.csv",
+      "sha256": "b96671d76b45dbf1a16160dbe9afe840179455ad2e48930604d5fb01985b8f67"
+    },
+    {
+      "path": "docs/qa/batch-07/open-issues.csv",
+      "sha256": "39bca055236bd0a67a731c7df377a7b2f7980eeeab13b3e159459aa7111a9727"
+    },
+    {
+      "path": "docs/qa/batch-07/progress.json",
+      "sha256": "6080b2fee5578523ce598e9be185504348b1e941b49fb92bb4e75d105892de4d"
+    },
+    {
+      "path": "docs/qa/batch-07/requirements-inventory.csv",
+      "sha256": "bb162eb3a48a124c4b7cb20677d9b12b0b69f41c5dfa94661c947c3fa1798110"
+    },
+    {
+      "path": "docs/qa/batch-07/test-cases.json",
+      "sha256": "d81f5428f527bb5a61e3244ca2f27ab9f29b673b54b1c2963e4479c95620cf18"
+    },
+    {
+      "path": "docs/qa/batch-07/test-execution-results.csv",
+      "sha256": "5faff70bc5187792f74002c6e0583013b1000e0357e66ae9fa4ccf472040c1e8"
+    },
+    {
+      "path": "docs/qa/batch-07/validation-report.json",
+      "sha256": "bfa4a58110996686c6533b5b2403bcd6a6ac5c8d167ec8ddd4d60fca241cbea1"
+    }
+  ]
+}

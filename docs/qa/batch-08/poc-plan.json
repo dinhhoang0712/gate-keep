@@ -1,0 +1,299 @@
+{
+  "schema": "batch08-poc-plan/1",
+  "status": "EXECUTED_WAVE_1_PARTIAL",
+  "note": "Executed under TL conditional authorization (Phase 03). See execution blocks. Nothing here is physical-device proof.",
+  "pocs": [
+    {
+      "poc_id": "PoC-01",
+      "question": "Web Crypto verification and bundle JWS on real engines",
+      "environment": "Playwright (Chromium, Firefox, WebKit) against a local static page; browsers must be installed with explicit authorisation",
+      "allowed_dependencies": "none new",
+      "test_inputs": "synthetic RSA keys; valid/altered/unknown-kid QR vectors identical to server verifier vectors",
+      "expected_outcomes": "client verdicts equal server verdicts; non-extractable import works; exportKey fails",
+      "metrics": "pass/fail per vector per engine; verify time p95",
+      "resource_limits": "<=5 min, <=1 GiB RAM, 200 vectors",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure",
+      "status": "PARTIAL",
+      "execution": {
+        "status": "PARTIAL",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "Vectors (11 QR + 5 bundle) identical in node Web Crypto and Edge; exportKey on imported key fails (non-extractable); p95 verify 0.2-0.3 ms. Firefox/WebKit NOT_EXECUTED (browsers not installed); synthetic keys only; server-verdict equality (server verifier ignores kid) NOT_EXECUTED.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-02",
+      "question": "IndexedDB atomic admission, strict durability, crash recovery",
+      "environment": "same",
+      "allowed_dependencies": "none (native IndexedDB)",
+      "test_inputs": "1000 synthetic admissions; forced page kill at random points",
+      "expected_outcomes": "no recorded UI before oncomplete; no acknowledged item lost; SENDING recovered",
+      "metrics": "lost records count, recovery time",
+      "resource_limits": "<=1000 items, <=10 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure; any inconsistent record found",
+      "status": "PASS_WITH_LIMITATION",
+      "execution": {
+        "status": "PASS_WITH_LIMITATION",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "1000 admissions contiguous seq and durable on reload; duplicate key/maxEntries/clone-failure leave no residue; page killed mid-enqueue left 0 orphan entries; persistent-profile restart preserved queue and recovered SENDING->PENDING; v1->v2 schema upgrade preserves data; quota (5-byte CDP override on fresh DB) gives explicit QUOTA with no residue. Limits: realistic quota/eviction and low-disk behaviour UNVERIFIED; kill was a page close not an OS crash; legacy admissions have no entries row after upgrade (backfill decision needed); strict-durability option not exercised.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-03",
+      "question": "Native IndexedDB vs Dexie ergonomics and size",
+      "environment": "scratch directory outside repo",
+      "allowed_dependencies": "Dexie in scratch only, after separate dependency authorisation",
+      "test_inputs": "same workload as PoC-02",
+      "expected_outcomes": "decision data only",
+      "metrics": "LOC, bundle bytes, failure-mode behaviour",
+      "resource_limits": "<=30 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "no dependency authorisation",
+      "status": "DEFERRED",
+      "execution": {
+        "status": "DEFERRED",
+        "executed_at_utc": null,
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "Dexie not authorised for first wave.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-04",
+      "question": "Web Locks and unique-constraint multi-tab correctness",
+      "environment": "Playwright two pages same context",
+      "allowed_dependencies": "none",
+      "test_inputs": "two tabs scanning concurrently; Web Locks disabled variant",
+      "expected_outcomes": "one writer; no duplicate seq/idempotencyKey; stale writer aborted",
+      "metrics": "violations count",
+      "resource_limits": "<=5 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure",
+      "status": "PASS_WITH_LIMITATION",
+      "execution": {
+        "status": "PASS_WITH_LIMITATION",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "Two real pages raced 300 enqueues (64/236 split, 8 writer switches in seq order): exactly one winner per ticket/key, seq contiguous. Web Locks: single PRIMARY, SECONDARY denied, lock released when the primary tab is killed. Unsupported Web Locks: explicit DEGRADED mode, unique keys still enforce correctness. Limits: Edge only; same browser context; Safari/Firefox UNVERIFIED.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-05",
+      "question": "Sync protocol under response loss, duplicates, gaps, partial failure",
+      "environment": "isolated PostgreSQL; in-process server from a test harness that does not edit production source (prototype in test scope only after authorisation)",
+      "allowed_dependencies": "none",
+      "test_inputs": "100 and 500 item batches; killed responses; duplicate/conflicting batch ids; revoked device",
+      "expected_outcomes": "0 duplicate ACCEPTED, 0 lost, items never dropped by max-seq, S0 holds",
+      "metrics": "duplicate/lost counts, p95 batch time",
+      "resource_limits": "<=500 items/batch, <=15 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure",
+      "status": "PARTIAL",
+      "execution": {
+        "status": "PARTIAL",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "Client side only: per-item ack, partial response, missing item, conflict, revoked-batch refusal, response loss, restart recovery, watermark never deletes (node unit tests + IndexedDB integration). Server side (V19 identity, partial ack, gaps, revoked device) NOT_EXECUTED: no sync v2 endpoint exists and the contract (D-B08-04, D-B08-25, D-B08-35) is not approved.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-06",
+      "question": "Restart, sleep, suspension detection per browser",
+      "environment": "Playwright plus emulated clocks; real sleep only on hardware-deferred device tests",
+      "allowed_dependencies": "none",
+      "test_inputs": "Date.now offsets, monotonic stall emulation, page freeze/resume",
+      "expected_outcomes": "calibration lost when D>2s; no false admission",
+      "metrics": "detection latency, false positives",
+      "resource_limits": "<=10 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure",
+      "status": "NOT_EXECUTED",
+      "execution": {
+        "status": "NOT_EXECUTED",
+        "executed_at_utc": null,
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "Real sleep/suspension needs hardware (A7-0094 deferred). Wall-clock jump and monotonic stall emulated in node only.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-07",
+      "question": "StorageManager persist/estimate/quota/eviction matrix",
+      "environment": "Playwright where possible; iOS installed-app behaviour hardware-deferred (A7-0094)",
+      "allowed_dependencies": "none",
+      "test_inputs": "storage fill to quota; persist() requests",
+      "expected_outcomes": "documented matrix per engine",
+      "metrics": "quota bytes, persist result",
+      "resource_limits": "<=10 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure",
+      "status": "NOT_EXECUTED",
+      "execution": {
+        "status": "NOT_EXECUTED",
+        "executed_at_utc": null,
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "persist()/estimate()/eviction matrix not run; only the CDP quota override in PoC-02.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-08",
+      "question": "NGINX body size and rate-limit with 100/500 items",
+      "environment": "separate local nginx container and stub upstream; NOT the project compose stack",
+      "allowed_dependencies": "none",
+      "test_inputs": "100 and 500 item payloads",
+      "expected_outcomes": "no 413/429 for NFR-06 load with configured limits",
+      "metrics": "status codes, latency",
+      "resource_limits": "<=5 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure; touching shared compose",
+      "status": "NOT_EXECUTED",
+      "execution": {
+        "status": "NOT_EXECUTED",
+        "executed_at_utc": null,
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "NGINX body/rate limit: needs shared nginx.conf coordination; frontend/nginx.conf is modified by another session.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-09",
+      "question": "Clock estimator characterisation",
+      "environment": "browser + local server returning serverTime",
+      "allowed_dependencies": "none",
+      "test_inputs": "RTT samples on loopback and emulated 50-300 ms; D noise floor; rho estimate",
+      "expected_outcomes": "u distribution vs 2s/5s thresholds; D noise below 2s",
+      "metrics": "u_cal percentiles, D noise, drift ppm",
+      "resource_limits": "<=30 min (rho needs a long run: capped)",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure",
+      "status": "PASS_WITH_LIMITATION",
+      "execution": {
+        "status": "PASS_WITH_LIMITATION",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "ServerClock calibrated against a local server: u_cal 0.10 s, RTT 2-5 ms, timer resolution 0.1 ms in Edge; Date.now override of +5 s => CALIBRATION_LOST then recalibration restores; reload => UNCALIBRATED (fail closed). Limits: wall change emulated by overriding Date.now, not an OS clock change; drift rho=200 ppm and eps=0.1 s placeholders remain UNMEASURED; localhost RTT is not venue-network RTT.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-10",
+      "question": "Refund claim vs designation/snapshot race (GAP-2)",
+      "environment": "isolated PostgreSQL, deterministic two-order harness copying Batch07ClosureConcurrencyIT technique",
+      "allowed_dependencies": "none",
+      "test_inputs": "N>=25 rounds each order",
+      "expected_outcomes": "invariant: never (claim without hold in snapshot AND active offline authority); no deadlock",
+      "metrics": "invariant violations, lock waits",
+      "resource_limits": "<=15 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure; lock-order violation",
+      "status": "PASS_MODEL_ONLY",
+      "execution": {
+        "status": "PASS_MODEL_ONLY",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "Isolated postgres:16-alpine 16.14: control reproduces the race (ticket both refund-held and in the snapshot) under the current claim protocol; proposed protocol (claim/transfer/void take G shared + L1 FOR SHARE; designation takes G exclusive + L1 FOR UPDATE then snapshots) keeps the invariant in both orders for refund, transfer and manual void, with observed lock waits (pg_locks), rollback of either side, cancellation exception preserved, shared/shared concurrent. Limits: model schema, production code NOT executed; no real JPA/Spring transaction boundaries; gate mode off is model logic only.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-11",
+      "question": "Key-rotation compatibility vectors",
+      "environment": "scratch prototype keyring verifier (not production)",
+      "allowed_dependencies": "none",
+      "test_inputs": "legacy kid, key2, VERIFY_ONLY, REVOKED, mismatch, unknown",
+      "expected_outcomes": "vectors per doc 33 section 5.3",
+      "metrics": "pass/fail per vector",
+      "resource_limits": "<=5 min",
+      "isolation": "Testcontainers PostgreSQL with random port per run (TestInfrastructureIsolationGuard pattern); browsers use a temporary profile directory; no shared Development endpoint, DB, Kafka or Docker Compose stack; no network egress beyond localhost",
+      "cleanup": "delete temp browser profiles and scratch directory; Testcontainers removes containers; evidence JSON copied to docs/qa/batch-08/poc-evidence/ only after authorisation",
+      "stop_conditions": "any contact with a shared runtime/endpoint; any production-file edit needed; a command that would delete a volume; limits exceeded; guard failure; would require editing production",
+      "status": "PARTIAL",
+      "execution": {
+        "status": "PARTIAL",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "Keyring vectors executed in client verifier (legacy kid, verify-only, expired verify-only, revoked, unknown, kid swap). Server keyring/JWKS rotation NOT_EXECUTED (server verifier ignores kid).",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl (generated, git-ignored)",
+          "poc/batch-08/pg-gate/pg-poc-evidence.json"
+        ],
+        "cleanup": "docker containers removed, temp browser profiles deleted; scratch builds under frontend/tmp (git-ignored)"
+      }
+    },
+    {
+      "poc_id": "PoC-12",
+      "question": "Service Worker install/update/offline shell lifecycle (added by TL ruling, Group G)",
+      "environment": "Edge via Playwright against production build output served by a local static server on 127.0.0.1:47081",
+      "allowed_dependencies": "none",
+      "status": "FAIL_DEFECT_FOUND",
+      "execution": {
+        "status": "FAIL_DEFECT_FOUND",
+        "executed_at_utc": "2026-12-16T12:20:23Z",
+        "environment": "Edge 159 (channel msedge, headless) on Windows 11; Node v20.20.1; postgres:16-alpine 16.14 (Docker 29.2.1)",
+        "result": "As shipped, the production build generates checkin-sw.js listing /assets/admin-devices-kvCwaaVD.js which is absent from the output; cache.addAll rejects, installation fails and the registration is discarded (0 registrations after 2.5 s): the offline shell is never installed. With that single entry removed in a SCRATCH copy the lifecycle works: install, offline reload renders the shell, update waits (no skipWaiting), new cache after tabs close and old cache deleted, offline reload on new version, no /api path cached, offline /api fetch fails, IndexedDB queue preserved. Limits: v2 build is a renamed-asset emulation, not a real second build; Edge only; checks App Shell render, not full scanning offline.",
+        "evidence": [
+          "frontend/tmp/poc-batch08-evidence.jsonl"
+        ],
+        "cleanup": "scratch builds under frontend/tmp"
+      }
+    }
+  ]
+}
