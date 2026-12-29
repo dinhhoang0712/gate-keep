@@ -8,7 +8,7 @@
 #>
 param(
     [string]$LanIp,
-    [string]$TlsDir = (Join-Path $env:USERPROFILE ".eventhub-dev-tls"),
+    [string]$TlsDir = (Join-Path $env:USERPROFILE ".gate-keep-dev-tls"),
     [int]$MinDaysLeft = 3,
     [switch]$CheckOnly
 )
@@ -35,7 +35,7 @@ function Test-Expiry($file) {
     [math]::Floor(($end - [datetime]::UtcNow).TotalDays)
 }
 function Test-Reusable {
-    $ca = Join-Path $TlsDir "eventhub-dev-ca.crt"; $srv = Join-Path $TlsDir "scanner-server.crt"; $key = Join-Path $TlsDir "scanner-server.key"
+    $ca = Join-Path $TlsDir "gate-keep-dev-ca.crt"; $srv = Join-Path $TlsDir "scanner-server.crt"; $key = Join-Path $TlsDir "scanner-server.key"
     if (-not ((Test-Path $ca) -and (Test-Path $srv) -and (Test-Path $key))) { return "missing files" }
     $caDays = Test-Expiry $ca; $srvDays = Test-Expiry $srv
     if ($caDays -lt $MinDaysLeft) { return "CA expires in $caDays day(s)" }
@@ -46,17 +46,17 @@ function Test-Reusable {
     return $null
 }
 $why = Test-Reusable
-if (-not $why) { Write-Output "REUSE: CA and server certificate are valid for $LanIp (CA $(Test-Expiry (Join-Path $TlsDir 'eventhub-dev-ca.crt')) d, server $(Test-Expiry (Join-Path $TlsDir 'scanner-server.crt')) d left)." }
+if (-not $why) { Write-Output "REUSE: CA and server certificate are valid for $LanIp (CA $(Test-Expiry (Join-Path $TlsDir 'gate-keep-dev-ca.crt')) d, server $(Test-Expiry (Join-Path $TlsDir 'scanner-server.crt')) d left)." }
 elseif ($CheckOnly) { Write-Output "REISSUE NEEDED: $why"; exit 3 }
 else {
     Write-Output "REISSUE: $why"
-    $caFile = Join-Path $TlsDir "eventhub-dev-ca.crt"
+    $caFile = Join-Path $TlsDir "gate-keep-dev-ca.crt"
     if ((Test-Path $caFile) -and (Test-Expiry $caFile) -lt $MinDaysLeft) { throw "The CA itself is (nearly) expired. Delete $TlsDir after removing the old CA from phones, then rerun (new CA must be installed on phones again)." }
     & (Join-Path $repo "scripts\scanner-lan-cert.ps1") -LanIp $LanIp -OutDir $TlsDir | Out-Null
     $why = Test-Reusable; if ($why) { throw "Certificate still not usable after reissue: $why" }
 }
-$fp = (& $openssl x509 -in (Join-Path $TlsDir "eventhub-dev-ca.crt") -noout -fingerprint -sha256) -replace '^.*Fingerprint=', ''
-Write-Output "CA file for phones (public certificate only): $(Join-Path $TlsDir 'eventhub-dev-ca.crt')"
+$fp = (& $openssl x509 -in (Join-Path $TlsDir "gate-keep-dev-ca.crt") -noout -fingerprint -sha256) -replace '^.*Fingerprint=', ''
+Write-Output "CA file for phones (public certificate only): $(Join-Path $TlsDir 'gate-keep-dev-ca.crt')"
 Write-Output "CA SHA-256 fingerprint (compare on the phone before trusting): $fp"
 Write-Output "MOBILE_TLS_DIR=$TlsDir"
 Write-Output "MOBILE_LAN_IP=$LanIp"

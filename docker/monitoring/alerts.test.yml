@@ -8,9 +8,9 @@ tests:
   - name: ServiceDown fires after one minute down, stays quiet while up
     interval: 15s
     input_series:
-      - series: 'up{job="eventhub",instance="audit"}'
+      - series: 'up{job="gate-keep",instance="audit"}'
         values: '1x8 0x30'
-      - series: 'up{job="eventhub",instance="ok"}'
+      - series: 'up{job="gate-keep",instance="ok"}'
         values: '1x40'
     alert_rule_test:
       - eval_time: 1m
@@ -19,7 +19,7 @@ tests:
       - eval_time: 4m
         alertname: ServiceDown
         exp_alerts:
-          - exp_labels: {job: eventhub, instance: audit}
+          - exp_labels: {job: gate-keep, instance: audit}
 
   - name: ApiServerErrors fires above 1 percent of requests for 5 minutes
     interval: 30s

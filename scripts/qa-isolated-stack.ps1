@@ -1,7 +1,7 @@
 <#
  Ephemeral, ISOLATED QA stack for the live Playwright regressions (BATCH-02/03/04/05). Local development only.
 
- What it creates (every Docker object carries the label com.ticketing.qa=b05 and the name prefix qa-b05-):
+ What it creates (every Docker object carries the label com.gatekeep.qa=b05 and the name prefix qa-b05-):
    network  qa-b05-net
    qa-b05-pg-identity   PostgreSQL 16  127.0.0.1:15436   (copy of the identity dataset, restored from a read-only pg_dump)
    qa-b05-pg-ticketing  PostgreSQL 16  127.0.0.1:15437   (restored from the pre-V17 backup file; Flyway then applies V17)
@@ -26,7 +26,7 @@ $logs = Join-Path $stateDir "logs"; New-Item -ItemType Directory -Force $logs | 
 $P = @{ pgIdentity = 15436; pgTicketing = 15437; kafka = 19092; storage = 19000; identity = 18087; ticketing = 18091; mail = 12525; web = 15173 }
 $MainPorts = 5436, 5437, 9092, 9000, 8087, 8091, 5173, 2525, 2181, 29092
 foreach ($k in $P.Keys) { if ($MainPorts -contains $P[$k]) { throw "QA port for $k collides with a main-stack port" } }
-$label = "com.ticketing.qa=b05"; $net = "qa-b05-net"
+$label = "com.gatekeep.qa=b05"; $net = "qa-b05-net"
 $containers = "qa-b05-pg-identity", "qa-b05-pg-ticketing", "qa-b05-zookeeper", "qa-b05-broker", "qa-b05-object-storage"
 
 function Get-Cfg { $c = @{}; foreach ($l in Get-Content (Join-Path $root ".env")) { if ($l -match '^\s*([A-Za-z_][A-Za-z0-9_]*)=(.*)$') { $c[$Matches[1]] = $Matches[2].Trim() } }; $c }

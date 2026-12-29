@@ -8,7 +8,7 @@
 #>
 param(
     [int]$Port = 5174,
-    [string]$TlsDir = (Join-Path $env:USERPROFILE ".eventhub-dev-tls")
+    [string]$TlsDir = (Join-Path $env:USERPROFILE ".gate-keep-dev-tls")
 )
 $ErrorActionPreference = "Stop"
 $cert = Join-Path $TlsDir "scanner-server.crt"; $key = Join-Path $TlsDir "scanner-server.key"

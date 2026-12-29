@@ -7,12 +7,12 @@ services:
     image: qa-b08/identity-service:live
     container_name: !reset null
     ports: !override ["127.0.0.1:56087:8087"]
-    labels: { com.ticketing.qa: b08 }
+    labels: { com.gatekeep.qa: b08 }
   ticketing-platform:
     image: qa-b08/ticketing-platform:live
     container_name: !reset null
     ports: !override ["127.0.0.1:56091:8080"]
-    labels: { com.ticketing.qa: b08 }
+    labels: { com.gatekeep.qa: b08 }
     volumes:
       - ticketing-platform-keys:/app/keys
       - ${B08_KEY_DIR:?run scripts/qa-b08-live.ps1}:/run/b08-keys:ro
@@ -25,12 +25,12 @@ services:
   audit-service:
     image: qa-b08/audit-service:live
     container_name: !reset null
-    labels: { com.ticketing.qa: b08 }
+    labels: { com.gatekeep.qa: b08 }
   frontend:
     image: qa-b08/frontend:live
     container_name: !reset null
     ports: !override ["127.0.0.1:56173:8080"]
-    labels: { com.ticketing.qa: b08 }
+    labels: { com.gatekeep.qa: b08 }
   postgres:
     container_name: !reset null
     ports: !override ["127.0.0.1:57436:5432"]

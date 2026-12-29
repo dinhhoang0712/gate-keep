@@ -1,9 +1,9 @@
 # Alert states are visible in Prometheus (/alerts) and on the Grafana dashboard. No external notification channel is configured.
 groups:
-  - name: eventhub
+  - name: gate-keep
     rules:
       - alert: ServiceDown
-        expr: up{job="eventhub"} == 0
+        expr: up{job="gate-keep"} == 0
         for: 1m
       - alert: ApiServerErrors
         expr: sum by (service) (rate(http_server_requests_seconds_count{status=~"5.."}[5m])) / sum by (service) (rate(http_server_requests_seconds_count[5m])) > 0.01

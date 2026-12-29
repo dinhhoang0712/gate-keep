@@ -70,4 +70,4 @@ if ($Lan) { Write-Output "LAN exposure ON: only port $Port is published for HTTP
 $env:NODE_NO_WARNINGS = "1"
 $ErrorActionPreference = "Continue"
 $resolve = if ($Lan) { @() } else { @('--resolve', '127.0.0.1') }   # loopback-only: the LAN address is not listening
-node (Join-Path $PSScriptRoot 'mobile-verify.mjs') --url $base --ca (Join-Path $tls 'eventhub-dev-ca.crt') @resolve 2>&1 | Select-Object -Last 6 | ForEach-Object { "$_" }
+node (Join-Path $PSScriptRoot 'mobile-verify.mjs') --url $base --ca (Join-Path $tls 'gate-keep-dev-ca.crt') @resolve 2>&1 | Select-Object -Last 6 | ForEach-Object { "$_" }

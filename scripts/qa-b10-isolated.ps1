@@ -5,7 +5,7 @@
    .\scripts\qa-b10-isolated.ps1 -Action stop-ticketing | start-ticketing [-MailPort <n>] [-LeaseSeconds <n>] | stop-identity | start-identity
    .\scripts\qa-b10-isolated.ps1 -Action old-identity-up | old-identity-down     (the Development identity IMAGE, to prove the Ticketing-first rollout)
 
- Containers (label com.ticketing.qa=b10, prefix qa-b10-): network qa-b10-net, PostgreSQL 58436 (identity) and 58437 (ticketing),
+ Containers (label com.gatekeep.qa=b10, prefix qa-b10-): network qa-b10-net, PostgreSQL 58436 (identity) and 58437 (ticketing),
  Kafka 58092 (own broker/zookeeper), RustFS 58000. Host processes (PIDs in the state file): mail sink 58525, Identity 58087,
  Ticketing 58091 - both started with `java -jar` from the jars built from source (`mvnw -pl ticketing-platform,identity-service -am package`).
 
@@ -29,7 +29,7 @@ $logs = Join-Path $stateDir "logs"; New-Item -ItemType Directory -Force $logs | 
 $P = @{ pgIdentity = 58436; pgTicketing = 58437; kafka = 58092; storage = 58000; identity = 58087; ticketing = 58091; mail = 58525; web = 58173 }
 $MainPorts = 5173, 5174, 5436, 5437, 8086, 8087, 8091, 9092, 9000, 2181, 29092, 2525
 foreach ($k in $P.Keys) { if ($MainPorts -contains $P[$k]) { throw "QA port for $k collides with a main-stack port" } }
-$label = "com.ticketing.qa=b10"; $net = "qa-b10-net"
+$label = "com.gatekeep.qa=b10"; $net = "qa-b10-net"
 $containers = "qa-b10-pg-identity", "qa-b10-pg-ticketing", "qa-b10-zookeeper", "qa-b10-broker", "qa-b10-object-storage", "qa-b10-identity-old"
 $jarSrc = @{ identity = Join-Path $root "backend\identity-service\target\identity-service-0.0.1-SNAPSHOT.jar"; ticketing = Join-Path $root "backend\ticketing-platform\target\ticketing-platform-0.0.1-SNAPSHOT.jar" }
 # the QA processes run from COPIES of the jars (a later `mvn test` in the same module rewrites target/ and would break a restart)

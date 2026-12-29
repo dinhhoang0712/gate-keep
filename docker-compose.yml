@@ -1,4 +1,4 @@
-# EventHub - full local stack. Quick start (details: docs/setup.md):
+# Gate-Keep - full local stack. Quick start (details: docs/setup.md):
 #
 #   cp .env.example .env            # then set the passwords and NOTIFICATION_TOKEN_KEY (openssl rand -base64 32)
 #   docker compose up -d --build    # always --build after pulling, so images match the code
@@ -12,6 +12,9 @@
 # Service, container and volume names are used by scripts/ and docker/*/compose.*.yml overrides; renaming a volume orphans data.
 
 # --- shared fragments -------------------------------------------------------------------------------------------------
+
+# Project name prefixes every volume. COMPOSE_PROJECT_NAME (.env) overrides it to keep the volumes of an older stack.
+name: gate-keep
 
 x-service: &service
   restart: unless-stopped
@@ -502,7 +505,7 @@ services:
         # mobile-gateway below. Do not use an empty value (the client falls back to http://localhost:8091).
         VITE_USER_SERVICE_URL: ${VITE_USER_SERVICE_URL:-/}
         VITE_TICKETING_SERVICE_URL: ${VITE_TICKETING_SERVICE_URL:-/}
-    image: reliable-event-ticketing-frontend:local
+    image: gate-keep-frontend:local
     container_name: frontend
     mem_limit: 256m
     ports:

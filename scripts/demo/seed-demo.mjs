@@ -1,4 +1,4 @@
-// EventHub Unified Demo Dataset (unified-demo-v1). Runs inside the compose network as the `demo-seed` job, through the PUBLIC APIs of the stack it
+// Gate-Keep Unified Demo Dataset (unified-demo-v1). Runs inside the compose network as the `demo-seed` job, through the PUBLIC APIs of the stack it
 // belongs to (nginx frontend -> identity / ticketing). SQL is used in exactly two places, both documented: marking the fake demo mailboxes as
 // verified (MAIL_MODE=CAPTURE cannot deliver a link) and moving the 12 "ended" roster events into the past after they were created and sold
 // (the API refuses past start dates). Everything else - events, banners, ticket types, reservations, MOCK/FREE payments, coupons, bundles, waitlist,

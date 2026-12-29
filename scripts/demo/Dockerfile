@@ -1,4 +1,4 @@
-# EventHub demo dataset job (compose service `demo-seed`). Build context is the repository root; Dockerfile.dockerignore keeps it to the files below.
+# Gate-Keep demo dataset job (compose service `demo-seed`). Build context is the repository root; Dockerfile.dockerignore keeps it to the files below.
 FROM node:22-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /demo

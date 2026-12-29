@@ -1,7 +1,7 @@
 apiVersion: 1
 providers:
-  - name: eventhub
-    folder: EventHub
+  - name: gate-keep
+    folder: Gate-Keep
     type: file
     options:
       path: /var/lib/grafana/dashboards

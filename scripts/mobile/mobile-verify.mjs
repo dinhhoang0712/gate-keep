@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Mobile gateway verification (read-only; no writes to any business data). Runs from the PC against the gateway with the project CA.
-//   node scripts/mobile/mobile-verify.mjs --url https://192.168.0.105 --ca %USERPROFILE%\.eventhub-dev-tls\eventhub-dev-ca.crt [--resolve 127.0.0.1] [--json out.json]
+//   node scripts/mobile/mobile-verify.mjs --url https://192.168.0.105 --ca %USERPROFILE%\.gate-keep-dev-tls\gate-keep-dev-ca.crt [--resolve 127.0.0.1] [--json out.json]
 // Optional: environment variable MV_DEVICE_KEY (never printed) enables the authenticated, read-only GET /device/session and /device/records checks.
 import https from 'node:https';
 import fs from 'node:fs';
