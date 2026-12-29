@@ -2,7 +2,7 @@ import axiosClient, { TICKETING_SERVICE_URL } from '../../services/axiosClient';
 
 // One viewId per (browser tab session, event): reloads and retries re-send the SAME id, so the server counts the view once (POST /views is idempotent per viewId).
 function viewIdFor(eventId) {
-  const key = `eventhub-view:${eventId}`;
+  const key = `gate-keep-view:${eventId}`;
   try {
     let id = sessionStorage.getItem(key);
     if (!id) { id = crypto.randomUUID(); sessionStorage.setItem(key, id); }

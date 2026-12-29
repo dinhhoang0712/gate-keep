@@ -117,7 +117,7 @@ test.describe('WEB-08 interaction quality', () => {
   });
 
   test('Vietnamese error messages never leak raw tokens or stack details (login 500 / network failure)', async ({ page }) => {
-    await page.route('**/api/user/login', (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"java.lang.NullPointerException at com.ticketing"}' }));
+    await page.route('**/api/user/login', (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"java.lang.NullPointerException at com.gatekeep"}' }));
     await page.goto('/login'); await page.locator('#email').fill('x@qa.local'); await page.locator('#password').fill('whatever-123');
     await page.locator('button[type=submit]').click();
     const alert = page.getByRole('alert'); await expect(alert).toBeVisible();

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * EventHub design tokens "Giay & Muc" (paper & ink), DEC-M15. Single source of truth: components under
+ * Gate-Keep design tokens "Giay & Muc" (paper & ink), DEC-M15. Single source of truth: components under
  * src/components/ui and the shells consume these through Tailwind utilities (bg-brand-600, text-ink-700,
  * rounded-lg, shadow-card, font-display ...). Variable names are unchanged from the previous theme.
  * Documented, with measured contrast, in docs/design/batch-13/phase-04/design-system.md and enforced by

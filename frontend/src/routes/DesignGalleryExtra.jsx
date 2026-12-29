@@ -54,7 +54,7 @@ export default function DesignGalleryExtra() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-      <header className="mb-8"><h1 className="text-3xl font-bold">EventHub - Khối giao diện bổ sung <span className="ml-2 rounded-full border border-warning-200 bg-warning-50 px-2.5 py-0.5 align-middle text-xs font-semibold text-warning-800">Chỉ môi trường DEV</span></h1>
+      <header className="mb-8"><h1 className="text-3xl font-bold">Gate-Keep - Khối giao diện bổ sung <span className="ml-2 rounded-full border border-warning-200 bg-warning-50 px-2.5 py-0.5 align-middle text-xs font-semibold text-warning-800">Chỉ môi trường DEV</span></h1>
         <p className="mt-1 text-ink-600">Dữ liệu mẫu để duyệt giao diện. Chuyển động giảm: <b data-testid="reduced">{String(reduced)}</b> · màn rộng: <b>{String(wide)}</b></p></header>
       <main className="flex flex-col gap-14">
         <PageSection title="Thẻ sự kiện và cuống vé" eyebrow="Thẻ">

@@ -253,12 +253,12 @@ test('G-1..G-6 service worker on the real build: install, offline reload, update
   const ctx = await browser.newContext(); const errors = [];
   let page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/checkin'); await page.evaluate(() => navigator.serviceWorker.ready); await until(page, async () => !!(await navigator.serviceWorker.getRegistration('/'))?.active);
-  let st = await swState(page); const v1cache = Object.keys(st.caches).find((k) => k.startsWith('eventhub-gate-'));
+  let st = await swState(page); const v1cache = Object.keys(st.caches).find((k) => k.startsWith('gate-keep-gate-'));
   expect(st.active).toBe(true); expect(v1cache).toBeTruthy(); expect(st.caches[v1cache]).toContain('/checkin');
   rec('PoC-G', 'G-1 install', { cache: v1cache, entries: st.caches[v1cache].length, result: 'PASS' });
   // queue data + API call (before going offline)
   const labPage = await ctx.newPage(); await labPage.goto('/lab/lab.html'); await labPage.waitForFunction(() => window.labReady);
-  await labPage.evaluate(async () => { const q = await window.lab.queue.openQueue(indexedDB, 'eventhub-offline'); await q.enqueue({ idempotencyKey: 'g-1', kind: 'ADMISSION', ticketId: 'g', maxEntries: 1 }); q.close(); });
+  await labPage.evaluate(async () => { const q = await window.lab.queue.openQueue(indexedDB, 'gate-keep-offline'); await q.enqueue({ idempotencyKey: 'g-1', kind: 'ADMISSION', ticketId: 'g', maxEntries: 1 }); q.close(); });
   const apiBody = await labPage.evaluate(async () => (await (await fetch('/api/ping')).json()).token); expect(apiBody).toContain('SECRET'); await labPage.close();
   // G-2 offline reload with controlled page
   await page.reload(); await until(page, () => !!navigator.serviceWorker.controller);
@@ -273,7 +273,7 @@ test('G-1..G-6 service worker on the real build: install, offline reload, update
   await setVersion(request, 'v2');
   await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration('/')).update(); });
   await until(page, async () => { const r = await navigator.serviceWorker.getRegistration('/'); return !!r?.waiting && !r.installing; });
-  st = await swState(page); rec('PoC-G', 'G-3 state while update pending', st); expect(st.waiting).toBe(true); expect(Object.keys(st.caches).filter((k) => k.startsWith('eventhub-gate-')).length).toBe(2);
+  st = await swState(page); rec('PoC-G', 'G-3 state while update pending', st); expect(st.waiting).toBe(true); expect(Object.keys(st.caches).filter((k) => k.startsWith('gate-keep-gate-')).length).toBe(2);
   // stale-cache check: old SW + old shell offline must stay internally consistent (no mixed v1/v2 assets)
   await ctx.setOffline(true); await page.reload(); await expect(page.locator('#root')).not.toBeEmpty({ timeout: 15000 });
   const mixed = errors.filter((e) => /Failed to fetch dynamically|Loading chunk|MIME|module/i.test(e)); expect(mixed).toEqual([]);
@@ -288,15 +288,15 @@ test('G-1..G-6 service worker on the real build: install, offline reload, update
     if (!done) await page2.reload();
     return done;
   }, { timeout: 30000, intervals: [500, 1000, 2000] }).toBe(true);
-  await until(page2, async () => (await caches.keys()).filter((k) => k.startsWith('eventhub-gate-')).length === 1);
-  st = await swState(page2); const v2cache = Object.keys(st.caches).find((k) => k.startsWith('eventhub-gate-'));
+  await until(page2, async () => (await caches.keys()).filter((k) => k.startsWith('gate-keep-gate-')).length === 1);
+  st = await swState(page2); const v2cache = Object.keys(st.caches).find((k) => k.startsWith('gate-keep-gate-'));
   expect(v2cache).not.toBe(v1cache); expect(st.caches[v2cache].some((u) => u.includes('index-V2POC'))).toBe(true);
   await page2.reload(); await ctx.setOffline(true); await page2.reload(); await expect(page2.locator('#root')).not.toBeEmpty({ timeout: 15000 });
   rec('PoC-G', 'G-3 update lifecycle', { oldCache: v1cache, newCache: v2cache, oldCacheDeleted: true, offlineAfterUpdate: true, result: 'PASS' });
   await ctx.setOffline(false);
   // G-6 queue preserved across SW update
   const lab2 = await ctx.newPage(); await lab2.goto('/lab/lab.html'); await lab2.waitForFunction(() => window.labReady);
-  const keep = await lab2.evaluate(async () => { const q = await window.lab.queue.openQueue(indexedDB, 'eventhub-offline'); const a = (await q.all()).map((x) => x.idempotencyKey); q.close(); return a; });
+  const keep = await lab2.evaluate(async () => { const q = await window.lab.queue.openQueue(indexedDB, 'gate-keep-offline'); const a = (await q.all()).map((x) => x.idempotencyKey); q.close(); return a; });
   expect(keep).toContain('g-1');
   const hits = await (await request.get('/__hits')).json();
   rec('PoC-G', 'G-6 queue preserved across SW update', { keys: keep, result: 'PASS', apiHitsServer: hits.api });

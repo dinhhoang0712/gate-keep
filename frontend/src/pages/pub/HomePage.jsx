@@ -26,7 +26,7 @@ export default function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-10 hidden h-72 w-72 rotate-12 rounded-3xl border-2 border-dashed border-brand-200 md:block" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-4 bottom-4 hidden h-40 w-40 -rotate-6 rounded-3xl bg-accent-200 opacity-60 md:block" />
         <div className="relative mx-auto grid max-w-3xl gap-6 md:mx-0 md:max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-800">EventHub</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-brand-800">Gate-Keep</p>
           <h1 id="home-h1" className="text-4xl font-bold leading-tight text-ink-950 sm:text-5xl">Tìm sự kiện và giữ vé của bạn</h1>
           <p className="max-w-xl text-lg text-ink-700">Vé có mã QR, kiểm tra tại cổng và vẫn dùng được khi mạng chập chờn.</p>
           <form role="search" onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">

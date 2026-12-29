@@ -87,7 +87,7 @@ async function exportOfflineQueue() {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), kind: 'RECOVERY_FOR_REVIEW', items }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `eventhub-hang-doi-${Date.now()}.json`;
+    a.download = `gate-keep-hang-doi-${Date.now()}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   } finally { q?.close(); }

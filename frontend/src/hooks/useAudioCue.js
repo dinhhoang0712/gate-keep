@@ -1,7 +1,7 @@
 import { useCallback, useRef, useSyncExternalStore } from 'react';
 import { AUDIO_PATTERNS } from '../components/ui/extraLogic';
 
-const KEY = 'eventhub.audiocue';
+const KEY = 'gate-keep.audiocue';
 const listeners = new Set();
 const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 const subscribe = (cb) => { listeners.add(cb); return () => listeners.delete(cb); };

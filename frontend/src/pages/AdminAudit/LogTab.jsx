@@ -11,8 +11,8 @@ import {
 } from './model';
 import { ActorChip, PageError, RawCode, ReasonChip, ResultBadge, RowsSkeleton, Sentence, SeverityMark, TargetChip } from './parts';
 
-const SAVED_KEY = 'eventhub-audit-saved-filters';
-const DENSITY_KEY = 'eventhub-audit-density';
+const SAVED_KEY = 'gate-keep-audit-saved-filters';
+const DENSITY_KEY = 'gate-keep-audit-density';
 const PRESETS = [
   { name: 'Cần xem xét hôm nay', query: 'range=today&quick=attention' },
   { name: 'Quét trùng 7 ngày', query: 'range=7d&quick=duplicate' },

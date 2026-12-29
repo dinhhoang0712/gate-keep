@@ -1,4 +1,4 @@
-# EventHub Web
+# Gate-Keep Web
 
 React 19, Vite 8, React Router 7, Tailwind CSS 4.
 
@@ -43,7 +43,7 @@ Kiểm tra trước khi đẩy code: `npm run lint`, `npm run test:unit`, `npm r
 
 ## Soát vé offline
 
-Kết quả khi mất mạng luôn là tạm thời. **Không đổi tên** hai IndexedDB `eventhub-checkin` và `eventhub-device-key`: thiết bị đang chạy có dữ liệu chưa đồng bộ trong đó. Xem [docs/system/business-flows.md](../docs/system/business-flows.md).
+Kết quả khi mất mạng luôn là tạm thời. **Không đổi tên** hai IndexedDB `gate-keep-checkin` và `eventhub-device-key`: thiết bị đang chạy có dữ liệu chưa đồng bộ trong đó. Xem [docs/system/business-flows.md](../docs/system/business-flows.md).
 
 ## NGINX
 

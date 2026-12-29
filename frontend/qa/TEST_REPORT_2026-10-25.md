@@ -47,7 +47,7 @@ Các bài thanh toán thật ở đây dùng **FREE/MOCK của backend local**, 
 - Đăng xuất từ Header có thể bị chuyển tới `/login` do cạnh tranh điều hướng với PrivateRoute. Header nay gọi API thu hồi refresh token, xóa phiên cục bộ và tải trang công khai; vẫn thoát phiên khi API lỗi. Áp dụng điều hướng công khai tương tự cho nút đăng xuất trong Profile.
 - Header tại trang sự kiện công khai từng hiện hồ sơ/đăng xuất dù chưa đăng nhập. Nay hiển thị Đăng nhập/Đăng ký và ẩn lịch sử đặt vé của khách.
 - Đường dẫn chưa có route từng tạo trang trắng. Đã thêm trang Không tìm thấy trang với link quay lại; thay đổi này **không triển khai các màn còn thiếu**.
-- Ảnh bìa dự phòng phụ thuộc ảnh mạng, có thể thành vùng trống khi ảnh không tải được. Đã dùng hình minh họa EventHub bằng SVG/CSS tại chỗ khi thiếu hoặc lỗi ảnh bìa.
+- Ảnh bìa dự phòng phụ thuộc ảnh mạng, có thể thành vùng trống khi ảnh không tải được. Đã dùng hình minh họa Gate-Keep bằng SVG/CSS tại chỗ khi thiếu hoặc lỗi ảnh bìa.
 - Unit test auth cũ mock nhầm ticketing client thay vì userClient; đã sửa để không gọi mạng thật ngoài ý muốn.
 - Test server từ chối quyền màn 15 dùng profile không có roles nên bị chặn ngay tại route; đã bổ sung vai trò ORGANIZER để kiểm tra đúng phản hồi 403 từ server.
 - Bộ test offline từng dùng lại một dev server ở cùng port, dẫn tới không có Service Worker. Runner nay dùng production preview tại port riêng 5178. Trong sandbox Windows, việc dừng test server có lúc bị treo; đã dừng các tiến trình test do đợt chạy này tạo và xác nhận cả 5 bài đạt, runner trả exit 0.

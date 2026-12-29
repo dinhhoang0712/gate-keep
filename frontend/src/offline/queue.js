@@ -1,5 +1,5 @@
 // WP08-B: durable IndexedDB queue. Native IndexedDB only. Correctness comes from transactions and unique keys, not locks.
-export const DB_NAME = 'eventhub-offline';
+export const DB_NAME = 'gate-keep-offline';
 export const DB_VERSION = 2;
 export class QueueError extends Error { constructor(code, msg) { super(msg || code); this.code = code; } }
 

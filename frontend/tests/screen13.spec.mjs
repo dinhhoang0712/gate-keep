@@ -137,7 +137,7 @@ test('each deliberate scan of the same code is a new logical request, and no off
   await expect(page.getByText('chờ đồng bộ')).toHaveCount(0);
   await context.setOffline(true);
   await expect(page.getByText('Chưa thể soát vé · không cho vào cửa')).toBeVisible();
-  expect(await page.evaluate(async () => (await indexedDB.databases?.() ?? []).some((d) => d.name === 'eventhub-checkin' && false))).toBe(false);
+  expect(await page.evaluate(async () => (await indexedDB.databases?.() ?? []).some((d) => d.name === 'gate-keep-checkin' && false))).toBe(false);
 });
 
 test('wedge (HID) Enter submission goes through the same pipeline', async ({ page, context }) => {

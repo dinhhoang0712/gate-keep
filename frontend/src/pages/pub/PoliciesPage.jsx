@@ -24,7 +24,7 @@ const SECTIONS = [
 export default function PoliciesPage() {
   return (
     <div className="mx-auto grid max-w-3xl gap-6 [&>header]:mb-0">
-      <PageHeader title="Chính sách vé và hoàn tiền" description="Những quy tắc chính khi mua, giữ, chuyển nhượng và dùng vé trên EventHub." breadcrumb={[{ label: 'Trang chủ', to: '/' }, { label: 'Chính sách vé' }]} />
+      <PageHeader title="Chính sách vé và hoàn tiền" description="Những quy tắc chính khi mua, giữ, chuyển nhượng và dùng vé trên Gate-Keep." breadcrumb={[{ label: 'Trang chủ', to: '/' }, { label: 'Chính sách vé' }]} />
       <Alert tone="info" title="Trang này đang được hoàn thiện">Các mục dưới đây mô tả hành vi hiện có của hệ thống. Mục hoàn tiền còn chờ xác nhận nội dung và chưa có cam kết nào.</Alert>
       <nav aria-label="Mục lục" className="rounded-xl border border-ink-200 bg-surface p-4">
         <ul className="grid gap-1 sm:grid-cols-2">

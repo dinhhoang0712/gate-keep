@@ -1,4 +1,4 @@
-// DEV-only (mounted only when import.meta.env.DEV): every EventHub UI component and state, plus shell demos at
+// DEV-only (mounted only when import.meta.env.DEV): every Gate-Keep UI component and state, plus shell demos at
 // /__design/shells/:name. Shown data is sample data for design review only, never real records.
 import { useState } from 'react';
 import { Link, Route, Routes, useParams } from 'react-router-dom';
@@ -43,7 +43,7 @@ function Gallery() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <a href="#gallery-main" className="skip-link">Bỏ qua đến nội dung</a>
-      <header className="mb-6"><h1 className="text-3xl font-[650]">EventHub - Thư viện thiết kế <Badge tone="warning" icon="alert">Chỉ môi trường DEV</Badge></h1>
+      <header className="mb-6"><h1 className="text-3xl font-[650]">Gate-Keep - Thư viện thiết kế <Badge tone="warning" icon="alert">Chỉ môi trường DEV</Badge></h1>
         <p className="mt-1 text-ink-600">Mọi thành phần và trạng thái dùng chung. Dữ liệu chỉ là mẫu để duyệt giao diện.</p>
         <nav aria-label="Mục lục thư viện" className="mt-3 flex flex-wrap gap-2">{sections.map((s) => <a key={s} href={`#${s}`} className="rounded-full border border-ink-300 bg-surface px-3 py-1 text-sm font-semibold text-brand-700 hover:bg-brand-50">{s}</a>)}</nav></header>
       <main id="gallery-main" tabIndex={-1} className="flex flex-col gap-12 outline-none">

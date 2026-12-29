@@ -1,5 +1,5 @@
 const database = new Promise((resolve, reject) => {
-  const request = indexedDB.open('eventhub-checkin', 1);
+  const request = indexedDB.open('gate-keep-checkin', 1);
   request.onupgradeneeded = () => {
     request.result.createObjectStore('scans', { keyPath: 'idempotencyKey' });
     request.result.createObjectStore('settings');

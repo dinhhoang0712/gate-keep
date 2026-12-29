@@ -35,7 +35,7 @@ const tabs = [
 
 function Cover({ url, name }) {
   const [failed, setFailed] = useState(false);
-  return <div className="em-cover">{url && !failed ? <img src={imageUrl(url, "banner", TICKETING_SERVICE_URL)} alt={`Ảnh bìa ${name}`} width="1600" height="900" decoding="async" onError={() => setFailed(true)} /> : <div className="em-cover-art" role="img" aria-label="Hình minh họa thay cho ảnh bìa sự kiện"><i /><i /><i /><div className="em-stage"><span>LIVE</span><strong>EVENTHUB</strong><small>MUSIC · LIGHTS · MEMORIES</small></div><div className="em-crowd">♩ &nbsp; ♪ &nbsp; ♫ &nbsp; ♪ &nbsp; ♩</div></div>}</div>;
+  return <div className="em-cover">{url && !failed ? <img src={imageUrl(url, "banner", TICKETING_SERVICE_URL)} alt={`Ảnh bìa ${name}`} width="1600" height="900" decoding="async" onError={() => setFailed(true)} /> : <div className="em-cover-art" role="img" aria-label="Hình minh họa thay cho ảnh bìa sự kiện"><i /><i /><i /><div className="em-stage"><span>LIVE</span><strong>GATE-KEEP</strong><small>MUSIC · LIGHTS · MEMORIES</small></div><div className="em-crowd">♩ &nbsp; ♪ &nbsp; ♫ &nbsp; ♪ &nbsp; ♩</div></div>}</div>;
 }
 function EventForm({ event, api, changed, close, preview }) {
   const [bannerUrl, setBannerUrl] = useState(event.bannerUrl || ''), [bannerFile, setBannerFile] = useState(null);

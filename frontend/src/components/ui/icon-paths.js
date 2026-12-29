@@ -1,4 +1,4 @@
-// Path data for the EventHub icon set (24px grid).
+// Path data for the Gate-Keep icon set (24px grid).
 export const PATHS = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   x: 'M6 6l12 12M18 6L6 18',

@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { HAPTIC_PATTERNS } from '../components/ui/extraLogic';
 
-const KEY = 'eventhub.haptics';
+const KEY = 'gate-keep.haptics';
 const listeners = new Set();
 const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 const subscribe = (cb) => { listeners.add(cb); return () => listeners.delete(cb); };

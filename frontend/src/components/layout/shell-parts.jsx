@@ -15,10 +15,10 @@ export function BrandMark({ size = 36, light = false }) {
   );
 }
 
-/** Visible brand = EventHub (shell only). Storage/IndexedDB identifiers are intentionally untouched (DEC-K07). */
+/** Visible brand = Gate-Keep (shell only). Storage/IndexedDB identifiers are intentionally untouched (DEC-K07). */
 export function Brand({ to = '/', dark = false, compact = false, suffix }) {
   return (
-    <Link to={to} className="inline-flex min-h-11 items-center gap-2.5 rounded-md" aria-label="EventHub - về trang chính">
+    <Link to={to} className="inline-flex min-h-11 items-center gap-2.5 rounded-md" aria-label="Gate-Keep - về trang chính">
       <BrandMark size={compact ? 32 : 36} light={dark} />
       <span className={cx('font-display text-[1.45rem] font-bold leading-none tracking-[-0.02em] [font-variation-settings:"opsz"_48,"SOFT"_100]', dark ? 'text-white' : 'text-ink-950')}>
         Event<span className={dark ? 'text-accent-400' : 'text-brand-600'}>Hub</span>{suffix && <span className="ml-2 text-gate-text">{suffix}</span>}

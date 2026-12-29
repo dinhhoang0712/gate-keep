@@ -75,7 +75,7 @@ const scanUi = async (page, qr) => {
 };
 const provisional = (page) => page.getByTestId('scan-provisional');
 const queueText = (page) => page.getByTestId('offline-queue').innerText();
-const idbCount = (page) => page.evaluate(() => new Promise((res, rej) => { const r = indexedDB.open('eventhub-offline'); r.onsuccess = () => { const db = r.result; const q = db.transaction('observations').objectStore('observations').count(); q.onsuccess = () => { db.close(); res(q.result); }; }; r.onerror = () => rej(r.error); }));
+const idbCount = (page) => page.evaluate(() => new Promise((res, rej) => { const r = indexedDB.open('gate-keep-offline'); r.onsuccess = () => { const db = r.result; const q = db.transaction('observations').objectStore('observations').count(); q.onsuccess = () => { db.close(); res(q.result); }; }; r.onerror = () => rej(r.error); }));
 const records = (eventId) => sqlRows(`SELECT outcome, count(*) FROM checkin_records WHERE event_id='${eventId}' GROUP BY outcome ORDER BY outcome`);
 
 test('LIVE-1 complete offline workflow: prepare, offline scans, reload, reconnect, sync, replay, reconcile, close', async ({ page, context, request }) => {
@@ -187,7 +187,7 @@ test('LIVE-3 revoked device: batch refused, queue preserved, administrator recov
   expect(await idbCount(page)).toBe(2);                                    // preserved on the device
   expect(sql(`SELECT count(*) FROM offline_observations WHERE designation_id='${s.designationId}'`)).toBe('0');
   expect(records(s.eventId)).toEqual([]);
-  const exported = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('eventhub-offline'); r.onsuccess = () => { const q = r.result.transaction('observations').objectStore('observations').getAll(); q.onsuccess = () => res(q.result.map((o) => ({ idempotencyKey: o.idempotencyKey, seq: o.seq, kind: o.kind, localDecision: o.localDecision, localReason: o.localReason, qrPayload: o.qrPayload, clientCheckinAt: o.clientCheckinAt }))); }; }));
+  const exported = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('gate-keep-offline'); r.onsuccess = () => { const q = r.result.transaction('observations').objectStore('observations').getAll(); q.onsuccess = () => res(q.result.map((o) => ({ idempotencyKey: o.idempotencyKey, seq: o.seq, kind: o.kind, localDecision: o.localDecision, localReason: o.localReason, qrPayload: o.qrPayload, clientCheckinAt: o.clientCheckinAt }))); }; }));
   const rec = ok(await api(request, `/api/checkin/offline/designations/${s.designationId}/recovery-import`, { method: 'POST', token: admin, data: { items: exported } }), 'recovery');
   expect(rec.items.every((i) => i.status === 'ACKED' && i.outcome === 'RECORDED')).toBe(true);
   expect(records(s.eventId)).toEqual([]);                                   // never an admission
