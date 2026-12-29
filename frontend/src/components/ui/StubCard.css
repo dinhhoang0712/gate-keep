@@ -1,0 +1,27 @@
+/* Ticket stub (visual-direction 2): perforated side, two notches cut with CSS mask (no images). */
+.xd-stub { --xd-sw: 9.5rem; --xd-r: 0.8rem; border-radius: var(--radius-xl, 1rem); filter: drop-shadow(0 1px 0 rgb(27 24 20 / 0.05)) drop-shadow(0 6px 14px rgb(27 24 20 / 0.1)); }
+.xd-stub-inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--xd-sw); background: var(--color-surface, #fff); border-radius: var(--radius-xl, 1rem); overflow: hidden;
+  -webkit-mask: radial-gradient(circle var(--xd-r) at calc(100% - var(--xd-sw)) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--xd-r) at calc(100% - var(--xd-sw)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--xd-r) at calc(100% - var(--xd-sw)) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--xd-r) at calc(100% - var(--xd-sw)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+.xd-stub-side { border-left: 2px dashed var(--color-brand-300, #99d3de); background: var(--color-brand-50, #e8f5f8); }
+.xd-stub[data-muted='true'] .xd-stub-inner { background: var(--color-ink-50, #faf8f4); }
+.xd-stub[data-muted='true'] .xd-stub-side { background: var(--color-ink-100, #f0ece3); border-left-color: var(--color-ink-300, #c9c2b3); }
+.xd-stub[data-muted='true'] .xd-stub-main { opacity: 0.88; }
+/* Compact: below the sm breakpoint the stub narrows; below 26rem the side drops under the main block (QR stays first for tickets). */
+@media (max-width: 39.99rem) { .xd-stub { --xd-sw: 7.5rem; } }
+@media (max-width: 25.99rem) {
+  .xd-stub[data-stack='true'] { --xd-sw: 0px; }
+  .xd-stub[data-stack='true'] .xd-stub-inner { grid-template-columns: minmax(0, 1fr); -webkit-mask: none; mask: none; }
+  .xd-stub[data-stack='true'] .xd-stub-side { order: -1; border-left: 0; border-bottom: 2px dashed var(--color-brand-300, #99d3de); }
+}
+.xd-date-tab { display: grid; justify-items: center; min-width: 3.25rem; padding: 0.4rem 0.55rem 0.45rem; background: var(--color-surface, #fff); color: var(--color-ink-950, #110f0c); border-radius: var(--radius-md, 0.5rem); box-shadow: var(--shadow-raised); line-height: 1; border-top: 4px solid var(--color-accent-400, #f2b93b); }
+.xd-date-tab b { font: 700 1.5rem/1.1 var(--font-display, var(--font-sans)); font-variant-numeric: lining-nums tabular-nums; }
+.xd-date-tab span { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--color-ink-600, #554e41); }
+.xd-banner { position: relative; overflow: hidden; background: var(--color-brand-900, #072f39); isolation: isolate; }
+.xd-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xd-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(4 30 37 / 0) 55%, rgb(4 30 37 / 0.45)); pointer-events: none; }
+.xd-banner-ph { display: grid; place-items: center; color: var(--color-brand-200, #99d3de); background: radial-gradient(circle at 20% 20%, rgb(255 255 255 / 0.08) 0 2px, transparent 3px) 0 0 / 22px 22px, linear-gradient(135deg, var(--color-brand-800, #093e4b), var(--color-brand-950, #041e25)); }
+.xd-banner-ph::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .xd-card-hover { transition: none !important; transform: none !important; } }

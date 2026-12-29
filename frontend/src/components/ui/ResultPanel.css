@@ -1,0 +1,29 @@
+/* Gate result shapes (visual-direction 9, motion-spec 13). Gate tokens fall back to the approved values if --color-gate-* is not defined yet. */
+.xd-res { --xr-admit: var(--color-gate-admit, #1f7a3a); --xr-deny: var(--color-gate-deny, #b42318); --xr-dup: var(--color-gate-duplicate, #6b2a8c);
+  --xr-prov-bg: var(--color-gate-provisional-bg, #fdebb8); --xr-prov-text: var(--color-gate-provisional-text, #5c3a00); --xr-prov-edge: var(--color-accent-700, #8a5906);
+  position: relative; display: grid; justify-items: center; gap: 0.55rem; padding: 1.4rem 1.2rem; text-align: center; border-radius: 1.5rem; min-width: 0; }
+.xd-res-glyph { width: 4.25rem; height: 4.25rem; display: grid; place-items: center; border-radius: 50%; background: #fff; }
+.xd-res-headline { font: 800 1.9rem/2.2rem var(--font-sans); letter-spacing: 0.01em; overflow-wrap: anywhere; }
+.xd-res-tag { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+.xd-res-line { font-size: 1rem; line-height: 1.5rem; }
+.xd-res-ticket { margin-top: 0.3rem; padding-top: 0.7rem; border-top: 1px dashed currentColor; width: 100%; font-size: 0.875rem; display: grid; gap: 0.15rem; }
+.xd-res[data-shape='admit'] { background: var(--xr-admit); color: #fff; }
+.xd-res[data-shape='admit'] .xd-res-glyph { color: var(--xr-admit); }
+.xd-res[data-shape='provisional'] { background: repeating-linear-gradient(135deg, #fdebb8 0 14px, #fbe19a 14px 28px); color: var(--xr-prov-text); border: 4px dashed var(--xr-prov-edge); }
+.xd-res[data-shape='provisional'] .xd-res-glyph { color: var(--xr-prov-edge); border: 3px dashed var(--xr-prov-edge); }
+.xd-res[data-shape='provisional'] .xd-res-headline { font-size: 1.45rem; line-height: 1.8rem; }
+.xd-res[data-shape='deny'] { background: var(--xr-deny); color: #fff; border-radius: 0; padding: 1.6rem 1.4rem;
+  clip-path: polygon(1.4rem 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% calc(100% - 1.4rem), calc(100% - 1.4rem) 100%, 1.4rem 100%, 0 calc(100% - 1.4rem), 0 1.4rem); }
+.xd-res[data-shape='deny'] .xd-res-glyph { color: var(--xr-deny); border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.xd-res[data-shape='duplicate'] { background: var(--xr-dup); color: #fff; outline: 3px solid #fff; outline-offset: -10px; }
+.xd-res[data-shape='duplicate'] .xd-res-glyph { color: var(--xr-dup); border-radius: 1rem; }
+@keyframes xd-settle { from { transform: scale(0.94); } to { transform: none; } }
+@keyframes xd-nudge { 0%, 100% { transform: none; } 25% { transform: translateX(-8px); } 60% { transform: translateX(8px); } 85% { transform: translateX(-3px); } }
+@keyframes xd-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } 25% { box-shadow: 0 0 0 8px rgb(255 255 255 / 0.55); } 50% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } 75% { box-shadow: 0 0 0 8px rgb(255 255 255 / 0.55); } }
+.xd-res[data-shape='admit'][data-motion='on'] { animation: xd-settle 200ms var(--ease-emphasis, cubic-bezier(0.3, 1.25, 0.5, 1)); }
+.xd-res[data-shape='provisional'][data-motion='on'] { animation: xd-fade 450ms ease both; }
+.xd-res[data-shape='deny'][data-motion='on'] { animation: xd-nudge 300ms ease-in-out; }
+.xd-res[data-shape='duplicate'][data-motion='on'] { animation: xd-ring 900ms ease-in-out; border-radius: 1.5rem; }
+/* Network pill (dark gate surface). */
+.xd-pill-dark { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; border: 1px solid; padding: 0.2rem 0.7rem; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+@keyframes xd-fade { from { opacity: 0; } to { opacity: 1; } }

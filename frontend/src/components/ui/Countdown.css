@@ -1,0 +1,21 @@
+/* Countdown stages (motion-spec 7): frame SHAPE + icon + text change, colour only reinforces. No flashing, no shake. */
+.xd-cd { border-width: 2px; border-style: solid; transition: background-color var(--dur-slow, 300ms) var(--ease-standard, ease), border-color var(--dur-slow, 300ms) var(--ease-standard, ease), color var(--dur-slow, 300ms); }
+.xd-cd[data-stage='calm'] { border-color: var(--color-ink-200, #e3ddd0); background: var(--color-surface, #fff); }
+.xd-cd[data-stage='notice'] { border-color: var(--color-info-600, #2559a7); background: var(--color-info-50, #ecf2fb); }
+.xd-cd[data-stage='attention'] { border-color: var(--color-warning-600, #a85d00); background: var(--color-warning-50, #fff4dc); }
+.xd-cd[data-stage='final'] { border-style: dashed; border-color: var(--color-warning-600, #a85d00); background: var(--color-warning-50, #fff4dc); }
+.xd-cd[data-stage='expired'] { border-style: double; border-width: 5px; border-color: var(--color-danger-600, #b42318); background: var(--color-danger-50, #fdeeec); }
+.xd-cd[data-stage='frozen'] { border-style: dashed; border-color: var(--color-info-600, #2559a7); background: var(--color-info-50, #ecf2fb); }
+.xd-cd-bar { transform-origin: left center; transition: transform 1s linear; }
+@keyframes xd-breath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-1px * var(--motion-scale, 1))); } }
+.xd-cd[data-stage='final'] .xd-cd-digits { animation: xd-breath 2s ease-in-out infinite; }
+@keyframes xd-sync-spin { to { transform: rotate(360deg); } }
+.xd-spin { animation: xd-sync-spin 1s linear infinite; }
+@keyframes xd-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes xd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes xd-fade { from { opacity: 0; } to { opacity: 1; } }
+.xd-grow { transform-box: fill-box; transform-origin: bottom; animation: xd-grow-y var(--dur-deliberate, 450ms) var(--ease-enter, cubic-bezier(0, 0, 0, 1)) both; }
+.xd-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: xd-draw var(--dur-deliberate, 450ms) var(--ease-enter, ease-out) both; }
+.xd-fade { animation: xd-fade var(--dur-deliberate, 450ms) ease both; }
+@media (prefers-reduced-motion: reduce) { .xd-cd, .xd-cd-bar { transition: none; } .xd-cd-digits, .xd-grow, .xd-draw, .xd-fade, .xd-spin { animation: none !important; } }
+:root[data-reduce-motion='true'] .xd-cd-digits, :root[data-reduce-motion='true'] .xd-grow, :root[data-reduce-motion='true'] .xd-draw, :root[data-reduce-motion='true'] .xd-fade, :root[data-reduce-motion='true'] .xd-spin { animation: none !important; }
