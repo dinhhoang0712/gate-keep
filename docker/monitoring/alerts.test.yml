@@ -1,0 +1,123 @@
+# Unit tests for alerts.yml (BATCH-15). Synthetic series, no stack needed:
+#   docker run --rm --entrypoint promtool -v "<repo>/docker/monitoring:/t:ro" prom/prometheus:v2.55.1 test rules /t/alerts.test.yml
+rule_files:
+  - alerts.yml
+evaluation_interval: 15s
+
+tests:
+  - name: ServiceDown fires after one minute down, stays quiet while up
+    interval: 15s
+    input_series:
+      - series: 'up{job="eventhub",instance="audit"}'
+        values: '1x8 0x30'
+      - series: 'up{job="eventhub",instance="ok"}'
+        values: '1x40'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: ServiceDown
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: ServiceDown
+        exp_alerts:
+          - exp_labels: {job: eventhub, instance: audit}
+
+  - name: ApiServerErrors fires above 1 percent of requests for 5 minutes
+    interval: 30s
+    input_series:
+      - series: 'http_server_requests_seconds_count{service="ticketing",status="500"}'
+        values: '0+5x40'
+      - series: 'http_server_requests_seconds_count{service="ticketing",status="200"}'
+        values: '0+100x40'
+      - series: 'http_server_requests_seconds_count{service="identity",status="200"}'
+        values: '0+100x40'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ApiServerErrors
+        exp_alerts:
+          - exp_labels: {service: ticketing}
+
+  - name: DatabasePoolSaturated fires when connections wait for two minutes
+    interval: 15s
+    input_series:
+      - series: 'hikaricp_connections_pending{service="ticketing"}'
+        values: '0x4 3x30'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: DatabasePoolSaturated
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: DatabasePoolSaturated
+        exp_alerts:
+          - exp_labels: {service: ticketing}
+
+  - name: OutboxBacklog fires when the oldest pending event is older than two minutes for two minutes
+    interval: 15s
+    input_series:
+      - series: 'outbox_pending_oldest_age_seconds{service="ticketing"}'
+        values: '0x4 200x40'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: OutboxBacklog
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: OutboxBacklog
+        exp_alerts:
+          - exp_labels: {service: ticketing}
+
+  - name: AuditDeliveryBacklog needs 600 seconds of lag held for five minutes
+    interval: 30s
+    input_series:
+      - series: 'audit_ledger_oldest_pending_seconds{service="ticketing"}'
+        values: '0x4 700x40'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: AuditDeliveryBacklog
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: AuditDeliveryBacklog
+        exp_alerts:
+          - exp_labels: {service: ticketing}
+
+  - name: KafkaConsumerLag fires above 1000 records for five minutes
+    interval: 30s
+    input_series:
+      - series: 'kafka_consumer_fetch_manager_records_lag_max{service="ticketing",client_id="a"}'
+        values: '50x4 5000x40'
+      - series: 'kafka_consumer_fetch_manager_records_lag_max{service="identity",client_id="b"}'
+        values: '50x44'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: KafkaConsumerLag
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: KafkaConsumerLag
+        exp_alerts:
+          - exp_labels: {service: ticketing}
+
+  - name: NotificationStuck fires when the oldest pending mail is older than 15 minutes for five minutes
+    interval: 30s
+    input_series:
+      - series: 'notification_pending_oldest_age_seconds{service="ticketing"}'
+        values: '0x4 1000x40'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: NotificationStuck
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: NotificationStuck
+        exp_alerts:
+          - exp_labels: {service: ticketing}
+
+  - name: NotificationFailures fires on any failed delivery in 15 minutes
+    interval: 30s
+    input_series:
+      - series: 'notification_delivery_failed_total{service="ticketing"}'
+        values: '0x6 1x20'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: NotificationFailures
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: NotificationFailures
+        exp_alerts:
+          - exp_labels: {service: ticketing}

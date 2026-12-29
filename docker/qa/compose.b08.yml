@@ -1,0 +1,53 @@
+# BATCH-08 Phase 05 - ISOLATED live-integration deployment (same layering idea as compose.isolated.yml). Never touches the Development stack or the
+# BATCH-12 QA stack: own compose project (qa-b08-live), own images (qa-b08/*:live), own project-scoped volumes, ports 56xxx on 127.0.0.1 only, and no
+# fixed container names. Driven by scripts/qa-b08-live.ps1 (generates the throw-away .env and the bundle signing key OUTSIDE the repository).
+#   docker compose -p qa-b08-live --env-file <generated .env> -f docker-compose.yml -f docker/qa/compose.b08.yml up -d --build
+services:
+  identity-service:
+    image: qa-b08/identity-service:live
+    container_name: !reset null
+    ports: !override ["127.0.0.1:56087:8087"]
+    labels: { com.ticketing.qa: b08 }
+  ticketing-platform:
+    image: qa-b08/ticketing-platform:live
+    container_name: !reset null
+    ports: !override ["127.0.0.1:56091:8080"]
+    labels: { com.ticketing.qa: b08 }
+    volumes:
+      - ticketing-platform-keys:/app/keys
+      - ${B08_KEY_DIR:?run scripts/qa-b08-live.ps1}:/run/b08-keys:ro
+    environment:
+      # Dedicated RS256 trust-bundle signing key (TL ruling D-B08-43): external, read-only mount, never the QR or JWT key.
+      TICKETING_CHECKIN_OFFLINE_BUNDLE_SIGNING_KEY_PATH: /run/b08-keys/bundle-key.pem
+      TICKETING_CHECKIN_OFFLINE_BUNDLE_KEY_ID: qa-b08-bundle-1
+      # AE-OFF emission (default off): enabled only in this isolated stack, after the shared audit-contract carried the AE-OFF delta.
+      TICKETING_CHECKIN_OFFLINE_AUDIT_ENABLED: "true"
+  audit-service:
+    image: qa-b08/audit-service:live
+    container_name: !reset null
+    labels: { com.ticketing.qa: b08 }
+  frontend:
+    image: qa-b08/frontend:live
+    container_name: !reset null
+    ports: !override ["127.0.0.1:56173:8080"]
+    labels: { com.ticketing.qa: b08 }
+  postgres:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:57436:5432"]
+  postgres-provision:
+    container_name: !reset null
+  zookeeper:
+    container_name: !reset null
+  broker:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:56092:9092"]
+  kafka-security-init:
+    container_name: !reset null
+  kafka-provision:
+    container_name: !reset null
+  kafka-ui:
+    container_name: !reset null
+    profiles: ["never"]   # not needed here; saves ~250 MB
+  object-storage:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:56000:9000"]

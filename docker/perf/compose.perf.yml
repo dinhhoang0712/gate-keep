@@ -1,0 +1,80 @@
+# Isolated performance / fault-injection / operations stack (BATCH-14, reused by BATCH-15 with STACK_TAG=b15 and project eh-b15). It never shares a container, port, volume or network with the normal stack.
+#
+#   docker compose -p eh-b14 --env-file <perf.env> -f docker-compose.yml -f docker/perf/compose.perf.yml up -d --build
+#   docker compose -p eh-b14 --env-file <perf.env> -f docker-compose.yml -f docker/perf/compose.perf.yml down -v
+#
+# "down -v" deletes only the volumes of project eh-b14. <perf.env> lives outside the repository (docker/perf/new-perf-env.sh creates it).
+# Every long-running service is confined to CPUs 0-3 (NFR-11: 4 vCPU); run the load generator on other cores.
+# Rate limits are raised here on purpose: a load generator is one IP address. Limiter behaviour itself is verified separately.
+
+services:
+  postgres:
+    cpuset: "0-3"
+    container_name: ${STACK_TAG:-b14}-postgres
+    mem_limit: 768m
+    ports: !override
+      - "127.0.0.1:15436:5432"
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "pg_stat_statements.track=all", "-c", "log_min_duration_statement=500", "-c", "log_lock_waits=on"]
+  postgres-provision:
+    container_name: ${STACK_TAG:-b14}-postgres-provision
+  zookeeper:
+    cpuset: "0-3"
+    container_name: ${STACK_TAG:-b14}-zookeeper
+  kafka-security-init:
+    container_name: ${STACK_TAG:-b14}-kafka-security-init
+  broker:
+    cpuset: "0-3"
+    container_name: ${STACK_TAG:-b14}-broker
+    ports: !override
+      - "127.0.0.1:19092:9092"
+  kafka-provision:
+    container_name: ${STACK_TAG:-b14}-kafka-provision
+  object-storage-provision:
+    container_name: ${STACK_TAG:-b14}-object-storage-provision
+  object-storage:
+    cpuset: "0-3"
+    container_name: ${STACK_TAG:-b14}-object-storage
+    ports: !override
+      - "127.0.0.1:19000:9000"
+
+  identity-service:
+    cpuset: "0-3"
+    image: identity-service:${STACK_TAG:-b14}
+    container_name: ${STACK_TAG:-b14}-identity-service
+    ports: !override
+      - "127.0.0.1:18087:8087"
+    environment:
+      SECURITY_RATE_LIMIT_AUTH_MAX_REQUESTS: "100000"
+
+  ticketing-platform:
+    cpuset: "0-3"
+    image: ticketing-platform:${STACK_TAG:-b14}
+    container_name: ${STACK_TAG:-b14}-ticketing-platform
+    ports: !override
+      - "127.0.0.1:18091:8080"
+    environment:
+      TICKETING_RATE_LIMIT_RESERVATIONS: "1000000"
+      TICKETING_RATE_LIMIT_PAYMENTS: "1000000"
+      TICKETING_RATE_LIMIT_RESENDS: "1000000"
+      TICKETING_RATELIMIT_CHECKINDEVICEPERWINDOW: "1000000"
+      TICKETING_RATELIMIT_CHECKINIPPERWINDOW: "1000000"
+      # The default 90 mails/day guard (free-plan protection) would hold every mail of a load run, including verification mails.
+      NOTIFICATION_DAILY_LIMIT: "1000000"
+      NOTIFICATION_MONTHLY_LIMIT: "1000000"
+      NOTIFICATION_WORKER_BATCH_SIZE: "50"
+
+  audit-service:
+    cpuset: "0-3"
+    image: audit-service:${STACK_TAG:-b14}
+    container_name: ${STACK_TAG:-b14}-audit-service
+
+  frontend:
+    cpuset: "0-3"
+    image: reliable-event-ticketing-frontend:${STACK_TAG:-b14}
+    container_name: ${STACK_TAG:-b14}-frontend
+    ports: !override
+      - "127.0.0.1:15173:8080"
+
+  kafka-ui:
+    container_name: ${STACK_TAG:-b14}-kafka-ui
+    profiles: ["tools"]

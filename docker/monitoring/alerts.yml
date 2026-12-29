@@ -1,0 +1,27 @@
+# Alert states are visible in Prometheus (/alerts) and on the Grafana dashboard. No external notification channel is configured.
+groups:
+  - name: eventhub
+    rules:
+      - alert: ServiceDown
+        expr: up{job="eventhub"} == 0
+        for: 1m
+      - alert: ApiServerErrors
+        expr: sum by (service) (rate(http_server_requests_seconds_count{status=~"5.."}[5m])) / sum by (service) (rate(http_server_requests_seconds_count[5m])) > 0.01
+        for: 5m
+      - alert: DatabasePoolSaturated
+        expr: hikaricp_connections_pending > 0
+        for: 2m
+      - alert: OutboxBacklog
+        expr: outbox_pending_oldest_age_seconds > 120
+        for: 2m
+      - alert: AuditDeliveryBacklog
+        expr: audit_ledger_oldest_pending_seconds > 600
+        for: 5m
+      - alert: KafkaConsumerLag
+        expr: max by (service) (kafka_consumer_fetch_manager_records_lag_max) > 1000
+        for: 5m
+      - alert: NotificationStuck
+        expr: notification_pending_oldest_age_seconds > 900
+        for: 5m
+      - alert: NotificationFailures
+        expr: increase(notification_delivery_failed_total[15m]) > 0

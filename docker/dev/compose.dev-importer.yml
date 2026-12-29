@@ -1,0 +1,7 @@
+# AUTH-4/5 historical importer images (used ONLY with `docker compose run --no-deps`; never combine with `up`, it would re-create the running services).
+# The images are built from the acceptance tree REV2 (docs/qa/centralized-audit/phase13/auth4-dev/acceptance-snapshot-rev2-delta.txt) and tagged :auth4-backfill.
+services:
+  identity-service:
+    image: identity-service:auth4-backfill
+  ticketing-platform:
+    image: ticketing-platform:auth4-backfill

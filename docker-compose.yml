@@ -1,222 +1,580 @@
+# EventHub - full local stack. Quick start (details: docs/setup.md):
+#
+#   cp .env.example .env            # then set the passwords and NOTIFICATION_TOKEN_KEY (openssl rand -base64 32)
+#   docker compose up -d --build    # always --build after pulling, so images match the code
+#
+# Published on all interfaces: frontend 5173 (the only intended entry point).
+# Published on 127.0.0.1 by default: identity 8087 and ticketing 8091 (direct API, bypasses the frontend proxy limits; set
+#   API_BIND_ADDRESS=0.0.0.0 in .env only to let a phone on the LAN reach them), postgres 5436, kafka 9092, kafka-ui 8086, object storage 9000/9001.
+# Never published: audit-service (reached through the frontend proxy), ZooKeeper and every management port.
+#
+# "image:" next to "build:" only names the image that is built; it is never pulled from a registry.
+# Service, container and volume names are used by scripts/ and docker/*/compose.*.yml overrides; renaming a volume orphans data.
+
+# --- shared fragments -------------------------------------------------------------------------------------------------
+
+x-service: &service
+  restart: unless-stopped
+  logging: &logging
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-one-shot: &one-shot
+  restart: "no"
+  logging: *logging
+
+x-probe: &probe
+  interval: 10s
+  timeout: 5s
+  retries: 10
+
+# Spring Boot needs well over 40s on a slow or busy machine; a healthy app still passes at the first probe.
+x-app-probe: &app-probe
+  <<: *probe
+  start_period: 90s
+
+x-kafka-client: &kafka-client
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: broker:29092
+  SPRING_KAFKA_SECURITY_PROTOCOL: SASL_PLAINTEXT
+  SPRING_KAFKA_PROPERTIES_SASL_MECHANISM: SCRAM-SHA-512
+  AUDIT_RELAY_ENABLED: "true"
+
+# Seals e-mail verification / password-reset tokens; identity and ticketing MUST receive the same value.
+x-token-sealing: &token-sealing
+  NOTIFICATION_TOKEN_KEY: ${NOTIFICATION_TOKEN_KEY:?set NOTIFICATION_TOKEN_KEY in .env (openssl rand -base64 32; see .env.example)}
+  NOTIFICATION_TOKEN_KEY_ID: ${NOTIFICATION_TOKEN_KEY_ID:-k1}
+
+# Probes and metrics live on a separate listener that is neither published nor proxied.
+x-management: &management
+  MANAGEMENT_ENDPOINTS_EXPOSURE: health,info,metrics,prometheus
+
 services:
-  # GateKeep (Port 8091) - modular monolith: catalog, payment, checkin, notification.
-  # Replaces the old ticket-service/notification-service (and checkin-service, which never had any
-  # code) - see docs/architecture.md for the module breakdown.
-  ticketing-platform:
-    build:
-      context: ./backend/ticketing-platform
-    image: ticketing-platform:local
-    container_name: ticketing-platform
-    restart: unless-stopped
-    mem_limit: 768m
+  # --- infrastructure ---------------------------------------------------------------------------------------------------
+
+  # One PostgreSQL instance, with an isolated database and role per service.
+  postgres:
+    <<: *service
+    image: postgres:16-alpine
+    container_name: postgres
+    mem_limit: 512m
     ports:
-      - "8091:8080"  # External:8091 -> Container:8080
+      - "127.0.0.1:5436:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:-${IDENTITY_DB_PASSWORD:?set IDENTITY_DB_PASSWORD in .env (see .env.example)}}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?set IDENTITY_DB_PASSWORD in .env (see .env.example)}
+      TICKETING_DB_PASSWORD: ${TICKETING_DB_PASSWORD:?set TICKETING_DB_PASSWORD in .env (see .env.example)}
     volumes:
-      # Persists the QR-payload signing key across container recreation - see catalog's
-      # RsaKeyProvider. Without this, every redeploy would invalidate every QR code already
-      # issued/printed (same rationale as user-service-keys below, independent key material).
-      - ticketing-platform-keys:/app/keys
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      <<: *probe
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d postgres -tAc \"SELECT count(*) = 2 FROM pg_database WHERE datname IN ('identity_service', 'ticketing_platform')\" | grep -qx t"]
+      start_period: 10s
+
+  # One-shot, idempotent, safe on NEW and EXISTING volumes: per-service runtime roles and the audit_service database.
+  postgres-provision:
+    <<: *one-shot
+    image: postgres:16-alpine
+    container_name: postgres-provision
+    # tmpfs over image-declared VOLUME paths: otherwise every run leaks an anonymous volume.
+    tmpfs:
+      - /var/lib/postgresql/data
     depends_on:
-      postgres-ticketing-platform:
+      postgres:
         condition: service_healthy
+    volumes:
+      - ./docker/postgres/provision-service-roles.sh:/scripts/provision-service-roles.sh:ro
+    environment:
+      PGHOST: postgres
+      PGPASSWORD: ${POSTGRES_ADMIN_PASSWORD:-${IDENTITY_DB_PASSWORD:?set IDENTITY_DB_PASSWORD in .env (see .env.example)}}
+      IDENTITY_RUNTIME_DB_PASSWORD: ${IDENTITY_RUNTIME_DB_PASSWORD:?set IDENTITY_RUNTIME_DB_PASSWORD in .env (see .env.example)}
+      TICKETING_RUNTIME_DB_PASSWORD: ${TICKETING_RUNTIME_DB_PASSWORD:?set TICKETING_RUNTIME_DB_PASSWORD in .env (see .env.example)}
+      AUDIT_MIGRATOR_DB_PASSWORD: ${AUDIT_MIGRATOR_DB_PASSWORD:?set AUDIT_MIGRATOR_DB_PASSWORD in .env (see .env.example)}
+      AUDIT_APP_DB_PASSWORD: ${AUDIT_APP_DB_PASSWORD:?set AUDIT_APP_DB_PASSWORD in .env (see .env.example)}
+      AUDIT_READONLY_DB_PASSWORD: ${AUDIT_READONLY_DB_PASSWORD:?set AUDIT_READONLY_DB_PASSWORD in .env (see .env.example)}
+    # "tr" strips CR so a Windows checkout with CRLF line endings still runs.
+    command: ["sh", "-c", "tr -d '\\r' < /scripts/provision-service-roles.sh | sh"]
+
+  zookeeper:
+    <<: *service
+    image: confluentinc/cp-zookeeper:7.5.0
+    hostname: zookeeper
+    container_name: zookeeper
+    mem_limit: 512m
+    # No host port: Kafka ACLs and SCRAM credentials are stored here, so it is reachable only from the compose network.
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zk-data:/var/lib/zookeeper/data
+      - zk-log:/var/lib/zookeeper/log
+      - zk-secrets:/etc/zookeeper/secrets
+    healthcheck:
+      <<: *probe
+      test: ["CMD-SHELL", "nc -z -w 2 localhost 2181"]
+      start_period: 20s
+
+  # One-shot: creates the SCRAM principals in ZooKeeper before the broker starts (idempotent; also the credential rotation step).
+  kafka-security-init:
+    <<: *one-shot
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka-security-init
+    tmpfs:
+      - /var/lib/kafka/data
+      - /etc/kafka/secrets
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    volumes:
+      - ./docker/kafka/security-init.sh:/scripts/security-init.sh:ro
+    environment:
+      KAFKA_ADMIN_PASSWORD: ${KAFKA_ADMIN_PASSWORD:?set KAFKA_ADMIN_PASSWORD in .env (see .env.example)}
+      KAFKA_IDENTITY_PASSWORD: ${KAFKA_IDENTITY_PASSWORD:?set KAFKA_IDENTITY_PASSWORD in .env (see .env.example)}
+      KAFKA_TICKETING_PASSWORD: ${KAFKA_TICKETING_PASSWORD:?set KAFKA_TICKETING_PASSWORD in .env (see .env.example)}
+      KAFKA_AUDIT_PASSWORD: ${KAFKA_AUDIT_PASSWORD:?set KAFKA_AUDIT_PASSWORD in .env (see .env.example)}
+      KAFKA_UI_PASSWORD: ${KAFKA_UI_PASSWORD:?set KAFKA_UI_PASSWORD in .env (see .env.example)}
+    command: ["sh", "-c", "tr -d '\\r' < /scripts/security-init.sh | sh"]
+
+  broker:
+    <<: *service
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: broker
+    mem_limit: 1g
+    ports:
+      - "127.0.0.1:9092:9092"
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+      kafka-security-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
+      # Every listener is authenticated (SASL/SCRAM-SHA-512) and every request is authorized (ACLs). There is no anonymous listener and no
+      # anonymous super user; the only super user is the broker's own principal. SASL_PLAINTEXT does not encrypt: acceptable inside the compose
+      # network only (docs/design/centralized-audit/29); use SASL_SSL outside it.
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:29092,HOST://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://broker:29092,HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:SASL_PLAINTEXT,HOST:SASL_PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_SASL_ENABLED_MECHANISMS: SCRAM-SHA-512
+      KAFKA_SASL_MECHANISM_INTER_BROKER_PROTOCOL: SCRAM-SHA-512
+      KAFKA_LISTENER_NAME_INTERNAL_SCRAM___SHA___512_SASL_JAAS_CONFIG: &broker-jaas 'org.apache.kafka.common.security.scram.ScramLoginModule required username="broker-admin" password="${KAFKA_ADMIN_PASSWORD:?set KAFKA_ADMIN_PASSWORD in .env (see .env.example)}";'
+      KAFKA_LISTENER_NAME_HOST_SCRAM___SHA___512_SASL_JAAS_CONFIG: *broker-jaas
+      KAFKA_AUTHORIZER_CLASS_NAME: kafka.security.authorizer.AclAuthorizer
+      KAFKA_SUPER_USERS: User:broker-admin
+      KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND: "false"
+      # Topics are provisioned explicitly (kafka-provision); applications have no CREATE ACL, so a typo cannot silently create a topic.
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      HEALTHCHECK_KAFKA_PASSWORD: ${KAFKA_ADMIN_PASSWORD:?set KAFKA_ADMIN_PASSWORD in .env (see .env.example)}
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+      - kafka-secrets:/etc/kafka/secrets
+    healthcheck:
+      <<: *probe
+      test: ["CMD-SHELL", "printf 'security.protocol=SASL_PLAINTEXT\\nsasl.mechanism=SCRAM-SHA-512\\nsasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username=\"broker-admin\" password=\"%s\";\\n' \"$$HEALTHCHECK_KAFKA_PASSWORD\" > /tmp/hc.properties && kafka-broker-api-versions --bootstrap-server localhost:9092 --command-config /tmp/hc.properties"]
+      timeout: 10s
+      retries: 15
+      start_period: 30s
+
+  # One-shot: explicit topics, DLTs and least-privilege ACLs, run as the broker's super user (the only application-side holder of it).
+  kafka-provision:
+    <<: *one-shot
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka-provision
+    tmpfs:
+      - /var/lib/kafka/data
+      - /etc/kafka/secrets
+    depends_on:
       broker:
         condition: service_healthy
-      user-service:
-        condition: service_healthy
+    volumes:
+      - ./docker/kafka/provision.sh:/scripts/provision.sh:ro
     environment:
-      # See product-service's SERVER_PORT comment style elsewhere in this file - this app's own
-      # application.properties sets server.port=8091 for host-local (non-Docker) runs.
+      KAFKA_ADMIN_PASSWORD: ${KAFKA_ADMIN_PASSWORD:?set KAFKA_ADMIN_PASSWORD in .env (see .env.example)}
+    command: ["sh", "-c", "tr -d '\\r' < /scripts/provision.sh | sh"]
+
+  # S3-compatible object storage (RustFS 1.0.7, Apache-2.0, single node, development only). Image pinned by digest.
+  # The least-privilege application user is created once by scripts/object-storage/provision.ps1 (needed for image uploads).
+  object-storage:
+    <<: *service
+    image: rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    container_name: object-storage
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - object-storage-data:/data
+    environment:
+      RUSTFS_ACCESS_KEY: ${OBJECT_STORAGE_ROOT_USER:?set OBJECT_STORAGE_ROOT_USER in .env (see .env.example)}
+      RUSTFS_SECRET_KEY: ${OBJECT_STORAGE_ROOT_PASSWORD:?set OBJECT_STORAGE_ROOT_PASSWORD in .env (see .env.example)}
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_OBS_LOGGER_LEVEL: error
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      start_period: 15s
+
+  # One-shot: creates the media bucket, its least-privilege policy and the application user (BATCH-15). Replaces the manual PowerShell step for a fresh clone.
+  object-storage-provision:
+    <<: *one-shot
+    image: rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    container_name: object-storage-provision
+    depends_on:
+      object-storage:
+        condition: service_healthy
+    volumes:
+      - ./docker/object-storage/provision.sh:/scripts/provision.sh:ro
+    environment:
+      OBJECT_STORAGE_ENDPOINT: http://object-storage:9000
+      RUSTFS_ACCESS_KEY: ${OBJECT_STORAGE_ROOT_USER:?set OBJECT_STORAGE_ROOT_USER in .env (see .env.example)}
+      RUSTFS_SECRET_KEY: ${OBJECT_STORAGE_ROOT_PASSWORD:?set OBJECT_STORAGE_ROOT_PASSWORD in .env (see .env.example)}
+      OBJECT_STORAGE_APP_ACCESS_KEY: ${OBJECT_STORAGE_APP_ACCESS_KEY:?set OBJECT_STORAGE_APP_ACCESS_KEY in .env (see .env.example)}
+      OBJECT_STORAGE_APP_SECRET_KEY: ${OBJECT_STORAGE_APP_SECRET_KEY:?set OBJECT_STORAGE_APP_SECRET_KEY in .env (see .env.example)}
+    entrypoint: ["sh", "-c", "tr -d '\\r' < /scripts/provision.sh | sh"]
+
+  # Local mail inbox for the demo: every mail the system sends (e-mail verification, tickets, resets) is CAPTURED here and never leaves the machine.
+  # Web inbox: http://localhost:8025 (loopback only). Point MAIL_HOST at another capture host in .env to use something else.
+  mailpit:
+    <<: *service
+    image: axllent/mailpit:v1.21.8
+    container_name: mailpit
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_MAX_MESSAGES: "2000"
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "/mailpit", "readyz"]
+
+  # Creates the RSA key that signs offline check-in bundles (idempotent: an existing key is never replaced). Without it offline check-in is off.
+  # The path is selected by TICKETING_CHECKIN_OFFLINE_BUNDLE_SIGNING_KEY_PATH (.env.example sets /app/keys/bundle-key.pem).
+  offline-key-init:
+    <<: *one-shot
+    image: node:22-bookworm-slim
+    container_name: offline-key-init
+    user: "0"
+    volumes:
+      - ticketing-platform-keys:/keys
+    command:
+      - node
+      - -e
+      - |
+        const fs = require('fs'), c = require('crypto'), f = '/keys/bundle-key.pem';
+        if (fs.existsSync(f)) { console.log('bundle key already present'); process.exit(0); }
+        const { privateKey } = c.generateKeyPairSync('rsa', { modulusLength: 2048 });
+        fs.writeFileSync(f, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
+        fs.chownSync(f, 100, 101); console.log('bundle key created');
+
+  # --- applications -----------------------------------------------------------------------------------------------------
+
+  identity-service:
+    <<: *service
+    build:
+      context: ./backend
+      dockerfile: identity-service/Dockerfile
+    image: identity-service:local
+    container_name: identity-service
+    mem_limit: 768m
+    ports:
+      - "${API_BIND_ADDRESS:-127.0.0.1}:8087:8087"
+    volumes:
+      - identity-service-keys:/app/keys
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-provision:
+        condition: service_completed_successfully
+      broker:
+        condition: service_healthy
+      kafka-provision:
+        condition: service_completed_successfully
+    environment:
+      <<: [*kafka-client, *token-sealing, *management]
+      MANAGEMENT_SERVER_PORT: 9087
+      # Runtime connection: a role that owns nothing and cannot alter the append-only ledger. Flyway alone uses the owner role (identity_app).
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/identity_service
+      SPRING_DATASOURCE_USERNAME: identity_runtime
+      SPRING_DATASOURCE_PASSWORD: ${IDENTITY_RUNTIME_DB_PASSWORD:?set IDENTITY_RUNTIME_DB_PASSWORD in .env (see .env.example)}
+      SPRING_FLYWAY_USER: identity_app
+      SPRING_FLYWAY_PASSWORD: ${IDENTITY_DB_PASSWORD:?set IDENTITY_DB_PASSWORD in .env (see .env.example)}
+      SPRING_FLYWAY_LOCATIONS: ${IDENTITY_SERVICE_FLYWAY_LOCATIONS:-classpath:db/migration}
+      SPRING_KAFKA_PROPERTIES_SASL_JAAS_CONFIG: 'org.apache.kafka.common.security.scram.ScramLoginModule required username="identity-service" password="${KAFKA_IDENTITY_PASSWORD:?set KAFKA_IDENTITY_PASSWORD in .env (see .env.example)}";'
+      # Legacy compatibility writers (admin_user_audit / security_event). OFF since the AUTH-6 cutover; the tables and their data are kept. Set true only for a rollback.
+      AUDIT_LEGACY_ADMIN_USER_AUDIT_ENABLED: ${AUDIT_LEGACY_ADMIN_USER_AUDIT_ENABLED:-false}
+      AUDIT_LEGACY_SECURITY_EVENT_ENABLED: ${AUDIT_LEGACY_SECURITY_EVENT_ENABLED:-false}
+      AUDIT_RECONCILIATION_CREDENTIAL_IDENTITY: ${AUDIT_RECONCILIATION_CREDENTIAL_IDENTITY:?set AUDIT_RECONCILIATION_CREDENTIAL_IDENTITY in .env (see .env.example)}
+      SECURITY_JWT_PRIVATE_KEY_PATH: /app/keys/private_key.pem
+      SECURITY_RATE_LIMIT_AUTH_MAX_REQUESTS: ${SECURITY_RATE_LIMIT_AUTH_MAX_REQUESTS:-5}
+      SECURITY_RATE_LIMIT_TRUSTED_PROXY_HOST: frontend
+      SECURITY_INTERNAL_AUTHORITY_SHARED_SECRET: ${INTERNAL_AUTHORITY_SHARED_SECRET:?set INTERNAL_AUTHORITY_SHARED_SECRET in .env (see .env.example)}
+      SECURITY_INTERNAL_AUTHORITY_AUDIT_SECRET: ${AUDIT_AUTHORITY_SECRET:?set AUDIT_AUTHORITY_SECRET in .env (see .env.example)}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174}
+    healthcheck:
+      <<: *app-probe
+      test: ["CMD", "curl", "-f", "http://localhost:9087/actuator/health/liveness"]
+
+  # Modular monolith: catalog, payment, checkin, notification.
+  ticketing-platform:
+    <<: *service
+    build:
+      context: ./backend
+      dockerfile: ticketing-platform/Dockerfile
+    image: ticketing-platform:local
+    container_name: ticketing-platform
+    mem_limit: 768m
+    ports:
+      - "${API_BIND_ADDRESS:-127.0.0.1}:8091:8080"
+    volumes:
+      - ticketing-platform-keys:/app/keys
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-provision:
+        condition: service_completed_successfully
+      broker:
+        condition: service_healthy
+      kafka-provision:
+        condition: service_completed_successfully
+      offline-key-init:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+      identity-service:
+        condition: service_healthy
+      object-storage:
+        condition: service_healthy
+      object-storage-provision:
+        condition: service_completed_successfully
+    environment:
+      <<: [*kafka-client, *token-sealing, *management]
       SERVER_PORT: 8080
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-ticketing-platform:5432/ticketing_platform
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: ${TICKETING_DB_PASSWORD:?set TICKETING_DB_PASSWORD in .env (see .env.example)}
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: broker:29092
-      SECURITY_JWT_JWK_SET_URI: http://user-service:8087/.well-known/jwks.json
+      MANAGEMENT_SERVER_PORT: 9091
+
+      # database (same owner/runtime split as identity-service)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ticketing_platform
+      SPRING_DATASOURCE_USERNAME: ticketing_runtime
+      SPRING_DATASOURCE_PASSWORD: ${TICKETING_RUNTIME_DB_PASSWORD:?set TICKETING_RUNTIME_DB_PASSWORD in .env (see .env.example)}
+      SPRING_FLYWAY_USER: ticketing_app
+      SPRING_FLYWAY_PASSWORD: ${TICKETING_DB_PASSWORD:?set TICKETING_DB_PASSWORD in .env (see .env.example)}
+
+      # messaging, audit and service-to-service security
+      SPRING_KAFKA_PROPERTIES_SASL_JAAS_CONFIG: 'org.apache.kafka.common.security.scram.ScramLoginModule required username="ticketing-platform" password="${KAFKA_TICKETING_PASSWORD:?set KAFKA_TICKETING_PASSWORD in .env (see .env.example)}";'
+      AUDIT_RECONCILIATION_CREDENTIAL_TICKETING: ${AUDIT_RECONCILIATION_CREDENTIAL_TICKETING:?set AUDIT_RECONCILIATION_CREDENTIAL_TICKETING in .env (see .env.example)}
+      SECURITY_JWT_JWK_SET_URI: http://identity-service:8087/.well-known/jwks.json
+      SECURITY_CURRENT_AUTHORITY_BASE_URL: http://identity-service:8087
+      SECURITY_CURRENT_AUTHORITY_CONNECT_TIMEOUT_MS: ${SECURITY_CURRENT_AUTHORITY_CONNECT_TIMEOUT_MS:-250}
+      SECURITY_CURRENT_AUTHORITY_READ_TIMEOUT_MS: ${SECURITY_CURRENT_AUTHORITY_READ_TIMEOUT_MS:-750}
+      SECURITY_CURRENT_AUTHORITY_MAX_CONCURRENT_REQUESTS: ${SECURITY_CURRENT_AUTHORITY_MAX_CONCURRENT_REQUESTS:-64}
+      SECURITY_INTERNAL_AUTHORITY_SHARED_SECRET: ${INTERNAL_AUTHORITY_SHARED_SECRET:?set INTERNAL_AUTHORITY_SHARED_SECRET in .env (see .env.example)}
+
+      # web
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174}
+      FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:5173}
+
+      # object storage
+      OBJECT_STORAGE_ENDPOINT: http://object-storage:9000
+      OBJECT_STORAGE_APP_ACCESS_KEY: ${OBJECT_STORAGE_APP_ACCESS_KEY:?set OBJECT_STORAGE_APP_ACCESS_KEY in .env (see .env.example)}
+      OBJECT_STORAGE_APP_SECRET_KEY: ${OBJECT_STORAGE_APP_SECRET_KEY:?set OBJECT_STORAGE_APP_SECRET_KEY in .env (see .env.example)}
+
+      # tickets
       TICKETING_QR_PRIVATE_KEY_PATH: /app/keys/ticket_signing_key.pem
-      TICKETING_QR_REQUIRE_EXISTING_KEY: "false"
+      TICKETING_QR_REQUIRE_EXISTING_KEY: ${TICKETING_QR_REQUIRE_EXISTING_KEY:-false}
+      TICKETING_REQUIRE_VERIFIED_EMAIL: ${TICKETING_REQUIRE_VERIFIED_EMAIL:-true}
+      TICKETING_TRANSFER_MAX: ${TICKETING_TRANSFER_MAX:-2}
+      TICKETING_TRANSFER_CUTOFF_MINUTES: ${TICKETING_TRANSFER_CUTOFF_MINUTES:-60}
+      TICKETING_WAITLIST_INTERVAL_MS: ${TICKETING_WAITLIST_INTERVAL_MS:-30000}
+      TICKETING_RATE_LIMIT_TRUST_FORWARDED_FOR: ${TICKETING_RATE_LIMIT_TRUST_FORWARDED_FOR:-false}
+      # Believe X-Forwarded-For only when the request really comes from the NGINX container.
+      TICKETING_RATE_LIMIT_TRUSTED_PROXY_HOST: frontend
+
+      # offline check-in: the web gate needs a dedicated bundle signing key (docs/setup.md); without one, offline bundles are refused
+      TICKETING_CHECKIN_OFFLINE_BUNDLE_SIGNING_KEY_PATH: ${TICKETING_CHECKIN_OFFLINE_BUNDLE_SIGNING_KEY_PATH:-}
+      TICKETING_CHECKIN_OFFLINE_BUNDLE_KEY_ID: ${TICKETING_CHECKIN_OFFLINE_BUNDLE_KEY_ID:-}
+      TICKETING_CHECKIN_OFFLINE_BUNDLE_RETIRING_KEYS: ${TICKETING_CHECKIN_OFFLINE_BUNDLE_RETIRING_KEYS:-}
+      TICKETING_CHECKIN_OFFLINE_BUNDLE_TTL_SECONDS: ${TICKETING_CHECKIN_OFFLINE_BUNDLE_TTL_SECONDS:-21600}
+      TICKETING_CHECKIN_OFFLINE_LEASE_SECONDS: ${TICKETING_CHECKIN_OFFLINE_LEASE_SECONDS:-900}
+
+      # e-mail: MAIL_MODE=CAPTURE (default) refuses non-capture SMTP hosts; real sending needs an explicit opt-in and an allowlist
+      MAIL_MODE: ${MAIL_MODE:-CAPTURE}
       SPRING_MAIL_HOST: ${MAIL_HOST:-sandbox.smtp.mailtrap.io}
       SPRING_MAIL_PORT: ${MAIL_PORT:-2525}
       SPRING_MAIL_USERNAME: ${MAIL_USERNAME:-}
       SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD:-}
-      MAIL_FROM: ${MAIL_FROM:-no-reply@gatekeep.example}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@ticketing.example}
+      MAIL_REPLY_TO: ${MAIL_REPLY_TO:-}
       MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-true}
       MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
-      # Demo hook letting a caller choose the payment result. false unless .env opts in (local demo only).
-      TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME: ${TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME:-false}
-      TICKETING_REQUIRE_VERIFIED_EMAIL: ${TICKETING_REQUIRE_VERIFIED_EMAIL:-true}
+      MAIL_STARTTLS_REQUIRED: ${MAIL_STARTTLS_REQUIRED:-false}
+      MAIL_RECIPIENT_ALLOWLIST: ${MAIL_RECIPIENT_ALLOWLIST:-}
+      MAIL_ALLOW_ANY_RECIPIENT: ${MAIL_ALLOW_ANY_RECIPIENT:-false}
+      NOTIFICATION_WORKER_ENABLED: ${NOTIFICATION_WORKER_ENABLED:-true}
+      NOTIFICATION_DAILY_LIMIT: ${NOTIFICATION_DAILY_LIMIT:-90}
+      NOTIFICATION_MONTHLY_LIMIT: ${NOTIFICATION_MONTHLY_LIMIT:-2900}
+
+      # payment: MOCK/FREE only by default; VNPay stays OFF until Sandbox activation is approved. The client never chooses an environment.
       TICKETING_PAYMENT_PROVIDER: ${TICKETING_PAYMENT_PROVIDER:-mock}
+      TICKETING_PAYMENT_MOCK_ENABLED: ${TICKETING_PAYMENT_MOCK_ENABLED:-true}
+      TICKETING_PAYMENT_MOCK_CUSTOMER_CHECKOUT_ENABLED: ${TICKETING_PAYMENT_MOCK_CUSTOMER_CHECKOUT_ENABLED:-true}
+      TICKETING_PAYMENT_MOCK_AUTHORIZED_ACCOUNTS: ${TICKETING_PAYMENT_MOCK_AUTHORIZED_ACCOUNTS:-}
+      TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME: ${TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME:-false}
+      TICKETING_PAYMENT_RECONCILE_MS: ${TICKETING_PAYMENT_RECONCILE_MS:-60000}
+      TICKETING_PAYMENT_VNPAY_ENABLED: ${TICKETING_PAYMENT_VNPAY_ENABLED:-false}
+      TICKETING_PAYMENT_VNPAY_INITIATION_ENABLED: ${TICKETING_PAYMENT_VNPAY_INITIATION_ENABLED:-false}
+      TICKETING_PAYMENT_VNPAY_RECOVERY_ENABLED: ${TICKETING_PAYMENT_VNPAY_RECOVERY_ENABLED:-false}
+      TICKETING_PAYMENT_VNPAY_REFUND_ENABLED: ${TICKETING_PAYMENT_VNPAY_REFUND_ENABLED:-false}
+      TICKETING_PAYMENT_VNPAY_ENVIRONMENT: ${TICKETING_PAYMENT_VNPAY_ENVIRONMENT:-VNPAY_SANDBOX}
       VNPAY_TMN_CODE: ${VNPAY_TMN_CODE:-}
       VNPAY_HASH_SECRET: ${VNPAY_HASH_SECRET:-}
       VNPAY_RETURN_URL: ${VNPAY_RETURN_URL:-}
       VNPAY_PAY_URL: ${VNPAY_PAY_URL:-https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}
       VNPAY_API_URL: ${VNPAY_API_URL:-https://sandbox.vnpayment.vn/merchant_webapi/api/transaction}
-      TICKETING_PAYMENT_RECONCILE_MS: ${TICKETING_PAYMENT_RECONCILE_MS:-60000}
-      TICKETING_TRANSFER_MAX: ${TICKETING_TRANSFER_MAX:-2}
-      TICKETING_TRANSFER_CUTOFF_MINUTES: ${TICKETING_TRANSFER_CUTOFF_MINUTES:-60}
-      TICKETING_WAITLIST_INTERVAL_MS: ${TICKETING_WAITLIST_INTERVAL_MS:-30000}
-      # Only behind a reverse proxy that overwrites X-Forwarded-For (see RateLimitFilter).
-      TICKETING_RATE_LIMIT_TRUST_FORWARDED_FOR: ${TICKETING_RATE_LIMIT_TRUST_FORWARDED_FOR:-false}
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
-      FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:5173}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health/liveness"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
+      <<: *app-probe
+      test: ["CMD", "curl", "-f", "http://localhost:9091/actuator/health/liveness"]
 
-  postgres-ticketing-platform:
-    image: postgres:16-alpine
-    container_name: postgres-ticketing-platform
-    restart: unless-stopped
-    mem_limit: 512m
-    ports:
-      - "127.0.0.1:5437:5432"  # Loopback-only, see postgres-inventory-service comment style
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${TICKETING_DB_PASSWORD:?set TICKETING_DB_PASSWORD in .env (see .env.example)}
-      POSTGRES_DB: ticketing_platform
-    volumes:
-      - postgres-ticketing-platform-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-
-  # User Service (Port 8087)
-  # NOTE: unlike the other services here, this container's internal listen port is 8087 (its own
-  # server.port), not 8080 - the port mapping and every downstream URL below reflect that.
-  user-service:
+  # API 8092, management 8093. Not published to the host: reached only through the frontend NGINX (/api/admin/audit/**).
+  audit-service:
+    <<: *service
     build:
-      context: ./backend/user-service
-    image: gatekeep/user-service:local
-    container_name: user-service
-    restart: unless-stopped
+      context: ./backend
+      dockerfile: audit-service/Dockerfile
+    image: audit-service:local
+    container_name: audit-service
     mem_limit: 768m
-    ports:
-      - "8087:8087"  # External:8087 -> Container:8087
-    volumes:
-      # Persists the generated RSA signing key across container recreation - see RsaKeyProvider.
-      # Without this, every redeploy would generate a fresh key and invalidate all issued JWTs.
-      - user-service-keys:/app/keys
+    stop_grace_period: 40s
     depends_on:
-      postgres-user-service:
+      postgres-provision:
+        condition: service_completed_successfully
+      kafka-provision:
+        condition: service_completed_successfully
+      identity-service:
         condition: service_healthy
-      broker:
+      ticketing-platform:
         condition: service_healthy
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-user-service:5432/user_service
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: ${USER_DB_PASSWORD:?set USER_DB_PASSWORD in .env (see .env.example)}
-      SPRING_FLYWAY_LOCATIONS: ${USER_SERVICE_FLYWAY_LOCATIONS:-classpath:db/migration}
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: broker:29092
-      SECURITY_JWT_PRIVATE_KEY_PATH: /app/keys/private_key.pem
+      <<: *management
+      SERVER_PORT: 8092
+      MANAGEMENT_SERVER_PORT: 8093
+      AUDIT_READINESS_INCLUDE: readinessState,db,ingest
+      # Runtime role (audit_app) and the migration owner (audit_migrator) are different principals; only Flyway uses the owner.
+      AUDIT_DATASOURCE_URL: jdbc:postgresql://postgres:5432/audit_service
+      AUDIT_DATASOURCE_USERNAME: audit_app
+      AUDIT_DATASOURCE_PASSWORD: ${AUDIT_APP_DB_PASSWORD:?set AUDIT_APP_DB_PASSWORD in .env (see .env.example)}
+      AUDIT_MIGRATION_USERNAME: audit_migrator
+      AUDIT_MIGRATION_PASSWORD: ${AUDIT_MIGRATOR_DB_PASSWORD:?set AUDIT_MIGRATOR_DB_PASSWORD in .env (see .env.example)}
+      KAFKA_BOOTSTRAP_SERVERS: broker:29092
+      AUDIT_INGEST_ENABLED: "true"
+      AUDIT_KAFKA_SECURITY_PROTOCOL: SASL_PLAINTEXT
+      AUDIT_KAFKA_SASL_MECHANISM: SCRAM-SHA-512
+      AUDIT_KAFKA_SASL_JAAS_CONFIG: 'org.apache.kafka.common.security.scram.ScramLoginModule required username="audit-service" password="${KAFKA_AUDIT_PASSWORD:?set KAFKA_AUDIT_PASSWORD in .env (see .env.example)}";'
+      AUDIT_RECONCILE_ENABLED: "true"
+      AUDIT_RECONCILE_INTERVAL: ${AUDIT_RECONCILE_INTERVAL:-PT5M}
+      AUDIT_RECONCILE_IDENTITY_URL: http://identity-service:8087
+      AUDIT_RECONCILE_IDENTITY_CREDENTIAL: ${AUDIT_RECONCILIATION_CREDENTIAL_IDENTITY:?set AUDIT_RECONCILIATION_CREDENTIAL_IDENTITY in .env (see .env.example)}
+      AUDIT_RECONCILE_TICKETING_URL: http://ticketing-platform:8080
+      AUDIT_RECONCILE_TICKETING_CREDENTIAL: ${AUDIT_RECONCILIATION_CREDENTIAL_TICKETING:?set AUDIT_RECONCILIATION_CREDENTIAL_TICKETING in .env (see .env.example)}
+      AUDIT_JWT_JWK_SET_URI: http://identity-service:8087/.well-known/jwks.json
+      AUDIT_AUTHORITY_BASE_URL: http://identity-service:8087
+      AUDIT_INTERNAL_AUTHORITY_SHARED_SECRET: ${AUDIT_AUTHORITY_SECRET:?set AUDIT_AUTHORITY_SECRET in .env (see .env.example)}
+      AUDIT_EXPORT_MAX_ROWS: ${AUDIT_EXPORT_MAX_ROWS:-10000}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8087/actuator/health/liveness"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
+      <<: *app-probe
+      test: ["CMD", "curl", "-f", "http://localhost:8093/actuator/health/readiness"]
+      retries: 12
 
-  postgres-user-service:
-    image: postgres:16-alpine
-    container_name: postgres-user-service
-    restart: unless-stopped
-    mem_limit: 512m
+  # React + Vite build served by unprivileged NGINX, which also proxies /api to the three backends.
+  frontend:
+    <<: *service
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # "/" = same-origin relative API URLs: ONE image works from this PC (http://localhost:5173) AND from a phone through the
+        # mobile-gateway below. Do not use an empty value (the client falls back to http://localhost:8091).
+        VITE_USER_SERVICE_URL: ${VITE_USER_SERVICE_URL:-/}
+        VITE_TICKETING_SERVICE_URL: ${VITE_TICKETING_SERVICE_URL:-/}
+    image: reliable-event-ticketing-frontend:local
+    container_name: frontend
+    mem_limit: 256m
     ports:
-      - "127.0.0.1:5436:5432"  # Loopback-only, see postgres-inventory-service comment
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${USER_DB_PASSWORD:?set USER_DB_PASSWORD in .env (see .env.example)}
-      POSTGRES_DB: user_service
-    volumes:
-      - postgres-user-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-
-  # Kafka Infrastructure
-  zookeeper:
-    image: confluentinc/cp-zookeeper:7.5.0
-    hostname: zookeeper
-    container_name: zookeeper
-    restart: unless-stopped
-    mem_limit: 512m
-    ports:
-      - "127.0.0.1:2181:2181"  # Loopback-only - no auth on this port, same rationale as DB ports
-    environment:
-      ZOOKEEPER_CLIENT_PORT: 2181
-      ZOOKEEPER_TICK_TIME: 2000
-    healthcheck:
-      # Not "echo ruok | nc ... | grep imok": this image's zookeeper.properties.template has no
-      # mapping for ZOOKEEPER_4LW_COMMANDS_WHITELIST, so the "ruok" four-letter-word command is
-      # always rejected ("... is not in the whitelist") with no supported way to allow-list it
-      # short of mounting a custom zoo.cfg. A plain TCP connect check is weaker (only proves the
-      # port is accepting connections, not that ZK considers itself healthy) but needs no such
-      # workaround.
-      test: ["CMD-SHELL", "nc -z -w 2 localhost 2181"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
-
-  broker:
-    image: confluentinc/cp-kafka:7.5.0
-    container_name: broker
-    restart: unless-stopped
-    mem_limit: 1g
-    ports:
-      # Loopback-only - unauthenticated PLAINTEXT broker, same rationale as DB ports above.
-      - "127.0.0.1:9092:9092"   # Kafka external port
-      - "127.0.0.1:29092:29092"  # Kafka internal port for container communication
+      - "5173:8080"
     depends_on:
-      zookeeper:
+      identity-service:
         condition: service_healthy
-    environment:
-      KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://localhost:9092
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-    healthcheck:
-      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092"]
-      interval: 10s
-      timeout: 10s
-      retries: 15
-      start_period: 30s
+      ticketing-platform:
+        condition: service_healthy
 
-  # Kafka UI (Port 8086)
+  # --- tools ------------------------------------------------------------------------------------------------------------
+
+  # --- demo dataset (BATCH-15 WP15-08) ---------------------------------------------------------------------------------------
+  # One-shot job: starts after the frontend (hence identity + ticketing + provisioning + Flyway) is healthy, seeds the Unified Demo Dataset through
+  # the public APIs and exits. DEMO_SEED_ENABLED=false (default) = clean mode: it exits at once and creates nothing. It never seeds a stack that
+  # already holds data it did not create unless DEMO_SEED_ALLOW_EXISTING=true. Re-running is idempotent (state: volume demo-seed-state).
+  # Manual re-run / validation: docker compose run --rm demo-seed node /demo/seed-demo.mjs validate
+  demo-seed:
+    build:
+      context: .
+      dockerfile: scripts/demo/Dockerfile
+    image: demo-seed:local
+    restart: "no"
+    environment:
+      DEMO_SEED_ENABLED: ${DEMO_SEED_ENABLED:-false}
+      DEMO_SEED_ALLOW_EXISTING: ${DEMO_SEED_ALLOW_EXISTING:-false}
+      DEMO_WEB: http://frontend:8080
+      SEED_ORGANIZER_PASSWORD: ${SEED_ORGANIZER_PASSWORD:-}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      POSTGRES_ADMIN_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:-${IDENTITY_DB_PASSWORD:-}}
+      PGPASSWORD: ${POSTGRES_ADMIN_PASSWORD:-${IDENTITY_DB_PASSWORD:-}}
+    volumes:
+      - demo-seed-state:/state
+    depends_on:
+      frontend:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
   kafka-ui:
-    container_name: kafka-ui
+    <<: *service
     image: provectuslabs/kafka-ui:v0.7.2
-    restart: unless-stopped
+    container_name: kafka-ui
     mem_limit: 512m
     ports:
-      # Loopback-only - this is an operator/debug tool with full read/write access to every Kafka
-      # topic (including saga event payloads) and, by default, no login screen of its own.
       - "127.0.0.1:8086:8080"
     depends_on:
-      - broker
+      kafka-provision:
+        condition: service_completed_successfully
     environment:
-      KAFKA_CLUSTERS_NAME: local
-      KAFKA_CLUSTERS_BOOTSTRAP_SERVERS: 'broker:29092'
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: 'broker:29092'
+      # Metadata-only principal (no READ on any topic): the UI cannot display audit payloads.
+      KAFKA_CLUSTERS_0_PROPERTIES_SECURITY_PROTOCOL: SASL_PLAINTEXT
+      KAFKA_CLUSTERS_0_PROPERTIES_SASL_MECHANISM: SCRAM-SHA-512
+      KAFKA_CLUSTERS_0_PROPERTIES_SASL_JAAS_CONFIG: 'org.apache.kafka.common.security.scram.ScramLoginModule required username="kafka-ui" password="${KAFKA_UI_PASSWORD:?set KAFKA_UI_PASSWORD in .env (see .env.example)}";'
       DYNAMIC_CONFIG_ENABLED: 'true'
     healthcheck:
-      # This image is Alpine-based with BusyBox wget (no curl, no bash) - see the image's
-      # /etc/os-release. -O /dev/null discards the body, exit code alone tells us 200 vs not.
+      <<: *probe
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/actuator/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
       start_period: 20s
 
 volumes:
-  postgres-user-data:
-  user-service-keys:
-  postgres-ticketing-platform-data:
+  demo-seed-state:
+  object-storage-data:
+  postgres-data:
+  identity-service-keys:
   ticketing-platform-keys:
+  # Named (not anonymous) so Kafka topics, offsets, SCRAM credentials and ACLs survive container re-creation.
+  kafka-data:
+  kafka-secrets:
+  zk-data:
+  zk-log:
+  zk-secrets:

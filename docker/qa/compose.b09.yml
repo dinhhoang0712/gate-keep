@@ -1,0 +1,44 @@
+# BATCH-09 - ISOLATED live deployment for Coupon/Bundle/Waitlist QA (same layering as compose.b08.yml / compose.isolated.yml).
+# Own compose project (qa-b09-live), own images (qa-b09/*:live), project-scoped volumes, ports 58xxx on 127.0.0.1 only, no fixed container names.
+# Never touches Development, BATCH-08 or BATCH-12 QA resources. Driven by scripts/qa-b09-live.ps1 (throw-away .env generated OUTSIDE the repository).
+#   docker compose -p qa-b09-live --env-file <generated .env> -f docker-compose.yml -f docker/qa/compose.b09.yml up -d --build
+services:
+  identity-service:
+    image: qa-b09/identity-service:live
+    container_name: !reset null
+    ports: !override ["127.0.0.1:58087:8087"]
+    labels: { com.ticketing.qa: b09 }
+  ticketing-platform:
+    image: qa-b09/ticketing-platform:live
+    container_name: !reset null
+    ports: !override ["127.0.0.1:58091:8080"]
+    labels: { com.ticketing.qa: b09 }
+  audit-service:
+    image: qa-b09/audit-service:live
+    container_name: !reset null
+    labels: { com.ticketing.qa: b09 }
+  frontend:
+    image: qa-b09/frontend:live
+    container_name: !reset null
+    ports: !override ["127.0.0.1:58173:8080"]
+    labels: { com.ticketing.qa: b09 }
+  postgres:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:58436:5432"]
+  postgres-provision:
+    container_name: !reset null
+  zookeeper:
+    container_name: !reset null
+  broker:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:58092:9092"]
+  kafka-security-init:
+    container_name: !reset null
+  kafka-provision:
+    container_name: !reset null
+  kafka-ui:
+    container_name: !reset null
+    profiles: ["never"]
+  object-storage:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:58000:9000"]

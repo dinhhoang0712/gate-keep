@@ -1,0 +1,39 @@
+# Optional monitoring overlay (BATCH-14). Add it to the normal stack or to the perf stack:
+#
+#   docker compose -f docker-compose.yml -f docker/monitoring/compose.monitoring.yml --profile monitoring up -d
+#
+# Prometheus scrapes the services' management ports on the compose network; nothing new is exposed on those services.
+# Both UIs bind to 127.0.0.1 only. Grafana refuses to start without GRAFANA_ADMIN_PASSWORD.
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    mem_limit: 384m
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9095}:9090"
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ./docker/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docker/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    mem_limit: 384m
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD to use the monitoring profile}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./docker/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus-data:

@@ -1,0 +1,23 @@
+# TEMPLATE for docker/dev/compose.local.yml (git-ignored, machine specific). Copy it only when an EXISTING installation must keep its data volumes
+# or image tags; a new installation uses docker-compose.yml alone. Find volume names with: docker inspect <container> --format '{{json .Mounts}}'
+services:
+  identity-service:
+    image: identity-service:local      # optional: pin a different locally built tag
+volumes:
+  postgres-data:
+    name: <existing-postgres-volume-name>
+  kafka-data:
+    external: true
+    name: <existing-kafka-data-volume-name>
+  kafka-secrets:
+    external: true
+    name: <existing-kafka-secrets-volume-name>
+  zk-data:
+    external: true
+    name: <existing-zk-data-volume-name>
+  zk-log:
+    external: true
+    name: <existing-zk-log-volume-name>
+  zk-secrets:
+    external: true
+    name: <existing-zk-secrets-volume-name>

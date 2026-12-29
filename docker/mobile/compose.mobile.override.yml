@@ -1,0 +1,12 @@
+# Optional override that lets a phone reach the Development `frontend` container over HTTPS (camera + Service Worker need HTTPS).
+# Used by scripts/mobile/mobile-up.ps1:  docker compose -f docker-compose.yml -f docker/mobile/compose.mobile.override.yml up -d --no-deps frontend
+# It adds ONE published port and two read-only mounts to the existing `frontend` service; there is no second container.
+# MOBILE_TLS_DIR is the runtime folder the script prepares (mobile.conf + server certificate + server key only; never the CA key).
+services:
+  frontend:
+    ports:
+      # Loopback unless mobile-up.ps1 -Lan sets MOBILE_BIND_ADDRESS to this PC's private LAN IP. 443 = no port to type on the phone.
+      - "${MOBILE_BIND_ADDRESS:-127.0.0.1}:${MOBILE_HTTPS_PORT:-443}:8443"
+    volumes:
+      - ${MOBILE_RUNTIME_DIR:?run scripts/mobile/mobile-up.ps1}:/etc/nginx/mobile.d:ro
+      - ./docker/mobile/probe:/srv/mv-probe:ro

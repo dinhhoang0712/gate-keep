@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventHub · Mobile probe</title>
+<style>body{font:15px system-ui,sans-serif;margin:12px;line-height:1.35}h1{font-size:18px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:5px 4px;text-align:left;vertical-align:top;word-break:break-word}
+.ok{color:#0a7d2c;font-weight:700}.no{color:#b00020;font-weight:700}.na{color:#8a6d00;font-weight:700}button{min-height:44px;margin:4px 4px 4px 0;padding:0 12px;font-size:15px}
+video{width:100%;max-height:240px;background:#000}pre,textarea{width:100%;box-sizing:border-box;font:12px monospace}#log{max-height:180px;overflow:auto;background:#f4f4f4;padding:6px}</style></head>
+<body><h1>EventHub — chẩn đoán trình duyệt (không chứa khóa/QR/token)</h1>
+<p>Trang này chỉ <b>đọc khả năng của trình duyệt</b>; không gọi API nghiệp vụ nào ngoài hai phép thử 401 có chủ đích.</p>
+<div><button id="run">1. Chạy kiểm tra tự động</button><button id="cam">2. Thử camera sau</button><button id="stop">Dừng camera</button>
+<button id="mark">3. Ghi dấu IndexedDB</button><button id="swreg">4. Đăng ký SW thử</button><button id="swun">Gỡ SW thử</button></div>
+<video id="v" muted playsinline></video>
+<table id="t"><thead><tr><th>Kiểm tra</th><th>Kết quả</th><th>Chi tiết</th></tr></thead><tbody></tbody></table>
+<h2 style="font-size:16px">Nhật ký vòng đời (nền/khóa màn hình/mạng)</h2><div id="log"></div>
+<h2 style="font-size:16px">Kết quả (chép gửi lại)</h2><textarea id="out" rows="8" readonly></textarea><button id="sel">Chọn tất cả</button>
+<script src="probe.js"></script></body></html>

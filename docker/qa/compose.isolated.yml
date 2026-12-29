@@ -1,0 +1,41 @@
+# BATCH-12 WP12-09 - ISOLATED verification deployment. Layered over docker-compose.yml:
+#   docker compose -p qa-b12-wp1209 --env-file <generated .env> -f docker-compose.yml -f docker/qa/compose.isolated.yml up -d --build
+# It uses the REAL images built from this checkout, but: no fixed container names (nothing collides with the Development stack), every host port
+# remapped to 55xxx on 127.0.0.1, images tagged qa-b12/*:wp1209 (the Development image tags are never overwritten), and project-scoped volumes
+# (the Development volumes are never mounted). Tear down with `docker compose -p qa-b12-wp1209 ... down -v` - that removes ONLY this project's volumes.
+services:
+  identity-service:
+    image: qa-b12/identity-service:wp1209
+    container_name: !reset null
+    ports: !override ["127.0.0.1:55087:8087"]
+  ticketing-platform:
+    image: qa-b12/ticketing-platform:wp1209
+    container_name: !reset null
+    ports: !override ["127.0.0.1:55091:8080"]
+  audit-service:
+    image: qa-b12/audit-service:wp1209
+    container_name: !reset null
+  frontend:
+    image: qa-b12/frontend:wp1209
+    container_name: !reset null
+    ports: !override ["127.0.0.1:55173:8080"]
+  postgres:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:55436:5432"]
+  postgres-provision:
+    container_name: !reset null
+  zookeeper:
+    container_name: !reset null
+  broker:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:55092:9092"]
+  kafka-security-init:
+    container_name: !reset null
+  kafka-provision:
+    container_name: !reset null
+  kafka-ui:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:55086:8080"]
+  object-storage:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:55000:9000"]
