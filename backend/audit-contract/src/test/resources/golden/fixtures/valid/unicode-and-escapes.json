@@ -1,0 +1,41 @@
+{
+  "eventId": "0193e0a0-0000-7000-8000-000000000006",
+  "schemaVersion": "1.0",
+  "sourceService": "ticketing-platform",
+  "sourceSeq": 5,
+  "domain": "CATALOG",
+  "actor": {
+    "type": "USER",
+    "id": "7a1e3c40-2b6d-4d1a-8f3e-aa00bb11cc22",
+    "authorizedRoles": [
+      "ADMIN",
+      "ORGANIZER"
+    ],
+    "roleSource": "SERVER_RESOLVED"
+  },
+  "action": "EVENT_UPDATED",
+  "resource": {
+    "type": "EVENT",
+    "id": "c1c1c1c1-2222-4333-8444-555555555555"
+  },
+  "scope": {
+    "eventId": "c1c1c1c1-2222-4333-8444-555555555555"
+  },
+  "outcome": "SUCCESS",
+  "reasonCode": null,
+  "occurredAt": "2026-12-13T09:00:00.000Z",
+  "clientObservedAt": null,
+  "correlationId": "corr-8d2a",
+  "causationId": null,
+  "requestId": "req-31f0",
+  "before": {
+    "title": "H\u1ed9i th\u1ea3o \u0111\u1ea1i h\u1ecdc"
+  },
+  "after": {
+    "title": "\u0110\u00eam nh\u1ea1c \ud83c\udfab \"VIP\" \\ ng\u00e0y 1/2\n\u0007\u007f"
+  },
+  "metadata": {
+    "note": "e\u0301"
+  },
+  "fingerprint": "3db0384717409d4dfb25e079c92b25fe0e765084e5f3cf92e8fb2b29b426768a"
+}

@@ -1,0 +1,34 @@
+{
+  "eventId": "0193e0a0-0000-7000-8000-000000000004",
+  "schemaVersion": "1.0",
+  "sourceService": "ticketing-platform",
+  "sourceSeq": 3,
+  "domain": "CHECKIN",
+  "actor": {
+    "type": "UNAUTHENTICATED",
+    "id": null,
+    "authorizedRoles": null,
+    "roleSource": "NONE"
+  },
+  "action": "ADMISSION_REJECTED_UNAUTHENTICATED",
+  "resource": {
+    "type": "ADMISSION",
+    "id": null
+  },
+  "scope": {
+    "eventId": null
+  },
+  "outcome": "DENIED",
+  "reasonCode": "DEVICE_NOT_FOUND",
+  "occurredAt": "2026-12-13T09:00:00.000Z",
+  "clientObservedAt": "2026-12-13T08:59:58.000Z",
+  "correlationId": "corr-8d2a",
+  "causationId": null,
+  "requestId": "req-31f0",
+  "before": null,
+  "after": null,
+  "metadata": {
+    "record_id": 4712
+  },
+  "fingerprint": "0f4cde2074388b56b0e119c89570726addc2008e3b3d7f2e72790590fdea6435"
+}

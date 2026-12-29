@@ -1,0 +1,343 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://reliable-event-ticketing.local/schemas/audit-event/1.0.json",
+  "title": "AuditEvent envelope v1.0 (PROPOSED - pending Technical Lead approval)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "schemaVersion",
+    "sourceService",
+    "sourceSeq",
+    "domain",
+    "actor",
+    "action",
+    "resource",
+    "scope",
+    "outcome",
+    "reasonCode",
+    "occurredAt",
+    "clientObservedAt",
+    "correlationId",
+    "causationId",
+    "requestId",
+    "before",
+    "after",
+    "metadata",
+    "fingerprint"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable identity of the audit fact. Generated once at the source, stored in the source audit table, never regenerated on republish or replay."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "sourceService": {
+      "enum": [
+        "identity-service",
+        "ticketing-platform",
+        "audit-service"
+      ]
+    },
+    "sourceSeq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Monotonic per source (BIGSERIAL of the source audit table). Not commit-ordered; gaps are legal."
+    },
+    "domain": {
+      "enum": [
+        "IDENTITY",
+        "CATALOG",
+        "PAYMENT",
+        "CHECKIN",
+        "OFFLINE",
+        "AUDIT",
+        "REPORTING"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "authorizedRoles",
+        "roleSource"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "USER",
+            "DEVICE",
+            "SYSTEM",
+            "UNAUTHENTICATED"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "authorizedRoles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "maxItems": 8,
+          "items": {
+            "enum": [
+              "ADMIN",
+              "ORGANIZER",
+              "USER"
+            ]
+          }
+        },
+        "roleSource": {
+          "enum": [
+            "SERVER_RESOLVED",
+            "NONE"
+          ],
+          "description": "Roles are never copied from a client-supplied claim; SERVER_RESOLVED = resolved by the source service at decision time."
+        }
+      }
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,39}$"
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventId"
+      ],
+      "properties": {
+        "eventId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        }
+      }
+    },
+    "outcome": {
+      "enum": [
+        "SUCCESS",
+        "FAILURE",
+        "DENIED",
+        "OBSERVED"
+      ]
+    },
+    "reasonCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "occurredAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "description": "Server time of the decision at the source (UTC, millisecond precision)."
+    },
+    "clientObservedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "description": "Device/client observed time; informational, never used for ordering or authority."
+    },
+    "correlationId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 64
+    },
+    "causationId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "requestId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 64
+    },
+    "before": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Allowlisted prior state",
+      "maxProperties": 32,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "not": {
+          "pattern": "password|passwd|token|secret|apikey|api_key|private|authorization|credential|qr|signature|cookie"
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+        ],
+        "maxLength": 512,
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    },
+    "after": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Allowlisted resulting state",
+      "maxProperties": 32,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "not": {
+          "pattern": "password|passwd|token|secret|apikey|api_key|private|authorization|credential|qr|signature|cookie"
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+        ],
+        "maxLength": 512,
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    },
+    "metadata": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Allowlisted extra facts",
+      "maxProperties": 32,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "not": {
+          "pattern": "password|passwd|token|secret|apikey|api_key|private|authorization|credential|qr|signature|cookie"
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+        ],
+        "maxLength": 512,
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 over RFC 8785 canonical JSON of this envelope without the fingerprint member."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "LOCAL_PROVISIONAL_ADMISSION_OBSERVED"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "OBSERVED"
+          },
+          "actor": {
+            "properties": {
+              "type": {
+                "const": "DEVICE"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "actor": {
+            "properties": {
+              "type": {
+                "const": "UNAUTHENTICATED"
+              }
+            }
+          }
+        },
+        "required": [
+          "actor"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actor": {
+            "properties": {
+              "id": {
+                "type": "null"
+              },
+              "authorizedRoles": {
+                "type": "null"
+              },
+              "roleSource": {
+                "const": "NONE"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

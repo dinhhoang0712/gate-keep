@@ -1,0 +1,38 @@
+{
+  "eventId": "0193e0a0-0000-7000-8000-000000000003",
+  "schemaVersion": "1.0",
+  "sourceService": "ticketing-platform",
+  "sourceSeq": 2,
+  "domain": "CHECKIN",
+  "actor": {
+    "type": "USER",
+    "id": "7a1e3c40-2b6d-4d1a-8f3e-aa00bb11cc22",
+    "authorizedRoles": [
+      "ADMIN"
+    ],
+    "roleSource": "SERVER_RESOLVED"
+  },
+  "action": "DEVICE_REVOKED",
+  "resource": {
+    "type": "DEVICE",
+    "id": "5b8d1d4e-1f0e-4c52-9a55-0d2f1b5a7c01"
+  },
+  "scope": {
+    "eventId": "c1c1c1c1-2222-4333-8444-555555555555"
+  },
+  "outcome": "SUCCESS",
+  "reasonCode": null,
+  "occurredAt": "2026-12-13T09:00:00.000Z",
+  "clientObservedAt": null,
+  "correlationId": "corr-8d2a",
+  "causationId": null,
+  "requestId": "req-31f0",
+  "before": {
+    "status": "ACTIVE"
+  },
+  "after": {
+    "status": "REVOKED"
+  },
+  "metadata": null,
+  "fingerprint": "e36335a077b7ac2f5bdf0f2995b5c44ddcc5c0f8dc5463abd758f5ec5c8da163"
+}
