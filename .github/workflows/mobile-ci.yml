@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ['mobile/**', '.github/workflows/mobile-ci.yml']
   push:
-    branches: [main]
+    branches: [master]
     paths: ['mobile/**', '.github/workflows/mobile-ci.yml']
   workflow_dispatch:
 
