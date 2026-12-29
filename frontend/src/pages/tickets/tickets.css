@@ -1,0 +1,9 @@
+/* Detail stub: wide QR side; stacks (QR first) below 48rem. Specificity > StubCard.css on purpose. */
+.xd-stub.tk-detail { --xd-sw: 19rem; }
+@media (max-width: 47.99rem) {
+  .xd-stub.tk-detail { --xd-sw: 0px; }
+  .xd-stub.tk-detail .xd-stub-inner { grid-template-columns: minmax(0, 1fr); -webkit-mask: none; mask: none; }
+  .xd-stub.tk-detail .xd-stub-side { order: -1; border-left: 0; border-bottom: 2px dashed var(--color-brand-300, #99d3de); }
+}
+.tk-thumb { position: relative; overflow: hidden; border-radius: var(--radius-md, 0.5rem); }
+.tk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
