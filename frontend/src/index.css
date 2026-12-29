@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/*
+ * EventHub design tokens "Giay & Muc" (paper & ink), DEC-M15. Single source of truth: components under
+ * src/components/ui and the shells consume these through Tailwind utilities (bg-brand-600, text-ink-700,
+ * rounded-lg, shadow-card, font-display ...). Variable names are unchanged from the previous theme.
+ * Documented, with measured contrast, in docs/design/batch-13/phase-04/design-system.md and enforced by
+ * tests/design.test.mjs. No external fonts or CDN requests.
+ */
+/* Self-hosted, SIL OFL 1.1 (licence files next to the fonts). Latin + Latin Ext + Vietnamese subset, woff2. */
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/BeVietnamPro-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/BeVietnamPro-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/BeVietnamPro-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/BeVietnamPro-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/Fraunces-VF.woff2") format("woff2"); }
+
+@theme {
+  /* Brand "xanh hồ" — deep lake teal. Primary actions, links, focus. */
+  --color-brand-50: #e8f5f8;
+  --color-brand-100: #c9e8ee;
+  --color-brand-200: #99d3de;
+  --color-brand-300: #5fb6c6;
+  --color-brand-400: #2e96ab;
+  --color-brand-500: #12788e;
+  --color-brand-600: #0c6277;
+  --color-brand-700: #0a4f60;
+  --color-brand-800: #093e4b;
+  --color-brand-900: #072f39;
+  --color-brand-950: #041e25;
+
+  /* Accent "vàng nghệ" — turmeric. Ticket stubs, highlights, gate chrome. Never a status colour. */
+  --color-accent-50: #fff7e3;
+  --color-accent-100: #fdebb8;
+  --color-accent-200: #fad97a;
+  --color-accent-400: #f2b93b;
+  --color-accent-500: #e5a019;
+  --color-accent-600: #b97a08;
+  --color-accent-700: #8a5906;
+
+  /* Neutrals "giấy / mực" — warm paper to warm ink. Same names as the old cool ink scale. */
+  --color-ink-0: #ffffff;
+  --color-ink-50: #f8f5ef;
+  --color-ink-100: #f0ece3;
+  --color-ink-200: #e3ddd0;
+  --color-ink-300: #cfc7b6;
+  --color-ink-400: #8f8674;
+  --color-ink-500: #6a6253;
+  --color-ink-600: #554e41;
+  --color-ink-700: #3e382e;
+  --color-ink-800: #2a2620;
+  --color-ink-900: #1b1814;
+  --color-ink-950: #110f0c;
+
+  /* Semantic: *-50 surface, *-200 border, *-600 solid/icon, *-800 text on surface. */
+  --color-success-50: #edf7ee;
+  --color-success-200: #b4dcb8;
+  --color-success-600: #2b7a34;
+  --color-success-800: #1c5223;
+  --color-warning-50: #fff4dc;
+  --color-warning-200: #f6d58e;
+  --color-warning-600: #a85d00;
+  --color-warning-800: #6d3b00;
+  --color-danger-50: #fdeeec;
+  --color-danger-200: #f4bcb5;
+  --color-danger-600: #b42318;
+  --color-danger-800: #7a1710;
+  --color-info-50: #ecf2fb;
+  --color-info-200: #bcd0ee;
+  --color-info-600: #2559a7;
+  --color-info-800: #183b73;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f5ef;   /* page background: paper */
+  --color-surface-sunken: #f0ece3;
+  --color-overlay: rgb(17 15 12 / 0.6);
+
+  /* Dark surface for the check-in gate (cool-dark so warm result colours pop). */
+  --color-gate-bg: #0d1518;
+  --color-gate-raised: #16222a;
+  --color-gate-line: #2a3b46;
+  --color-gate-text: #f3f1ec;
+  --color-gate-muted: #a9b8c0;
+  --color-gate-admit: #1f7a3a;
+  --color-gate-deny: #b42318;
+  --color-gate-duplicate: #6b2a8c;
+  --color-gate-provisional-bg: #fdebb8;
+  --color-gate-provisional-text: #5c3a00;
+
+  /* Type. Display = Fraunces (serif, ticket-stub warmth); UI/body = Be Vietnam Pro (drawn for Vietnamese). */
+  --font-display: "Fraunces", "Be Vietnam Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, "Roboto", "Noto Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Consolas, "Liberation Mono", monospace;
+  --text-xs: 0.75rem;   --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;    --text-base--line-height: 1.65rem;
+  --text-lg: 1.125rem;  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.375rem;  --text-xl--line-height: 1.95rem;
+  --text-2xl: 1.75rem;  --text-2xl--line-height: 2.3rem;
+  --text-3xl: 2.25rem;  --text-3xl--line-height: 2.8rem;
+  --text-4xl: 3rem;     --text-4xl--line-height: 3.55rem;
+
+  /* Radius: slightly softer than before; "ticket" radius is used on stub cards. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* Elevation: warm-tinted, low and wide. Cards rest on a hairline border + tiny shadow. */
+  --shadow-card: 0 1px 0 rgb(27 24 20 / 0.04), 0 1px 3px rgb(27 24 20 / 0.07);
+  --shadow-raised: 0 8px 24px -8px rgb(27 24 20 / 0.18), 0 2px 6px rgb(27 24 20 / 0.06);
+  --shadow-overlay: 0 28px 56px -16px rgb(17 15 12 / 0.42);
+  --shadow-ticket: 0 14px 30px -14px rgb(12 98 119 / 0.35), 0 2px 6px rgb(27 24 20 / 0.08);
+
+  --breakpoint-sm: 40rem; --breakpoint-md: 48rem; --breakpoint-lg: 64rem; --breakpoint-xl: 80rem;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+
+  /* Motion tokens (motion-spec section 2). Reduced motion collapses them in :root below. */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --dur-deliberate: 450ms;
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-emphasis: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --travel-sm: 8px;
+  --travel-md: 16px;
+
+  --animate-fade-in: fade-in 160ms var(--ease-standard);
+  --animate-slide-in-right: slide-in-right 220ms var(--ease-standard);
+  --animate-slide-in-left: slide-in-left 220ms var(--ease-standard);
+  --animate-pop: pop 160ms var(--ease-standard);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes slide-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+}
+
+@layer base {
+  :root { --motion-scale: 1; }
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background: var(--color-surface-muted);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Display serif for h1-h3 only; h4+ and everything else stay sans. Utilities (font-sans) still win. */
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 650; letter-spacing: -0.012em; font-variation-settings: "opsz" 72, "SOFT" 50; }
+  h3 { font-variation-settings: "opsz" 36, "SOFT" 50; }
+  :focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-brand-200); color: var(--color-ink-950); }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed; left: 0.75rem; top: 0.75rem; z-index: 100;
+    transform: translateY(-200%);
+    padding: 0.625rem 1rem; border-radius: var(--radius-md);
+    background: var(--color-brand-700); color: #fff; font-weight: 600;
+  }
+  .skip-link:focus { transform: none; }
+
+  /* Skeleton shimmer (paper tones) */
+  .ui-skeleton {
+    background: linear-gradient(90deg, var(--color-ink-100) 25%, var(--color-ink-50) 37%, var(--color-ink-100) 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  /* Display numerals: prices, stats, date leaves. */
+  .num-display { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-variation-settings: "opsz" 48, "SOFT" 30; }
+
+  /* Table: ink-on-paper header, hover tint; below md every row becomes a labelled card (same field order). */
+  .ui-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .ui-table tbody tr { transition: background-color var(--dur-fast) var(--ease-standard); }
+  .ui-table tbody tr:hover { background: var(--color-brand-50); }
+  @media (max-width: 47.99rem) {
+    .ui-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ui-table, .ui-table tbody, .ui-table tr, .ui-table td, .ui-table tbody th { display: block; width: 100%; }
+    .ui-table tr { border: 1px solid var(--color-ink-200); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card); margin-bottom: 0.75rem; padding: 0.25rem 0; }
+    .ui-table td, .ui-table tbody th { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; text-align: right; border: 0; padding: 0.5rem 1rem; }
+    .ui-table td::before, .ui-table tbody th::before { content: attr(data-label); flex: 0 0 40%; text-align: left; color: var(--color-ink-500); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.02em; }
+  }
+
+  /* Sidebar scroll chips (admin/organizer mobile strip) */
+  .scroll-x { overflow-x: auto; scrollbar-width: none; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-scale: 0; --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --dur-deliberate: 1ms; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduce-motion="true"] { --motion-scale: 0; --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --dur-deliberate: 1ms; }
