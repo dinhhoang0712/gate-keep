@@ -1,0 +1,16 @@
+{
+  "run_date": "2026-12-26",
+  "commit": "28adb6490b4ba91b820982617f5a000a26a1c29c",
+  "environment": "Windows 11, Java 21, Maven wrapper, PostgreSQL 16 via Testcontainers (isolated)",
+  "baseline": "docs/ba v2.2.0 (unchanged, every AC stays NOT_RUN there)",
+  "totals": { "pass": 5, "partial": 2, "unit_tests": "19/19", "integration_tests": "46/46" },
+  "results": [
+    { "ac": "AC-GST-01-05", "verdict": "PASS", "test": "com.ticketing.Batch04ClosureIT#GST_01_aGuestInvitationThatWouldTakeQuotaOwedToTheWaitlistIs409AndChangesNothing" },
+    { "ac": "AC-CHK-09-02", "verdict": "PASS", "scope": "application layer", "test": "com.ticketing.Batch07ClosureConcurrencyIT#idempotencyMatrix_nineCases_andTheUniquenessDefinition", "gap": "HTTP 409 mapping not asserted here" },
+    { "ac": "AC-CPN-03-05", "verdict": "PASS", "test": "com.ticketing.Batch09CouponBundleWaitlistIT#aRefundAfterIssuanceDoesNotRestoreTheRedemptionAndReplayedConfirmationIssuesNothingMore" },
+    { "ac": "AC-RPT-05-03", "verdict": "PASS", "test": "com.ticketing.Batch11ReportingIT#dailySeriesIsBucketedByLocalDayZeroFilledAndItsTotalsEqualTheSumOfTheDays" },
+    { "ac": "AC-TKT-04-03", "verdict": "PASS", "scope": "rate-limit filter", "test": "com.ticketing.shared.web.ratelimit.RateLimitFilterTest#theSixthResendWithinTheWindowIs429WithTheProductionDefaultOfFive", "gap": "no DB assertion on email request rows" },
+    { "ac": "AC-WLT-02-06", "verdict": "PARTIAL", "test": "com.ticketing.catalog.web.WaitlistControllerVerifiedEmailTest#leavingAnExistingEntryIsNotBlockedByTheVerificationRule", "gap": "CANCELLED status and unchanged quota not asserted" },
+    { "ac": "AC-PAY-07-01", "verdict": "PARTIAL", "test": "com.ticketing.payment.application.service.PaymentRefundBoundaryTest", "gap": "no single flow asserting payment REFUNDED + ticket REFUNDED + report amount; pieces covered separately" }
+  ]
+}

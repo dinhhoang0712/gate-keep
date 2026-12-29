@@ -1,0 +1,5 @@
+E14-1 16 concurrent writers x 200 identical events: rows=200,200; inserted=200 duplicatesAbsorbed=3000 conflicts=0 failuresRows=0; => PASS
+E14-2 same event_id, two fingerprints raced by 16 writers on 50 events: centralRows=50; inserted=50 conflictsRecorded=400,50; (counter=400) duplicatesAbsorbed=350 envelope/fingerprint pairs consistent(mismatch=0;) => PASS [first writer wins; later differing fingerprint recorded, never overwrites]
+E14-3 UPDATE=blocked DELETE=blocked TRUNCATE=blocked (original rows md5 before/after step 2 on first 200: true) => PASS
+E14-4 crash before commit => no row (0;); replay => INSERTED; second replay => DUPLICATE => PASS
+E14-5 Kafka: 370 messages (300 unique,60 duplicate publishes,10 conflicts); consumer A persisted 150 then crashed before committing offsets (A: ins=127 dup=19 conf=4); consumer B resumed and processed 320 => central rows for the 300 ids=300; inserted=300 duplicateAbsorbed=156 conflictsThisRun=14 conflictFailureRows(fp2)=14; => FAIL

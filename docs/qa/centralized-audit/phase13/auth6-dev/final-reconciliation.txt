@@ -1,0 +1,29 @@
+AUTH-6 final reconciliation 2026-12-16T18:26:51Z
+ledger identity:
+546|546|490
+ledger ticketing:
+824|824|773
+delivery not PUBLISHED (identity/ticketing):
+0
+0
+central by service/origin:
+audit-service|LIVE|3
+identity-service|IMPORTED|490
+identity-service|LIVE|56
+ticketing-platform|IMPORTED|773
+ticketing-platform|LIVE|51
+central total / distinct ids / dup (service,seq) / failures:
+1373|1373
+0
+0
+md5 imported ledger vs central identity / ticketing:
+2631de931459f4d4e3efb4ae4cd61eed
+2631de931459f4d4e3efb4ae4cd61eed
+940024c058a4514ef85fd69494d68bcf
+940024c058a4514ef85fd69494d68bcf
+md5 ALL ledger (id:fingerprint) vs central for LIVE identity:
+79c6eb1c3242ba592124830c25942a82
+79c6eb1c3242ba592124830c25942a82
+legacy tables:
+528
+12

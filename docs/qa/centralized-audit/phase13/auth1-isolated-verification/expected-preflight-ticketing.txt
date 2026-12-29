@@ -1,0 +1,135 @@
+# preflight ticketing 2026-12-16T16:45:40Z container=qa-b12-auth1-pg db=ticketing_platform
+== 1 session and clock
+ transaction_read_only 
+-----------------------
+ on
+(1 row)
+
+ TimeZone 
+----------
+ UTC
+(1 row)
+
+== 2 flyway history (compare with the expected list in the runbook)
+ installed_rank | version | description | success | checksum 
+----------------+---------+-------------+---------+----------
+              1 | 1       | x           | t       |     2001
+              2 | 2       | x           | t       |     2002
+              3 | 3       | x           | t       |     2003
+              4 | 4       | x           | t       |     2004
+              5 | 5       | x           | t       |     2005
+              6 | 6       | x           | t       |     2006
+              7 | 7       | x           | t       |     2007
+              8 | 8       | x           | t       |     2008
+              9 | 9       | x           | t       |     2009
+             10 | 10      | x           | t       |     2010
+             11 | 11      | x           | t       |     2011
+             12 | 12      | x           | t       |     2012
+             13 | 13      | x           | t       |     2013
+             14 | 14      | x           | t       |     2014
+             15 | 15      | x           | t       |     2015
+             16 | 16      | x           | t       |     2016
+             17 | 17      | x           | t       |     2017
+             18 | 18      | x           | t       |     2018
+             19 | 19      | x           | t       |     2019
+             20 | 20      | x           | t       |     2020
+             21 | 21      | x           | t       |     2021
+(21 rows)
+
+== 3 source inventory (retained as authoritative business data; imported as audit projections only)
+ source | outcome | rows | first_at | last_at 
+--------+---------+------+----------+---------
+(0 rows)
+
+ source | status | rows | revoked 
+--------+--------+------+---------
+(0 rows)
+
+        source        | rows 
+----------------------+------
+ payment_dispositions |    0
+(1 row)
+
+         source          | rows 
+-------------------------+------
+ payment_financial_cases |    0
+(1 row)
+
+== 4 central audit objects already present? (expected absent before the audit migrations)
+ audit_source_event | audit_delivery_state 
+--------------------+----------------------
+                    | 
+(1 row)
+
+== 5 financial baseline (every figure must be identical after cutover)
+ t | status | rows 
+---+--------+------
+(0 rows)
+
+            t            | count 
+-------------------------+-------
+ payment_provider_events |     0
+(1 row)
+
+       t        | count 
+----------------+-------
+ voided_tickets |     0
+(1 row)
+
+ t | status | count 
+---+--------+-------
+(0 rows)
+
+== 9 database, schema, ownership and role inventory (catalog metadata only; no password material is read)
+         db         |  owner   | encoding |                                      server_version                                      
+--------------------+----------+----------+------------------------------------------------------------------------------------------
+ ticketing_platform | postgres | UTF8     | PostgreSQL 16.14 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ schema |       owner       
+--------+-------------------
+ public | pg_database_owner
+(1 row)
+
+ schemaname |  owner   | tables 
+------------+----------+--------
+ public     | postgres |     17
+(1 row)
+
+       table_name        | approx_rows 
+-------------------------+-------------
+ checkin_devices         |          -1
+ checkin_records         |          -1
+ coupons                 |          -1
+ event_images            |          -1
+ event_views             |          -1
+ events                  |          -1
+ flyway_schema_history   |          -1
+ outbox_events           |          -1
+ payment_dispositions    |          -1
+ payment_financial_cases |          -1
+ payment_provider_events |          -1
+ payment_requests        |          -1
+ ticket_email_deliveries |          -1
+ ticket_types            |          -1
+ tickets                 |          -1
+ voided_tickets          |          -1
+ waitlist_entries        |          -1
+(17 rows)
+
+ rolname  | rolsuper | rolcreatedb | rolcreaterole | rolcanlogin | rolconnlimit 
+----------+----------+-------------+---------------+-------------+--------------
+ postgres | t        | t           | t             | t           |           -1
+(1 row)
+
+ member | member_of 
+--------+-----------
+(0 rows)
+
+      table_name      |             trigger_name             
+----------------------+--------------------------------------
+ payment_dispositions | trg_payment_dispositions_append_only
+ payment_requests     | trg_payment_requests_guard
+ tickets              | trg_tickets_lineage_guard
+(3 rows)
+

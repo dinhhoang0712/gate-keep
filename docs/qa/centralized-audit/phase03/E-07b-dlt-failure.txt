@@ -1,0 +1,3 @@
+E07b DLT BROKEN 15s: validProcessed=1 poisonDeliveries=18 recoveryAttempts=6 recoveryFailures=5 committedOffset=1 (poison is offset 1; committed must stay <= 1 and valid-after must not be acked)
+E07b DLT HEALTHY 12s: validProcessed=2 recoveryAttempts=7 dltRecords=1 committedOffset=3
+E07b RESULT PASS: failed DLT publication never acknowledged the poison record; after DLT recovery it was published exactly once and the stream advanced

@@ -1,0 +1,12 @@
+# E-07 (scratch PG 55432 stopped/started with docker stop/start; scratch broker 59092; spring-kafka 3.2.8; max.poll.interval.ms=10000; outage 25s = 2.5x; formal acceptance withheld: D-A14)
+E07 phase1 persisted=100 assigned=1 failures=0
+E07 PG STOPPED (outage 25s, max.poll.interval.ms=10000 => 2x)
+E07 during outage t+5s: paused=true running=true failures=2 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+10s: paused=true running=true failures=3 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+15s: paused=true running=true failures=4 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+20s: paused=true running=true failures=5 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+25s: paused=false running=true failures=5 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 PG STARTED
+E07 after outage: rows=200 drainedAfterRestartMs=6445 dltCalls=0 assigned=1 revoked=0 failures=6 paused=false
+E07 OBSERVATION: rows200=true noDLT=true noRebalanceLoop(assigned==1)=true => criteria observed MET (formal acceptance withheld: D-A14 unresolved)
+# wiring that compiled and ran: new DefaultErrorHandler(recoverer, ExponentialBackOff(1000ms x2, max 5000ms, unlimited), new ContainerPausingBackOffHandler(new ListenerContainerPauseService(ListenerContainerRegistry, TaskScheduler)))  [3-arg constructor; no setter exists]

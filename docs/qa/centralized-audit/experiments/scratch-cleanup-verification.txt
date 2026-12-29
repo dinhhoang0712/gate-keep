@@ -1,0 +1,7 @@
+# scratch cleanup verification
+labelled containers left: 0
+labelled networks left: 0
+shared containers untouched (still present): broker postgres-identity-service postgres-ticketing-platform zookeeper 
+volumes created by scratch: none (no -v mounts; anonymous volumes of removed containers: 19 dangling total on host, not touched)
+testcontainers leftovers: 0
+removed anonymous volumes of scratch containers (created 04:26+ today): 6; dangling volumes remaining: 13

@@ -1,0 +1,9 @@
+# E-08 broker config used (cp-kafka 7.5.0, ZooKeeper mode; scratch only)
+KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=INTERNAL:PLAINTEXT,EXTERNAL:SASL_PLAINTEXT
+KAFKA_SASL_ENABLED_MECHANISMS=SCRAM-SHA-512
+KAFKA_LISTENER_NAME_EXTERNAL_SCRAM___SHA___512_SASL_JAAS_CONFIG=org.apache.kafka.common.security.scram.ScramLoginModule required;   # cp image env mangling: ___ => - ; a __ would produce scram_sha_512 and fail
+KAFKA_AUTHORIZER_CLASS_NAME=kafka.security.authorizer.AclAuthorizer
+KAFKA_SUPER_USERS=User:admin;User:ANONYMOUS   # ANONYMOUS = inter-broker/controller PLAINTEXT listener; without it UPDATE_METADATA fails and clients time out
+KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND=false
+SCRAM users created with kafka-configs --zookeeper ... --add-config SCRAM-SHA-512=[password=...] (passwords are scratch-only values, not recorded)
+Kafka CLI tools inside the container cannot use the EXTERNAL listener (advertised 127.0.0.1:59093); use the host-side Admin client or the INTERNAL listener.

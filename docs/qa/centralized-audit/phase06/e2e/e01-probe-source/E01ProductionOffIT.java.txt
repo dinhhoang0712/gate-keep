@@ -1,0 +1,8 @@
+package com.ticketing.exp;
+
+import org.springframework.test.context.TestPropertySource;
+
+@TestPropertySource(properties = "audit.recording.enabled=false")
+class E01ProductionOffIT extends E01ProductionBase {
+    String mode() { return "OFF"; }
+}

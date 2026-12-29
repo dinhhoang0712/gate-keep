@@ -1,0 +1,7 @@
+E03 held seqN=1 maxCommittedSeq=6 (N < max: the gap a MAX(seq) watermark would skip)
+E03 run1 Diff[missing=0, orphan=0, conflict=0, pages=2] run2 Diff[missing=0, orphan=0, conflict=0, pages=2]
+E03 run3 after late commit of N: Diff[missing=1, orphan=0, conflict=0, pages=2]
+E03 RESULT PASS: late-committed row N found by the next full run; assertions never reference MAX(seq) or time
+E04 rows=10000 page=1000 pages=21 runtimeMs=76 missing=100 orphan=10 conflict=10 expected(missing=100,conflict=10,orphan=10)
+E04 rows=100000 page=1000 pages=201 runtimeMs=645 missing=1000 orphan=100 conflict=100 expected(missing=1000,conflict=100,orphan=100)
+E04 rows=1000000 page=1000 pages=1993 runtimeMs=9101 missing=10000 orphan=1000 conflict=1000 expected(missing=10000,conflict=1000,orphan=1000)

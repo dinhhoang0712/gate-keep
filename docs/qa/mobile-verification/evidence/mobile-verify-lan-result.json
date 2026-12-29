@@ -1,0 +1,136 @@
+{
+ "at": "2026-12-18T09:44:45.794Z",
+ "url": "https://192.168.0.105:8443",
+ "results": [
+  {
+   "name": "GET /checkin 200 (TLS verified against project CA)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Permissions-Policy allows camera for self",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSP present, no inline-script allowance",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "X-Content-Type-Options nosniff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shell references assets",
+   "ok": true,
+   "detail": "3 assets"
+  },
+  {
+   "name": "every asset referenced by /checkin returns 200",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Service Worker script 200, JavaScript, no-cache",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Service-Worker-Allowed header \"/\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SW precache list parsed",
+   "ok": true,
+   "detail": "52 urls"
+  },
+  {
+   "name": "every SW precache URL returns 200",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "manifest 200 + valid JSON with start_url/scope/display",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "manifest icons reachable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bundle has no hard-coded localhost/127.0.0.1:<port> API URL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "browser probe page served by the gateway",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "JWKS 200 with RSA keys (public only)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "session without X-Device-Key rejected (401)",
+   "ok": true,
+   "detail": "status 401"
+  },
+  {
+   "name": "session with wrong X-Device-Key rejected (401)",
+   "ok": true,
+   "detail": "status 401"
+  },
+  {
+   "name": "offline/authority with wrong key rejected (401)",
+   "ok": true,
+   "detail": "status 401"
+  },
+  {
+   "name": "offline/lease with wrong key rejected (401)",
+   "ok": true,
+   "detail": "status 401"
+  },
+  {
+   "name": "offline/bundle with wrong key rejected (401)",
+   "ok": true,
+   "detail": "status 401"
+  },
+  {
+   "name": "offline/sync with wrong key rejected (401)",
+   "ok": true,
+   "detail": "status 401"
+  },
+  {
+   "name": "POST /api/checkin with wrong key admits nothing",
+   "ok": true,
+   "detail": "status 400 "
+  },
+  {
+   "name": "browser-style POST /api/checkin with Origin is not CORS-rejected (no 403)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "browser-style POST offline/sync with Origin reaches the device check (401, not CORS 403)",
+   "ok": true,
+   "detail": "status 401"
+  },
+  {
+   "name": "16 admin/internal/other paths are 404 at the gateway",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "device registration (POST /api/checkin/devices) not reachable",
+   "ok": true,
+   "detail": "status 404"
+  }
+ ]
+}

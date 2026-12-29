@@ -1,0 +1,70 @@
+BEGIN
+SET
+## checkin_records by outcome and by origin (historical = created before the AUTH-3 cutover 2026-12-16 17:00 UTC)
+      outcome      | historical | after_auth3 
+-------------------+------------+-------------
+ ACCEPTED          |        287 |           2
+ DEVICE_NOT_FOUND  |          1 |           0
+ DEVICE_REVOKED    |         30 |           3
+ DUPLICATE         |        197 |           2
+ EVENT_CANCELLED   |          8 |           0
+ INVALID_SIGNATURE |         14 |           2
+ TICKET_VOIDED     |          1 |           0
+ WRONG_EVENT       |          5 |           0
+(8 rows)
+
+## checkin_records: range, null/duplicate keys
+              min              |              max              | null_time | dup_ids 
+-------------------------------+-------------------------------+-----------+---------
+ 2026-12-11 12:53:01.838105+00 | 2026-12-16 17:27:41.378605+00 |         0 |       0
+(1 row)
+
+## checkin_devices by status (events = registration + each revocation)
+ status  | historical | after_auth3 | with_revocation 
+---------+------------+-------------+-----------------
+ ACTIVE  |        182 |           0 |               0
+ REVOKED |         18 |           3 |              21
+(2 rows)
+
+ historical_device_events 
+--------------------------
+                      218
+(1 row)
+
+## payment_dispositions by action
+       action        | count 
+---------------------+-------
+ NON_FINANCIAL_CLOSE |     1
+ RECORD_ACTION       |     1
+ SYSTEM_OPENED       |    10
+(3 rows)
+
+## source ledger overlap by legacy_source (live events that reference a legacy row)
+  legacy_source  | count 
+-----------------+-------
+ checkin_records |     9
+(1 row)
+
+## historical import markers in the ledger (must be 0 before AUTH-5)
+ count 
+-------
+     0
+(1 row)
+
+## business-only tables NOT imported (financial baseline, unchanged)
+        ?column?         | count 
+-------------------------+-------
+ payment_requests        |   357
+ payment_financial_cases |    10
+ payment_provider_events |     0
+ voided_tickets          |   350
+ tickets                 |  1386
+(5 rows)
+
+## ledger totals
+ count | min | max 
+-------+-----+-----
+    51 |   1 |  51
+(1 row)
+
+ROLLBACK

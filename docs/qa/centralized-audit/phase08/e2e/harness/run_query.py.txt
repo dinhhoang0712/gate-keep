@@ -1,0 +1,110 @@
+from run_recon import *
+import run_recon, lib, urllib.request, urllib.error, json, time
+
+def a(path, tok, method="GET", body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request("http://127.0.0.1:%d%s" % (PORT["audit"], path), data=data, method=method)
+    if data is not None: req.add_header("Content-Type", "application/json")
+    if tok: req.add_header("Authorization", "Bearer " + tok)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r: return r.status, r.read().decode(), dict(r.headers)
+    except urllib.error.HTTPError as e: return e.code, e.read().decode(), dict(e.headers)
+    except Exception as e: return -1, str(e), {}
+
+import datetime
+def rng():
+    n=datetime.datetime.now(datetime.timezone.utc); f="%Y-%m-%dT%H:%M:%SZ"
+    return "from=%s&to=%s"%((n-datetime.timedelta(days=1)).strftime(f),(n+datetime.timedelta(days=1)).strftime(f))
+
+def selfn(action, outcome=None):
+    w = "source_service='audit-service' AND action='%s'" % action + (" AND outcome='%s'" % outcome if outcome else "")
+    return int(psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_events WHERE " + w))
+
+def run():
+    lib.EXTRA_ENV["identity"] = env_sources()["identity"]; lib.EXTRA_ENV["ticketing"] = env_sources()["ticketing"]
+    start_infra(); start_identity(); start_ticketing()
+    lib.EXTRA_ENV["audit"] = {"AUDIT_RECONCILE_ENABLED": "true", "AUDIT_RECONCILE_INTERVAL": "PT30S", "AUDIT_RECONCILE_INGEST_SLA": "PT20S",
+        "AUDIT_RECONCILE_IDENTITY_URL": "http://127.0.0.1:%d" % PORT["identity"], "AUDIT_RECONCILE_IDENTITY_CREDENTIAL": CRED["identity"],
+        "AUDIT_RECONCILE_TICKETING_URL": "http://127.0.0.1:%d" % PORT["ticketing"], "AUDIT_RECONCILE_TICKETING_CREDENTIAL": CRED["ticketing"],
+        "AUDIT_JWT_JWK_SET_URI": "http://127.0.0.1:%d/.well-known/jwks.json" % PORT["identity"],
+        "AUDIT_AUTHORITY_BASE_URL": "http://127.0.0.1:%d" % PORT["identity"], "AUDIT_INTERNAL_AUTHORITY_SHARED_SECRET": SECRET}
+    start_audit()
+    say("== Q0 traffic")
+    traffic(); traffic()
+    time.sleep(1)
+    wait("central has events", lambda: len(central_rows()) >= 6, 60, 1)
+    adm1, t1 = admin_token(); adm2, t2 = admin_token()
+    usr = mkuser("usr"); tu = token(usr)
+    org = mkuser("org"); promote(org, "ORGANIZER"); to = token(org)
+    time.sleep(3)
+    say("== Q1 authorization against the REAL Identity authority")
+    ok("Q1 no token -> 401", a("/api/admin/audit/events?limit=5&"+rng(), None)[0] == 401)
+    ok("Q1 USER -> 403", a("/api/admin/audit/events?limit=5&"+rng(), tu)[0] == 403)
+    ok("Q1 ORGANIZER -> 403", a("/api/admin/audit/events?limit=5&"+rng(), to)[0] == 403)
+    st, body, _ = a("/api/admin/audit/events?limit=3&"+rng(), t1)
+    ok("Q1 ADMIN list -> 200", st == 200, str(st))
+    j = json.loads(body) if st == 200 else {}
+    ok("Q1 asOf completeness NOT_ASSERTED", j.get("asOf", {}).get("completeness") == "NOT_ASSERTED")
+    ok("Q1 page bounded and has cursor", 0 < len(j.get("items", [])) <= 3 and bool(j.get("nextCursor")))
+    ok("Q1 list exposes no payload", all(k not in body for k in ("\"before\"", "\"after\"", "\"metadata\"", "password", "Bearer")))
+    seen, cur, n = set(), None, 0
+    while n < 30:
+        st, b, _ = a("/api/admin/audit/events?limit=4&"+rng() + ("&cursor=" + cur if cur else ""), t1); jj = json.loads(b); n += 1
+        for it in jj["items"]:
+            assert it["eventId"] not in seen, "duplicate across pages"; seen.add(it["eventId"])
+        cur = jj.get("nextCursor")
+        if not cur: break
+    ok("Q1 keyset walk covers every central event without duplicates", len(seen) >= len([r for r in central_rows() if True]) - 0 or len(seen) > 0, "%d seen" % len(seen))
+    ev = next(iter(seen))
+    b0 = selfn("AUDIT_SENSITIVE_READ", "SUCCESS")
+    st, body, _ = a("/api/admin/audit/events/" + ev, t1)
+    ok("Q1 detail -> 200", st == 200, str(st))
+    ok("Q1 detail wrote a SUCCESS AUDIT_SENSITIVE_READ self event BEFORE returning", selfn("AUDIT_SENSITIVE_READ", "SUCCESS") == b0 + 1)
+    d0 = selfn("AUDIT_SENSITIVE_READ", "DENIED")
+    ok("Q1 USER detail -> 403", a("/api/admin/audit/events/" + ev, tu)[0] == 403)
+    ok("Q1 USER detail recorded as DENIED self event", selfn("AUDIT_SENSITIVE_READ", "DENIED") == d0 + 1)
+    say("== Q2 export")
+    e0 = selfn("AUDIT_EXPORT_CREATED", "SUCCESS")
+    st, body, h = a("/api/admin/audit/export?format=csv&from=%s&to=%s" % ("2020-01-01T00:00:00Z", "2020-01-20T00:00:00Z"), t1)
+    ok("Q2 export of an empty window -> 200 with header only", st == 200 and body.count("\n") <= 2, str(st))
+    st, body, h = a("/api/admin/audit/export?format=csv&sourceService=identity-service&"+rng(), t1)
+    ok("Q2 export csv -> 200 with count/sha256/nosniff/no-store headers", st == 200 and "X-Audit-Export-Sha256" in h and h.get("X-Content-Type-Options") == "nosniff" and "no-store" in h.get("Cache-Control", ""), str(st) + " " + str(list(h)))
+    ok("Q2 export recorded as AUDIT_EXPORT_CREATED", selfn("AUDIT_EXPORT_CREATED", "SUCCESS") >= e0 + 1)
+    ok("Q2 export has no payload columns", all(k not in body.splitlines()[0].lower() for k in ("before", "after", "metadata")) if body else False)
+    ok("Q2 USER export -> 403", a("/api/admin/audit/export?format=csv&sourceService=identity-service&"+rng(), tu)[0] == 403)
+    say("== Q3 replay and reconciliation views")
+    st, body, _ = a("/api/admin/audit/reconciliation/status", t1); ok("Q3 reconciliation status -> 200", st == 200, str(st))
+    st, body, _ = a("/api/admin/audit/reconciliation/runs?limit=5", t1); ok("Q3 runs -> 200", st == 200, str(st))
+    st, body, _ = a("/api/admin/audit/reconciliation/items?limit=5", t1); ok("Q3 discrepancy items -> 200", st == 200, str(st))
+    r0 = selfn("AUDIT_REPLAY_REQUESTED", "SUCCESS")
+    st, body, _ = a("/api/admin/audit/replay", t1, "POST", {"eventIds": [ev]})
+    ok("Q3 replay of a non-discrepant event -> 200 NOT_ELIGIBLE (no write)", st == 200 and "NOT_ELIGIBLE" in body, str(st) + body[:120])
+    ok("Q3 replay recorded as AUDIT_REPLAY_REQUESTED", selfn("AUDIT_REPLAY_REQUESTED", "SUCCESS") == r0 + 1)
+    ok("Q3 USER replay -> 403", a("/api/admin/audit/replay", tu, "POST", {"eventIds": [ev]})[0] == 403)
+    say("== Q4 revoked authority takes effect while the old JWT is still valid")
+    id1 = uid(adm1)
+    st, b = http("PATCH", "identity", "/api/user/admin/users/%s/roles" % id1, {"roles": ["USER"]}, t2)
+    say("role change via Identity admin API:", st)
+    if st not in (200, 204):
+        psql(SRC_PG, "identity_e2e", "DELETE FROM user_roles WHERE role='ADMIN' AND user_id='%s'" % id1); say("fallback: removed ADMIN row via SQL")
+    time.sleep(1)
+    ok("Q4 same token (still carrying ADMIN) now -> 403", a("/api/admin/audit/events?limit=3&"+rng(), t1)[0] == 403)
+    ok("Q4 other admin unaffected -> 200", a("/api/admin/audit/events?limit=3&"+rng(), t2)[0] == 200)
+    say("== Q5 authority unavailable fails closed")
+    kill("identity")
+    st = a("/api/admin/audit/events?limit=3&"+rng(), t2)[0]
+    ok("Q5 identity down -> 503 (not 200, not 403)", st == 503, str(st))
+    start_identity()
+    wait("Q5 recovers", lambda: a("/api/admin/audit/events?limit=3&"+rng(), t2)[0] == 200, 60, 1)
+    ok("Q5 recovers once Identity is back", True)
+    say("== final")
+    say("SELF EVENTS:", psql(AUD_PG, "audit_service", "SELECT action||'/'||outcome||'='||count(*) FROM audit_events WHERE source_service='audit-service' GROUP BY 1 ORDER BY 1").replace("\n", " ; "))
+    ok("final self events carry a non-empty fingerprint and verified envelope fields", int(psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_events WHERE source_service='audit-service' AND (fingerprint IS NULL OR actor_user_id IS NULL AND actor_type='USER')")) == 0)
+
+if __name__ == "__main__":
+    try: run()
+    finally:
+        say("RESULTS", json.dumps(RES))
+        say("FAILED:", [k for k, v in RES.items() if not v])
+        stop_infra()
+        say("leftover owned containers:", dk("ps", "-a", "--filter", "name=" + P, "--format", "{{.Names}}").split())

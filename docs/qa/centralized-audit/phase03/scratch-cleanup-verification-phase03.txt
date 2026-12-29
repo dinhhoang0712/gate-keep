@@ -1,0 +1,4 @@
+# cleanup verification 2026-12-16T13:08:43+07:00
+containers with label qa-audit-r3:
+networks:
+(empty = removed; non-qa-audit containers untouched)

@@ -1,0 +1,38 @@
+# F-ID-01 evidence (scratch PostgreSQL 16.14, container qa-audit-r2-pg, Flyway from identity-service classpath)
+# command: java -cp <identity test classpath via mvnw -o dependency:build-classpath> FlywayProbe.java <identity migration dir>
+flywayVersion-class=null
+validateMigrationNaming=false sepSQL=__ prefix=V outOfOrder=false ignoreMigrationPatterns=[*:future]
+--- info BEFORE migrate
+11:27:15.053 [main] INFO org.flywaydb.core.internal.resource.ResourceNameValidator -- 2 SQL migrations were detected but not run because they did not follow the filename convention.
+11:27:15.053 [main] INFO org.flywaydb.core.internal.resource.ResourceNameValidator -- Set 'validateMigrationNaming' to true to fail fast and see a list of the invalid file names.
+11:27:15.320 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55432/f01_identity (PostgreSQL 16.14)
+11:27:15.387 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+1 | init | PENDING | V1__init.sql
+11:27:15.452 [main] INFO org.flywaydb.core.internal.resource.ResourceNameValidator -- 2 SQL migrations were detected but not run because they did not follow the filename convention.
+11:27:15.452 [main] INFO org.flywaydb.core.internal.resource.ResourceNameValidator -- Set 'validateMigrationNaming' to true to fail fast and see a list of the invalid file names.
+11:27:15.525 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+11:27:15.528 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 1 migration (execution time 00:00.008s)
+11:27:15.555 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+11:27:15.673 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+11:27:15.701 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - init"
+11:27:15.841 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.086s)
+--- migrate: executed=1 target=1
+--- flyway_schema_history
+1 | 1 | init | V1__init.sql | true
+--- tables
+flyway_schema_history
+outbox_events
+refresh_tokens
+user_roles
+user_tokens
+users
+--- application SQL against fresh schema
+ERROR:  relation "admin_user_audit" does not exist
+LINE 1: INSERT INTO admin_user_audit(actor_email,target_user_id,acti...
+                    ^
+ERROR:  relation "security_event" does not exist
+LINE 1: INSERT INTO security_event(event_type) VALUES ('ACCOUNT_LOCK...
+                    ^
+ERROR:  column "password_throttle_until" does not exist
+LINE 1: SELECT password_throttle_until FROM users
+               ^

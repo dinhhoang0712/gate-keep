@@ -1,0 +1,71 @@
+import java.sql.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+import com.zaxxer.hikari.*;
+
+/** E-13: PostgreSQL atomicity of business write + source ledger insert; REQUIRES_NEW semantics; pool behaviour. Plain JDBC mirrors Spring's REQUIRED / REQUIRES_NEW (a second physical connection). */
+public class E13 {
+  static HikariDataSource ds(int size,long timeoutMs){ HikariConfig c=new HikariConfig(); c.setJdbcUrl("jdbc:postgresql://127.0.0.1:55432/e13_ticketing"); c.setUsername("postgres"); c.setPassword("scratchpw"); c.setMaximumPoolSize(size); c.setMinimumIdle(size); c.setConnectionTimeout(timeoutMs); return new HikariDataSource(c); }
+  static String q(Connection c,String sql) throws Exception { try(Statement s=c.createStatement(); ResultSet r=s.executeQuery(sql)){ StringBuilder b=new StringBuilder(); int n=r.getMetaData().getColumnCount(); while(r.next()){ for(int i=1;i<=n;i++) b.append(r.getString(i)).append(i<n?",":""); b.append(";"); } return b.toString(); } }
+  /** ledger insert = last statement of the business tx; both rows or none */
+  static void ledger(Connection c,UUID id,String fp,String outcome,String action) throws SQLException {
+    try(PreparedStatement p=c.prepareStatement("INSERT INTO audit_source_event(event_id,schema_version,fingerprint,envelope,occurred_at) VALUES (?,?,?,?::jsonb,now())")){ p.setObject(1,id); p.setString(2,"1.0"); p.setString(3,fp); p.setString(4,"{\"action\":\""+action+"\",\"outcome\":\""+outcome+"\"}"); p.executeUpdate(); }
+    try(PreparedStatement p=c.prepareStatement("INSERT INTO audit_delivery_state(event_id) VALUES (?)")){ p.setObject(1,id); p.executeUpdate(); } }
+  static final String FP="b".repeat(64);
+  public static void main(String[] a) throws Exception {
+    HikariDataSource main=ds(8,3000);
+    try(Connection m=main.getConnection(); Statement s=m.createStatement()){
+      s.execute("DROP TABLE IF EXISTS audit_delivery_state; DROP TABLE IF EXISTS audit_source_event; DROP TABLE IF EXISTS biz_ticket;");
+      s.execute("CREATE TABLE biz_ticket(id UUID PRIMARY KEY, status VARCHAR(20) NOT NULL)");
+      s.execute("CREATE TABLE audit_source_event(source_seq BIGSERIAL PRIMARY KEY,event_id UUID NOT NULL UNIQUE,schema_version VARCHAR(8) NOT NULL,fingerprint CHAR(64) NOT NULL CHECK (fingerprint ~ '^[0-9a-f]{64}$'),envelope JSONB NOT NULL,occurred_at TIMESTAMPTZ NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())");
+      s.execute("CREATE TABLE audit_delivery_state(event_id UUID PRIMARY KEY REFERENCES audit_source_event(event_id),status VARCHAR(10) NOT NULL DEFAULT 'PENDING')");
+      s.execute("CREATE FUNCTION audit_immutable() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'audit_source_event is append-only'; END $$ LANGUAGE plpgsql");
+      s.execute("CREATE TRIGGER trg_ro BEFORE UPDATE OR DELETE ON audit_source_event FOR EACH ROW EXECUTE FUNCTION audit_immutable()");
+    }
+    int pass=0,total=0; List<String> out=new ArrayList<>();
+    // 1 commit => ticket + SUCCESS event
+    UUID t1=UUID.randomUUID(); try(Connection c=main.getConnection()){ c.setAutoCommit(false); c.createStatement().execute("INSERT INTO biz_ticket VALUES('"+t1+"','ISSUED')"); ledger(c,UUID.randomUUID(),FP,"SUCCESS","TICKET_ISSUED"); c.commit(); }
+    try(Connection c=main.getConnection()){ String r=q(c,"SELECT (SELECT count(*) FROM biz_ticket WHERE id='"+t1+"'),(SELECT count(*) FROM audit_source_event WHERE envelope->>'outcome'='SUCCESS'),(SELECT count(*) FROM audit_delivery_state WHERE status='PENDING')"); total++; boolean ok=r.equals("1,1,1;"); if(ok)pass++; out.add("E13-1 commit => business row + SUCCESS ledger + PENDING delivery: "+r+" "+(ok?"PASS":"FAIL")); }
+    // 2 business rollback after ledger insert => no ledger
+    UUID t2=UUID.randomUUID(); try(Connection c=main.getConnection()){ c.setAutoCommit(false); c.createStatement().execute("INSERT INTO biz_ticket VALUES('"+t2+"','ISSUED')"); ledger(c,UUID.randomUUID(),FP,"SUCCESS","TICKET_ISSUED"); c.rollback(); }
+    try(Connection c=main.getConnection()){ String r=q(c,"SELECT (SELECT count(*) FROM biz_ticket WHERE id='"+t2+"'),(SELECT count(*) FROM audit_source_event),(SELECT count(*) FROM audit_delivery_state)"); total++; boolean ok=r.equals("0,1,1;"); if(ok)pass++; out.add("E13-2 business rollback => no extra SUCCESS ledger/delivery (totals stay 1 event): "+r+" "+(ok?"PASS":"FAIL")); }
+    // 3 mandatory ledger failure rolls back business mutation (violate fingerprint CHECK)
+    UUID t3=UUID.randomUUID(); boolean threw=false; try(Connection c=main.getConnection()){ c.setAutoCommit(false); try{ c.createStatement().execute("INSERT INTO biz_ticket VALUES('"+t3+"','ISSUED')"); ledger(c,UUID.randomUUID(),"not-hex","SUCCESS","TICKET_ISSUED"); c.commit(); }catch(SQLException e){ threw=true; c.rollback(); } }
+    try(Connection c=main.getConnection()){ String r=q(c,"SELECT count(*) FROM biz_ticket WHERE id='"+t3+"'"); total++; boolean ok=threw&&r.equals("0;"); if(ok)pass++; out.add("E13-3 ledger insert fails => exception => business mutation rolled back: threw="+threw+" bizRows="+r+" "+(ok?"PASS":"FAIL")); }
+    // 3b duplicate event id (ledger unique) also aborts business
+    UUID dup=UUID.randomUUID(); try(Connection c=main.getConnection()){ c.setAutoCommit(false); ledger(c,dup,FP,"SUCCESS","X"); c.commit(); }
+    UUID t3b=UUID.randomUUID(); threw=false; try(Connection c=main.getConnection()){ c.setAutoCommit(false); try{ c.createStatement().execute("INSERT INTO biz_ticket VALUES('"+t3b+"','ISSUED')"); ledger(c,dup,FP,"SUCCESS","X"); c.commit(); }catch(SQLException e){ threw=true; c.rollback(); } }
+    try(Connection c=main.getConnection()){ String r=q(c,"SELECT count(*) FROM biz_ticket WHERE id='"+t3b+"'"); total++; boolean ok=threw&&r.equals("0;"); if(ok)pass++; out.add("E13-3b duplicate event_id => aborts business tx: "+(ok?"PASS":"FAIL")); }
+    // 4 denied: business tx rolls back / never starts; REQUIRES_NEW (separate connection) records DENIED durably, no SUCCESS claim
+    UUID t4=UUID.randomUUID(); UUID denied=UUID.randomUUID();
+    try(Connection outer=main.getConnection()){ outer.setAutoCommit(false); outer.createStatement().execute("INSERT INTO biz_ticket VALUES('"+t4+"','VOID')");
+      try(Connection inner=main.getConnection()){ inner.setAutoCommit(false); ledger(inner,denied,FP,"DENIED","TICKET_VOIDED"); inner.commit(); } // REQUIRES_NEW
+      outer.rollback(); }
+    try(Connection c=main.getConnection()){ String r=q(c,"SELECT (SELECT count(*) FROM biz_ticket WHERE id='"+t4+"'),(SELECT count(*) FROM audit_source_event WHERE event_id='"+denied+"' AND envelope->>'outcome'='DENIED'),(SELECT count(*) FROM audit_source_event WHERE envelope->>'action'='TICKET_VOIDED' AND envelope->>'outcome'='SUCCESS')"); total++; boolean ok=r.equals("0,1,0;"); if(ok)pass++; out.add("E13-4 DENIED via REQUIRES_NEW persists after business rollback, no SUCCESS claim: "+r+" "+(ok?"PASS":"FAIL")); }
+    // 4b negative control: success recorded via REQUIRES_NEW BEFORE outer outcome known, outer rolls back => false success (why SUCCESS must use the business tx)
+    UUID t5=UUID.randomUUID(); UUID falseSucc=UUID.randomUUID();
+    try(Connection outer=main.getConnection()){ outer.setAutoCommit(false); outer.createStatement().execute("INSERT INTO biz_ticket VALUES('"+t5+"','ISSUED')");
+      try(Connection inner=main.getConnection()){ inner.setAutoCommit(false); ledger(inner,falseSucc,FP,"SUCCESS","TICKET_ISSUED_MISUSE"); inner.commit(); } outer.rollback(); }
+    try(Connection c=main.getConnection()){ String r=q(c,"SELECT (SELECT count(*) FROM biz_ticket WHERE id='"+t5+"'),(SELECT count(*) FROM audit_source_event WHERE event_id='"+falseSucc+"')"); total++; boolean ok=r.equals("0,1;"); if(ok)pass++; out.add("E13-4b NEGATIVE CONTROL: SUCCESS via REQUIRES_NEW then outer rollback => false success exists ("+r+"); proves rule 'SUCCESS only in the business tx' "+(ok?"CONFIRMED":"NOT_CONFIRMED")); }
+    // 5 append-only trigger
+    try(Connection c=main.getConnection()){ boolean blocked=false; try{ c.createStatement().execute("UPDATE audit_source_event SET fingerprint='"+"c".repeat(64)+"'"); }catch(SQLException e){ blocked=e.getMessage().contains("append-only"); } boolean blockedD=false; try{ c.createStatement().execute("DELETE FROM audit_source_event"); }catch(SQLException e){ blockedD=e.getMessage().contains("append-only"); } total++; boolean ok=blocked&&blockedD; if(ok)pass++; out.add("E13-5 UPDATE/DELETE on immutable ledger rejected: "+(ok?"PASS":"FAIL")); }
+    main.close();
+    // 6 pool behaviour: REQUIRES_NEW inside an open outer tx needs a 2nd connection. pool=4, 4 concurrent callers each holding 1 and requesting 2nd => starvation.
+    HikariDataSource small=ds(4,2500); AtomicInteger starved=new AtomicInteger(), done=new AtomicInteger(); CyclicBarrier bar=new CyclicBarrier(4); ExecutorService ex=Executors.newFixedThreadPool(4); List<Future<?>> fs=new ArrayList<>(); long t0=System.currentTimeMillis();
+    for(int i=0;i<4;i++) fs.add(ex.submit(()->{ try(Connection outer=small.getConnection()){ outer.setAutoCommit(false); bar.await(); try(Connection inner=small.getConnection()){ inner.setAutoCommit(false); ledger(inner,UUID.randomUUID(),FP,"DENIED","X"); inner.commit(); done.incrementAndGet(); } catch(SQLException e){ starved.incrementAndGet(); } outer.rollback(); } catch(Exception e){ } }));
+    for(Future<?> f:fs) f.get(); out.add("E13-6 pool=4 with 4 concurrent outer tx each requesting REQUIRES_NEW connection: starved="+starved+" completed="+done+" after "+(System.currentTimeMillis()-t0)+"ms (connectionTimeout 2500ms) => nested REQUIRES_NEW under an open outer connection can exhaust the pool");
+    // 6b mitigation: record denied AFTER outer connection released (sequential), 8 callers on pool=4
+    AtomicInteger ok2=new AtomicInteger(), bad2=new AtomicInteger(); ExecutorService ex2=Executors.newFixedThreadPool(8); List<Future<?>> f2=new ArrayList<>(); t0=System.currentTimeMillis();
+    for(int i=0;i<8;i++) f2.add(ex2.submit(()->{ try{ try(Connection outer=small.getConnection()){ outer.setAutoCommit(false); outer.rollback(); } try(Connection inner=small.getConnection()){ inner.setAutoCommit(false); ledger(inner,UUID.randomUUID(),FP,"DENIED","X"); inner.commit(); ok2.incrementAndGet(); } }catch(Exception e){ bad2.incrementAndGet(); } }));
+    for(Future<?> f:f2) f.get(); out.add("E13-6b mitigation (record DENIED after outer connection is released): ok="+ok2+" failed="+bad2+" in "+(System.currentTimeMillis()-t0)+"ms, pool=4, 8 callers");
+    ex.shutdown(); ex2.shutdown(); small.close();
+    // 7 lock contention: concurrent ledger inserts do not block each other; concurrent business updates on one row serialise only on the business row
+    HikariDataSource d3=ds(8,5000); try(Connection c=d3.getConnection()){ c.createStatement().execute("INSERT INTO biz_ticket VALUES('"+UUID.randomUUID()+"','HOT') ON CONFLICT DO NOTHING"); }
+    UUID hot=UUID.randomUUID(); try(Connection c=d3.getConnection()){ c.createStatement().execute("INSERT INTO biz_ticket VALUES('"+hot+"','HOT')"); }
+    ExecutorService ex3=Executors.newFixedThreadPool(8); List<Future<Long>> f3=new ArrayList<>(); for(int i=0;i<8;i++) f3.add(ex3.submit(()->{ long s=System.nanoTime(); for(int k=0;k<50;k++){ try(Connection c=d3.getConnection()){ c.setAutoCommit(false); ledger(c,UUID.randomUUID(),FP,"SUCCESS","BULK"); c.commit(); } } return System.nanoTime()-s; }));
+    long mx=0; for(Future<Long> f:f3) mx=Math.max(mx,f.get()); try(Connection c=d3.getConnection()){ out.add("E13-7 8 threads x 50 ledger-only txs: all committed rows="+q(c,"SELECT count(*) FROM audit_source_event WHERE envelope->>'action'='BULK'")+" wall(max thread)="+(mx/1_000_000)+"ms, errors=0 (no shared-row lock; BIGSERIAL only)"); }
+    ex3.shutdown(); d3.close();
+    for(String s:out) System.out.println(s); System.out.println("E13 assertions passed="+pass+"/"+total+" (negative control counted when confirmed)"); System.exit(0);
+  }
+}

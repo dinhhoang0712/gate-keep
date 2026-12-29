@@ -1,0 +1,8 @@
+AUTH-6 inventory (2026-12-16) - nothing deleted
+Stopped legacy Dev containers: postgres-identity-service, postgres-ticketing-platform (Exited 0, isolated; volumes reliable-event-ticketing_postgres-identity-data / _postgres-ticketing-platform-data kept).
+One-shot jobs (Exited 0, expected): kafka-security-init, kafka-provision, postgres-provision.
+Stale volume: reliable-event-ticketing_postgres-data (pre-AUTH-3 snapshot, unused); b02-wp01-20261210_* volumes (old WP01 stack).
+Rollback images: identity-service:pre-auth3 80639f6118f9, ticketing-platform:pre-auth3 b0713f46e2a2, reliable-event-ticketing-frontend:pre-auth3 3e2eef857cd4; AUTH-3 runtime tags :local (identity e08b1627e017, ticketing b831c959f85f, audit c2ae6959a1b1, frontend cc7ee173fdd2); REV2 importer images :auth4-backfill (identity b4730bd055f6, ticketing e7d9b1dae815).
+Rollback artifacts (outside git): D:/Dev/project-backups/audit-auth3/rollback/inspect-*.json, audit-auth3/kafka-volumes, audit-auth2, audit-auth5-final, audit-target-periodic.
+Unrelated (not ours, untouched): techradar-* containers/volumes, test_postgres_data, qa-b08-* images, anonymous volumes.
+Deletion of any item above needs separate Owner authorization.

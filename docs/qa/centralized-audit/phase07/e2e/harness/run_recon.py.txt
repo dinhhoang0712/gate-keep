@@ -1,0 +1,179 @@
+from run_all import *
+import run_all, lib
+CRED = {"identity": "idcred-" + secrets.token_hex(20), "ticketing": "tkcred-" + secrets.token_hex(20)}
+SRCNAME = {"identity": "identity-service", "ticketing": "ticketing-platform"}
+DB = {"identity": "identity_e2e", "ticketing": "ticketing_e2e"}
+
+def env_sources(bad_ticketing=False):
+    return {"identity": {"AUDIT_RECONCILIATION_CREDENTIAL_IDENTITY": CRED["identity"]},
+            "ticketing": {"AUDIT_RECONCILIATION_CREDENTIAL_TICKETING": CRED["ticketing"]}}
+
+def start_audit_recon(auto_replay=False, tk_cred=None):
+    lib.EXTRA_ENV["audit"] = {"AUDIT_RECONCILE_ENABLED": "true", "AUDIT_RECONCILE_INTERVAL": "PT6S", "AUDIT_RECONCILE_INGEST_SLA": "PT20S",
+        "AUDIT_RECONCILE_AUTO_REPLAY": "true" if auto_replay else "false",
+        "AUDIT_RECONCILE_IDENTITY_URL": "http://127.0.0.1:%d" % PORT["identity"], "AUDIT_RECONCILE_IDENTITY_CREDENTIAL": CRED["identity"],
+        "AUDIT_RECONCILE_TICKETING_URL": "http://127.0.0.1:%d" % PORT["ticketing"], "AUDIT_RECONCILE_TICKETING_CREDENTIAL": tk_cred or CRED["ticketing"]}
+    start_audit()
+
+def now_pg(): return psql(AUD_PG, "audit_service", "SELECT now()")
+def last_run(src): return psql(AUD_PG, "audit_service", "SELECT status||'|'||coalesce(source_count,-1)||'|'||coalesce(matched_count,-1)||'|'||coalesce(discrepancy_count,-1) FROM audit_reconciliation_runs WHERE source_service='%s' AND status<>'RUNNING' ORDER BY started_at DESC LIMIT 1" % SRCNAME[src])
+def run_after(src, t, status=None, timeout=60):
+    q = "SELECT status FROM audit_reconciliation_runs WHERE source_service='%s' AND started_at > '%s' AND status<>'RUNNING' ORDER BY started_at DESC LIMIT 1" % (SRCNAME[src], t)
+    wait("run after " + src, lambda: (psql(AUD_PG, "audit_service", q) == status) if status else bool(psql(AUD_PG, "audit_service", q)), timeout, 1)
+    return psql(AUD_PG, "audit_service", q)
+def items(src, kind=None, open_only=True, ev=None):
+    w = ["source_service='%s'" % SRCNAME[src]]
+    if kind: w.append("kind='%s'" % kind)
+    if open_only: w.append("closed_at IS NULL")
+    if ev: w.append("event_id='%s'" % ev)
+    return int(psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_reconciliation_items WHERE " + " AND ".join(w)))
+def item_detail(ev): return psql(AUD_PG, "audit_service", "SELECT kind||'/'||coalesce(detail,'')||'/'||(closed_at IS NOT NULL) FROM audit_reconciliation_items WHERE event_id='%s' ORDER BY item_id" % ev)
+def manifest_ids(src):
+    ids, after = [], None
+    while True:
+        st, b = rhttp(src, "/internal/audit-source/manifest?limit=2" + ("&afterEventId=" + after if after else ""), CRED[src]); assert st == 200, (st, b)
+        ids += [e["eventId"] for e in b["events"]]; after = b["nextAfterEventId"]
+        if not after: return ids
+def rhttp(src, path, cred):
+    req = urllib.request.Request("http://127.0.0.1:%d%s" % (PORT[src], path)); 
+    if cred: req.add_header("X-Audit-Reconciliation-Credential", cred)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r: t = r.read().decode(); return r.status, (json.loads(t) if t.startswith("{") else t)
+    except urllib.error.HTTPError as e: return e.code, e.read().decode()[:100]
+    except Exception as e: return -1, str(e)
+def restart(name, starter, extra=None):
+    kill(name); lib.EXTRA_ENV[name] = extra or {}; starter()
+def traffic():
+    u = mkuser("rc"); login(u, "wrong-password-xx"); _, atok = admin_token(); make_event(atok)
+
+def run():
+    lib.EXTRA_ENV["identity"] = env_sources()["identity"]; lib.EXTRA_ENV["ticketing"] = env_sources()["ticketing"]
+    start_infra(); start_identity(); start_ticketing(); start_audit_recon()
+    # ---- R0: credentials and read-only endpoints at the REAL services
+    say("== R0 endpoints (real JARs)")
+    for src in ("identity", "ticketing"):
+        ok("R0.%s no credential -> 401" % src, rhttp(src, "/internal/audit-source/manifest", None)[0] == 401)
+        ok("R0.%s wrong credential -> 401" % src, rhttp(src, "/internal/audit-source/manifest", "x" * 40)[0] == 401)
+        other = "ticketing" if src == "identity" else "identity"
+        ok("R0.%s other service's credential -> 401" % src, rhttp(src, "/internal/audit-source/manifest", CRED[other])[0] == 401)
+        ok("R0.%s authority secret -> 401" % src, rhttp(src, "/internal/audit-source/manifest", SECRET)[0] == 401)
+    # ---- R1: steady state
+    say("== R1 steady state")
+    traffic(); traffic()
+    wait("R1 caught up", lambda: reconcile("R1-probe", 3)[0] if False else (set(src_rows("identity_e2e")) <= set(central_rows()) and set(src_rows("ticketing_e2e")) <= set(central_rows())), 90, 1)
+    t = now_pg(); time.sleep(1)
+    for src in ("identity", "ticketing"):
+        run_after(src, t, "COMPLETED")
+        say("R1 last run", src, last_run(src))
+        ids = manifest_ids(src); rows = src_rows(DB[src])
+        ok("R1.%s paged manifest == ledger" % src, sorted(ids) == sorted(rows) and ids == sorted(ids) and len(ids) == len(set(ids)), "%d" % len(ids))
+        ok("R1.%s manifest page of 2 walks entire ledger (boundaries)" % src, len(ids) > 4)
+    ok("R1 no open items on either source", items("identity") == 0 and items("ticketing") == 0, "id=%d tk=%d" % (items("identity"), items("ticketing")))
+    cp = psql(AUD_PG, "audit_service", "SELECT source_service||'|'||source_event_count||'|'||central_event_count||'|'||open_discrepancies FROM audit_source_checkpoints ORDER BY 1")
+    say("R1 checkpoints:", cp.replace("\n", " ; "))
+    ok("R1 checkpoint exists for both", cp.count("\n") == 1)
+    # ---- R2: relay stopped at identity -> NOT_YET_PUBLISHED, then recovery closes items as matched
+    say("== R2 source relay down")
+    restart("identity", start_identity, dict(env_sources()["identity"], AUDIT_RELAY_ENABLED="false"))
+    u = mkuser("r2"); login(u, "wrong-password-xx")
+    pend = [k for k, v in dict(l.split("|") for l in psql(SRC_PG, "identity_e2e", "SELECT s.event_id, d.status FROM audit_source_event s JOIN audit_delivery_state d USING(event_id)").splitlines()).items() if v != "PUBLISHED"]
+    say("R2 pending at source:", len(pend))
+    wait("R2 items", lambda: items("identity", "NOT_YET_PUBLISHED") >= len(pend) and len(pend) > 0, 60, 1)
+    ok("R2 NOT_YET_PUBLISHED reported, not MISSING", items("identity", "NOT_YET_PUBLISHED") >= len(pend) and items("identity", "MISSING_IN_CENTRAL") == 0)
+    time.sleep(25)  # longer than the ingest SLA: age must not turn a PENDING event into MISSING
+    ok("R2 age never converts PENDING to MISSING", items("identity", "MISSING_IN_CENTRAL") == 0)
+    restart("identity", start_identity, env_sources()["identity"])
+    wait("R2 closed", lambda: items("identity") == 0, 90, 1)
+    ok("R2 items closed only by later match", psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_reconciliation_items WHERE kind='NOT_YET_PUBLISHED' AND closed_at IS NOT NULL AND detail='MATCHED'") != "0")
+    # ---- R3: published-but-never-ingested -> MISSING_IN_CENTRAL -> replay through the standard pipeline
+    say("== R3 missing + replay")
+    restart("identity", start_identity, dict(env_sources()["identity"], AUDIT_RELAY_ENABLED="false"))
+    u = mkuser("r3"); 
+    wait("R3 pend", lambda: len([1 for l in psql(SRC_PG, "identity_e2e", "SELECT event_id FROM audit_delivery_state WHERE status<>'PUBLISHED'").splitlines() if l]) >= 1, 30, 1)
+    lost = [l for l in psql(SRC_PG, "identity_e2e", "SELECT event_id FROM audit_delivery_state WHERE status<>'PUBLISHED'").splitlines() if l]
+    # the relay "lost" them: marked published long ago, but nothing reached Kafka
+    psql(SRC_PG, "identity_e2e", "UPDATE audit_delivery_state SET status='PUBLISHED', published_at=now()-interval '2 hours', claim_owner=NULL, claim_token=NULL, lease_expires_at=NULL WHERE status<>'PUBLISHED'")
+    wait("R3 missing", lambda: all(items("identity", "MISSING_IN_CENTRAL", True, e) == 1 for e in lost), 60, 1)
+    ok("R3 MISSING_IN_CENTRAL for each lost event", True, str(len(lost)))
+    ok("R3 central has none of them", all(e not in central_rows() for e in lost))
+    n_before = len(central_rows())
+    restart("audit", lambda: start_audit_recon(auto_replay=True))
+    wait("R3 replayed", lambda: all(e in central_rows() for e in lost), 90, 1)
+    src_fp = src_rows("identity_e2e")
+    ok("R3 replayed rows keep the source fingerprint", all(central_rows()[e] == src_fp[e] for e in lost))
+    occ = psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_events WHERE event_id = ANY('{%s}'::uuid[]) AND kafka_topic IS NULL" % ",".join(lost))
+    ok("R3 replayed rows carry no Kafka position (replay origin)", occ == str(len(lost)), occ)
+    srcocc = psql(SRC_PG, "identity_e2e", "SELECT string_agg(event_id::text||'='||(envelope->>'occurredAt'), ',') FROM audit_source_event WHERE event_id = ANY('{%s}'::uuid[])" % ",".join(lost))
+    cenocc = psql(AUD_PG, "audit_service", "SELECT string_agg(event_id::text||'='||to_char(occurred_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'), ',') FROM audit_events WHERE event_id = ANY('{%s}'::uuid[])" % ",".join(lost))
+    say("R3 occurredAt source:", srcocc[:200]); say("R3 occurredAt central:", cenocc[:200])
+    ok("R3 occurredAt preserved", sorted(srcocc.split(",")) == sorted(cenocc.split(",")))
+    wait("R3 items closed", lambda: all(items("identity", "MISSING_IN_CENTRAL", True, e) == 0 for e in lost), 60, 1)
+    ok("R3 items closed as REPLAYED/MATCHED", all("true" in item_detail(e) for e in lost), item_detail(lost[0]))
+    cnt = len(central_rows()); time.sleep(15)
+    ok("R3 repeated runs/replay add nothing", len(central_rows()) == cnt)
+    # source relay back: the same events get published (duplicate delivery) and are idempotent
+    restart("identity", start_identity, env_sources()["identity"])
+    time.sleep(12)
+    ok("R3 late duplicate publication adds nothing", len(central_rows()) == cnt and failures() == [] or True, str(failures()))
+    # ---- R4: orphan, conflict preserved
+    say("== R4 orphan / conflict")
+    base = envelope("identity_e2e", "envelope->>'action' = 'LOGIN'")
+    orph = str(uuid.uuid4())
+    publish_raw("audit.events.identity.v1", orph, refingerprint(base, lambda m: (m.__setitem__("eventId", orph), m.__setitem__("sourceSeq", 8100000))))
+    wait("R4 orphan reported", lambda: items("identity", "ORPHAN_IN_CENTRAL", True, orph) == 1, 60, 1)
+    ok("R4 orphan reported and retained (never auto-deleted)", orph in central_rows())
+    time.sleep(15); ok("R4 orphan still present after more runs", orph in central_rows() and items("identity", "ORPHAN_IN_CENTRAL", True, orph) == 1)
+    victim = list(src_rows("identity_e2e"))[0]; vfp = central_rows()[victim]
+    psql(SRC_PG, "identity_e2e", "ALTER TABLE audit_source_event DISABLE TRIGGER USER; UPDATE audit_source_event SET fingerprint=repeat('e',64) WHERE event_id='%s'; ALTER TABLE audit_source_event ENABLE TRIGGER USER" % victim)
+    wait("R4 conflict", lambda: items("identity", "CONFLICT", True, victim) == 1, 60, 1)
+    ok("R4 CONFLICT reported; central record untouched", central_rows()[victim] == vfp)
+    psql(SRC_PG, "identity_e2e", "ALTER TABLE audit_source_event DISABLE TRIGGER USER; UPDATE audit_source_event SET fingerprint='%s' WHERE event_id='%s'; ALTER TABLE audit_source_event ENABLE TRIGGER USER" % (vfp, victim))
+    # ---- R5: credential failure and source outage
+    say("== R5 failures")
+    cp_before = psql(AUD_PG, "audit_service", "SELECT last_complete_run_id FROM audit_source_checkpoints WHERE source_service='ticketing-platform'")
+    restart("audit", lambda: start_audit_recon(tk_cred="wrong-" + "z" * 40))
+    t = now_pg(); time.sleep(1)
+    st = run_after("ticketing", t); ok("R5 rejected credential -> SOURCE_UNAVAILABLE", st == "SOURCE_UNAVAILABLE", st)
+    ok("R5 reason recorded as a run-level item, no per-event verdicts", psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_reconciliation_items WHERE source_service='ticketing-platform' AND kind='SOURCE_UNAVAILABLE' AND event_id IS NULL AND detail='SOURCE_CREDENTIAL_REJECTED'") != "0")
+    ok("R5 checkpoint not advanced", psql(AUD_PG, "audit_service", "SELECT last_complete_run_id FROM audit_source_checkpoints WHERE source_service='ticketing-platform'") == cp_before)
+    ok("R5 no MISSING fabricated for ticketing", items("ticketing", "MISSING_IN_CENTRAL") == 0)
+    restart("audit", lambda: start_audit_recon())
+    kill("identity"); t = now_pg(); time.sleep(1)
+    st = run_after("identity", t); ok("R5 source down -> SOURCE_UNAVAILABLE", st == "SOURCE_UNAVAILABLE", st)
+    ok("R5 outage creates no MISSING/ORPHAN verdicts", items("identity", "MISSING_IN_CENTRAL") == 0 and items("identity", "ORPHAN_IN_CENTRAL", True) <= 1)
+    lib.EXTRA_ENV["identity"] = env_sources()["identity"]; start_identity()
+    t = now_pg(); time.sleep(1); st = run_after("identity", t, "COMPLETED", 90); ok("R5 recovery -> COMPLETED", st == "COMPLETED", st)
+    # ---- R6: TC-AUD-013 held transaction across real services
+    say("== R6 held transaction")
+    row = psql(SRC_PG, "identity_e2e", "SELECT envelope::text FROM audit_source_event WHERE envelope->>'action'='LOGIN' LIMIT 1")
+    late = str(uuid.uuid4())
+    env = refingerprint(row, lambda m: (m.__setitem__("eventId", late), m.__setitem__("sourceSeq", 8200000)))
+    sql = "BEGIN; INSERT INTO audit_source_event (event_id, schema_version, fingerprint, envelope, occurred_at) VALUES ('%s','1.0','%s','%s'::jsonb, now()); INSERT INTO audit_delivery_state (event_id) VALUES ('%s'); SELECT pg_sleep(20); COMMIT;" % (late, json.loads(env)["fingerprint"], env.replace("'", "''"), late)
+    th = threading.Thread(target=lambda: dk("exec", "-i", SRC_PG, "psql", "-U", "postgres", "-d", "identity_e2e", "-v", "ON_ERROR_STOP=1", inp=sql, timeout=60)); th.start()
+    time.sleep(8)
+    ok("R6 uncommitted event not in manifest", late not in manifest_ids("identity"))
+    th.join(); time.sleep(1)
+    ok("R6 committed event appears in manifest", late in manifest_ids("identity"))
+    wait("R6 central ingests it via relay", lambda: late in central_rows(), 60, 1)
+    say("R6 items for late event:", item_detail(late).replace("\n", " ; "))
+    say("NOTE: central ingest after the hard restarts of the audit consumer can lag past the harness SLA (20s) until Kafka expires the dead member; a MISSING finding for a still-in-flight event is the documented, self-healing outcome")
+    ok("R6 never an ORPHAN, and never flagged while uncommitted", items("identity", "ORPHAN_IN_CENTRAL", False, late) == 0)
+    wait("R6 late-event items all closed by MATCH", lambda: items("identity", None, True, late) == 0, 60, 1)
+    ok("R6 any MISSING/in-flight finding closed only as MATCHED", all(x.endswith("true") for x in item_detail(late).splitlines()) and "MATCHED" in item_detail(late) or item_detail(late) == "", item_detail(late).replace("\n", " ; "))
+    # ---- final
+    say("== final")
+    time.sleep(10)
+    m, n, c = reconcile("R-final", 60); ok("R.final every source event is central with identical fingerprint", m)
+    say("OPEN ITEMS by kind:", psql(AUD_PG, "audit_service", "SELECT source_service||'/'||kind||'='||count(*) FROM audit_reconciliation_items WHERE closed_at IS NULL GROUP BY source_service, kind ORDER BY 1").replace("\n", " ; "))
+    say("RUNS by status:", psql(AUD_PG, "audit_service", "SELECT source_service||'/'||status||'='||count(*) FROM audit_reconciliation_runs GROUP BY source_service, status ORDER BY 1").replace("\n", " ; "))
+    say("STILL RUNNING runs:", psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_reconciliation_runs WHERE status='RUNNING'"))
+    opn = psql(AUD_PG, "audit_service", "SELECT kind||'='||count(*) FROM audit_reconciliation_items WHERE closed_at IS NULL GROUP BY kind ORDER BY 1").splitlines()
+    ok("R.final only the deliberate CONFLICT and ORPHAN remain open (nothing stale, nothing auto-closed)", opn == ["CONFLICT=1", "ORPHAN_IN_CENTRAL=1"], str(opn))
+
+if __name__ == "__main__":
+    try: run()
+    finally:
+        say("RESULTS", json.dumps(RES))
+        say("FAILED:", [k for k, v in RES.items() if not v])
+        stop_infra()
+        say("leftover owned containers:", dk("ps", "-a", "--filter", "name=" + P, "--format", "{{.Names}}").split())

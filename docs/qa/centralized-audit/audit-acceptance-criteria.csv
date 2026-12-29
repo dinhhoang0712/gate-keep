@@ -1,0 +1,63 @@
+id,criterion,verification
+AC-01,Every mandatory audit event is written in the same DB transaction as its business change; rollback removes both,IT: source tx rollback
+AC-02,Check-in succeeds while Audit Service and Kafka are down; no synchronous audit dependency,IT: outage
+AC-03,Duplicate delivery of an event produces exactly one audit_events row,IT: duplicate
+AC-04,Same event_id with different fingerprint is never overwritten and creates an INTEGRITY_CONFLICT failure row,IT: conflict
+AC-05,Unconditional ON CONFLICT DO NOTHING is not used without fingerprint comparison,code review + IT
+AC-06,Consumer crash before and after DB commit leaves exactly one row after redelivery,IT: crash
+AC-07,"A database outage of any duration (tested beyond max.poll.interval) never sends valid events to DLT, never discards them and never causes a rebalance storm",IT: DB outage
+AC-08,audit_events rejects UPDATE and DELETE for writer role and by trigger,IT: privileges
+AC-09,Reconciliation detects each of the 7 gap kinds with exact event ids,IT: reconcile
+AC-10,"Replay preserves event_id, occurred_at and actor; no reconstructed fields",IT: replay
+AC-11,Events older than Kafka retention are recoverable from the source audit table,IT: retention expiry
+AC-12,Restoring the audit DB from backup is followed by full recovery via reconciliation,IT: restore
+AC-13,No deletion path exists: DELETE/TRUNCATE on audit_source_event and audit_events fail for every runtime role and by trigger; no cleanup job is registered,IT: privileges + context scan
+AC-14,Exact replay of a check-in adds no audit event and no checkin_record,IT: B07
+AC-15,Device revoke records a durable actor,IT: B07
+AC-16,"Role/status change events carry actor id, target, before and after",IT: identity
+AC-17,Void/refund events record actor and reason code,IT: catalog
+AC-18,Financial case dispositions are queryable read-only by ADMIN,IT: query
+AC-19,Payloads containing token/password/api key/private key/raw QR are rejected and never stored,IT: sanitizer
+AC-20,Unauthenticated check-in rejections are audited without trusting client-supplied actor,IT: B07
+AC-21,Provisional offline admissions are stored as device observations and never as ACCEPTED,IT: B08
+AC-22,Concurrent consumers (>=8) writing the same event ids produce no duplicates,IT: concurrency
+AC-23,Clock-skewed client_observed_at never changes occurred_at ordering fields,IT: clock
+AC-24,No second copy of checkin_records content is stored; audit holds references and decision facts only,review + IT
+AC-25,Historical imports are marked origin=IMPORTED with unknown attributes explicit; none fabricated,IT: import
+AC-26,Non-ADMIN users receive 403 on all audit endpoints; audit service is not used for ticketing authorization,IT: authz
+AC-27,Keyset pagination is stable under concurrent inserts and capped at 200 rows,IT: pagination
+AC-28,Export includes a count and SHA-256 over canonical rows and is itself audited,IT: export
+AC-29,Flyway migrations V1.. apply to an empty audit_service database and to a restored copy,IT: migration
+AC-30,Writer role cannot read other schemas or run DDL; migrator role cannot be used at runtime,IT: privileges
+AC-31,audit_source_event rows are immutable (UPDATE/DELETE rejected); only audit_delivery_state is mutable,IT: triggers
+AC-32,audit_source_event and audit_delivery_state are created atomically with the business change and roll back together,IT: rollback
+AC-33,No database lock and no open transaction is held while a Kafka send is in flight (claim and acknowledge are separate short transactions),IT: pg_locks during delayed broker ack
+AC-34,A claimed row whose worker died is republished after lease expiry; an acknowledgement with a stale claim token changes nothing,IT: lease
+AC-35,A transaction that took a lower source_seq but commits after higher ones is detected and ingested by reconciliation,IT: held transaction
+AC-36,"Reconciliation correctness does not depend on MAX(source_seq), sequence/commit order or any time window",IT + code review
+AC-37,Event ids present centrally but absent in the source are reported ORPHAN_IN_CENTRAL only after a source point lookup confirms absence,IT: forged id
+AC-38,"Effective producer settings of the audit relay are asserted by test (acks=all, idempotence on, bounded delivery timeout)",IT: ProducerConfig
+AC-39,Audit topics and DLTs are provisioned explicitly; DLT partitions >= source partitions; auto-creation is not relied upon,IT: AdminClient
+AC-40,Audit consumers classify failures: transient infrastructure errors retry indefinitely with partition pause; only validation/integrity failures go to DLT,IT + unit
+AC-41,"DLT messages, DLT headers, failure rows and logs never contain payload values of forbidden fields (including parser/exception text)",IT: corpus
+AC-42,An envelope whose sourceService differs from its source-specific topic is rejected as SOURCE_MISMATCH,IT
+AC-43,"After restoring an older audit database, full-scope reconciliation converges to zero open discrepancies using only ledger data",IT: restore drill
+AC-44,"After Kafka retention expiry, missing events are recovered from the ledger through the validated pull path",IT
+AC-45,Canonicalization vectors give identical results in Python and Node; Java compatibility is claimed only after the Java vector test passes,vectors + future Java IT
+AC-46,One device transition yields exactly one permanent audit event even under concurrent or retried revocation,IT: B07
+AC-47,Ledger inserts add no shared-row lock and preserve the B07 lock order L0>A>G>L1>L2>L5>L3>L4>L6>L7 and D-15,IT: B07 concurrency with ledger enabled
+AC-48,"nginx routes /api/admin/audit/** to audit-service, keeps /api/user/** and /api/** unchanged, and returns 404 for /internal/**",IT: nginx container
+AC-49,"Export, replay and sensitive reads (event detail, correlation trace) each create a self-audit event",IT
+AC-50,"Synchronous export enforces row cap, statement timeout and count+checksum trailer; final limits are justified by a workload measurement",IT + measurement
+AC-51,AE-IDN-009 EMAIL_VERIFIED is written in the verification transaction with userId only; token and email never appear,IT + sanitization
+AC-52,AE-IDN-010 PASSWORD_RESET_REQUESTED never reveals whether the account exists and carries no email or token,IT + enumeration test
+AC-53,"AE-CAT-001 TICKET_TYPE_CREATED mandatory in the business tx with ticketTypeId, price (minor units), capacity; DENIED recorded without a SUCCESS claim",IT
+AC-54,"AE-CAT-002/003 COUPON_CREATED/UPDATED mandatory with couponId, discount type/value, limits; plaintext code excluded if secret",IT + sanitization
+AC-55,AE-CAT-004 GUESTS_INVITED records eventId and invited count only; no guest email or name,IT + sanitization
+AC-56,"AE-CAT-005 EVENT_IMAGE_UPLOADED records imageId, content type, size; no bytes or storage keys",IT
+AC-57,AE-CAT-006 TICKET_RESENT records ticketId and delivery id; no email address or QR payload,IT + sanitization
+AC-58,AE-CAT-007 WAITLIST_JOINED/LEFT/PROMOTED records entryId and ticketTypeId; SYSTEM actor for promotion,IT
+AC-59,AE-PAY-005 FINANCIAL_CASE_ACKNOWLEDGED mandatory with caseId and authenticated ADMIN actor; free text excluded,IT
+AC-60,"AE-RPT-001 REPORT_EXPORTED mandatory for attendees.csv/payments.csv with eventId, report type, row count, file hash; no exported rows",IT
+AC-61,Business rollback never leaves a SUCCESS event; failing mandatory ledger insert rolls the business mutation back (E-13),IT (Testcontainers)
+AC-62,"Replay and concurrent delivery produce one central row per event_id; conflicting fingerprint produces one idempotent failure row keyed (event_id, kind, incoming_fingerprint) and never alters the original (E-14)",IT (Testcontainers + Kafka)

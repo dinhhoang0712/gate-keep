@@ -1,0 +1,41 @@
+## effective payment config (container env, non-secret) + app log
+TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME=false
+TICKETING_PAYMENT_MOCK_CUSTOMER_CHECKOUT_ENABLED=true
+TICKETING_PAYMENT_MOCK_ENABLED=true
+TICKETING_PAYMENT_PROVIDER=mock
+TICKETING_PAYMENT_RECONCILE_MS=60000
+TICKETING_PAYMENT_VNPAY_ENABLED=false
+TICKETING_PAYMENT_VNPAY_ENVIRONMENT=VNPAY_SANDBOX
+TICKETING_PAYMENT_VNPAY_INITIATION_ENABLED=false
+TICKETING_PAYMENT_VNPAY_RECOVERY_ENABLED=false
+TICKETING_PAYMENT_VNPAY_REFUND_ENABLED=false
+VNPAY_API_URL=https://sandbox.vnpayment.vn/merchant_webapi/api/transaction
+VNPAY_HASH_SECRET=
+VNPAY_PAY_URL=https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+VNPAY_RETURN_URL=
+VNPAY_TMN_CODE=
+2026-12-16T17:17:10.258Z  WARN [] 1 --- [ticketing-platform] [           main] c.t.p.a.service.PaymentCapabilities      : TICKETING_PAYMENT_PROVIDER is deprecated: it is only a fallback for the explicit ticketing.payment.mock.* and ticketing.payment.vnpay.* ca
+2026-12-16T17:17:10.258Z  INFO [] 1 --- [ticketing-platform] [           main] c.t.p.a.service.PaymentCapabilities      : Payment capabilities: mock(enabled=true, customerCheckout=true, authorizedAccounts=0), vnpay(enabled=false, initiation=false, recovery=fal
+## identity flyway locations
+SPRING_FLYWAY_USER=identity_app
+SPRING_DATASOURCE_USERNAME=identity_runtime
+SPRING_FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/dev-seed
+## images
+frontend reliable-event-ticketing-frontend:local
+audit-service audit-service:local
+ticketing-platform ticketing-platform:local
+identity-service identity-service:local
+identity-service e08b1627e017
+ticketing-platform b831c959f85f
+audit-service c2ae6959a1b1
+reliable-event-ticketing-frontend cc7ee173fdd2
+## published ports
+frontend 0.0.0.0:5173->8080/tcp, [::]:5173->8080/tcp
+audit-service 8092-8093/tcp
+ticketing-platform 0.0.0.0:8091->8080/tcp, [::]:8091->8080/tcp
+identity-service 0.0.0.0:8087->8087/tcp, [::]:8087->8087/tcp
+kafka-ui 127.0.0.1:8086->8080/tcp
+broker 127.0.0.1:9092->9092/tcp
+zookeeper 2181/tcp, 2888/tcp, 3888/tcp
+postgres 127.0.0.1:5436->5432/tcp
+object-storage 127.0.0.1:9000-9001->9000-9001/tcp

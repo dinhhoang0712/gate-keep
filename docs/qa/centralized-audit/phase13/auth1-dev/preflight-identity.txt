@@ -1,0 +1,123 @@
+# preflight identity 2026-12-16T16:49:21Z container=postgres-identity-service db=identity_service
+== 1 session and clock
+ transaction_read_only 
+-----------------------
+ on
+(1 row)
+
+ TimeZone 
+----------
+ UTC
+(1 row)
+
+          server_now           | pg_timezone 
+-------------------------------+-------------
+ 2026-12-16 16:49:22.162142+00 | UTC
+(1 row)
+
+== 2 flyway history (compare with the expected list in the runbook)
+ installed_rank | version |        description         | success |  checksum   
+----------------+---------+----------------------------+---------+-------------
+              1 | 1       | init                       | t       |  -683361488
+              2 | 2       | seed admin                 | t       |  -637657764
+              3 | 3       | rename demo admin          | t       |  -580640267
+              4 | 4       | batch02 identity integrity | t       | -1956759068
+              5 | 5       | batch02 security events    | t       |   632350992
+(5 rows)
+
+== 3 legacy audit tables: column types (TIMESTAMP without zone => the source time zone must be evidenced)
+    table_name    | column_name |          data_type          
+------------------+-------------+-----------------------------
+ admin_user_audit | created_at  | timestamp without time zone
+ security_event   | created_at  | timestamp without time zone
+(2 rows)
+
+== 4 source inventory
+      source      | action | rows |          first_at          |          last_at           
+------------------+--------+------+----------------------------+----------------------------
+ admin_user_audit | ROLES  |  441 | 2026-12-10 14:19:37.455977 | 2026-12-11 20:01:49.836415
+ admin_user_audit | STATUS |   86 | 2026-12-10 14:19:37.749263 | 2026-12-11 20:02:05.092515
+(2 rows)
+
+     source     |   event_type    | rows |          first_at          |          last_at           
+----------------+-----------------+------+----------------------------+----------------------------
+ security_event | ACCOUNT_LOCKOUT |   12 | 2026-12-10 18:58:17.138773 | 2026-12-11 19:41:58.133047
+(1 row)
+
+== 5 expected eligible rows (upper bound; the tool dry-run is authoritative)
+                        what                        | count 
+----------------------------------------------------+-------
+ admin_user_audit STATUS/ROLES with target and time |   527
+(1 row)
+
+                     what                     | count 
+----------------------------------------------+-------
+ security_event lockout/throttle with subject |    12
+(1 row)
+
+== 6 central audit objects already present? (expected absent before the audit migrations)
+ audit_source_event | audit_delivery_state 
+--------------------+----------------------
+                    | 
+(1 row)
+
+== 7 business baseline (must be identical after cutover)
+   t   | count 
+-------+-------
+ users |   120
+(1 row)
+
+        t        | status | count 
+-----------------+--------+-------
+ users by status | ACTIVE |   108
+ users by status | LOCKED |    12
+(2 rows)
+
+== 8 existing audit or identity roles (names only)
+   rolname    
+--------------
+ identity_app
+(1 row)
+
+== 9 database, schema, ownership and role inventory (catalog metadata only; no password material is read)
+        db        |    owner     | encoding |                                      server_version                                      
+------------------+--------------+----------+------------------------------------------------------------------------------------------
+ identity_service | identity_app | UTF8     | PostgreSQL 16.14 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ schema |    owner     
+--------+--------------
+ public | identity_app
+(1 row)
+
+ schemaname |    owner     | tables 
+------------+--------------+--------
+ public     | identity_app |      8
+(1 row)
+
+      table_name       | approx_rows 
+-----------------------+-------------
+ admin_user_audit      |         419
+ flyway_schema_history |          -1
+ outbox_events         |         738
+ refresh_tokens        |         944
+ security_event        |          -1
+ user_roles            |         160
+ user_tokens           |         130
+ users                 |         120
+(8 rows)
+
+   rolname    | rolsuper | rolcreatedb | rolcreaterole | rolcanlogin | rolconnlimit 
+--------------+----------+-------------+---------------+-------------+--------------
+ identity_app | f        | f           | f             | t           |           -1
+ postgres     | t        | t           | t             | t           |           -1
+(2 rows)
+
+ member | member_of 
+--------+-----------
+(0 rows)
+
+ table_name | trigger_name 
+------------+--------------
+(0 rows)
+

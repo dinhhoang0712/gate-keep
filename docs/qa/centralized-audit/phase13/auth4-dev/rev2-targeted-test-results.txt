@@ -1,0 +1,18 @@
+# targeted verification (acceptance tree), 2026-12-16
+## auth4-fix-identity
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.449 s -- in com.ticketing.identity.config.SchedulingConfigurationTest
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.984 s -- in com.ticketing.identity.audit.backfill.IdentityHistoricalBackfillIT
+BUILD SUCCESS
+## auth4-fix-ticketing
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.628 s -- in com.ticketing.shared.infrastructure.config.SchedulingConfigurationTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.444 s -- in com.ticketing.shared.infrastructure.audit.backfill.TicketingHistoricalBackfillIT
+BUILD SUCCESS
+## auth4-fix-regress
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.169 s -- in com.ticketing.identity.audit.relay.AuditRelayBacklogMetricsTest
+Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.28 s -- in com.ticketing.identity.audit.IdentityAuditIntegrationIT
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.757 s -- in com.ticketing.identity.audit.relay.AuditLedgerIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 40.32 s -- in com.ticketing.identity.audit.relay.AuditRelayKafkaIT
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.724 s -- in com.ticketing.catalog.infrastructure.scheduling.ExpireReservationsJobTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.647 s -- in com.ticketing.shared.infrastructure.audit.relay.AuditRelayBacklogMetricsTest
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.11 s -- in com.ticketing.Batch06LifecycleIT
+BUILD SUCCESS

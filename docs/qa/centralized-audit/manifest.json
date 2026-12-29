@@ -1,0 +1,517 @@
+{
+ "name": "centralized-audit-design",
+ "round": "2+phase01+phase02",
+ "baseline": "v1.1",
+ "status": "EVIDENCE_PENDING_TECHNICAL_LEAD_PRODUCTION_GATE",
+ "phase": "BATCH-12 Phase 02 technical validation (design + isolated scratch experiments; no production change)",
+ "generatedAt": "2026-12-16T04:55:42Z",
+ "baseCommit": "e686de8",
+ "fileCount": 100,
+ "files": [
+  {
+   "path": "docs/design/centralized-audit/00-Executive-Summary.md",
+   "bytes": 3652,
+   "sha256": "64f09c80c227dc9f6eec26b42b2bf5934919b3cf20f6c827e6aa60696f5e5bb4"
+  },
+  {
+   "path": "docs/design/centralized-audit/01-Current-System-Audit.md",
+   "bytes": 20416,
+   "sha256": "8d23741c4f62cc7a874f6aa84d1418ee220084eb9ccff06318978050dec6a638"
+  },
+  {
+   "path": "docs/design/centralized-audit/02-Architecture-Overview.md",
+   "bytes": 2380,
+   "sha256": "007911a9dc9e967a5bf3b9cb24cda27783da0113b64ec2693ecb48bed1b55504"
+  },
+  {
+   "path": "docs/design/centralized-audit/03-Architecture-Decision-Records.md",
+   "bytes": 29159,
+   "sha256": "c8306f8efc2891ff65a70118a8a5beb4a761220bca4751671815cb99c8dc3831"
+  },
+  {
+   "path": "docs/design/centralized-audit/04-PostgreSQL-Database-Design.md",
+   "bytes": 6254,
+   "sha256": "05c0246bc5ee41d6da37042a4c7da015f08768be19e10b03034f4c74aa7ba543"
+  },
+  {
+   "path": "docs/design/centralized-audit/05-Data-Dictionary.md",
+   "bytes": 4008,
+   "sha256": "167753a77101a796d49f131932a37cf52018ba7b3444ce64c6ac604f927759bf"
+  },
+  {
+   "path": "docs/design/centralized-audit/06-Audit-Event-Contract.md",
+   "bytes": 7738,
+   "sha256": "92702704e69091341a55efc782ae8485615aef509aeaedda7bef364c9629e3fe"
+  },
+  {
+   "path": "docs/design/centralized-audit/07-Audit-Event-Catalog.md",
+   "bytes": 8732,
+   "sha256": "0afe63bc8f38cb9a55f810600c86fa3b5f9d5444d5dc076aa9e85eeeabfcaab9"
+  },
+  {
+   "path": "docs/design/centralized-audit/08-Transactional-Outbox-Design.md",
+   "bytes": 2804,
+   "sha256": "09d89d071b08171b27321a346d59cfc53120ab7c0e9108db2df85258282559c2"
+  },
+  {
+   "path": "docs/design/centralized-audit/09-Kafka-Architecture.md",
+   "bytes": 2100,
+   "sha256": "16803b33c387b16e968c89925b04f72ae647c0055790d974020d550ffc86161a"
+  },
+  {
+   "path": "docs/design/centralized-audit/10-Idempotency-And-Integrity.md",
+   "bytes": 2743,
+   "sha256": "2e2606ea6fdc73e0bb3663f9cde2201516c407d4c01ddfe233b8aa852893fb76"
+  },
+  {
+   "path": "docs/design/centralized-audit/11-Reconciliation-And-Replay.md",
+   "bytes": 1436,
+   "sha256": "da60572b63ea9b8c4431dd5a74a01763076a4bec635406850a6bfcc7e68bc4d2"
+  },
+  {
+   "path": "docs/design/centralized-audit/12-Failure-Recovery.md",
+   "bytes": 6919,
+   "sha256": "b3fb8db3c2084b528677b3221190ae385f5e5018f2d5d4146823250ee938e717"
+  },
+  {
+   "path": "docs/design/centralized-audit/13-Identity-Integration.md",
+   "bytes": 1807,
+   "sha256": "895db767279281f58627101b33d534b014f90374ca22acd3fc933b38233d2d80"
+  },
+  {
+   "path": "docs/design/centralized-audit/14-Ticketing-Integration.md",
+   "bytes": 1519,
+   "sha256": "ac8bf5ccebbee90e0de68f42fc7fdfe2f77cd53d4119f6f9b39296d632250620"
+  },
+  {
+   "path": "docs/design/centralized-audit/15-Online-Offline-Audit.md",
+   "bytes": 2991,
+   "sha256": "a5aff3e1b1f8868d93c8a782b76b6558465851213529dba974fb5fbb6e43289f"
+  },
+  {
+   "path": "docs/design/centralized-audit/16-Security-And-Threat-Model.md",
+   "bytes": 4327,
+   "sha256": "2d68e3d41ea0aef70bd44b6276cb5ba90ff7490da0796f54fa64fcca38022e56"
+  },
+  {
+   "path": "docs/design/centralized-audit/17-Query-API-Contract.md",
+   "bytes": 2936,
+   "sha256": "0c68312aa162d9dbbefb52c36fcdc156f28facc8bc9a3cb3715714407fed5e7b"
+  },
+  {
+   "path": "docs/design/centralized-audit/18-Retention-And-Backup.md",
+   "bytes": 1532,
+   "sha256": "a78df158b546bdaef1b2aeecad0326e5671a6d80992f78f2d1a8ac0467fd4025"
+  },
+  {
+   "path": "docs/design/centralized-audit/19-Deployment-And-Resource-Analysis.md",
+   "bytes": 3147,
+   "sha256": "1f7e67c9195122b338411bb1f521fff6ae343781555b05f794340b2e95691561"
+  },
+  {
+   "path": "docs/design/centralized-audit/20-Admin-Audit-Center.md",
+   "bytes": 1456,
+   "sha256": "fd366e704a30c81fa2f87fcc661dcdf5043cf3d53cf9f7d444bdadf1f7011f0c"
+  },
+  {
+   "path": "docs/design/centralized-audit/21-Testing-Strategy.md",
+   "bytes": 3559,
+   "sha256": "cab1fcab55be3104b6a8d820f41f13e135ca5fcb3701aa8d8e7d8a335267bd2d"
+  },
+  {
+   "path": "docs/design/centralized-audit/22-Implementation-Roadmap.md",
+   "bytes": 1455,
+   "sha256": "4871d4c3bc7590f9100f5e9a5b18c711c67d556ce881a6fb60d791bc92b75ebd"
+  },
+  {
+   "path": "docs/design/centralized-audit/23-Technical-Lead-Decision-Register.md",
+   "bytes": 4812,
+   "sha256": "e560351597bdcc5823cd68718e3b442c5bf144bb9aec65202199c33ec6c2df48"
+  },
+  {
+   "path": "docs/design/centralized-audit/26-Technical-Lead-Round-2-Review.md",
+   "bytes": 11190,
+   "sha256": "888f522c0e05de0712d3d378e2623e58b9b1bd8e30e2e01f8752ceb410ec95ec"
+  },
+  {
+   "path": "docs/design/centralized-audit/27-Source-Ledger-And-Relay-Revision.md",
+   "bytes": 8007,
+   "sha256": "10cd8bbaf7f3bd3c00b7eecdb5332041fd106e2a15fb512ef2e8ff01eba29d0a"
+  },
+  {
+   "path": "docs/design/centralized-audit/28-Reconciliation-Correctness.md",
+   "bytes": 7614,
+   "sha256": "f8f25eb5dedcb3eb033b04a33a9dd3c3a7a2b2b157bebd84a006ef3a04e28862"
+  },
+  {
+   "path": "docs/design/centralized-audit/29-Kafka-Security-And-Reliability.md",
+   "bytes": 9244,
+   "sha256": "a2938a133ecf8ead5c0c5da063a17195c7ad939d00f317c00118b0143c001a90"
+  },
+  {
+   "path": "docs/design/centralized-audit/30-Retention-Restore-And-Recovery.md",
+   "bytes": 4239,
+   "sha256": "26e201102a2f43fc8d85ef6443805e96a5b9347252a336c3ada0605901d46e2e"
+  },
+  {
+   "path": "docs/design/centralized-audit/31-B07-B08-Compatibility.md",
+   "bytes": 5870,
+   "sha256": "07f3c1f9f9bbd7dc870bcb92b09bcbd99bb291aa1d0e26cc68dfdfc5309e2819"
+  },
+  {
+   "path": "docs/design/centralized-audit/32-Nginx-And-API-Routing.md",
+   "bytes": 4853,
+   "sha256": "c4a0c3389e94d4034a150aec843b481a2179ceed32434c622f710392c954c5b9"
+  },
+  {
+   "path": "docs/design/centralized-audit/33-Architecture-Baseline-v1.1-Proposal.md",
+   "bytes": 5616,
+   "sha256": "aacd2de1e7051c87a036a9fff540350d42b7cd411c3fec42f6d717c12bef2ff6"
+  },
+  {
+   "path": "docs/design/centralized-audit/34-Round-2-Closure-Decision-Packet.md",
+   "bytes": 14448,
+   "sha256": "fde760aed71f63a75ce1084262d929d0c2315a4f8d74fd62a0e5e236b13151f1"
+  },
+  {
+   "path": "docs/design/centralized-audit/35-Phase01-Implementation-Readiness.md",
+   "bytes": 14431,
+   "sha256": "a52396c6bf572ca01ee6ac9a0670f595c4f13154df2bb866cc321ed0572f0bc2"
+  },
+  {
+   "path": "docs/design/centralized-audit/36-Phase02-Technical-Validation-Results.md",
+   "bytes": 16654,
+   "sha256": "0e89a788a08fe05e25a5a487830325b6122fb1e05802aa02502f50bd3687cfef"
+  },
+  {
+   "path": "docs/design/centralized-audit/final-design-report-vi-round1.md",
+   "bytes": 15212,
+   "sha256": "8c4339f688e6ccd9350d370aae3734b56e7a108d3f53aa47e77451b5e9b1c86e"
+  },
+  {
+   "path": "docs/design/centralized-audit/final-design-report-vi.md",
+   "bytes": 23464,
+   "sha256": "19956be8562e9c009cd8e2ef71b8d0ad06f8808d4dedea9d4548c88fbfbfb743"
+  },
+  {
+   "path": "docs/design/centralized-audit/implementation-readiness-report-vi.md",
+   "bytes": 4027,
+   "sha256": "0c6aab9cdc4940370b446ebe1c8c29f73fdfb9416d6c3a9c4639b8168fe594ee"
+  },
+  {
+   "path": "docs/design/centralized-audit/phase02-technical-validation-report-vi.md",
+   "bytes": 8978,
+   "sha256": "979898e1935d7c4e771edf6b3da8badd11f434a6dca127c1bfd5718b97faf6e6"
+  },
+  {
+   "path": "docs/qa/centralized-audit/audit-acceptance-criteria.csv",
+   "bytes": 7721,
+   "sha256": "0821f6d32ba69f78a5665950c6a11c44f534434800988630cbc2a8990b53d499"
+  },
+  {
+   "path": "docs/qa/centralized-audit/audit-event-catalog.csv",
+   "bytes": 7455,
+   "sha256": "af5981371142fb8f89b52986ab2884c334f6c08efcf0fbffdb111b7aeac1df3a"
+  },
+  {
+   "path": "docs/qa/centralized-audit/audit-event-schema.json",
+   "bytes": 7653,
+   "sha256": "d76ae37eac89c0d5ccee7446c0da0a1bb8f65def7a9a6fd0a4d0ead2ca973fe1"
+  },
+  {
+   "path": "docs/qa/centralized-audit/audit-test-cases-phase02.json",
+   "bytes": 4369,
+   "sha256": "f9ba3098c6ea7c6e1755a23fd77df05da1c8e92b0c6b83f3d2665185101207ab"
+  },
+  {
+   "path": "docs/qa/centralized-audit/audit-test-cases.json",
+   "bytes": 18018,
+   "sha256": "86932e39f5852da5461462e34eba3c16c9c151f7d28eb09cd56fbdc893f5ec53"
+  },
+  {
+   "path": "docs/qa/centralized-audit/canonicalization-vectors.json",
+   "bytes": 13011,
+   "sha256": "d9c29224f22bbba7b3f6a8bda9cdfc76c147ad4fae1bd8f6ac57d35a133f580b"
+  },
+  {
+   "path": "docs/qa/centralized-audit/cross-batch-obligations.csv",
+   "bytes": 2787,
+   "sha256": "91ae504ae2a202a2c074571ce66e5b0fdbcac4f4c7091814e2e2e41f4b76a1bd"
+  },
+  {
+   "path": "docs/qa/centralized-audit/database-table-inventory.csv",
+   "bytes": 1949,
+   "sha256": "1ef1197293e766f2f2e86168edce6b695f8a20455812019113dc22e1f4669bf1"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiment-results-phase02.csv",
+   "bytes": 1597,
+   "sha256": "02511f8569083691a8aca6dbde6911134f5a9f5ee27a6f790f5e72700a05009d"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-01-E01Probe.java.txt",
+   "bytes": 4632,
+   "sha256": "2caa02d2706a27f59a7eb742607dd32d11b74c32262809f1fb8af02d68c9bfa4"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-01-harness-output.txt",
+   "bytes": 612,
+   "sha256": "48afa90ba60d5370a9ea71c95324a319c92b3a14e565cde0f83ac3e90943bb65"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-02-E02.java.txt",
+   "bytes": 10932,
+   "sha256": "157398f400cb542d4cf60798f1952a13bc49546f6db06bfd9c84eaed66f61f2c"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-02-harness-output.txt",
+   "bytes": 1089,
+   "sha256": "653b419436a3dacff3118102f461467b631b516371f2ef4b92b20845f4efb8d4"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-05-E-06-E0506.java.txt",
+   "bytes": 4779,
+   "sha256": "c8b6fd9543624f5ea1620ac98177657cc8bfc0d305b67d3dec00cbfa30162b42"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-05-E-06-harness-output.txt",
+   "bytes": 1460,
+   "sha256": "b033971e7ebef3d80cf113e71c2f32010ba2ad950984fe01554a174369284a0f"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-05-broker-effective-config.txt",
+   "bytes": 1677,
+   "sha256": "4051a48e1154b4084664d08e239d33042f67362d7a1a25e18efc48b53d3691e4"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-07-E07.java.txt",
+   "bytes": 7080,
+   "sha256": "9b2f3fb617cecfbf655650742ef54a7312944980d1fbc678c1a10cd5d4694682"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-07-harness-output.txt",
+   "bytes": 1378,
+   "sha256": "433b310f5da41f67a74e5b42d995cb52803096839b01b3911a79f280dc81cb5c"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-09-JavaCanon.java.txt",
+   "bytes": 8780,
+   "sha256": "31453a294bb4bff846d46d54be7024a9bac448f0ce8eff035bfd5d631b47e0a0"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-09-java-vector-results.json",
+   "bytes": 1605,
+   "sha256": "5482949cdfd4b0817b7d51a917b37fd1301c2da104f321c4893bae2a7e8a4cd5"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-13-E13.java.txt",
+   "bytes": 11971,
+   "sha256": "dbd09c4841ffde3168d1c72d6fc82f055b7cbc35db997cebad51f3b23048c5d4"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-13-harness-output.txt",
+   "bytes": 1163,
+   "sha256": "c0b971837eec9010bec6d9f269108fa70c229019352efb19e767ffe3a54f1968"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-14-E14.java.txt",
+   "bytes": 12619,
+   "sha256": "0de7a17d5a829eba027a0553654bf64498735d0ffb4cd2c29c24322be57b6b7c"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-14-harness-output.txt",
+   "bytes": 987,
+   "sha256": "0821367457c4d793df527e0bed97bc31e4f3c6225346574768f65b3aa42bac09"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/E-14-run1-FAIL-nonidempotent-failure-rows.txt",
+   "bytes": 988,
+   "sha256": "095f786544c560baa540ba26977dfcd9403a7a006bcab35b94c820288318c573"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/F-ID-01-FlywayProbe.java.txt",
+   "bytes": 1845,
+   "sha256": "4ae83b970622f8d1265b7a63d05664727a436df67ee33782149371a15679fe94"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/F-ID-01-flyway-fresh-migration.txt",
+   "bytes": 2966,
+   "sha256": "08b0e05c86fcae2b882f7b105b056be359643cb129d4dd0da4daf53a1e770573"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/scratch-cleanup-verification.txt",
+   "bytes": 465,
+   "sha256": "d2eae14f02e7fc64543071bb5bebe7d148663c4b94a1fd7c93c4d6ffe74d11c1"
+  },
+  {
+   "path": "docs/qa/centralized-audit/experiments/validate_phase02.py",
+   "bytes": 6298,
+   "sha256": "00c91b95648218a371b3b2f92a015c557fb5f95ab94ce0d4456477112321d247"
+  },
+  {
+   "path": "docs/qa/centralized-audit/failure-scenario-matrix.csv",
+   "bytes": 5459,
+   "sha256": "07f8e16331ea7dec67f770ceaf4556c18624855e0b4d120a9453907b8db5c1ba"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/absent-nullable-field.json",
+   "bytes": 1173,
+   "sha256": "e3a9daf4682331a333768ce4b8339897979b2cef58273ce0ec61b148dd7379d1"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/bad-outcome.json",
+   "bytes": 1165,
+   "sha256": "7da41d417db704ba794d547cbcb746158c4a40f18bbd706dede532db867ed7aa"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/fingerprint-mismatch.json",
+   "bytes": 1227,
+   "sha256": "69cd843fdccbb40f135cc58e8f56058137e84fe6ce51bb7837271a97212de127"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/float-in-metadata.json",
+   "bytes": 1150,
+   "sha256": "262334222eb4d9231022b54bdf65126854a619d78e56400e09413658de38c560"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/missing-event-id.json",
+   "bytes": 1112,
+   "sha256": "d508f735005846daa1c9f515628a09aab2cf37c4e66b7d0c0a472d36aa883d43"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/nested-object-in-metadata.json",
+   "bytes": 1137,
+   "sha256": "b187e5123127663337e4293bd5807c74cad74121bc1dee4fb943fabbb26f6999"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/provisional-marked-success.json",
+   "bytes": 1198,
+   "sha256": "546e6a41af4bf7a0b50f15d4b6395639d0b3cdd750e6efd2302736992f439c23"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/secret-key-in-metadata.json",
+   "bytes": 1118,
+   "sha256": "c0bad20573d48ab16da0a859b53ce3ebf31329473d52e01d63d2f3f96b109d22"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/timestamp-microseconds.json",
+   "bytes": 1182,
+   "sha256": "3df2a1bfb336ee907ba1febe6ab957badce8bb3e8a056a50ef711f47687504b9"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/timestamp-no-millis.json",
+   "bytes": 1175,
+   "sha256": "4aa5b6057d53444fa47fcf302af9844fa62b275041b88e8f63b3ae406727787a"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/timestamp-with-offset.json",
+   "bytes": 1171,
+   "sha256": "21d8a94042c750f17d421c0d8c8fb2c46182677dfe26095c497984ff56fc75f4"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/token-key-in-after.json",
+   "bytes": 1146,
+   "sha256": "d4cc2cb72d6f3502cffdc331557ee4d9e0262c6d596c262edf693462bcd937cb"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/unauthenticated-with-roles.json",
+   "bytes": 1176,
+   "sha256": "f416051bd526c10a48d7929d8d37e1076ebff21da39d46bfda8d30af27d1b821"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/unknown-top-level-field.json",
+   "bytes": 1197,
+   "sha256": "29c67ec92eaa54fcfece318d944c764f7b0e041032738f65395ccfc30dc4da1d"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/invalid/unsafe-integer-in-metadata.json",
+   "bytes": 1130,
+   "sha256": "a325212c6faf6f9a970417a3f4d19776abdc885c1f41abb78579a45e58d7fd96"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/valid/admission-accepted.json",
+   "bytes": 1022,
+   "sha256": "09a7bc0fe5e28e4509aff0d7cc62edbb32e0a8fa6d9103edda511e8e9e07476d"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/valid/admission-unauthenticated-rejected.json",
+   "bytes": 862,
+   "sha256": "9497f507b7155e5ca83374b28674dda4bb995d6330599416da187336f5273f3e"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/valid/device-revoked.json",
+   "bytes": 953,
+   "sha256": "1d005c09e1adc5682472cebe6d56389b4ab7fd9918b64114d3468796e913bf84"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/valid/offline-provisional-observation.json",
+   "bytes": 984,
+   "sha256": "3196624e2a49d86616ee9aeb3acd872bf8806d8718b21a4f30dbc65b78e6e3fb"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/valid/role-changed.json",
+   "bytes": 918,
+   "sha256": "50c7418f089069da336a0eb0f7cca868736c66a10882fcbd9a9363640dbaa49e"
+  },
+  {
+   "path": "docs/qa/centralized-audit/fixtures/valid/unicode-and-escapes.json",
+   "bytes": 1097,
+   "sha256": "945328813664b3e240a9908f99fe7adf220f5041b06c01e916ac4c2707f71eb7"
+  },
+  {
+   "path": "docs/qa/centralized-audit/manifest-round2.json",
+   "bytes": 13943,
+   "sha256": "0da8cd43c357a8de9cb743ee866807de61d674765d7056870ec298247447c069"
+  },
+  {
+   "path": "docs/qa/centralized-audit/requirements-traceability.csv",
+   "bytes": 1858,
+   "sha256": "7c9efb3a66068eb200c40639f47f97cef86c06fe211cd847dcdfb8c618f34559"
+  },
+  {
+   "path": "docs/qa/centralized-audit/round2-test-reconciliation.csv",
+   "bytes": 1851,
+   "sha256": "17f78f34a913f7c3585988797768b88bd8bfe7c1ca99eb4c10290740ebec758a"
+  },
+  {
+   "path": "docs/qa/centralized-audit/source-audit-inventory.csv",
+   "bytes": 17388,
+   "sha256": "6ee224306de34c0033495dc0f426242d3e4f1e1fe6b454ff1ff8fbc993f354ec"
+  },
+  {
+   "path": "docs/qa/centralized-audit/system-audit-coverage-matrix.csv",
+   "bytes": 10640,
+   "sha256": "d5c492c8fbd8bcee79529f9b01653d306798239526e51470e515e9694ba10498"
+  },
+  {
+   "path": "docs/qa/centralized-audit/validation-report-phase02.json",
+   "bytes": 3736,
+   "sha256": "9604f58d23c3f0549bc4af406a480ee9732c0cbc83e9507aad579bc9b76d3f13"
+  },
+  {
+   "path": "docs/qa/centralized-audit/validation-report-round2.json",
+   "bytes": 15963,
+   "sha256": "e704384f16b92612ed73179867279e9081a1e382a478aae929a85a213e89a7a9"
+  },
+  {
+   "path": "docs/qa/centralized-audit/validation-report.json",
+   "bytes": 16163,
+   "sha256": "06b6b13b38677a32d2bb23aa535cf8db5f74dc6b590a320d46bc6d61fb5c2546"
+  },
+  {
+   "path": "docs/qa/centralized-audit/work-package-readiness-phase02.csv",
+   "bytes": 748,
+   "sha256": "80a239c3a7c36b424270d70f33c39be149d2827e21fafd03ec381a4aee97fb12"
+  },
+  {
+   "path": "docs/qa/centralized-audit/work-package-register.csv",
+   "bytes": 5820,
+   "sha256": "46c4f6bf434ae5d8793c53eee6c9924b1cc8c107b5087cb3dd75ad5f35def1d6"
+  }
+ ],
+ "notes": [
+  "manifest.json is excluded from its own hash list",
+  "No production source, migration, Kafka topic, dependency, runtime, git index or branch was changed",
+  "Phase 02: experiments executed only in labelled scratch Docker resources, removed afterwards; see validation-report-phase02.json"
+ ]
+}

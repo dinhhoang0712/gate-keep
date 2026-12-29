@@ -1,0 +1,171 @@
+{
+ "generatedAt": "2026-12-16T04:55:42Z",
+ "scope": "BATCH-12 Phase 02 static documentation and evidence validation",
+ "summary": {
+  "total": 32,
+  "passed": 32,
+  "failed": []
+ },
+ "checks": [
+  {
+   "check": "catalog ids unique, 46 original + 11 new = 57",
+   "pass": true,
+   "detail": "57"
+  },
+  {
+   "check": "all 11 approved new events present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "original 46 ids unchanged in meaning (first 46 rows are the original ids, order kept)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "acceptance criteria AC-01..AC-62 unique",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "every new event referenced by an acceptance criterion",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "coverage matrix has no DELTA_PROPOSED left",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "coverage matrix references every new event",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "11 work packages with 11 columns",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "WP readiness covers the 11 packages",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "every experiment evidence file exists",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "E-09 Java: 34/34 vectors pass",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E-02 evidence: no open tx, NOWAIT probe acquired, stale token 0, all published",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E-06 evidence: auto-created DLT 1 partition, 0 records, explicit DLT delivered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E-05 evidence: acks=-1 idempotence=true retention 168h auto-create true",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E-07 evidence: no DLT, no rebalance, 200 rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E-13 evidence: 7/7 assertions and pool-starvation finding recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E-14 evidence: run 1 failure preserved and run 2 passes all five",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E-01 evidence recorded with overhead line",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "F-ID-01 evidence: only V1 applied, tables missing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "scratch cleanup verified (0 labelled containers/networks)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no token/key/private-key patterns in evidence files",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "doc exists: 34-Round-2-Closure-Decision-Packet.md",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "doc exists: 35-Phase01-Implementation-Readiness.md",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "doc exists: 36-Phase02-Technical-Validation-Results.md",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "doc exists: implementation-readiness-report-vi.md",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "doc exists: phase02-technical-validation-report-vi.md",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "doc 26 addendum present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "doc 31 update present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "doc 23 status present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "prior evidence preserved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "git: no changes outside the two authorized documentation directories",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "git: nothing staged",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+E08 identity-src -> own topic          : OK
+E08 identity-src -> ticketing's topic  : DENIED/FAILED(TopicAuthorizationException)
+E08 ticketing-src -> own topic         : OK
+E08 ticketing-src -> identity's topic  : DENIED/FAILED(TopicAuthorizationException)
+E08 wrong password                     : DENIED/FAILED(SaslAuthenticationException)
+E08 no credentials (PLAINTEXT client)  : DENIED/FAILED(TimeoutException)
+E08 audit-consumer reads identity topic: OK(read 1)
+E08 audit-consumer reads ticketing     : OK(read 1)
+E08 audit-consumer -> write identity   : DENIED/FAILED(TopicAuthorizationException)
+E08 audit-consumer -> write DLT        : OK
+E08 identity-src reads (no read ACL)   : DENIED/FAILED(GroupAuthorizationException)

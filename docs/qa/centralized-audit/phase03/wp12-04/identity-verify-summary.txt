@@ -1,0 +1,22 @@
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.551 s -- in com.ticketing.identity.application.service.AccountLockoutRecorderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.ticketing.identity.application.service.AdminUserApplicationServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.280 s -- in com.ticketing.identity.application.service.UserApplicationServiceTest
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.260 s -- in com.ticketing.identity.audit.contract.CanonicalizationVectorsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.ticketing.identity.audit.contract.IdentityAllowlistCoverageTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in com.ticketing.identity.config.CurrentIdentityAuthorityFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.394 s -- in com.ticketing.identity.config.PasswordEncoderTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.ticketing.identity.config.RateLimitFilterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.320 s -- in com.ticketing.identity.infrastructure.security.JwtAccessTokenIssuerUidTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in com.ticketing.identity.web.CurrentAuthorityControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.864 s -- in com.ticketing.identity.web.CurrentAuthorityEndpointSecurityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.ticketing.identity.web.dto.UserResponseProjectionTest
+[INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.78 s -- in com.ticketing.identity.audit.IdentityAuditIntegrationIT
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.270 s -- in com.ticketing.identity.audit.relay.AuditLedgerIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.71 s -- in com.ticketing.identity.audit.relay.AuditRelayKafkaIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.296 s -- in com.ticketing.identity.migration.IdentityDevHistoryCompatibilityIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.265 s -- in com.ticketing.identity.migration.IdentityFlywayMigrationIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.936 s -- in com.ticketing.identity.migration.IdentityPersistenceIT
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+exit=0

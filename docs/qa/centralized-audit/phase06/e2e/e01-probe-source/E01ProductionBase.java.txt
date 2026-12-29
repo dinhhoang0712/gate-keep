@@ -1,0 +1,46 @@
+package com.ticketing.exp;
+
+import com.ticketing.catalog.application.port.InviteGuestsUseCase.Guest;
+import com.ticketing.catalog.application.port.InviteGuestsUseCase.InviteGuestsCommand;
+import com.ticketing.catalog.domain.model.Ticket;
+import com.ticketing.support.AdmissionITSupport;
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
+/** E-01 re-run with the PRODUCTION recorder (audit.recording.enabled true/false in the two subclasses): latency of real admissions (the B07 path). */
+abstract class E01ProductionBase extends AdmissionITSupport {
+    abstract String mode();
+
+    static double pct(List<Long> l, double p) {
+        List<Long> s = new ArrayList<>(l);
+        Collections.sort(s);
+        return s.get((int) Math.min(s.size() - 1, Math.floor(p * s.size()))) / 1e6;
+    }
+
+    @Test
+    void measure() {
+        int n = Integer.getInteger("e01.n", 600), warm = 60;
+        UUID eventId = newEvent();
+        List<Guest> gs = new ArrayList<>();
+        for (int i = 0; i < n + warm; i++) gs.add(new Guest("G", "g" + UUID.randomUUID() + "@example.com"));
+        List<Ticket> tickets = new ArrayList<>();
+        for (int i = 0; i < gs.size(); i += 50) {
+            tickets.addAll(invite.inviteGuests(new InviteGuestsCommand(eventId, newType(eventId, 1).getTicketTypeId(), gs.subList(i, Math.min(gs.size(), i + 50)), ORG)));
+        }
+        String key = globalKey();
+        List<Long> acc = new ArrayList<>();
+        for (int i = 0; i < tickets.size(); i++) {
+            long t0 = System.nanoTime();
+            var rec = scan(key, tickets.get(i).getQrPayload());
+            long dt = System.nanoTime() - t0;
+            if (i >= warm && rec.getOutcome().name().equals("ACCEPTED")) acc.add(dt);
+        }
+        long rows = jdbc.queryForObject("SELECT count(*) FROM audit_source_event", Long.class);
+        System.out.println("E01PROD mode=" + mode() + " n=" + acc.size() + " p50=" + String.format("%.2f", pct(acc, .5)) + "ms p95=" + String.format("%.2f", pct(acc, .95))
+                + "ms p99=" + String.format("%.2f", pct(acc, .99)) + "ms ledgerRows=" + rows);
+    }
+}

@@ -1,0 +1,24 @@
+# E-05/E-06 (scratch broker 127.0.0.1:59092; ticketing-platform test classpath, offline)
+kafka-clients=3.7.2 spring-kafka=3.2.8
+E05 producer.acks=-1
+E05 producer.enable.idempotence=true
+E05 producer.retries=2147483647
+E05 producer.max.in.flight.requests.per.connection=5
+E05 producer.delivery.timeout.ms=120000
+E05 producer.request.timeout.ms=30000
+E05 producer.max.block.ms=60000
+E05 producer.linger.ms=0
+E05 producer.compression.type=none
+E05 auto-created topic on first send (auto.create=true)
+E05 auto-created topic e05.probe partitions=1
+E06 source created explicitly partitions=3
+11:29:40.395 [main] ERROR org.springframework.kafka.support.LoggingProducerListener -- Exception thrown when sending a message with key='k' and payload='poison' to topic e06.source.DLT and partition 2:
+org.apache.kafka.common.errors.TimeoutException: Topic e06.source.DLT not present in metadata after 5000 ms.
+11:29:40.409 [main] ERROR org.springframework.kafka.listener.DeadLetterPublishingRecoverer -- Dead-letter publication to e06.source.DLT failed for: e06.source-2@0
+org.springframework.kafka.KafkaException: Send failed
+Caused by: org.apache.kafka.common.errors.TimeoutException: Topic e06.source.DLT not present in metadata after 5000 ms.
+E06 DLT publish attempt threw: KafkaException
+E06 DLT topic exists after attempt=true elapsedMs=5090
+E06 auto-created DLT partitions=1
+E06 records in auto-created DLT=0
+E06 explicit DLT(3 partitions): records on partition 2=1

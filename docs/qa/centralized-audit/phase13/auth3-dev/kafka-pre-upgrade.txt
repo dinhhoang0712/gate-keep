@@ -1,0 +1,22 @@
+## end offsets (pre-upgrade)
+email-verification-requested:0:895
+password-reset-requested:0:67
+payment-completed:0:423
+payment-failed:0:44
+payment-refunded:0:0
+ticket-issued:0:2297
+ticket-resend-requested:0:0
+ticket-reserved:0:11642
+ticket-voided:0:350
+waitlist-offered:0:125
+## groups (pre-upgrade)
+ticketing-platform-catalog payment-refunded 0 0 0
+ticketing-platform-catalog payment-failed 0 44 44
+ticketing-platform-catalog payment-completed 0 423 423
+ticketing-platform-checkin ticket-voided 0 350 350
+ticketing-platform-notification password-reset-requested 0 67 67
+ticketing-platform-notification ticket-resend-requested 0 0 0
+ticketing-platform-notification ticket-issued 0 2297 2297
+ticketing-platform-notification ticket-voided 0 350 350
+ticketing-platform-notification email-verification-requested 0 895 895
+ticketing-platform-notification waitlist-offered 0 125 125

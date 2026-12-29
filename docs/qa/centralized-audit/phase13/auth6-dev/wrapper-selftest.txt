@@ -1,0 +1,1 @@
+SELFTEST OK: destructive arguments refused, safe ones allowed (docker not called)

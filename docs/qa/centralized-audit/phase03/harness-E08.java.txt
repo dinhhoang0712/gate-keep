@@ -1,0 +1,49 @@
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import org.apache.kafka.clients.consumer.*;
+import org.apache.kafka.clients.producer.*;
+import org.apache.kafka.common.serialization.*;
+
+/** E-08: per-source SASL/SCRAM principals + ACLs. Client config is exactly what spring.kafka.properties.* would carry. */
+public class E08 {
+  static final String BS = "127.0.0.1:59093";
+  static Map<String, Object> base(String user, String pw) {
+    Map<String, Object> m = new HashMap<>();
+    m.put("bootstrap.servers", BS);
+    if (user != null) {
+      m.put("security.protocol", "SASL_PLAINTEXT"); m.put("sasl.mechanism", "SCRAM-SHA-512");
+      m.put("sasl.jaas.config", "org.apache.kafka.common.security.scram.ScramLoginModule required username=\"" + user + "\" password=\"" + pw + "\";");
+    }
+    m.put("request.timeout.ms", 8000); m.put("delivery.timeout.ms", 10000); m.put("max.block.ms", 8000);
+    return m;
+  }
+  static String send(String user, String pw, String topic) {
+    Map<String, Object> m = base(user, pw); m.put("key.serializer", StringSerializer.class); m.put("value.serializer", StringSerializer.class);
+    try (KafkaProducer<String, String> p = new KafkaProducer<>(m)) {
+      p.send(new ProducerRecord<>(topic, UUID.randomUUID().toString(), "{\"probe\":true}")).get(12, TimeUnit.SECONDS); return "OK";
+    } catch (Exception e) { Throwable c = e.getCause() != null ? e.getCause() : e; return "DENIED/FAILED(" + c.getClass().getSimpleName() + ")"; }
+  }
+  static String read(String user, String pw, String topic, String group) {
+    Map<String, Object> m = base(user, pw); m.put("group.id", group); m.put("auto.offset.reset", "earliest"); m.put("key.deserializer", StringDeserializer.class); m.put("value.deserializer", StringDeserializer.class);
+    try (KafkaConsumer<String, String> c = new KafkaConsumer<>(m)) {
+      c.subscribe(List.of(topic)); int n = 0; long end = System.currentTimeMillis() + 12000;
+      while (System.currentTimeMillis() < end && n == 0) { n += c.poll(Duration.ofMillis(500)).count(); }
+      return n > 0 ? "OK(read " + n + ")" : "NO_DATA";
+    } catch (Exception e) { return "DENIED/FAILED(" + e.getClass().getSimpleName() + ")"; }
+  }
+  public static void main(String[] a) {
+    String ID = "audit.events.identity.v1", TK = "audit.events.ticketing.v1";
+    System.out.println("E08 identity-src -> own topic          : " + send("identity-src", "idpw-r3", ID));
+    System.out.println("E08 identity-src -> ticketing's topic  : " + send("identity-src", "idpw-r3", TK));
+    System.out.println("E08 ticketing-src -> own topic         : " + send("ticketing-src", "tkpw-r3", TK));
+    System.out.println("E08 ticketing-src -> identity's topic  : " + send("ticketing-src", "tkpw-r3", ID));
+    System.out.println("E08 wrong password                     : " + send("identity-src", "wrong", ID));
+    System.out.println("E08 no credentials (PLAINTEXT client)  : " + send(null, null, ID));
+    System.out.println("E08 audit-consumer reads identity topic: " + read("audit-consumer", "acpw-r3", ID, "audit-central"));
+    System.out.println("E08 audit-consumer reads ticketing     : " + read("audit-consumer", "acpw-r3", TK, "audit-central"));
+    System.out.println("E08 audit-consumer -> write identity   : " + send("audit-consumer", "acpw-r3", ID));
+    System.out.println("E08 audit-consumer -> write DLT        : " + send("audit-consumer", "acpw-r3", ID + ".DLT"));
+    System.out.println("E08 identity-src reads (no read ACL)   : " + read("identity-src", "idpw-r3", ID, "stolen-group"));
+  }
+}

@@ -1,0 +1,17 @@
+# PoC route matrix via TLS gateway (curl --cacert, run 2026-12-18T08:48:35Z); HEAD 2dcaea9 + dirty tree
+/checkin 200
+/checkin-sw.js 200
+/checkin.webmanifest 200
+/.well-known/jwks.json 200
+/api/checkin/device/session 401
+/api/checkin/offline/sync 405
+/api/user 404
+/api/admin/audit/x 404
+/actuator/health 404
+/internal/x 404
+/api/payment/requests 404
+/api/events 404
+/api/checkin/devices 404
+negative control (no CA): 
+curl: (60) schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - The certificate chain was issued by an authority that is not trusted.
+default image bundle:       2 localhost:5173 

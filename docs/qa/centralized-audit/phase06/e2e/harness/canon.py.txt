@@ -1,0 +1,129 @@
+import re, hashlib, datetime
+MAXI = 9007199254740991
+class Reject(Exception):
+    def __init__(s, code): super().__init__(code); s.code = code
+def parse(text):
+    i = 0; n = len(text)
+    def ws():
+        nonlocal i
+        while i < n and text[i] in ' \t\n\r': i += 1
+    def val(d):
+        nonlocal i
+        if d > 8: raise Reject("DEPTH")
+        ws()
+        if i >= n: raise Reject("SYNTAX")
+        c = text[i]
+        if c == '{':
+            i += 1; o = {}; ws()
+            if i < n and text[i] == '}': i += 1; return o
+            while True:
+                ws()
+                if i >= n or text[i] != '"': raise Reject("SYNTAX")
+                k = string()
+                if k in o: raise Reject("DUPLICATE_KEY")
+                ws()
+                if i >= n or text[i] != ':': raise Reject("SYNTAX")
+                i += 1; o[k] = val(d + 1); ws()
+                if i < n and text[i] == ',': i += 1; continue
+                if i < n and text[i] == '}': i += 1; return o
+                raise Reject("SYNTAX")
+        if c == '[':
+            i += 1; a = []; ws()
+            if i < n and text[i] == ']': i += 1; return a
+            while True:
+                a.append(val(d + 1)); ws()
+                if i < n and text[i] == ',': i += 1; continue
+                if i < n and text[i] == ']': i += 1; return a
+                raise Reject("SYNTAX")
+        if c == '"': return string()
+        for lit, v in (("true", True), ("false", False), ("null", None)):
+            if text.startswith(lit, i): i += len(lit); return v
+        m = re.compile(r'-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?').match(text, i)
+        if not m: raise Reject("SYNTAX")
+        tok = m.group(0)
+        if m.group(1) or m.group(2): i = m.end(); raise Reject("NUMBER_NOT_INTEGER")
+        if not re.fullmatch(r'-?(0|[1-9][0-9]*)', tok): raise Reject("SYNTAX")
+        if tok == "-0": raise Reject("NUMBER_NEGATIVE_ZERO")
+        i = m.end()
+        v = int(tok)
+        if abs(v) > MAXI: raise Reject("NUMBER_OUT_OF_RANGE")
+        return v
+    def string():
+        nonlocal i
+        i += 1; out = []
+        while True:
+            if i >= n: raise Reject("SYNTAX")
+            c = text[i]
+            if c == '"': i += 1; break
+            if ord(c) < 0x20: raise Reject("SYNTAX")
+            if c == '\\':
+                i += 1
+                if i >= n: raise Reject("SYNTAX")
+                e = text[i]
+                if e in '"\\/': out.append(e); i += 1
+                elif e in 'bfnrt': out.append({'b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'}[e]); i += 1
+                elif e == 'u':
+                    h = text[i+1:i+5]
+                    if not re.fullmatch(r'[0-9a-fA-F]{4}', h): raise Reject("SYNTAX")
+                    out.append(chr(int(h, 16))); i += 5
+                else: raise Reject("SYNTAX")
+            else: out.append(c); i += 1
+        s = ''.join(out)
+        # combine escaped surrogate pairs; reject lone surrogates
+        b = []; j = 0
+        while j < len(s):
+            cp = ord(s[j])
+            if 0xD800 <= cp <= 0xDBFF:
+                if j + 1 < len(s) and 0xDC00 <= ord(s[j+1]) <= 0xDFFF:
+                    b.append(chr(0x10000 + ((cp - 0xD800) << 10) + (ord(s[j+1]) - 0xDC00))); j += 2; continue
+                raise Reject("LONE_SURROGATE")
+            if 0xDC00 <= cp <= 0xDFFF: raise Reject("LONE_SURROGATE")
+            b.append(s[j]); j += 1
+        return ''.join(b)
+    v = val(0); ws()
+    if i != n: raise Reject("TRAILING_CONTENT")
+    return v
+def ser_str(s):
+    o = ['"']
+    for ch in s:
+        c = ord(ch)
+        if ch == '"': o.append('\\"')
+        elif ch == '\\': o.append('\\\\')
+        elif c == 8: o.append('\\b')
+        elif c == 9: o.append('\\t')
+        elif c == 10: o.append('\\n')
+        elif c == 12: o.append('\\f')
+        elif c == 13: o.append('\\r')
+        elif c < 0x20: o.append('\\u%04x' % c)
+        else: o.append(ch)
+    o.append('"'); return ''.join(o)
+def canon(v):
+    if v is None: return 'null'
+    if v is True: return 'true'
+    if v is False: return 'false'
+    if isinstance(v, int): return str(v)
+    if isinstance(v, str): return ser_str(v)
+    if isinstance(v, list): return '[' + ','.join(canon(x) for x in v) + ']'
+    ks = sorted(v.keys(), key=lambda k: k.encode('utf-16-be'))
+    return '{' + ','.join(ser_str(k) + ':' + canon(v[k]) for k in ks) + '}'
+TS = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$')
+REQ = ["eventId","schemaVersion","sourceService","sourceSeq","domain","actor","action","resource","scope","outcome","reasonCode","occurredAt","clientObservedAt","correlationId","causationId","requestId","before","after","metadata","fingerprint"]
+def sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
+def fingerprint_envelope(text):
+    v = parse(text)
+    if not isinstance(v, dict): raise Reject("NOT_OBJECT")
+    for k in REQ:
+        if k not in v: raise Reject("ABSENT_FIELD")
+    for k in ("occurredAt","clientObservedAt"):
+        if v[k] is not None and not (isinstance(v[k], str) and TS.match(v[k])): raise Reject("TIMESTAMP_NOT_CANONICAL")
+    w = {k: x for k, x in v.items() if k != "fingerprint"}
+    return sha(canon(w))
+def normalize_ts(s):
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(Z|[+-]\d{2}:\d{2})', s)
+    if not m: raise Reject("TIMESTAMP_SYNTAX")
+    y, mo, d, h, mi, se = map(int, m.groups()[:6]); frac = (m.group(7) or '')
+    ms = int((frac + '000')[:3])  # truncate, never round
+    z = m.group(8)
+    off = 0 if z == 'Z' else (1 if z[0] == '+' else -1) * (int(z[1:3]) * 60 + int(z[4:6]))
+    dt = datetime.datetime(y, mo, d, h, mi, se, tzinfo=datetime.timezone.utc) - datetime.timedelta(minutes=off)
+    return dt.strftime('%Y-%m-%dT%H:%M:%S') + '.%03dZ' % ms

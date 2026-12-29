@@ -1,0 +1,201 @@
+from lib import *
+import concurrent.futures as cf, datetime, random, re
+PWD_OK = "Passw0rd!Passw0rd"
+RES = {}
+
+def iso(days): return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+def reg(email): return http("POST", "identity", "/api/user/register", {"email": email, "password": PWD_OK, "fullName": "E2E"})
+def login(email, pw=PWD_OK): return http("POST", "identity", "/api/user/login", {"email": email, "password": pw})
+def token(email):
+    st, b = login(email); assert st == 200, (st, b); return b["accessToken"]
+def uid(email): return psql(SRC_PG, "identity_e2e", "SELECT id FROM users WHERE lower(email)='%s'" % email.lower())
+def promote(email, role="ADMIN"): psql(SRC_PG, "identity_e2e", "INSERT INTO user_roles(user_id, role) SELECT id, '%s' FROM users WHERE lower(email)='%s' ON CONFLICT DO NOTHING" % (role, email.lower()))
+def mkuser(prefix): e = "%s-%s@example.com" % (prefix, uuid.uuid4().hex[:8]); st, _ = reg(e); assert st in (200, 201), st; return e
+def admin_token():
+    e = mkuser("adm"); promote(e); return e, token(e)
+def make_event(tok, quota=5):
+    st, ev = http("POST", "ticketing", "/api/event", {"name": "E2E " + uuid.uuid4().hex[:6], "venue": "Hall", "startsAt": iso(30), "endsAt": iso(31)}, tok); assert st in (200, 201), (st, ev)
+    st, tt = http("POST", "ticketing", "/api/event/%s/ticket-types" % ev["eventId"], {"name": "GA", "priceCents": 0, "quota": quota, "validFrom": iso(-1), "validUntil": iso(40)}, tok); assert st in (200, 201), (st, tt)
+    return ev["eventId"], tt["ticketTypeId"]
+def reserve(tok, tt, q=1): return http("POST", "ticketing", "/api/ticket-types/%s/reservations" % tt, {"quantity": q, "holderName": "H", "holderEmail": "h@example.com"}, tok)
+def audit_count(action=None, outcome=None):
+    w = []
+    if action: w.append("action='%s'" % action)
+    if outcome: w.append("outcome='%s'" % outcome)
+    return int(psql(AUD_PG, "audit_service", "SELECT count(*) FROM audit_events" + (" WHERE " + " AND ".join(w) if w else "")))
+def failures(): return psql(AUD_PG, "audit_service", "SELECT kind||':'||occurrences FROM audit_ingestion_failures ORDER BY failure_id").splitlines()
+def lag():
+    out = broker_cmd("kafka-consumer-groups.sh", "--bootstrap-server", "localhost:9094", "--describe", "--group", "audit-service-ingest")
+    res = {}
+    for l in out.splitlines():
+        p = l.split()
+        if len(p) >= 6 and p[1].startswith("audit.events") and p[5].lstrip("-").isdigit(): res["%s-%s" % (p[1], p[2])] = int(p[5])
+    return res
+def dlt_messages():
+    out = broker_cmd("kafka-console-consumer.sh", "--bootstrap-server", "localhost:9094", "--topic", "audit.events.dlt.v1", "--from-beginning", "--timeout-ms", "8000",
+                     "--property", "print.headers=true", check=False)
+    return [l for l in out.splitlines() if "x-failure-kind" in l]
+def envelope(db, where): return psql(SRC_PG, db, "SELECT envelope::text FROM audit_source_event WHERE " + where + " ORDER BY source_seq LIMIT 1")
+def ok(label, cond, extra=""):
+    say("ASSERT %s: %s %s" % (label, "PASS" if cond else "FAIL", extra)); RES[label] = bool(cond); return cond
+
+def run():
+    start_infra(); start_audit(); start_identity(); start_ticketing()
+    # ---------------- A. identity flow
+    say("== A identity flow")
+    u1, u2 = mkuser("u1"), mkuser("u2")
+    st, _ = login(u1, "wrong-password-xx"); say("login wrong ->", st)
+    st, _ = reg(u1); say("duplicate register ->", st)
+    adm, atok = admin_token()
+    st, _ = http("PATCH", "identity", "/api/user/admin/users/%s/roles" % uid(u2), {"roles": ["ORGANIZER"]}, atok); say("admin role change ->", st)
+    st, _ = http("PATCH", "identity", "/api/user/admin/users/%s/roles" % uid(u1), {"roles": ["ADMIN"]}, token(u2)); say("non-admin role change ->", st)
+    st, lg = login(u2); rt = lg["refreshToken"]
+    say("refresh ok ->", http("POST", "identity", "/api/user/refresh", {"refreshToken": rt})[0])
+    say("refresh invalid ->", http("POST", "identity", "/api/user/refresh", {"refreshToken": "not-a-token-" + uuid.uuid4().hex})[0])
+    say("forgot ->", http("POST", "identity", "/api/user/password/forgot", {"email": u2})[0])
+    say("resend verification ->", http("POST", "identity", "/api/user/email/verify/resend", None, token(u2))[0])
+    say("verify bad token ->", http("POST", "identity", "/api/user/email/verify", {"token": "bad-" + uuid.uuid4().hex})[0])
+    say("reset bad token ->", http("POST", "identity", "/api/user/password/reset", {"token": "bad-" + uuid.uuid4().hex, "newPassword": PWD_OK + "x"})[0])
+    say("admin status change ->", http("PATCH", "identity", "/api/user/admin/users/%s/status" % uid(u1), {"status": "LOCKED"}, atok)[0])
+    say("non-admin status change ->", http("PATCH", "identity", "/api/user/admin/users/%s/status" % uid(u2), {"status": "LOCKED"}, token(u1) if False else token(u2))[0])
+    m, n, c = reconcile("A-identity")
+    ok("A.reconcile", m)
+    ok("A.USER_REGISTERED SUCCESS+DENIED", audit_count("USER_REGISTERED", "SUCCESS") >= 3 and audit_count("USER_REGISTERED", "DENIED") >= 1)
+    ok("A.ROLE_CHANGED SUCCESS+DENIED", audit_count("ROLE_CHANGED", "SUCCESS") >= 1 and audit_count("ROLE_CHANGED", "DENIED") >= 1)
+    ok("A.LOGIN success+failure/denied", audit_count("LOGIN", "SUCCESS") >= 1 and (audit_count("LOGIN", "FAILURE") + audit_count("LOGIN", "DENIED")) >= 1)
+    # ---------------- B. ticketing flow + business rollback + 403
+    say("== B ticketing flow")
+    otok = atok
+    ev, tt = make_event(otok, quota=1)
+    buyer = mkuser("buyer"); btok = token(buyer)
+    st, r1 = reserve(btok, tt); say("reserve ->", st)
+    st2, r2 = reserve(btok, tt); say("reserve beyond quota (rolled back) ->", st2)
+    st3, p = http("POST", "ticketing", "/api/payment/requests", {"reservationId": r1["reservationId"], "forceOutcome": "COMPLETED", "method": "MOCK"}, btok); say("pay ->", st3)
+    st4, _ = http("POST", "ticketing", "/api/event", {"name": "x", "startsAt": iso(5), "endsAt": iso(6)}, btok); say("non-organizer create event ->", st4)
+    wait("ticket issued audit", lambda: audit_count("TICKET_ISSUED", "SUCCESS") >= 1, 90)
+    m, n, c = reconcile("B-ticketing")
+    ok("B.reconcile", m)
+    ok("B.RESERVATION_CREATED SUCCESS=1", audit_count("RESERVATION_CREATED", "SUCCESS") == 1, "got %d" % audit_count("RESERVATION_CREATED", "SUCCESS"))
+    ok("B.rollback leaves DENIED only (no 2nd SUCCESS)", st2 >= 400 and audit_count("RESERVATION_CREATED", "DENIED") >= 1)
+    ok("B.EVENT_CREATED DENIED (403)", st4 == 403 and audit_count("EVENT_CREATED", "DENIED") >= 1)
+    ok("B.EVENT_CREATED/TICKET_TYPE_CREATED SUCCESS", audit_count("EVENT_CREATED", "SUCCESS") >= 1 and audit_count("TICKET_TYPE_CREATED", "SUCCESS") >= 1)
+    ok("B.PAYMENT + TICKET_ISSUED", audit_count("PAYMENT_CAPTURED_OR_CONFIRMED") >= 1 and audit_count("TICKET_ISSUED", "SUCCESS") >= 1)
+    # ---------------- C. both relays concurrently
+    say("== C concurrent relays")
+    evs = [make_event(otok, quota=50) for _ in range(3)]
+    buyers = [(mkuser("cb"),) for _ in range(6)]
+    btoks = [token(b[0]) for b in buyers]
+    def idn(i): return reg("cc-%d-%s@example.com" % (i, uuid.uuid4().hex[:6]))[0]
+    def tk(i): return reserve(btoks[i % len(btoks)], evs[i % 3][1])[0]
+    with cf.ThreadPoolExecutor(16) as ex:
+        r = list(ex.map(lambda i: idn(i) if i % 2 == 0 else tk(i), range(80)))
+    say("concurrent statuses", {s: r.count(s) for s in set(r)})
+    m, n, c = reconcile("C-concurrent"); ok("C.reconcile", m)
+    ok("C.both sources present centrally", set(central_by_source()) >= {"identity-service", "ticketing-platform"}, str(central_by_source()))
+    # ---------------- D. Kafka outage
+    say("== D kafka outage")
+    dk("stop", KAFKA); time.sleep(3)
+    for i in range(8): idn(i)
+    for i in range(8): tk(i)
+    time.sleep(8)
+    pend = sum(int(v) for d in ("identity_e2e", "ticketing_e2e") for k, v in src_status(d).items() if k != "PUBLISHED")
+    ok("D.events accumulate unpublished (PENDING/CLAIMED) during outage, business unaffected", pend >= 16, "pending=%d" % pend)
+    dk("start", KAFKA); time.sleep(8)
+    m, n, c = reconcile("D-kafka-outage", 180); ok("D.reconcile after broker restart", m)
+    # ---------------- E. relay interruption (hard kill of both source apps under load)
+    say("== E relay interruption")
+    stop = threading.Event()
+    def load():
+        i = 0
+        while not stop.is_set():
+            i += 1
+            try: (idn(i) if i % 2 else tk(i))
+            except Exception: pass
+    t = threading.Thread(target=load); t.start(); time.sleep(6)
+    kill("ticketing"); kill("identity"); time.sleep(2); stop.set(); t.join()
+    say("sources killed; delivery states identity=%s ticketing=%s" % (src_status("identity_e2e"), src_status("ticketing_e2e")))
+    start_identity(); start_ticketing()
+    m, n, c = reconcile("E-relay-interruption", 180); ok("E.reconcile after relay crash/restart", m)
+    btoks = [token(b[0]) for b in buyers]
+    # ---------------- F. audit service restart
+    say("== F audit restart")
+    kill("audit")
+    for i in range(10): idn(i)
+    for i in range(10): tk(i)
+    time.sleep(3); start_audit()
+    m, n, c = reconcile("F-audit-restart", 120); ok("F.reconcile after audit restart", m)
+    # ---------------- G. central DB outages 30 s and 120 s
+    for secs in (30, 120):
+        say("== G central DB outage %ds" % secs)
+        f_before = failures(); dk("stop", AUD_PG); t0 = time.time()
+        for i in range(10): idn(i)
+        for i in range(10): tk(i)
+        alive_samples = []
+        while time.time() - t0 < secs:
+            time.sleep(10); alive_samples.append(procs["audit"].poll() is None)
+        dk("start", AUD_PG); t1 = time.time()
+        m, n, c = reconcile("G-central-db-outage-%ds" % secs, 180)
+        ok("G%d.reconcile" % secs, m)
+        ok("G%d.audit process stayed alive" % secs, all(alive_samples))
+        ok("G%d.no failure rows created by a transient DB outage" % secs, failures() == f_before, str(failures()))
+        ok("G%d.no DLT topic traffic (topic never created)" % secs, "audit.events.dlt.v1" not in broker_cmd("kafka-topics.sh", "--bootstrap-server", "localhost:9094", "--list"))
+        say("G%d recovery wall time after DB start: %.1fs" % (secs, time.time() - t1))
+    # ---------------- H. duplicate publication
+    say("== H duplicate publication")
+    before_c = len(central_rows()); before_f = failures()
+    rows = psql(SRC_PG, "identity_e2e", "SELECT envelope::text FROM audit_source_event ORDER BY source_seq LIMIT 5").splitlines()
+    rows_t = psql(SRC_PG, "ticketing_e2e", "SELECT envelope::text FROM audit_source_event ORDER BY source_seq LIMIT 5").splitlines()
+    for topic, lst in (("audit.events.identity.v1", rows), ("audit.events.ticketing.v1", rows_t)):
+        for e in lst:
+            d = json.loads(e); publish_raw(topic, "%s|%s" % (d["resource"]["type"], d["resource"]["id"]), json.dumps(d, separators=(",", ":"), ensure_ascii=False))
+    time.sleep(8)
+    ok("H.duplicates add nothing", len(central_rows()) == before_c and failures() == before_f, "central %d->%d" % (before_c, len(central_rows())))
+    # ---------------- I. DLT outage with fingerprint conflict (partition held), then recovery
+    say("== I fingerprint conflict + DLT outage")
+    base = json.loads(envelope("identity_e2e", "envelope->>'action'='USER_REGISTERED'"))
+    conflict = refingerprint(json.dumps(base), lambda m: m.__setitem__("correlationId", "conflict-" + uuid.uuid4().hex[:8]))
+    ckey = "%s|%s" % (base["resource"]["type"], base["resource"]["id"])
+    publish_raw("audit.events.identity.v1", ckey, conflict)
+    wait("conflict recorded durably", lambda: any(f.startswith("INTEGRITY_CONFLICT") for f in failures()), 40)
+    time.sleep(6)
+    held = {k: v for k, v in lag().items() if v > 0}
+    ok("I.partition held (offset not acked) while DLT unavailable", len(held) >= 1, str(held))
+    ok("I.failure evidence durable", any(f.startswith("INTEGRITY_CONFLICT") for f in failures()), str(failures()))
+    sent_ids = []
+    for i in range(6): idn(i)
+    time.sleep(6)
+    broker_cmd("kafka-topics.sh", "--bootstrap-server", "localhost:9094", "--create", "--topic", "audit.events.dlt.v1", "--partitions", "1", "--replication-factor", "1")
+    wait("held partition released after DLT created", lambda: all(v == 0 for v in lag().values()), 90)
+    d = dlt_messages(); ok("I.conflict now in DLT", len(d) >= 1 and any("INTEGRITY_CONFLICT" in x for x in d), "dlt=%d" % len(d))
+    m, n, c = reconcile("I-after-dlt-recovery", 120); ok("I.reconcile (later events not lost)", m)
+    # ---------------- J. sequence conflict, wrong source, malformed
+    say("== J sequence conflict / wrong source / malformed")
+    seqc = refingerprint(json.dumps(base), lambda m: m.__setitem__("eventId", str(uuid.uuid4())))
+    publish_raw("audit.events.identity.v1", ckey, seqc)
+    wrong = refingerprint(json.dumps(base), lambda m: (m.__setitem__("eventId", str(uuid.uuid4())), m.__setitem__("sourceService", "ticketing-platform"), m.__setitem__("sourceSeq", 9000000)))
+    publish_raw("audit.events.identity.v1", ckey, wrong)
+    publish_raw("audit.events.identity.v1", ckey, "{not-json")
+    wait("3 more failures", lambda: len(failures()) >= 4, 60)
+    wait("all caught up", lambda: all(v == 0 for v in lag().values()), 60)
+    kinds = sorted(f.split(":")[0] for f in failures())
+    ok("J.kinds classified", {"INTEGRITY_CONFLICT", "SEQ_COLLISION", "SOURCE_MISMATCH", "DESERIALIZATION"} <= set(kinds), str(failures()))
+    m, n, c = reconcile("J-final", 60); ok("J.reconcile", m)
+    say("FINAL central=%d by_source=%s failures=%s dlt=%d" % (len(central_rows()), central_by_source(), failures(), len(dlt_messages())))
+    # ledger privileges: source rows immutable
+    say("OBSERVED_PAIRS_BEGIN")
+    for l in psql(AUD_PG, "audit_service", "SELECT DISTINCT action||'|'||outcome FROM audit_events ORDER BY 1").splitlines(): say("OBS " + l)
+    say("OBSERVED_PAIRS_END")
+    say("rebalance/join log lines in audit.log:", sum(1 for l in open(WORK + "/audit.log", errors="ignore") if "Successfully joined group" in l))
+    say("== immutability probe")
+    r = subprocess.run([DOCKER, "exec", SRC_PG, "psql", "-U", "postgres", "-d", "identity_e2e", "-c", "UPDATE audit_source_event SET fingerprint=repeat('0',64) WHERE source_seq=1"], env=ENV, capture_output=True, text=True)
+    ok("source ledger rejects UPDATE", r.returncode != 0 and "immutable" in (r.stderr + r.stdout).lower() or r.returncode != 0, (r.stderr or r.stdout)[:100])
+
+if __name__ == "__main__":
+    import sys
+    try: run()
+    finally:
+        say("RESULTS", json.dumps(RES))
+        say("FAILED:", [k for k, v in RES.items() if not v])
+        stop_infra()
+        left = dk("ps", "-a", "--filter", "name=" + P, "--format", "{{.Names}}").split()
+        say("leftover owned containers:", left)

@@ -1,0 +1,39 @@
+action,status,notes
+EVENT_CREATED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+EVENT_UPDATED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+EVENT_PUBLISHED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+EVENT_CANCELLED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+RESERVATION_CREATED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+RESERVATION_CONFIRMED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+RESERVATION_EXPIRED_OR_CANCELLED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+TICKET_ISSUED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+TICKET_VOIDED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+TICKET_TRANSFERRED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+TICKET_REFUNDED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+TICKET_RESENT,INTEGRATED,see ticketing-payload-allowlist-delta.json
+TICKET_TYPE_CREATED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+COUPON_CREATED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+COUPON_UPDATED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+GUESTS_INVITED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+EVENT_IMAGE_UPLOADED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+WAITLIST_ENTRY_CHANGED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+REPORT_EXPORTED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+PAYMENT_CAPTURED_OR_CONFIRMED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+PAYMENT_REFUND_REQUESTED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+FINANCIAL_CASE_OPENED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+FINANCIAL_CASE_ACKNOWLEDGED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+FINANCIAL_CASE_DISPOSITION,INTEGRATED,see ticketing-payload-allowlist-delta.json
+DEVICE_REGISTERED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+DEVICE_REVOKED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+ADMISSION_ACCEPTED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+ADMISSION_REJECTED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+ADMISSION_DUPLICATE,INTEGRATED,see ticketing-payload-allowlist-delta.json
+ADMISSION_REJECTED_UNAUTHENTICATED,INTEGRATED,see ticketing-payload-allowlist-delta.json
+ADMISSION_IDEMPOTENCY_CONFLICT,INTEGRATED,see ticketing-payload-allowlist-delta.json
+RESERVATION_CREATED_DENIED,NOT_INTEGRATED,no refusal hook
+DEVICE_AUTHENTICATED,NOT_INTEGRATED,no new evidence
+ADMISSION_IDEMPOTENT_REPLAY,NOT_INTEGRATED,replay creates no new evidence
+OFFLINE_*,DEFERRED,BATCH-08
+VNPAY_INITIATION_RECOVERY_REFUND,DISABLED,out of scope
+REPORT_SUMMARY_JSON,NOT_INTEGRATED,not an export
+HTTP_403_SPRING_SECURITY,PROPOSED,central AccessDeniedHandler

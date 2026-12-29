@@ -1,0 +1,570 @@
+[
+  {
+    "id": "TC-AUD-001",
+    "title": "Valid event ingested",
+    "level": "integration",
+    "acceptance": "AC-03",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Valid event ingested"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-002",
+    "title": "Schema-invalid event goes to DLT with failure row",
+    "level": "integration",
+    "acceptance": "AC-07",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Schema-invalid event goes to DLT with failure row",
+      "SOURCE_MISMATCH (envelope source differs from topic source) is recorded and DLT-ed (AC-42)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-003",
+    "title": "Duplicate delivery x5 yields one row",
+    "level": "integration",
+    "acceptance": "AC-03",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Duplicate delivery x5 yields one row"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-004",
+    "title": "Conflicting payload same id recorded as conflict, original unchanged",
+    "level": "integration",
+    "acceptance": "AC-04",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Conflicting payload same id recorded as conflict, original unchanged"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-005",
+    "title": "16 concurrent consumers same ids",
+    "level": "concurrency",
+    "acceptance": "AC-22",
+    "environment": "PG",
+    "assertions": [
+      "16 concurrent consumers same ids"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-006",
+    "title": "Source tx rollback leaves no audit row and no message",
+    "level": "integration",
+    "acceptance": "AC-01",
+    "environment": "PG(source)",
+    "assertions": [
+      "Source tx rollback leaves no audit row and no message",
+      "audit_source_event AND audit_delivery_state are both absent after rollback (AC-32)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-007",
+    "title": "Kafka outage: check-in OK, relay resumes",
+    "level": "fault-injection",
+    "acceptance": "AC-02",
+    "environment": "PG+Kafka(Testcontainers pause)",
+    "assertions": [
+      "Kafka outage: check-in OK, relay resumes",
+      "relay keeps rows PENDING while Kafka is down; no transaction stays open during retries (AC-33)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-008",
+    "title": "Audit Service stopped: backlog drained on start",
+    "level": "fault-injection",
+    "acceptance": "AC-02",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Audit Service stopped: backlog drained on start"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-009",
+    "title": "Audit DB outage > 60 s then recover; no DLT",
+    "level": "fault-injection",
+    "acceptance": "AC-07",
+    "environment": "PG pause",
+    "assertions": [
+      "Audit DB outage > 60 s then recover; no DLT",
+      "outage lasts >= 2 x max.poll.interval.ms: consumer paused, zero DLT records, no rebalance loop, backlog drained after recovery (AC-07, AC-40)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-010",
+    "title": "Consumer killed before commit",
+    "level": "fault-injection",
+    "acceptance": "AC-06",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Consumer killed before commit"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-011",
+    "title": "Consumer killed after commit before offset",
+    "level": "fault-injection",
+    "acceptance": "AC-06",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Consumer killed after commit before offset"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-012",
+    "title": "DLT message recovered by controlled replay",
+    "level": "integration",
+    "acceptance": "AC-10",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "DLT message recovered by controlled replay"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-013",
+    "title": "Reconciliation finds all 7 gap kinds",
+    "level": "integration",
+    "acceptance": "AC-09",
+    "environment": "PG x2+Kafka",
+    "assertions": [
+      "Reconciliation finds all 7 gap kinds",
+      "held-transaction case: seq N allocated, seq N+1..N+k committed and reconciled, N commits later, next run finds N (AC-35)",
+      "no assertion depends on MAX(source_seq) or elapsed time (AC-36)",
+      "forged id in central only -> ORPHAN_IN_CENTRAL after source point lookup (AC-37)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-014",
+    "title": "Replay from source after Kafka retention expiry",
+    "level": "integration",
+    "acceptance": "AC-11",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Replay from source after Kafka retention expiry",
+      "Kafka retention expiry recovered through the validated pull path from the ledger (AC-44)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-015",
+    "title": "Restore audit DB snapshot then reconcile",
+    "level": "integration",
+    "acceptance": "AC-12",
+    "environment": "PG",
+    "assertions": [
+      "Restore audit DB snapshot then reconcile",
+      "older backup restored; Kafka offsets ahead; full-scope run converges to zero open items (AC-43)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-016",
+    "title": "No deletion path: ledger, delivery history and audit_events cannot be deleted; no cleanup job registered",
+    "level": "integration",
+    "acceptance": "AC-13",
+    "environment": "PG(source)+context scan",
+    "assertions": [
+      "No deletion path: ledger, delivery history and audit_events cannot be deleted; no cleanup job registered"
+    ],
+    "round2": "REPURPOSED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-017",
+    "title": "UPDATE/DELETE blocked for writer and by trigger",
+    "level": "integration",
+    "acceptance": "AC-08",
+    "environment": "PG",
+    "assertions": [
+      "UPDATE/DELETE blocked for writer and by trigger",
+      "UPDATE/DELETE/TRUNCATE rejected on audit_source_event (all roles) and audit_events; UPDATE allowed only on audit_delivery_state (AC-31)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-018",
+    "title": "Role separation: writer/reader/migrator/maintenance",
+    "level": "integration",
+    "acceptance": "AC-30",
+    "environment": "PG",
+    "assertions": [
+      "Role separation: writer/reader/migrator/maintenance"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-019",
+    "title": "Sanitizer rejects token/password/key/QR fields",
+    "level": "unit+integration",
+    "acceptance": "AC-19",
+    "environment": "PG",
+    "assertions": [
+      "Sanitizer rejects token/password/key/QR fields",
+      "DLT payload, DLT headers, failure rows and logs contain no forbidden values, including Jackson/parser exception text (AC-41)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-020",
+    "title": "Canonical JSON and fingerprint vectors (Python/Node executed in design phase; Java pending)",
+    "level": "unit",
+    "acceptance": "AC-45",
+    "environment": "none",
+    "assertions": [
+      "Canonical JSON and fingerprint vectors (Python/Node executed in design phase; Java pending)",
+      "canonicalization-vectors.json: Python == Node for all 34 vectors (executed in design phase); Java result tracked by TC-AUD-043 (AC-45)"
+    ],
+    "round2": "REPURPOSED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-021",
+    "title": "Schema compatibility: v1 reader accepts additive v1.1",
+    "level": "unit",
+    "acceptance": "AC-03",
+    "environment": "none",
+    "assertions": [
+      "Schema compatibility: v1 reader accepts additive v1.1"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-022",
+    "title": "Authorization matrix (ADMIN, ORGANIZER, USER, anonymous)",
+    "level": "integration",
+    "acceptance": "AC-26",
+    "environment": "PG+JWKS stub",
+    "assertions": [
+      "Authorization matrix (ADMIN, ORGANIZER, USER, anonymous)",
+      "sensitive reads (detail, trace), export and replay create self-audit events (AC-49)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-023",
+    "title": "Keyset pagination under concurrent inserts",
+    "level": "integration",
+    "acceptance": "AC-27",
+    "environment": "PG",
+    "assertions": [
+      "Keyset pagination under concurrent inserts"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-024",
+    "title": "Export count and checksum",
+    "level": "integration",
+    "acceptance": "AC-28",
+    "environment": "PG",
+    "assertions": [
+      "Export count and checksum",
+      "row cap, statement timeout, count and SHA-256 trailer; export self-audited (AC-49, AC-50)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-025",
+    "title": "Online admission ACCEPTED/DUPLICATE/REJECTED produce one event each",
+    "level": "e2e",
+    "acceptance": "AC-14",
+    "environment": "full B07 stack",
+    "assertions": [
+      "Online admission ACCEPTED/DUPLICATE/REJECTED produce one event each"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-026",
+    "title": "Exact replay of admission adds nothing",
+    "level": "e2e",
+    "acceptance": "AC-14",
+    "environment": "full B07 stack",
+    "assertions": [
+      "Exact replay of admission adds nothing"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-027",
+    "title": "Unauthenticated device rejection audited",
+    "level": "e2e",
+    "acceptance": "AC-20",
+    "environment": "full B07 stack",
+    "assertions": [
+      "Unauthenticated device rejection audited"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-028",
+    "title": "Device revoke actor durable",
+    "level": "e2e",
+    "acceptance": "AC-15",
+    "environment": "B07 stack",
+    "assertions": [
+      "Device revoke actor durable",
+      "concurrent and retried revocation produce exactly one permanent audit event with deterministic event id; no event for a no-op retry (AC-46)"
+    ],
+    "round2": "EXTENDED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-029",
+    "title": "Offline sync batch: observation vs authoritative result",
+    "level": "e2e",
+    "acceptance": "AC-21",
+    "environment": "B08 stack",
+    "assertions": [
+      "Offline sync batch: observation vs authoritative result"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-030",
+    "title": "Clock skew observed vs server time",
+    "level": "integration",
+    "acceptance": "AC-23",
+    "environment": "PG",
+    "assertions": [
+      "Clock skew observed vs server time"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-031",
+    "title": "Role change event content",
+    "level": "e2e",
+    "acceptance": "AC-16",
+    "environment": "identity stack",
+    "assertions": [
+      "Role change event content"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-032",
+    "title": "Void/refund event content",
+    "level": "e2e",
+    "acceptance": "AC-17",
+    "environment": "B09 stack",
+    "assertions": [
+      "Void/refund event content"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-033",
+    "title": "Historical import marks unknown attributes",
+    "level": "integration",
+    "acceptance": "AC-25",
+    "environment": "PG",
+    "assertions": [
+      "Historical import marks unknown attributes"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-034",
+    "title": "Migration from empty and from restored DB",
+    "level": "integration",
+    "acceptance": "AC-29",
+    "environment": "PG",
+    "assertions": [
+      "Migration from empty and from restored DB"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-035",
+    "title": "Load: sustained 500 ev/s ingest p95 insert < 20 ms (target to be validated)",
+    "level": "load",
+    "acceptance": "AC-22",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Load: sustained 500 ev/s ingest p95 insert < 20 ms (target to be validated)"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-036",
+    "title": "No synchronous call from check-in path to audit (static + runtime)",
+    "level": "architecture",
+    "acceptance": "AC-02",
+    "environment": "none",
+    "assertions": [
+      "No synchronous call from check-in path to audit (static + runtime)"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-037",
+    "title": "Ingest repository never uses unconditional ON CONFLICT DO NOTHING: source scan + conflicting-payload probe",
+    "level": "static+integration",
+    "acceptance": "AC-05",
+    "environment": "PG",
+    "assertions": [
+      "Ingest repository never uses unconditional ON CONFLICT DO NOTHING: source scan + conflicting-payload probe"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-038",
+    "title": "Financial case dispositions readable by ADMIN, read-only, no write path",
+    "level": "integration",
+    "acceptance": "AC-18",
+    "environment": "PG+JWKS stub",
+    "assertions": [
+      "Financial case dispositions readable by ADMIN, read-only, no write path"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-039",
+    "title": "Admission audit event holds references and decision facts only; no copy of checkin_records content or QR/API key",
+    "level": "integration",
+    "acceptance": "AC-24",
+    "environment": "full B07 stack",
+    "assertions": [
+      "Admission audit event holds references and decision facts only; no copy of checkin_records content or QR/API key"
+    ],
+    "round2": "UNCHANGED",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-040",
+    "title": "No DB lock or open transaction during Kafka send (pause broker mid-send, inspect pg_locks / pg_stat_activity)",
+    "level": "fault-injection",
+    "acceptance": "AC-33",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "No DB lock or open transaction during Kafka send (pause broker mid-send, inspect pg_locks / pg_stat_activity)"
+    ],
+    "round2": "NEW",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-041",
+    "title": "Lease expiry reclaim and stale-token acknowledgement no-op",
+    "level": "integration",
+    "acceptance": "AC-34",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Lease expiry reclaim and stale-token acknowledgement no-op"
+    ],
+    "round2": "NEW",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-042",
+    "title": "Effective producer/consumer configuration and explicit topic provisioning (ProducerConfig values, AdminClient partitions, DLT>=source)",
+    "level": "integration",
+    "acceptance": "AC-38",
+    "environment": "Kafka",
+    "assertions": [
+      "Effective producer/consumer configuration and explicit topic provisioning (ProducerConfig values, AdminClient partitions, DLT>=source)",
+      "audit topics and DLTs exist before first publish with intended partitions/retention; DLT partitions >= source partitions; auto-create not relied upon (AC-39)"
+    ],
+    "round2": "NEW",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-043",
+    "title": "Java canonicalizer passes canonicalization-vectors.json (gate for any Java compatibility claim)",
+    "level": "unit",
+    "acceptance": "AC-45",
+    "environment": "none",
+    "assertions": [
+      "Java canonicalizer passes canonicalization-vectors.json (gate for any Java compatibility claim)"
+    ],
+    "round2": "NEW",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-044",
+    "title": "Consumer failure classification matrix (transient vs validation vs integrity vs unexpected)",
+    "level": "unit+integration",
+    "acceptance": "AC-40",
+    "environment": "PG+Kafka",
+    "assertions": [
+      "Consumer failure classification matrix (transient vs validation vs integrity vs unexpected)"
+    ],
+    "round2": "NEW",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-045",
+    "title": "B07 lock order and D-15 preserved with ledger enabled (re-run closure concurrency scenarios)",
+    "level": "e2e",
+    "acceptance": "AC-47",
+    "environment": "full B07 stack",
+    "assertions": [
+      "B07 lock order and D-15 preserved with ledger enabled (re-run closure concurrency scenarios)"
+    ],
+    "round2": "NEW",
+    "status": "NOT_EXECUTED"
+  },
+  {
+    "id": "TC-AUD-046",
+    "title": "nginx route precedence and /internal isolation",
+    "level": "integration",
+    "acceptance": "AC-48",
+    "environment": "nginx container",
+    "assertions": [
+      "nginx route precedence and /internal isolation"
+    ],
+    "round2": "NEW",
+    "status": "NOT_EXECUTED"
+  }
+]

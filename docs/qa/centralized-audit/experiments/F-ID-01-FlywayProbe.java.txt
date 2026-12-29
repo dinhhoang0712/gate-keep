@@ -1,0 +1,24 @@
+import org.flywaydb.core.Flyway;
+import org.flywaydb.core.api.MigrationInfo;
+import java.sql.*;
+public class FlywayProbe {
+  public static void main(String[] a) throws Exception {
+    String url = "jdbc:postgresql://127.0.0.1:55432/f01_identity";
+    Flyway fw = Flyway.configure().dataSource(url, "postgres", "scratchpw").locations("filesystem:" + a[0]).load();
+    var c = fw.getConfiguration();
+    System.out.println("flywayVersion-class=" + Flyway.class.getPackage().getImplementationVersion());
+    System.out.println("validateMigrationNaming=" + c.isValidateMigrationNaming() + " sepSQL=" + c.getSqlMigrationSeparator() + " prefix=" + c.getSqlMigrationPrefix() + " outOfOrder=" + c.isOutOfOrder() + " ignoreMigrationPatterns=" + java.util.Arrays.toString(c.getIgnoreMigrationPatterns()));
+    System.out.println("--- info BEFORE migrate");
+    for (MigrationInfo m : fw.info().all()) System.out.println(m.getVersion() + " | " + m.getDescription() + " | " + m.getState() + " | " + m.getScript());
+    var r = fw.migrate();
+    System.out.println("--- migrate: executed=" + r.migrationsExecuted + " target=" + r.targetSchemaVersion);
+    try (Connection cn = DriverManager.getConnection(url, "postgres", "scratchpw"); Statement st = cn.createStatement()) {
+      ResultSet h = st.executeQuery("select installed_rank,version,description,script,success from flyway_schema_history order by installed_rank");
+      System.out.println("--- flyway_schema_history");
+      while (h.next()) System.out.println(h.getInt(1)+" | "+h.getString(2)+" | "+h.getString(3)+" | "+h.getString(4)+" | "+h.getBoolean(5));
+      ResultSet t = st.executeQuery("select table_name from information_schema.tables where table_schema='public' order by 1");
+      System.out.println("--- tables");
+      while (t.next()) System.out.println(t.getString(1));
+    }
+  }
+}

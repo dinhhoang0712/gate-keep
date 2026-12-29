@@ -1,0 +1,93 @@
+import java.sql.*;
+import java.util.*;
+
+/** E-03 late-commit reconciliation and E-04 full-scope reconciliation cost curve, scratch PostgreSQL only (schemas src and ctr). */
+public class E0304 {
+  static final String URL = "jdbc:postgresql://127.0.0.1:55432/e07_audit";
+  static Connection open() throws Exception { Connection c = DriverManager.getConnection(URL, "postgres", "scratchpw"); return c; }
+
+  record Diff(int missing, int orphan, int conflict, int pages) {}
+
+  /** Full-scope reconciliation: page both manifests by event_id (keyset, page size) and merge-compare. Never uses MAX(seq) or time. */
+  static Diff reconcile(Connection a, Connection b, int page) throws Exception {
+    int missing = 0, orphan = 0, conflict = 0, pages = 0;
+    UUID sa = null, sb = null; // keyset cursors
+    List<Object[]> A = new ArrayList<>(), B = new ArrayList<>();
+    boolean doneA = false, doneB = false;
+    int ia = 0, ib = 0;
+    while (true) {
+      if (ia >= A.size() && !doneA) { A = fetch(a, "src", sa, page); pages++; ia = 0; if (A.size() < page) doneA = true; if (!A.isEmpty()) sa = (UUID) A.get(A.size() - 1)[0]; }
+      if (ib >= B.size() && !doneB) { B = fetch(b, "ctr", sb, page); pages++; ib = 0; if (B.size() < page) doneB = true; if (!B.isEmpty()) sb = (UUID) B.get(B.size() - 1)[0]; }
+      boolean ha = ia < A.size(), hb = ib < B.size();
+      if (!ha && !hb) break;
+      if (ha && (!hb || ((UUID) A.get(ia)[0]).compareTo((UUID) B.get(ib)[0]) < 0)) { missing++; ia++; }
+      else if (hb && (!ha || ((UUID) B.get(ib)[0]).compareTo((UUID) A.get(ia)[0]) < 0)) { orphan++; ib++; }
+      else { if (!A.get(ia)[1].equals(B.get(ib)[1])) conflict++; ia++; ib++; }
+    }
+    return new Diff(missing, orphan, conflict, pages);
+  }
+
+  static List<Object[]> fetch(Connection c, String schema, UUID after, int page) throws Exception {
+    String sql = "SELECT event_id, fingerprint FROM " + schema + ".events WHERE (?::uuid IS NULL OR event_id > ?::uuid) ORDER BY event_id LIMIT ?";
+    List<Object[]> out = new ArrayList<>();
+    try (PreparedStatement ps = c.prepareStatement(sql)) {
+      ps.setObject(1, after); ps.setObject(2, after); ps.setInt(3, page);
+      try (ResultSet r = ps.executeQuery()) { while (r.next()) out.add(new Object[]{r.getObject(1, UUID.class), r.getString(2).trim()}); }
+    }
+    return out;
+  }
+
+  static void ddl(Connection c) throws Exception {
+    try (Statement s = c.createStatement()) {
+      s.execute("DROP SCHEMA IF EXISTS src CASCADE; DROP SCHEMA IF EXISTS ctr CASCADE; CREATE SCHEMA src; CREATE SCHEMA ctr;"
+        + "CREATE SEQUENCE src.seq; CREATE TABLE src.events(seq BIGINT NOT NULL DEFAULT nextval('src.seq'), event_id UUID PRIMARY KEY, fingerprint CHAR(64) NOT NULL);"
+        + "CREATE TABLE ctr.events(event_id UUID PRIMARY KEY, fingerprint CHAR(64) NOT NULL);");
+    }
+  }
+
+  static String fp(UUID id) { return (id.toString().replace("-", "") + id.toString().replace("-", "")).substring(0, 64); }
+
+  static void insert(Connection c, String schema, UUID id, boolean src) throws Exception {
+    try (PreparedStatement ps = c.prepareStatement(src ? "INSERT INTO src.events(event_id,fingerprint) VALUES (?,?)" : "INSERT INTO ctr.events(event_id,fingerprint) VALUES (?,?)")) { ps.setObject(1, id); ps.setString(2, fp(id)); ps.executeUpdate(); }
+  }
+
+  public static void main(String[] args) throws Exception {
+    try (Connection admin = open(); Connection recon1 = open(); Connection recon2 = open()) {
+      // ---------------- E-03
+      ddl(admin); admin.setAutoCommit(true);
+      Connection held = open(); held.setAutoCommit(false);
+      UUID n = UUID.randomUUID();
+      insert(held, "src", n, true); // allocates seq N, NOT committed
+      List<UUID> later = new ArrayList<>();
+      for (int i = 0; i < 5; i++) { UUID id = UUID.randomUUID(); later.add(id); insert(admin, "src", id, true); insert(admin, "ctr", id, false); } // N+1..N+5 committed and delivered
+      long seqN = -1; try (Statement s = held.createStatement(); ResultSet r = s.executeQuery("SELECT seq FROM src.events WHERE event_id='" + n + "'")) { r.next(); seqN = r.getLong(1); }
+      long maxCommitted; try (Statement s = admin.createStatement(); ResultSet r = s.executeQuery("SELECT max(seq) FROM src.events")) { r.next(); maxCommitted = r.getLong(1); }
+      Diff d1 = reconcile(recon1, recon2, 1000), d2 = reconcile(recon1, recon2, 1000);
+      System.out.println("E03 held seqN=" + seqN + " maxCommittedSeq=" + maxCommitted + " (N < max: the gap a MAX(seq) watermark would skip)");
+      System.out.println("E03 run1 " + d1 + " run2 " + d2);
+      held.commit(); held.close();
+      Diff d3 = reconcile(recon1, recon2, 1000);
+      System.out.println("E03 run3 after late commit of N: " + d3);
+      boolean ok = d1.missing() == 0 && d2.missing() == 0 && d3.missing() == 1 && d3.orphan() == 0 && d3.conflict() == 0 && seqN < maxCommitted;
+      System.out.println("E03 RESULT " + (ok ? "PASS" : "FAIL") + ": late-committed row N found by the next full run; assertions never reference MAX(seq) or time");
+
+      // ---------------- E-04
+      for (int rows : new int[]{10_000, 100_000, 1_000_000}) {
+        ddl(admin);
+        try (Statement s = admin.createStatement()) {
+          s.execute("INSERT INTO src.events(event_id,fingerprint) SELECT u, substr(md5(u::text)||md5(u::text),1,64) FROM (SELECT md5(g::text)::uuid u FROM generate_series(1," + rows + ") g) t");
+          s.execute("INSERT INTO ctr.events SELECT event_id, fingerprint FROM src.events");
+          s.execute("DELETE FROM ctr.events WHERE event_id IN (SELECT event_id FROM ctr.events ORDER BY event_id LIMIT " + (rows / 100) + ")"); // 1% missing
+          s.execute("UPDATE ctr.events SET fingerprint = repeat('f',64) WHERE event_id IN (SELECT event_id FROM ctr.events ORDER BY event_id DESC LIMIT " + Math.max(1, rows / 1000) + ")"); // 0.1% conflicts
+          s.execute("INSERT INTO ctr.events SELECT md5('orphan'||g)::uuid, repeat('a',64) FROM generate_series(1," + Math.max(1, rows / 1000) + ") g"); // 0.1% orphans
+          s.execute("ANALYZE src.events; ANALYZE ctr.events");
+        }
+        long t0 = System.nanoTime();
+        Diff d = reconcile(recon1, recon2, 1000);
+        long ms = (System.nanoTime() - t0) / 1_000_000;
+        System.out.println("E04 rows=" + rows + " page=1000 pages=" + d.pages() + " runtimeMs=" + ms + " missing=" + d.missing() + " orphan=" + d.orphan() + " conflict=" + d.conflict()
+            + " expected(missing=" + rows / 100 + ",conflict=" + Math.max(1, rows / 1000) + ",orphan=" + Math.max(1, rows / 1000) + ")");
+      }
+    }
+  }
+}

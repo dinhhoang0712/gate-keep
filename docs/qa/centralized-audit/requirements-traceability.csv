@@ -1,0 +1,23 @@
+requirement,description,design_refs,acceptance
+APP-07,Audit trail for reliable QR check-in,"ADR-AUD-01,08;docs 06,07,14,15",AC-01..AC-12
+FR-CHK-08,"Append-only check-in audit, exact replay adds no record, no raw QR/key","ADR-AUD-07,08,15;doc 15","AC-08,AC-14,AC-20"
+FR-CHK-03,Device revoke audit with actor,AE-DEV-002;doc 14,AC-15
+FR-IDN-11,Role change audit actor/target/before/after,AE-IDN-005;doc 13,AC-16
+FR-IDN-12,Lock/unlock audit,AE-IDN-006;doc 13,AC-16
+FR-TKT-06,Void/refund audit,"AE-TKT-002,004;doc 14",AC-17
+FR-PAY-09,Payment disposition history visible read-only,AE-PAY-004;doc 14,AC-18
+NFR-10,100% fresh business attempts with audit; no secrets,"ADR-AUD-05,15;doc 16","AC-02,AC-19"
+D-15,B06 offline-risk invariant preserved,doc 15,AC-21
+IT-APP07-CONC,"Concurrency, clock-skew, load testing supported",doc 21,"AC-22,AC-23"
+INSTR-AUD-NODUP,Do not duplicate authoritative admission records,doc 15,AC-24
+INSTR-HIST,No fabricated or cleaned history; VNPay obligations untouched,doc 18,AC-25
+R2-A,"Immutable source content + mutable delivery state, lease relay",doc 27,AC-31..AC-34
+R2-B,Exact reconciliation independent of commit order and time windows,doc 28,AC-35..AC-37
+R2-C,Kafka reliability verified/resolved; failure classification,doc 29,AC-38..AC-41
+R2-D,Producer authentication evaluation and MVP threat model,doc 29,AC-42
+R2-E,"Retention, restore and recovery without deletion",doc 30,"AC-13, AC-43, AC-44"
+R2-F,Precise canonical fingerprint + vectors + interop gate,"doc 06, 28 vectors",AC-45
+R2-G,B07/B08 compatibility; single record per transition,doc 31,"AC-46, AC-47"
+R2-H,"Routing via existing nginx, /api/admin/audit/**",doc 32,AC-48
+R2-I,"QA reconciliation: assertions extended, 7 new cases","doc 21, round2-test-reconciliation.csv",AC-31..AC-50
+D-A12/D-A13,Self-audit of sensitive reads/export; bounded export,doc 17,"AC-49, AC-50"

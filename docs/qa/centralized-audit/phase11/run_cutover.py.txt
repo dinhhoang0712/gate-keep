@@ -1,0 +1,219 @@
+"""WP12-12/13 cutover REHEARSAL on an isolated stack (project qa-b12-wp1212): legacy-shaped data + live events, backfill dry-run/execute/verify,
+interrupted run, rollback by restore, relay enablement, central equality, reconciliation, legacy-writer switch. Secrets from qa.env, never printed."""
+import json, os, re, sys, time, uuid
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import run_deploy as R
+
+R.PROJ = "qa-b12-wp1212"
+HERE = R.HERE
+R.LOG = open(HERE + "/cutover-evidence.log", "a", encoding="utf-8")
+OVR = os.path.normpath(HERE + "/../cutover.override.yml")
+NOREL = os.path.normpath(HERE + "/../cutover.norelay.yml")
+open(NOREL, "w").write("services:\n  identity-service:\n    environment:\n      AUDIT_RELAY_ENABLED: \"false\"\n  ticketing-platform:\n    environment:\n      AUDIT_RELAY_ENABLED: \"false\"\n")
+open(OVR, "w").write("services:\n  identity-service:\n    environment:\n      AUDIT_LEGACY_ADMIN_USER_AUDIT_ENABLED: \"false\"\n")
+R.COMPOSE[:] = ["compose", "-p", R.PROJ, "--env-file", R.ENVF, "-f", R.ROOT + "/docker-compose.yml", "-f", R.ROOT + "/docker/qa/compose.isolated.yml"]
+BASE_COMPOSE = list(R.COMPOSE)
+say, ok, psql = R.say, R.ok, R.psql
+
+
+def compose_files(*extra):
+    R.COMPOSE[:] = BASE_COMPOSE + [x for f in extra for x in ("-f", f)]
+
+
+def healthy(svc):
+    r = R.dk(*R.COMPOSE, "ps", "--format", "{{.Service}}|{{.State}}|{{.Health}}", check=False)
+    return any(l.startswith(svc + "|running|healthy") for l in r.splitlines())
+
+
+def q(db, sql):
+    rc, out = psql(db, sql)
+    if rc != 0: raise RuntimeError("psql failed: " + out[:300])
+    return out
+
+
+def num(db, sql): return int(q(db, sql).splitlines()[-1])
+
+
+def manifest_from(out):
+    m = re.search(r"finished: (\{.*\})", out)
+    return json.loads(m.group(1)) if m else None
+
+
+def run_backfill(service, mode, limit=0):
+    env = ["-e", "AUDIT_BACKFILL_MODE=" + mode, "-e", "SPRING_MAIN_WEB_APPLICATION_TYPE=none", "-e", "AUDIT_RELAY_ENABLED=false",
+           "-e", "AUDIT_BACKFILL_LIMIT=%d" % limit, "-e", "AUDIT_BACKFILL_BATCH_SIZE=3"]
+    r = R.dkr(*R.COMPOSE, "run", "--rm", "--no-deps", *env, service, timeout=900)
+    out = (r.stdout or "") + (r.stderr or "")
+    return r.returncode, manifest_from(out), out
+
+
+def counts(m, src): return (m or {}).get("sources", {}).get(src, {}).get("counts", {})
+
+
+def ledger(db): return num(db, "SELECT count(*) FROM audit_source_event")
+
+
+def run():
+    say("== C0 build the images from this checkout and start the stack WITHOUT relays (pre-cutover state)")
+    R.dc("build", "identity-service", "ticketing-platform", "audit-service", "frontend", timeout=3000)
+    compose_files(NOREL)
+    R.dc("up", "-d", "--no-build", timeout=1200, check=False)
+    for svc in ("postgres", "broker", "identity-service", "ticketing-platform", "audit-service", "frontend"):
+        R.wait("healthy " + svc, lambda s=svc: healthy(s), 600, 3)
+    ok("C0 stack healthy with relays disabled", True)
+
+    say("== C1 live activity (live events + legacy rows written by the OLD writers) and historical seed")
+    admin = R.mkuser("cadm"); R.promote(admin, "ADMIN"); R.verify_email(admin); t_admin = R.token(admin)
+    member = R.mkuser("cmem"); R.verify_email(member); member_id = R.uid(member)
+    st, _, _ = R.http("PATCH", "/api/user/admin/users/%s/roles" % member_id, {"roles": ["USER", "ORGANIZER"]}, t_admin)
+    ok("C1 live role change accepted", st == 200, str(st))
+    victim = R.mkuser("cvic"); R.verify_email(victim); victim_id = R.uid(victim)
+    for _ in range(12):
+        R.http("POST", "/api/user/login", {"email": victim, "password": "Wrong-Passw0rd!x"})
+        if q("identity_service", "SELECT status FROM users WHERE id='%s'" % victim_id) == "LOCKED": break
+    ok("C1 live lockout happened", q("identity_service", "SELECT status FROM users WHERE id='%s'" % victim_id) == "LOCKED")
+    org = R.mkuser("corg"); R.promote(org, "ORGANIZER"); t_org = R.token(org); R.mk_event(t_org, 5)
+    live_id = {"admin": num("identity_service", "SELECT count(*) FROM audit_source_event WHERE envelope->'metadata'->>'legacy_source' IN ('admin_user_audit','security_event')"),
+               "all": ledger("identity_service")}
+    say("live identity ledger", live_id, "ticketing ledger", ledger("ticketing_platform"))
+    ok("C1 live events exist and link their legacy rows", live_id["admin"] >= 2, str(live_id))
+
+    hist_id = """
+INSERT INTO admin_user_audit(actor_email,target_user_id,action,before_role_set,after_role_set,before_status,after_status,created_at) VALUES
+ ('legacy-boss@example.test','%(u)s','ROLES','[USER]','[ADMIN, USER]','ACTIVE','ACTIVE','2025-01-10 09:00:00'),
+ ('legacy-boss@example.test','%(u)s','STATUS','[USER]','[USER]','ACTIVE','LOCKED','2025-01-11 09:00:00'),
+ ('legacy-boss@example.test','%(u)s','STATUS','[USER]','[USER]','LOCKED','ACTIVE','2025-01-12 09:00:00'),
+ ('legacy-boss@example.test','%(u)s','PASSWORD',NULL,NULL,NULL,NULL,'2025-01-13 09:00:00');
+INSERT INTO security_event(event_type,subject_email,actor_user_id,source_ip,detail,created_at) VALUES
+ ('ACCOUNT_LOCKOUT','legacy-victim@example.test','%(u)s','10.0.0.9','Automatic failed-password policy','2025-02-01 08:00:00'),
+ ('FINAL_ADMIN_PASSWORD_THROTTLE','legacy-victim@example.test','%(u)s',NULL,'Automatic failed-password policy','2025-02-02 08:00:00'),
+ ('LOGIN_ANOMALY','legacy-victim@example.test','%(u)s',NULL,NULL,'2025-02-03 08:00:00')""" % {"u": str(uuid.uuid4())}
+    q("identity_service", hist_id.replace("\n", " "))
+    seeded_id = {"admin": 4, "sec": 3}
+    cases = str(uuid.uuid4()); pay = str(uuid.uuid4()); res = str(uuid.uuid4()); dev = str(uuid.uuid4()); ev = str(uuid.uuid4()); tk = str(uuid.uuid4())
+    hist_tk = ("SET session_replication_role=replica; "
+               "INSERT INTO checkin_records(ticket_id,event_id,device_id,idempotency_key,server_received_at,outcome,created_at,entry_no,request_fingerprint) VALUES "
+               "('%(tk)s','%(ev)s','%(dev)s','%(k1)s',now(),'ACCEPTED','2025-03-01T10:00:00Z',1,'%(fp)s'),"
+               "('%(tk)s','%(ev)s','%(dev)s','%(k2)s',now(),'DUPLICATE','2025-03-01T10:05:00Z',NULL,NULL),"
+               "('%(tk)s','%(ev)s',NULL,'%(k3)s',now(),'DEVICE_NOT_FOUND','2025-03-01T10:06:00Z',NULL,NULL),"
+               "(NULL,NULL,NULL,'%(k4)s',now(),'INVALID_SIGNATURE','2025-03-01T10:07:00Z',NULL,NULL); "
+               "INSERT INTO payment_financial_cases(case_id,payment_request_id,reservation_id,case_type,severity,provider_environment,ack_due_at,action_due_at,summary) VALUES "
+               "('%(c)s','%(pay)s','%(res)s','REFUND_REQUIRED_OBLIGATION','HIGH','MOCK_SIMULATED',now(),now(),'rehearsal'); "
+               "INSERT INTO payment_dispositions(case_id,action,actor,actor_role,occurred_at,previous_state,new_state) VALUES "
+               "('%(c)s','SYSTEM_OPENED','system','SYSTEM','2025-04-01T09:00:00Z','OPEN','OPEN'),"
+               "('%(c)s','ACKNOWLEDGE','legacy-ops@example.test','ADMIN','2025-04-01T10:00:00Z','OPEN','ACKNOWLEDGED'),"
+               "('%(c)s','RECORD_ACTION','legacy-ops@example.test','ADMIN','2025-04-01T11:00:00Z','ACKNOWLEDGED','ACTION_RECORDED'); "
+               "INSERT INTO checkin_devices(device_id,label,event_id,status,api_key_hash,created_at,revoked_at,revoked_by,revoked_by_user_id) VALUES "
+               "('%(dev)s','gate','%(ev)s','REVOKED','qa-h1','2025-02-20T08:00:00Z','2025-02-21T08:00:00Z','legacy-boss@example.test','%(uu)s'),"
+               "(gen_random_uuid(),'gate2','%(ev)s','ACTIVE','qa-h2','2025-02-22T08:00:00Z',NULL,NULL,NULL)") % {
+        "tk": tk, "ev": ev, "dev": dev, "k1": uuid.uuid4(), "k2": uuid.uuid4(), "k3": uuid.uuid4(), "k4": uuid.uuid4(), "fp": "a" * 64,
+        "c": cases, "pay": pay, "res": res, "uu": uuid.uuid4()}
+    q("ticketing_platform", hist_tk)
+    t_before = ledger("ticketing_platform"); i_before = ledger("identity_service")
+    ok("C1 historical rows seeded (identity 7, ticketing checkin 4 + dispositions 3 + devices 2)", True)
+
+    say("== C2 backup, then rollback rehearsal (restore into a scratch database)")
+    R.cx("postgres", "sh", "-c", "pg_dump -U postgres -Fc identity_service > /tmp/id.dump && pg_dump -U postgres -Fc ticketing_platform > /tmp/tk.dump")
+    ok("C2 backups taken", num("identity_service", "SELECT 1") == 1)
+
+    say("== C3 dry-run (writes nothing, predicts exactly)")
+    rc, md, out = run_backfill("identity-service", "dry-run")
+    ok("C3 identity dry-run exit 0", rc == 0, str(rc))
+    rc2, mt, out2 = run_backfill("ticketing-platform", "dry-run")
+    ok("C3 ticketing dry-run exit 0", rc2 == 0, str(rc2))
+    ok("C3 dry-run changed no ledger", ledger("identity_service") == i_before and ledger("ticketing_platform") == t_before)
+    ci, cs = counts(md, "admin_user_audit"), counts(md, "security_event")
+    say("identity dry-run", ci, cs)
+    ok("C3 identity: 5 admin rows scanned, live-linked skipped, 2 historical eligible x2 + unsupported excluded",
+       ci.get("scanned") == 5 and ci.get("ALREADY_PRESENT_LINKED_LIVE", 0) >= 1 and ci.get("WOULD_INSERT") == 3 and ci.get("excluded:UNSUPPORTED_ACTION") == 1, str(ci))
+    ok("C3 identity: security events classified", cs.get("excluded:UNSUPPORTED_EVENT_TYPE") == 1 and cs.get("WOULD_INSERT") == 2, str(cs))
+    ck, cd, cv = counts(mt, "checkin_records"), counts(mt, "payment_dispositions"), counts(mt, "checkin_devices")
+    say("ticketing dry-run", ck, cd, cv)
+    ok("C3 ticketing: 4 checkin + 3 dispositions + 3 device events predicted", ck.get("WOULD_INSERT") == 4 and cd.get("WOULD_INSERT") == 3 and cv.get("WOULD_INSERT") == 3, str((ck, cd, cv)))
+    would = (ci.get("WOULD_INSERT", 0) + cs.get("WOULD_INSERT", 0), ck.get("WOULD_INSERT", 0) + cd.get("WOULD_INSERT", 0) + cv.get("WOULD_INSERT", 0))
+
+    say("== C4 interrupted/staged execution then completion, then idempotent re-run")
+    rc, m1, _ = run_backfill("identity-service", "execute", limit=3)
+    ok("C4 staged identity execution (limit 3) inserted only part", rc == 0 and 0 < ledger("identity_service") - i_before < would[0], str(ledger("identity_service") - i_before))
+    rc, m2, _ = run_backfill("identity-service", "execute")
+    rc3, m3, _ = run_backfill("ticketing-platform", "execute")
+    ok("C4 executions exit 0", rc == 0 and rc3 == 0)
+    ok("C4 identity ledger grew by exactly the predicted number", ledger("identity_service") - i_before == would[0], "%d vs %d" % (ledger("identity_service") - i_before, would[0]))
+    ok("C4 ticketing ledger grew by exactly the predicted number", ledger("ticketing_platform") - t_before == would[1], "%d vs %d" % (ledger("ticketing_platform") - t_before, would[1]))
+    i_after, t_after = ledger("identity_service"), ledger("ticketing_platform")
+    rc, m4, _ = run_backfill("identity-service", "execute"); rc5, m5, _ = run_backfill("ticketing-platform", "execute")
+    ok("C4 re-run is idempotent (no new events)", ledger("identity_service") == i_after and ledger("ticketing_platform") == t_after and rc == 0 and rc5 == 0)
+    rcv, _, _ = run_backfill("identity-service", "verify"); rcv2, _, _ = run_backfill("ticketing-platform", "verify")
+    ok("C4 verify mode reports nothing missing or conflicting (exit 0)", rcv == 0 and rcv2 == 0, "%s %s" % (rcv, rcv2))
+
+    say("== C5 exact event-level checks on the source ledgers")
+    ok("C5 every eligible identity legacy row has exactly one event (live link or historical)", num("identity_service", """
+        SELECT count(*) FROM (SELECT a.id FROM admin_user_audit a WHERE a.action IN ('STATUS','ROLES')
+        ) x WHERE (SELECT count(*) FROM audit_source_event e WHERE e.envelope->'metadata'->>'legacy_source'='admin_user_audit' AND (e.envelope->'metadata'->>'legacy_id')::bigint = x.id) <> 1""") == 0)
+    ok("C5 no legacy fact has two events (identity)", num("identity_service", """
+        SELECT count(*) FROM (SELECT envelope->'metadata'->>'legacy_source' s, envelope->'metadata'->>'legacy_id' i FROM audit_source_event
+        WHERE envelope->'metadata' ? 'legacy_id' GROUP BY 1,2 HAVING count(*) > 1) d""") == 0)
+    ok("C5 no legacy fact has two events (ticketing)", num("ticketing_platform", """
+        SELECT count(*) FROM (SELECT envelope->'metadata'->>'legacy_source' s, envelope->'metadata'->>'legacy_id' i, envelope->>'action' a FROM audit_source_event
+        WHERE envelope->'metadata' ? 'legacy_id' GROUP BY 1,2,3 HAVING count(*) > 1) d""") == 0)  # a device row legitimately yields REGISTERED and REVOKED
+    ok("C5 original timestamps preserved (ROLE_CHANGED 2025-01-10)", num("identity_service",
+        "SELECT count(*) FROM audit_source_event WHERE envelope->>'action'='ROLE_CHANGED' AND occurred_at = '2025-01-10T09:00:00Z'") == 1)
+    ok("C5 no e-mail address copied into any event", num("identity_service", "SELECT count(*) FROM audit_source_event WHERE envelope::text LIKE '%@example.test%'") == 0
+       and num("ticketing_platform", "SELECT count(*) FROM audit_source_event WHERE envelope::text LIKE '%@example.test%'") == 0)
+    ok("C5 legacy tables untouched (row counts)", num("identity_service", "SELECT count(*) FROM admin_user_audit") == 5 and num("ticketing_platform", "SELECT count(*) FROM checkin_records") == 4)
+
+    say("== C6 rollback rehearsal: the pre-import backup restores to the exact pre-import state in a scratch database")
+    R.cx("postgres", "sh", "-c", "dropdb -U postgres --if-exists qa_restore_id && createdb -U postgres qa_restore_id && pg_restore -U postgres -d qa_restore_id --no-owner /tmp/id.dump")
+    ok("C6 restored identity backup has exactly the pre-import ledger and legacy rows", num("qa_restore_id", "SELECT count(*) FROM audit_source_event") == i_before
+       and num("qa_restore_id", "SELECT count(*) FROM admin_user_audit") == 5)
+    R.cx("postgres", "sh", "-c", "dropdb -U postgres --if-exists qa_restore_id")
+
+    say("== C7 enable the relays: historical events travel through authenticated Kafka to the central store")
+    compose_files()
+    R.dc("up", "-d", "--no-build", "--force-recreate", "identity-service", "ticketing-platform", timeout=900, check=False)
+    for svc in ("identity-service", "ticketing-platform"): R.wait("healthy " + svc, lambda s=svc: healthy(s), 600, 3)
+    R.wait("ledgers published", lambda: num("identity_service", "SELECT count(*) FROM audit_delivery_state WHERE status<>'PUBLISHED'") == 0
+           and num("ticketing_platform", "SELECT count(*) FROM audit_delivery_state WHERE status<>'PUBLISHED'") == 0, 300, 3)
+    ok("C7 every ledger row PUBLISHED", True)
+    total = ledger("identity_service") + ledger("ticketing_platform")
+    R.wait("central caught up", lambda: R.central_count() >= total, 300, 3)
+    ok("C7 central holds every source event", R.central_count() == total, "%d vs %d" % (R.central_count(), total))
+    ok('C7 origin IMPORTED only for historical events', num('audit_service', "SELECT count(*) FROM audit_events WHERE origin='IMPORTED'") == num('audit_service', "SELECT count(*) FROM audit_events WHERE metadata ? 'historical_import'"))
+    src = {}
+    for db in ("identity_service", "ticketing_platform"):
+        for line in q(db, "SELECT event_id||'|'||fingerprint FROM audit_source_event").splitlines(): src[line.split("|")[0]] = line.split("|")[1]
+    cen = dict(l.split("|") for l in q("audit_service", "SELECT event_id||'|'||trim(fingerprint) FROM audit_events WHERE source_service IN ('identity-service','ticketing-platform')").splitlines())
+    ok("C7 exact event-level equality source ledgers == central (ids and fingerprints)", src == {k: v.strip() for k, v in cen.items()}, "%d/%d" % (len(src), len(cen)))
+    ok("C7 central historical events carry the marker and the unknown-actor state", num("audit_service",
+        "SELECT count(*) FROM audit_events WHERE origin='IMPORTED' AND metadata::text LIKE '%UNKNOWN_LEGACY_ACTOR%' AND metadata::text LIKE '%HISTORICAL_V1%'") >= 4)
+    ok("C7 no legacy e-mail in the central store", num("audit_service", "SELECT count(*) FROM audit_events e WHERE row_to_json(e)::text LIKE '%@example.test%'") == 0)
+    R.wait("reconciliation clean", lambda: num("audit_service", "SELECT count(*) FROM audit_reconciliation_runs WHERE status='COMPLETED' AND started_at > now() - interval '120 seconds'") >= 1
+           and num("audit_service", "SELECT count(*) FROM audit_reconciliation_items WHERE closed_at IS NULL AND kind IN ('MISSING_IN_CENTRAL','CONFLICT','ORPHAN_IN_CENTRAL')") == 0, 300, 5)
+    ok("C7 reconciliation completes with zero open MISSING/CONFLICT/ORPHAN", True)
+
+    say("== C8 ADMIN read path through NGINX shows the historical event with its original time")
+    st, body, _ = R.http("GET", "/api/admin/audit/events?action=ROLE_CHANGED&from=2025-01-01T00:00:00Z&to=2025-01-31T00:00:00Z&limit=10", None, t_admin)
+    ok("C8 ADMIN query finds the January 2025 historical ROLE_CHANGED", st == 200 and "2025-01-10" in json.dumps(body), "%s" % st)
+
+    say("== C9 legacy writer switch (compatibility off) keeps auditing")
+    before_legacy = num("identity_service", "SELECT count(*) FROM admin_user_audit")
+    compose_files(OVR)
+    R.dc("up", "-d", "--no-build", "--force-recreate", "identity-service", timeout=600, check=False)
+    R.wait("identity healthy", lambda: healthy("identity-service"), 300, 3)
+    t_admin = R.token(admin)
+    st, _, _ = R.http("PATCH", "/api/user/admin/users/%s/roles" % member_id, {"roles": ["USER"]}, t_admin)
+    ok("C9 role change accepted with the legacy writer off", st == 200, str(st))
+    ok("C9 no new admin_user_audit row", num("identity_service", "SELECT count(*) FROM admin_user_audit") == before_legacy)
+    ok("C9 the audit event still exists and reaches the central store", num("identity_service", "SELECT count(*) FROM audit_source_event WHERE envelope->>'action'='ROLE_CHANGED' AND occurred_at > now() - interval '5 minutes'") == 1)
+    R.wait("central has it", lambda: num("audit_service", "SELECT count(*) FROM audit_events WHERE action='ROLE_CHANGED' AND occurred_at > now() - interval '5 minutes'") >= 1, 120, 3)
+    ok("C9 central received the event produced with the legacy writer off", True)
+    bad = [k for k, v in R.RES.items() if not v]
+    say("FAILED:", bad)
+    say("TOTAL PASS %d FAIL %d" % (sum(1 for v in R.RES.values() if v), len(bad)))
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except Exception as e:
+        say("HARNESS ERROR", repr(e)); raise

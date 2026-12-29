@@ -1,0 +1,604 @@
+{
+  "generatedAt": "2026-12-15T05:48:21Z",
+  "scope": "round-2: static consistency of design artifacts + JSON-contract fixtures + Python/Node canonicalization vectors; NO Java tests, NO Docker, NO runtime experiments executed (E-01..E-12 NOT_EXECUTED)",
+  "summary": {
+    "total": 88,
+    "passed": 88,
+    "failed": []
+  },
+  "fixtureResults": {
+    "valid": [
+      {
+        "file": "admission-accepted.json",
+        "schemaValid": true,
+        "fingerprintMatches": true,
+        "pass": true,
+        "errors": []
+      },
+      {
+        "file": "admission-unauthenticated-rejected.json",
+        "schemaValid": true,
+        "fingerprintMatches": true,
+        "pass": true,
+        "errors": []
+      },
+      {
+        "file": "device-revoked.json",
+        "schemaValid": true,
+        "fingerprintMatches": true,
+        "pass": true,
+        "errors": []
+      },
+      {
+        "file": "offline-provisional-observation.json",
+        "schemaValid": true,
+        "fingerprintMatches": true,
+        "pass": true,
+        "errors": []
+      },
+      {
+        "file": "role-changed.json",
+        "schemaValid": true,
+        "fingerprintMatches": true,
+        "pass": true,
+        "errors": []
+      },
+      {
+        "file": "unicode-and-escapes.json",
+        "schemaValid": true,
+        "fingerprintMatches": true,
+        "pass": true,
+        "errors": []
+      }
+    ],
+    "invalid": [
+      {
+        "file": "absent-nullable-field.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": " should have required property 'causationId'"
+      },
+      {
+        "file": "bad-outcome.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".outcome should be equal to one of the allowed values"
+      },
+      {
+        "file": "fingerprint-mismatch.json",
+        "semantic": true,
+        "rejected": true,
+        "pass": true,
+        "reason": "fingerprint mismatch"
+      },
+      {
+        "file": "float-in-metadata.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".metadata['ratio'] should be string,integer,boolean,null"
+      },
+      {
+        "file": "missing-event-id.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": " should have required property 'eventId'"
+      },
+      {
+        "file": "nested-object-in-metadata.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".metadata['a'] should be string,integer,boolean,null"
+      },
+      {
+        "file": "provisional-marked-success.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".outcome should be equal to constant;  should match \"then\" schema"
+      },
+      {
+        "file": "secret-key-in-metadata.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".metadata should NOT be valid; .metadata property name 'api_key' is invalid"
+      },
+      {
+        "file": "timestamp-microseconds.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".occurredAt should match pattern \"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$\""
+      },
+      {
+        "file": "timestamp-no-millis.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".occurredAt should match pattern \"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$\""
+      },
+      {
+        "file": "timestamp-with-offset.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".occurredAt should match pattern \"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$\""
+      },
+      {
+        "file": "token-key-in-after.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".after should NOT be valid; .after property name 'access_token' is invalid"
+      },
+      {
+        "file": "unauthenticated-with-roles.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".actor.authorizedRoles should be null;  should match \"then\" schema"
+      },
+      {
+        "file": "unknown-top-level-field.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": " should NOT have additional properties"
+      },
+      {
+        "file": "unsafe-integer-in-metadata.json",
+        "semantic": false,
+        "rejected": true,
+        "pass": true,
+        "reason": ".metadata['big'] should be <= 9007199254740991"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check": "exists design/00-Executive-Summary.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/01-Current-System-Audit.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/02-Architecture-Overview.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/03-Architecture-Decision-Records.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/04-PostgreSQL-Database-Design.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/05-Data-Dictionary.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/06-Audit-Event-Contract.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/07-Audit-Event-Catalog.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/08-Transactional-Outbox-Design.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/09-Kafka-Architecture.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/10-Idempotency-And-Integrity.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/11-Reconciliation-And-Replay.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/12-Failure-Recovery.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/13-Identity-Integration.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/14-Ticketing-Integration.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/15-Online-Offline-Audit.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/16-Security-And-Threat-Model.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/17-Query-API-Contract.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/18-Retention-And-Backup.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/19-Deployment-And-Resource-Analysis.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/20-Admin-Audit-Center.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/21-Testing-Strategy.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/22-Implementation-Roadmap.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/23-Technical-Lead-Decision-Register.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/26-Technical-Lead-Round-2-Review.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/27-Source-Ledger-And-Relay-Revision.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/28-Reconciliation-Correctness.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/29-Kafka-Security-And-Reliability.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/30-Retention-Restore-And-Recovery.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/31-B07-B08-Compatibility.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/32-Nginx-And-API-Routing.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/33-Architecture-Baseline-v1.1-Proposal.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/final-design-report-vi.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists design/final-design-report-vi-round1.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/audit-event-catalog.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/source-audit-inventory.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/audit-event-schema.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/database-table-inventory.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/requirements-traceability.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/failure-scenario-matrix.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/audit-acceptance-criteria.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/audit-test-cases.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/cross-batch-obligations.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/canonicalization-vectors.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists qa/round2-test-reconciliation.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "audit-event-catalog.csv: parses, 46 rows, unique id",
+      "pass": true,
+      "detail": "rows=46"
+    },
+    {
+      "check": "source-audit-inventory.csv: parses, 37 rows, unique id",
+      "pass": true,
+      "detail": "rows=37"
+    },
+    {
+      "check": "database-table-inventory.csv: parses, 11 rows, unique table",
+      "pass": true,
+      "detail": "rows=11"
+    },
+    {
+      "check": "requirements-traceability.csv: parses, 22 rows, unique requirement",
+      "pass": true,
+      "detail": "rows=22"
+    },
+    {
+      "check": "failure-scenario-matrix.csv: parses, 33 rows, unique id",
+      "pass": true,
+      "detail": "rows=33"
+    },
+    {
+      "check": "audit-acceptance-criteria.csv: parses, 50 rows, unique id",
+      "pass": true,
+      "detail": "rows=50"
+    },
+    {
+      "check": "cross-batch-obligations.csv: parses, 22 rows, unique id",
+      "pass": true,
+      "detail": "rows=22"
+    },
+    {
+      "check": "audit-event-schema.json: valid JSON",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "audit-test-cases.json: valid JSON",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "every test case references an existing AC",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "every AC is covered by >=1 test case or assertion",
+      "pass": true,
+      "detail": "uncovered: "
+    },
+    {
+      "check": "round2 test inventory: 46 cases = 7 NEW + 12 EXTENDED + 2 REPURPOSED + 25 UNCHANGED",
+      "pass": true,
+      "detail": "{'NEW': 7, 'EXTENDED': 12, 'REPURPOSED': 2, 'UNCHANGED': 25}"
+    },
+    {
+      "check": "all tests NOT_EXECUTED",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "catalog actions match schema pattern",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "schema domains cover catalog domains",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "schema sourceService covers catalog sources",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "mandatory classes only MANDATORY/SUPPLEMENTARY",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "11 tables classified with allowed classes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "central REQUIRED_MVP tables == TL baseline (5)",
+      "pass": true,
+      "detail": "audit_events,audit_ingestion_failures,audit_source_checkpoints,audit_reconciliation_runs,audit_reconciliation_items"
+    },
+    {
+      "check": "source tables == audit_source_event + audit_delivery_state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "20 ADRs ADR-AUD-01..20 present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "each ADR has all 11 required sections",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "every referenced D-Axx exists in decision register",
+      "pass": true,
+      "detail": "missing: "
+    },
+    {
+      "check": "every referenced XA-xx exists in obligations",
+      "pass": true,
+      "detail": "missing: "
+    },
+    {
+      "check": "every referenced SRC-xx exists in inventory",
+      "pass": true,
+      "detail": "missing: "
+    },
+    {
+      "check": "every referenced TC-AUD-xxx exists",
+      "pass": true,
+      "detail": "missing: "
+    },
+    {
+      "check": "all 18 decisions D-A01..D-A18 dispositioned in docs 23 and 26",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "approved decisions per TL instruction",
+      "pass": true,
+      "detail": "APPROVED=9 OPEN=7"
+    },
+    {
+      "check": "R2-01..R2-15 not fabricated (text-not-supplied declared)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "27-Source-Ledger-And-Relay-Revision.md contains required normative terms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "28-Reconciliation-Correctness.md contains required normative terms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "29-Kafka-Security-And-Reliability.md contains required normative terms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "32-Nginx-And-API-Routing.md contains required normative terms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no stale v1.0 statements (api/audit/v1, 120 s window) outside history docs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "schema: metadata primitives are integer-only (no float)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "canonicalization vectors: Node agrees with Python reference on all vectors",
+      "pass": true,
+      "detail": "34/34"
+    },
+    {
+      "check": "canonicalization vectors: Python reference re-run reproduces stored expectations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Java canonicalizer NOT claimed (TC-AUD-043 NOT_EXECUTED)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "valid fixtures contain no forbidden key/value words",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "valid fixtures: schema + fingerprint (ajv 6.15, draft-07)",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "check": "invalid fixtures rejected",
+      "pass": true,
+      "detail": "15/15"
+    },
+    {
+      "check": "git status lists centralized-audit paths as untracked only",
+      "pass": true,
+      "detail": "2 entries"
+    },
+    {
+      "check": "nothing staged by this phase",
+      "pass": true,
+      "detail": "staged entries: 0"
+    }
+  ]
+}

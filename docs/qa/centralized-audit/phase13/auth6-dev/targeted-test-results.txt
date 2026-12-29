@@ -1,0 +1,13 @@
+[INFO] Running com.ticketing.identity.application.service.AccountLockoutRecorderTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.032 s
+[INFO] Running com.ticketing.identity.application.service.UserApplicationServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.401 s
+[INFO] Running com.ticketing.identity.config.SchedulingConfigurationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.485 s
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running com.ticketing.identity.audit.backfill.IdentityHistoricalBackfillIT
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.404 s
+[INFO] Running com.ticketing.identity.audit.IdentityAuditIntegrationIT
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.94 s
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

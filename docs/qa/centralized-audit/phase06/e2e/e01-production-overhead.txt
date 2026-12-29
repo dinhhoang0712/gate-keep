@@ -1,0 +1,4 @@
+E01PROD mode=OFF n=600 p50=10.43ms p95=26.14ms p99=45.70ms ledgerRows=0
+E01PROD mode=ON n=600 p50=14.11ms p95=29.77ms p99=64.71ms ledgerRows=1351
+E01PROD mode=ON n=600 p50=16.20ms p95=35.81ms p99=68.33ms ledgerRows=1351
+E01PROD mode=OFF n=600 p50=10.06ms p95=18.67ms p99=37.20ms ledgerRows=0

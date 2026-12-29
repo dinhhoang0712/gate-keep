@@ -1,0 +1,31 @@
+Isolated clean-install verification stack (ret-infra-verify), 2026-12-16T18:48:30Z
+Compose files: docker-compose.yml + docker/qa/compose.isolated.yml (+ image-tag overlay); NO compose.local.yml; generated throw-away env (not stored).
+--- containers
+broker-1|confluentinc/cp-kafka:7.5.0|Up 39 seconds (healthy)
+postgres-1|postgres:16-alpine|Up About a minute (healthy)
+zookeeper-1|confluentinc/cp-zookeeper:7.5.0|Up About a minute (healthy)
+frontend-1|qa-infra/frontend:verify|Up 3 minutes (healthy)
+audit-service-1|qa-infra/audit-service:verify|Up 3 minutes (healthy)
+ticketing-platform-1|qa-infra/ticketing-platform:verify|Up 3 minutes (healthy)
+identity-service-1|qa-infra/identity-service:verify|Up 3 minutes (healthy)
+kafka-ui-1|provectuslabs/kafka-ui:v0.7.2|Up 3 minutes (healthy)
+kafka-provision-1|confluentinc/cp-kafka:7.5.0|Exited (1) 3 minutes ago
+postgres-provision-1|postgres:16-alpine|Exited (2) 3 minutes ago
+kafka-security-init-1|confluentinc/cp-kafka:7.5.0|Exited (0) 2 minutes ago
+object-storage-1|69bd3c4d8d79|Up 3 minutes (healthy)
+--- image provenance (tag -> id)
+identity-service:dev-rev2 b4730bd055f6
+ticketing-platform:local b831c959f85f
+audit-service:local c2ae6959a1b1
+reliable-event-ticketing-frontend:local cc7ee173fdd2
+--- published ports
+broker-1 127.0.0.1:55092->9092/tcp
+postgres-1 127.0.0.1:55436->5432/tcp
+frontend-1 127.0.0.1:55173->8080/tcp
+ticketing-platform-1 127.0.0.1:55091->8080/tcp
+identity-service-1 127.0.0.1:55087->8087/tcp
+kafka-ui-1 127.0.0.1:55086->8080/tcp
+object-storage-1 127.0.0.1:55000->9000/tcp
+--- named volumes
+identity-service-keys kafka-data kafka-secrets object-storage-data postgres-data ticketing-platform-keys zk-data zk-log zk-secrets 
+--- idempotency: kafka topics/ACL (25 topics, 69 ACL entries, 28 resources) identical before/after 2 provisioning re-runs and after zookeeper+broker recreation; PG roles/owners/grants identical after 2 re-runs; dangling volumes 104 -> 104

@@ -1,0 +1,6 @@
+# E-01 (Testcontainers postgres:16-alpine random port; real B07 admission path from committed e686de8 via AdmissionITSupport; ledger emulated by 2 INSERTs appended in the same transaction; test-only code, no production change; 2 rounds x 300 measured scans per mode, 40 warm-up, alternating A/B)
+E01RESULT mode=OFF n=600 p50=12.25ms p95=24.01ms p99=34.26ms mean=13.61ms
+E01RESULT mode=ON n=600 p50=14.11ms p95=31.46ms p99=45.28ms mean=16.07ms
+E01RESULT overhead p50=+1.86ms (15.2%) p95=+7.45ms (31.0%) ; ledgerRows=680 acceptedRecords=1360
+[         1 tests successful      ]
+[         0 tests failed          ]

@@ -1,0 +1,35 @@
+# AUTH-2 backup manifest (2026-12-16 UTC) — artifacts live OUTSIDE the repository at D:/Dev/project-backups/audit-auth2 (content not reproduced here)
+tool: pg_dump -Fc via docker exec (PostgreSQL 16.14), source quiescent (application containers exited)
+7716406643f0a38c6f5cedd66ecac0e002b71f3e7d96cd46b646cdb51963ca71 *identity_service-20261216T165912Z.dump
+8f886f9ef6e9859a985a9efbcfc63993af5ce07b53dc362a83c0e411b598aec3 *ticketing_platform-20261216T165921Z.dump
+65977400d1a1efad016d0413ae6f51c6f0952aff09afaa208253e3e456648e06 *deep/globals-identity.sql
+1b3d595671abd841a079a59546291a4a8a73cf1a8db95626c53beb8de2cb73ac *deep/globals-ticketing.sql
+241607 identity_service-20261216T165912Z.dump
+1409236 ticketing_platform-20261216T165921Z.dump
+== identity_service-20261216T165912Z.dump.counts.src
+admin_user_audit 527
+flyway_schema_history 5
+outbox_events 768
+refresh_tokens 1132
+security_event 12
+user_roles 145
+user_tokens 119
+users 120
+== ticketing_platform-20261216T165921Z.dump.counts.src
+checkin_devices 200
+checkin_records 543
+coupons 0
+event_images 60
+event_views 8
+events 150
+flyway_schema_history 19
+outbox_events 2462
+payment_dispositions 12
+payment_financial_cases 10
+payment_provider_events 0
+payment_requests 351
+ticket_email_deliveries 2297
+ticket_types 342
+tickets 1380
+voided_tickets 350
+waitlist_entries 0

@@ -1,0 +1,45 @@
+## end offsets (post-upgrade)
+audit.events.dlt.v1:0:0
+audit.events.dlt.v1:1:0
+audit.events.dlt.v1:2:0
+audit.events.identity.v1:0:0
+audit.events.identity.v1:1:0
+audit.events.identity.v1:2:0
+audit.events.ticketing.v1:0:0
+audit.events.ticketing.v1:1:0
+audit.events.ticketing.v1:2:0
+email-verification-requested:0:895
+password-reset-requested:0:67
+payment-completed.DLT:0:0
+payment-completed:0:423
+payment-failed.DLT:0:0
+payment-failed:0:44
+payment-refunded:0:0
+ticket-issued.DLT:0:0
+ticket-issued:0:2297
+ticket-resend-requested.DLT:0:0
+ticket-resend-requested:0:0
+ticket-reserved.DLT:0:0
+ticket-reserved:0:11642
+ticket-voided.DLT:0:0
+ticket-voided:0:350
+waitlist-offered:0:125
+## groups (post-upgrade)
+ticketing-platform-catalog payment-refunded 0 0 0
+ticketing-platform-catalog payment-failed 0 44 44
+ticketing-platform-catalog payment-completed 0 423 423
+ticketing-platform-checkin ticket-voided 0 350 350
+ticketing-platform-notification password-reset-requested 0 67 67
+ticketing-platform-notification ticket-resend-requested 0 0 0
+ticketing-platform-notification ticket-issued 0 2297 2297
+ticketing-platform-notification ticket-voided 0 350 350
+ticketing-platform-notification email-verification-requested 0 895 895
+ticketing-platform-notification waitlist-offered 0 125 125
+## topics
+__consumer_offsets audit.events.dlt.v1 audit.events.identity.v1 audit.events.ticketing.v1 email-verification-requested password-reset-requested payment-completed payment-completed.DLT payment-failed payment-failed.DLT payment-refunded payment-refunded.DLT ticket-issued ticket-issued.DLT ticket-resend-requested ticket-resend-requested.DLT ticket-reserved ticket-reserved.DLT ticket-voided ticket-voided.DLT waitlist-offered waitlist-offered.DLT 
+## ACL principals (entry counts)
+      7 principal=User:audit-service
+      6 principal=User:identity-service
+      3 principal=User:kafka-ui
+     53 principal=User:ticketing-platform
+wildcard/anonymous ACL entries: 0

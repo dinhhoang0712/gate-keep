@@ -1,0 +1,25 @@
+obligation_id,source,obligation,target_batch,existing_register_id,owner,release_impact,decision_ref,status
+XC-01,CR-SCOPE-002,Approve MOCK-only scope change and issue BA delta (no in-place BA edit),B01,new,TL,BLOCKS B09 design,D-01,OPEN
+XC-02,F-01,Gate or remove outbound call in buyer sync; add negative IT; update mobile,B05/B13,new,TL approval then B05 targeted fix,"BLOCKS ""no external call"" claim",D-02,OPEN
+XC-03,F-02,Release config guard for forceOutcome; .env.example default false; setup docs,B14,new,TL,BLOCKS release candidate,D-03,OPEN
+XC-04,F-03,MOCK success-rate policy for release/demo,B05,new,TL,decision,D-04,OPEN
+XC-05,F-04 / XB-B11-01 / SUP-ENV-04,Revenue and CSV semantics for MOCK payments (simulated label vs excluded),B11,XB-B11-01,TL + B11,BLOCKS B11 design,D-05,OPEN
+XC-06,F-07,Execute 179-row remaining assertion worklist (79 P1),B15/B16,DWP-TC-MAP,QA,BLOCKS final acceptance,,OPEN
+XC-07,D-15 / XB-B08-01/02,Per-device sync watermark and offline uncertainty; revocation = unknown until sync,B08,XB-B08-01/02,B08,not release-blocking while refund disabled,,OPEN
+XC-08,XB-B07-01/02,Gate refuses scans while a refund claim is active and for CANCELLED events,B07,XB-B07-01/02,B07,B07 acceptance,,OPEN
+XC-09,F-10,B07 must list modified accepted B06 tests (EVENT_CANCELLED vs TICKET_VOIDED) and prove old QR/void invariants,B07,new,TL review at B07 gate,B07 acceptance,D-09,OPEN
+XC-10,B04 handoff,"Regression pack for reservation/hold/FREE/coupon/bundle (XB-16, XB-18, F04-22/23/26) when B09 changes coupon/pricing and B10 changes waitlist offers",B09/B10,"XB-16/18, SUP-IV-*, SUP-PR-*",B09/B10,regression,,OPEN
+XC-11,TC-ND-05,Notification-delivery assertion deferred by B06,B11,XB / TC-ND-05,B11,approved deferral,,OPEN
+XC-12,F-12 / TC-TKT-08-S1,Alert for unissued tickets > 5 min,B12,OI-B06-05,B12,supplementary,,OPEN
+XC-13,F-17 / XB-B06-ISO-01,Read-only reconciliation then authorized remediation of 274 + 52 voided rows and 8 orphan check-ins; reconcile 350 vs live DB; confirm none matches a current ticket id,B12,XB-B06-ISO-01,B12 + Owner authorization,data integrity,D-11,OPEN
+XC-14,OI-B06-07,"QR credential retention/redaction in outbox, email deliveries, terminal tickets",B12,OI-B06-07,B12,security,,OPEN
+XC-15,Section 11,Live read-only verification of protected payment d6344a95... and of runtime switches at an authorized checkpoint,B16 checkpoint,new,Owner + QA,live evidence,D-07,OPEN
+XC-16,F-15,"Close B02 FR-PAY-09 / AC-PAY-09-01 remainder via PAY-09-*, SUP-AD-* execution",B15/B16,WP-08B,QA,closure,,OPEN
+XC-17,B05/B06,"10 deferred isolated Playwright live regressions (SUP-WB-*, PAY-03-03, SUP-LG-11/12)",B13/B15/B16,DWP-TC-MAP,QA,regression,,OPEN
+XC-18,APP-07,"Load test (CT-13), offline tests, clock-skew test cases (no canonical AC today)",B08/B16,new,B16,core assignment,D-10,OPEN
+XC-19,PD-09,"Web/mobile parity: mobile checkout capabilities, MOCK test notice, ticket transfer UI",B13,new,B13,UI,,OPEN
+XC-20,B02,Distributed rate limiting (identity + ticketing),B14,B02 deferred,B14,security,,OPEN
+XC-21,XB-B12-01,"OSIV / pre-lock entity load audit of every new path, incl. payment sync gate fix",B12,XB-B12-01,B12,reliability,,OPEN
+XC-22,XB-B14-01,Route-policy matrix and rate-limit review (payments-per-window=20),B14,XB-B14-01,B14,security,,OPEN
+XC-23,B03 EVT-10,Event cancellation vs MOCK/FREE tickets: non-financial disposition wording in UI/email; no promise of money refund,B07/B08/B13,"XB-B07-02, F6-09",B13,UI/email,,OPEN
+XC-24,DWP-EXT-PAY,External provider interoperability G5-A..D,future,DWP-EXT-PAY,excluded,excluded from release,,OPEN

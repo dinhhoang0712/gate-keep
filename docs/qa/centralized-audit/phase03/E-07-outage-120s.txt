@@ -1,0 +1,29 @@
+E07 phase1 persisted=100 assigned=1 failures=0
+E07 PG STOPPED (outage 120s, max.poll.interval.ms=10000 => 12x)
+E07 during outage t+5s: paused=true running=true failures=2 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+10s: paused=true running=true failures=3 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+15s: paused=true running=true failures=4 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+20s: paused=true running=true failures=5 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+25s: paused=false running=true failures=5 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+30s: paused=true running=true failures=6 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+35s: paused=true running=true failures=7 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+40s: paused=true running=true failures=8 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+45s: paused=false running=true failures=8 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+50s: paused=true running=true failures=9 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+55s: paused=true running=true failures=10 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+60s: paused=true running=true failures=11 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+65s: paused=false running=true failures=11 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+70s: paused=true running=true failures=12 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+75s: paused=true running=true failures=13 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+80s: paused=true running=true failures=14 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+85s: paused=true running=true failures=15 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+90s: paused=false running=true failures=15 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+95s: paused=true running=true failures=16 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+100s: paused=true running=true failures=17 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+105s: paused=true running=true failures=18 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+110s: paused=false running=true failures=18 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+115s: paused=true running=true failures=19 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 during outage t+120s: paused=true running=true failures=20 dltCalls=0 assigned=1 revoked=0 persisted=100
+E07 PG STARTED
+E07 after outage: rows=200 drainedAfterRestartMs=2771 dltCalls=0 assigned=1 revoked=0 failures=20 paused=false
+E07 OBSERVATION: rows200=true noDLT=true noRebalanceLoop(assigned==1)=true => criteria observed MET (formal acceptance withheld: D-A14 unresolved)

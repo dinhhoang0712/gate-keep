@@ -1,0 +1,5 @@
+package com.ticketing.exp;
+
+class E01ProductionOnIT extends E01ProductionBase {
+    String mode() { return "ON"; }
+}

@@ -1,0 +1,138 @@
+{
+  "scope": "structural validation of the consolidation package only; no application tests run; no runtime or database access",
+  "generated_utc": "2026-12-13T06:53:19Z",
+  "checks": [
+    {
+      "check": "all 14 required documents and 10 CSV/MD artifacts present (manifest.json and validation-report.json are written by this script)",
+      "status": "PASS",
+      "details": "[]"
+    },
+    {
+      "check": "b05 reconciliation: 188 rows, ids identical to docs/qa/batch-05/test-cases.csv",
+      "status": "PASS",
+      "details": "188 rows"
+    },
+    {
+      "check": "original B05 dispositions preserved unchanged",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "no TC upgraded: only the 9 B05-VERIFIED rows carry a pass status; all others NOT_PASS_*",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "external-only class limited to SUP-SX-01..09 and TC-PAY-07-01",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "no financial/security invariant TC classified external-only except none",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "no row marks B06 evidence as verified (candidates only)",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "worklist has one row per non-verified TC (179)",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "reported B05 counts 9/25/9/10/4/131 match",
+      "status": "PASS",
+      "details": "{'NO_PER_TC_EVIDENCE_NOT_CLAIMED': 131, 'DEFERRED_ISOLATED_REGRESSION': 10, 'PARTIALLY_VERIFIED': 25, 'DEFERRED_EXTERNAL_DEPENDENCY': 9, 'OPERATIONAL_OR_MIGRATION_GATE_NOT_EXECUTED': 4, 'VERIFIED': 9}"
+    },
+    {
+      "check": "all 42 AC-PAY classified exactly once",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "AC treatment counts 20/1/17/3/1",
+      "status": "PASS",
+      "details": "{'MODIFY_ADD_MOCK_VARIANT': 1, 'RETAIN_REQUIRED_RELEASE': 20, 'RETAIN_SIMULATOR_ONLY': 17, 'RETAIN_HISTORICAL_PROTECTION': 3, 'EXCLUDE_FROM_RELEASE_ACCEPTANCE': 1}"
+    },
+    {
+      "check": "every FR id in impact table exists in canonical BA",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "finding ids unique, severities valid, none claims live verification",
+      "status": "PASS",
+      "details": "21 findings"
+    },
+    {
+      "check": "component classes valid; no component marked for deletion",
+      "status": "PASS",
+      "details": "33 components"
+    },
+    {
+      "check": "entry points never claim runtime verification",
+      "status": "PASS",
+      "details": "17 entry points"
+    },
+    {
+      "check": "obligation ids unique",
+      "status": "PASS",
+      "details": "24 obligations"
+    },
+    {
+      "check": "HEAD unchanged = 01ad01fff18f9706ccfa13cce5d891aa7fbad530",
+      "status": "PASS",
+      "details": "01ad01fff18f9706ccfa13cce5d891aa7fbad530"
+    },
+    {
+      "check": "every working-tree entry outside the two review folders belongs to B07/B08 areas (none in payment/catalog/ba/migrations<=V18); count at review start 67, now 64 (the B07 agent removed 3 scratch files under output/; not this review)",
+      "status": "PASS",
+      "details": "[]"
+    },
+    {
+      "check": "only new files under the two consolidation folders were added by this review",
+      "status": "PASS",
+      "details": "29 files"
+    },
+    {
+      "check": "no change to canonical BA, payment module, catalog module versus HEAD",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "nothing staged",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "tags unchanged (5 annotated batch tags)",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "BA manifest hashes (59 files) still match; BA not modified",
+      "status": "PASS",
+      "details": "[]"
+    },
+    {
+      "check": "secret/QR/JWT pattern scan of all new artifacts: 0 hits",
+      "status": "PASS",
+      "details": "[]"
+    }
+  ],
+  "summary": {
+    "pass": 24,
+    "fail": 0,
+    "total": 24
+  },
+  "not_verified": [
+    "live database state (protected payment, voided_tickets 350, checkin_records 10)",
+    "running processes (tunnel/proxy)",
+    "effective runtime configuration flags",
+    "B06 backend 803 tests (reported, not re-run)",
+    "remote repository state"
+  ]
+}

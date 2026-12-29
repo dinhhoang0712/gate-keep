@@ -1,0 +1,152 @@
+# preflight ticketing 2026-12-16T16:49:22Z container=postgres-ticketing-platform db=ticketing_platform
+== 1 session and clock
+ transaction_read_only 
+-----------------------
+ on
+(1 row)
+
+ TimeZone 
+----------
+ UTC
+(1 row)
+
+== 2 flyway history (compare with the expected list in the runbook)
+ installed_rank | version |                description                 | success |  checksum   
+----------------+---------+--------------------------------------------+---------+-------------
+              1 | 1       | init                                       | t       |   652688754
+              2 | 2       | add outbox infrastructure                  | t       |  1299966612
+              3 | 3       | add payment                                | t       |   780599662
+              4 | 4       | add checkin                                | t       |  1481170451
+              5 | 5       | add ticket owner                           | t       |  -709890710
+              6 | 6       | payment providers                          | t       |   977570829
+              7 | 7       | organizers and event details               | t       |  -975742441
+              8 | 8       | ticket lifecycle                           | t       |  -229923699
+              9 | 9       | pricing coupons bundles                    | t       |    -1590444
+             10 | 10      | waitlist                                   | t       |  1523184921
+             11 | 11      | event management details                   | t       | -1587140638
+             12 | 12      | ticket email deliveries                    | t       |  1194235204
+             13 | 13      | track vnpay refunds                        | t       |  -682115695
+             14 | 14      | event lifecycle integrity                  | t       |  -386447051
+             15 | 15      | event image object storage                 | t       |   576138208
+             16 | 16      | reservation inventory integrity            | t       |  -892570144
+             17 | 17      | payment reconciliation and financial cases | t       |   532635762
+             18 | 18      | ticket lineage integrity                   | t       |  1375227716
+             19 | 19      | checkin idempotency scoping                | t       |  -615976005
+(19 rows)
+
+== 3 source inventory (retained as authoritative business data; imported as audit projections only)
+     source      |      outcome      | rows |           first_at            |            last_at            
+-----------------+-------------------+------+-------------------------------+-------------------------------
+ checkin_records | ACCEPTED          |  287 | 2026-12-11 12:53:01.838105+00 | 2026-12-13 09:33:27.145825+00
+ checkin_records | DEVICE_NOT_FOUND  |    1 | 2026-12-13 05:41:08.132898+00 | 2026-12-13 05:41:08.132898+00
+ checkin_records | DEVICE_REVOKED    |   30 | 2026-12-13 05:52:48.079024+00 | 2026-12-13 09:33:26.942389+00
+ checkin_records | DUPLICATE         |  197 | 2026-12-11 12:53:01.939038+00 | 2026-12-13 09:33:26.45219+00
+ checkin_records | EVENT_CANCELLED   |    8 | 2026-12-13 05:53:16.132952+00 | 2026-12-13 09:33:27.268608+00
+ checkin_records | INVALID_SIGNATURE |   14 | 2026-12-13 05:52:58.75896+00  | 2026-12-13 09:33:26.990281+00
+ checkin_records | TICKET_VOIDED     |    1 | 2026-12-12 14:48:14.247835+00 | 2026-12-12 14:48:14.247835+00
+ checkin_records | WRONG_EVENT       |    5 | 2026-12-13 05:52:58.800534+00 | 2026-12-13 09:33:27.039113+00
+(8 rows)
+
+     source      | status  | rows | revoked 
+-----------------+---------+------+---------
+ checkin_devices | ACTIVE  |  182 |       0
+ checkin_devices | REVOKED |   18 |      18
+(2 rows)
+
+        source        | rows 
+----------------------+------
+ payment_dispositions |   12
+(1 row)
+
+         source          | rows 
+-------------------------+------
+ payment_financial_cases |   10
+(1 row)
+
+== 4 central audit objects already present? (expected absent before the audit migrations)
+ audit_source_event | audit_delivery_state 
+--------------------+----------------------
+                    | 
+(1 row)
+
+== 5 financial baseline (every figure must be identical after cutover)
+        t         |  status   | rows 
+------------------+-----------+------
+ payment_requests | COMPLETED |  320
+ payment_requests | FAILED    |   30
+ payment_requests | PENDING   |    1
+(3 rows)
+
+            t            | count 
+-------------------------+-------
+ payment_provider_events |     0
+(1 row)
+
+       t        | count 
+----------------+-------
+ voided_tickets |   350
+(1 row)
+
+    t    |   status    | count 
+---------+-------------+-------
+ tickets | CANCELLED   |   243
+ tickets | ISSUED      |  1112
+ tickets | RESERVED    |     1
+ tickets | TRANSFERRED |    22
+ tickets | VOID        |     2
+(5 rows)
+
+== 9 database, schema, ownership and role inventory (catalog metadata only; no password material is read)
+         db         |     owner     | encoding |                                      server_version                                      
+--------------------+---------------+----------+------------------------------------------------------------------------------------------
+ ticketing_platform | ticketing_app | UTF8     | PostgreSQL 16.14 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ schema |     owner     
+--------+---------------
+ public | ticketing_app
+(1 row)
+
+ schemaname |     owner     | tables 
+------------+---------------+--------
+ public     | ticketing_app |     17
+(1 row)
+
+       table_name        | approx_rows 
+-------------------------+-------------
+ checkin_devices         |         184
+ checkin_records         |         458
+ coupons                 |          -1
+ event_images            |          60
+ event_views             |           7
+ events                  |         139
+ flyway_schema_history   |          -1
+ outbox_events           |        2396
+ payment_dispositions    |          -1
+ payment_financial_cases |          -1
+ payment_provider_events |          -1
+ payment_requests        |         257
+ ticket_email_deliveries |        2207
+ ticket_types            |         326
+ tickets                 |        1380
+ voided_tickets          |         334
+ waitlist_entries        |          -1
+(17 rows)
+
+    rolname    | rolsuper | rolcreatedb | rolcreaterole | rolcanlogin | rolconnlimit 
+---------------+----------+-------------+---------------+-------------+--------------
+ postgres      | t        | t           | t             | t           |           -1
+ ticketing_app | f        | f           | f             | t           |           -1
+(2 rows)
+
+ member | member_of 
+--------+-----------
+(0 rows)
+
+      table_name      |             trigger_name             
+----------------------+--------------------------------------
+ payment_dispositions | trg_payment_dispositions_append_only
+ payment_requests     | trg_payment_requests_guard
+ tickets              | trg_tickets_lineage_guard
+(3 rows)
+

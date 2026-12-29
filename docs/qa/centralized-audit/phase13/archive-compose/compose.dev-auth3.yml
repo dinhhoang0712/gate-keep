@@ -1,0 +1,49 @@
+# AUTH-3 Development deployment override (applied on top of docker-compose.yml of the ACCEPTANCE snapshot; use with -p reliable-event-ticketing).
+# 1. PostgreSQL target volume: a NEW, explicitly named volume (never reliable-event-ticketing_postgres-data, which is a stale snapshot).
+# 2. Kafka/ZooKeeper: the EXISTING broker data, ZooKeeper data/log and secrets volumes are attached by name so the topics, consumer-group offsets
+#    and cluster metadata survive the SASL/SCRAM upgrade (they were anonymous volumes; a re-created container would otherwise start empty).
+# 3. Payment capabilities are passed to the container explicitly: MOCK/FREE only, every VNPay capability off, force outcome off.
+# Volume names are environment specific; they were identified from `docker inspect` of the running Development containers on 2026-12-16.
+services:
+  postgres:
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+  zookeeper:
+    volumes:
+      - zk-data:/var/lib/zookeeper/data
+      - zk-log:/var/lib/zookeeper/log
+      - zk-secrets:/etc/zookeeper/secrets
+  broker:
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+      - kafka-secrets:/etc/kafka/secrets
+  ticketing-platform:
+    environment:
+      TICKETING_PAYMENT_PROVIDER: mock
+      TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME: "false"
+      TICKETING_PAYMENT_MOCK_ENABLED: "true"
+      TICKETING_PAYMENT_MOCK_CUSTOMER_CHECKOUT_ENABLED: "true"
+      TICKETING_PAYMENT_VNPAY_ENABLED: "false"
+      TICKETING_PAYMENT_VNPAY_INITIATION_ENABLED: "false"
+      TICKETING_PAYMENT_VNPAY_RECOVERY_ENABLED: "false"
+      TICKETING_PAYMENT_VNPAY_REFUND_ENABLED: "false"
+      TICKETING_PAYMENT_VNPAY_ENVIRONMENT: VNPAY_SANDBOX
+volumes:
+  postgres-data:
+    name: reliable-event-ticketing_postgres-audit-target-data
+  zk-data:
+    external: true
+    name: 1e65b46441182c20009c118dc99f9b33cc9a740208a1efdae72e31332c958cd9
+  zk-log:
+    external: true
+    name: 76e10d6071b69adade4a401a8085c8ff33cfa695b6ab05f59f75d194e681fb49
+  zk-secrets:
+    external: true
+    name: f3ac63c8cb4018a73528708d453d9b6ec9b491726517ad5e45a000c443fd5d34
+  kafka-data:
+    external: true
+    name: a0294a8de1135a0bd825ad4c2dadf9b8f0d60803f63eb35e09b59d7bdd1ebc10
+  kafka-secrets:
+    external: true
+    name: 6e15ed1d11a3b25bb023695e014fcd608dcfe25c1fb8d94b19605b2b11086213

@@ -1,0 +1,79 @@
+import java.sql.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+import org.apache.kafka.clients.producer.*;
+import org.apache.kafka.clients.consumer.*;
+import org.apache.kafka.clients.admin.*;
+import org.apache.kafka.common.serialization.*;
+
+public class E02 {
+  static final String URL="jdbc:postgresql://127.0.0.1:55432/e02_ticketing", BS="127.0.0.1:59092", TOPIC="e02b.audit.ticketing.v1";
+  static Connection conn(String app) throws Exception { Properties p=new Properties(); p.put("user","postgres"); p.put("password","scratchpw"); p.put("ApplicationName",app); return DriverManager.getConnection(URL,p); }
+  static final AtomicInteger sent=new AtomicInteger(), acked=new AtomicInteger(), staleNoop=new AtomicInteger();
+  static volatile boolean stop=false;
+
+  static void worker(String name, KafkaProducer<String,String> kp, int batch, int leaseSec) {
+    try(Connection c=conn("relay-"+name)){ c.setAutoCommit(false);
+      while(!stop){
+        List<UUID> ids=new ArrayList<>(); List<UUID> toks=new ArrayList<>();
+        try(PreparedStatement ps=c.prepareStatement("WITH c AS (SELECT event_id FROM audit_delivery_state WHERE status<>'PUBLISHED' AND next_attempt_at<=now() AND (status='PENDING' OR lease_expires_at<now()) ORDER BY next_attempt_at,event_id LIMIT ? FOR UPDATE SKIP LOCKED) UPDATE audit_delivery_state d SET status='CLAIMED',claim_owner=?,claim_token=gen_random_uuid(),lease_expires_at=now()+(?||' seconds')::interval,attempts=attempts+1,updated_at=now() FROM c WHERE d.event_id=c.event_id RETURNING d.event_id,d.claim_token")){
+          ps.setInt(1,batch); ps.setString(2,name); ps.setString(3,Integer.toString(leaseSec)); ResultSet rs=ps.executeQuery(); while(rs.next()){ids.add(rs.getObject(1,UUID.class)); toks.add(rs.getObject(2,UUID.class));} }
+        c.commit(); // T1 committed: locks released BEFORE any network call
+        if(ids.isEmpty()){ Thread.sleep(200); continue; }
+        List<Future<RecordMetadata>> fs=new ArrayList<>();
+        for(int i=0;i<ids.size();i++){ String env; try(PreparedStatement ps=c.prepareStatement("SELECT envelope::text FROM audit_source_event WHERE event_id=?")){ ps.setObject(1,ids.get(i)); ResultSet rs=ps.executeQuery(); rs.next(); env=rs.getString(1);} c.commit();
+          fs.add(kp.send(new ProducerRecord<>(TOPIC,ids.get(i).toString(),env))); sent.incrementAndGet(); }
+        for(int i=0;i<ids.size();i++){ boolean ok; try{ fs.get(i).get(); ok=true; }catch(Exception e){ ok=false; }
+          if(ok){ try(PreparedStatement ps=c.prepareStatement("UPDATE audit_delivery_state SET status='PUBLISHED',published_at=now(),claim_owner=NULL,claim_token=NULL,lease_expires_at=NULL,updated_at=now() WHERE event_id=? AND claim_token=? AND status='CLAIMED'")){ ps.setObject(1,ids.get(i)); ps.setObject(2,toks.get(i)); int n=ps.executeUpdate(); if(n==1) acked.incrementAndGet(); else staleNoop.incrementAndGet(); } c.commit(); }
+          else { try(PreparedStatement ps=c.prepareStatement("UPDATE audit_delivery_state SET status='PENDING',claim_token=NULL,lease_expires_at=NULL,claim_owner=NULL,last_error='SEND_FAILED',next_attempt_at=now()+interval '1 second',updated_at=now() WHERE event_id=? AND claim_token=?")){ ps.setObject(1,ids.get(i)); ps.setObject(2,toks.get(i)); ps.executeUpdate(); } c.commit(); } }
+      }
+    } catch(Exception e){ System.out.println("worker "+name+" error "+e); }
+  }
+  static String q(Connection c,String sql) throws Exception { try(Statement s=c.createStatement(); ResultSet r=s.executeQuery(sql)){ StringBuilder b=new StringBuilder(); int n=r.getMetaData().getColumnCount(); while(r.next()){ for(int i=1;i<=n;i++) b.append(r.getString(i)).append(i<n?",":""); b.append(";"); } return b.toString(); } }
+  static void seed(Connection c,int n) throws Exception { try(Statement s=c.createStatement()){ s.execute("INSERT INTO audit_source_event(event_id,schema_version,fingerprint,envelope,occurred_at) SELECT gen_random_uuid(),'1.0',repeat('a',64),jsonb_build_object('n',g),now() FROM generate_series(1,"+n+") g"); s.execute("INSERT INTO audit_delivery_state(event_id) SELECT event_id FROM audit_source_event e WHERE NOT EXISTS (SELECT 1 FROM audit_delivery_state d WHERE d.event_id=e.event_id)"); } }
+  public static void main(String[] a) throws Exception {
+    String docker=a[0];
+    try(Connection m=conn("monitor")){
+      try(Statement s=m.createStatement()){ s.execute("DROP TABLE IF EXISTS audit_delivery_state; DROP TABLE IF EXISTS audit_source_event;");
+        s.execute("CREATE TABLE audit_source_event(source_seq BIGSERIAL PRIMARY KEY,event_id UUID NOT NULL UNIQUE,schema_version VARCHAR(8) NOT NULL,fingerprint CHAR(64) NOT NULL CHECK (fingerprint ~ '^[0-9a-f]{64}$'),envelope JSONB NOT NULL,occurred_at TIMESTAMPTZ NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())");
+        s.execute("CREATE TABLE audit_delivery_state(event_id UUID PRIMARY KEY REFERENCES audit_source_event(event_id),status VARCHAR(10) NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','CLAIMED','PUBLISHED')),claim_owner VARCHAR(64),claim_token UUID,lease_expires_at TIMESTAMPTZ,attempts INT NOT NULL DEFAULT 0,next_attempt_at TIMESTAMPTZ NOT NULL DEFAULT now(),last_error VARCHAR(200),published_at TIMESTAMPTZ,updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),CONSTRAINT chk_claim_shape CHECK ((status='CLAIMED')=(claim_token IS NOT NULL AND lease_expires_at IS NOT NULL)),CONSTRAINT chk_published CHECK ((status='PUBLISHED')=(published_at IS NOT NULL)))");
+        s.execute("CREATE INDEX idx_delivery_open ON audit_delivery_state(next_attempt_at) WHERE status<>'PUBLISHED'"); }
+      m.setAutoCommit(true);
+      Map<String,Object> pp=new HashMap<>(Map.of("bootstrap.servers",BS,"key.serializer",StringSerializer.class,"value.serializer",StringSerializer.class,"max.block.ms",30000,"delivery.timeout.ms",60000,"request.timeout.ms",10000));
+      try(Admin ad=Admin.create(Map.of("bootstrap.servers",BS))){ ad.createTopics(List.of(new NewTopic(TOPIC,3,(short)1))).all().get(); }
+      KafkaProducer<String,String> kp=new KafkaProducer<>(pp);
+      // ---- Phase A: 4 workers drain 2000 events
+      seed(m,2000); ExecutorService ex=Executors.newFixedThreadPool(4); for(int i=0;i<4;i++){ int k=i; ex.submit(()->worker("w"+k,kp,50,20)); }
+      long t0=System.currentTimeMillis(); while(!q(m,"SELECT count(*) FROM audit_delivery_state WHERE status<>'PUBLISHED'").equals("0;") && System.currentTimeMillis()-t0<60000) Thread.sleep(300);
+      System.out.println("E02 PhaseA drained=2000 events in "+(System.currentTimeMillis()-t0)+"ms; status="+q(m,"SELECT status,count(*) FROM audit_delivery_state GROUP BY 1")+" sent="+sent+" acked="+acked+" staleNoop="+staleNoop);
+      // ---- Phase B: broker paused mid-send
+      seed(m,300); Thread.sleep(150); // let workers claim
+      new ProcessBuilder(docker,"pause","qa-audit-r2-broker").inheritIO().start().waitFor(); System.out.println("E02 PhaseB broker PAUSED");
+      Thread.sleep(6000);
+      System.out.println("E02 PhaseB while-paused: status="+q(m,"SELECT status,count(*) FROM audit_delivery_state GROUP BY 1"));
+      System.out.println("E02 PhaseB open worker transactions (xact_start not null, app like relay-%): "+q(m,"SELECT count(*) FROM pg_stat_activity WHERE application_name LIKE 'relay-%' AND xact_start IS NOT NULL AND state<>'idle'")+" idle-in-transaction: "+q(m,"SELECT count(*) FROM pg_stat_activity WHERE application_name LIKE 'relay-%' AND state LIKE 'idle in transaction%'"));
+      System.out.println("E02 PhaseB worker session states: "+q(m,"SELECT application_name,state,wait_event_type FROM pg_stat_activity WHERE application_name LIKE 'relay-%' ORDER BY 1"));
+      m.setAutoCommit(false);
+      try{ String r=q(m,"SELECT count(*) FROM (SELECT 1 FROM audit_delivery_state WHERE status='CLAIMED' FOR UPDATE NOWAIT) x"); System.out.println("E02 PhaseB NOWAIT lock probe over CLAIMED rows: acquired, count="+r+" (=> no row locks held by workers)"); } catch(SQLException e){ System.out.println("E02 PhaseB NOWAIT probe FAILED: "+e.getMessage()); }
+      m.rollback(); m.setAutoCommit(true);
+      System.out.println("E02 PhaseB pg_locks held by relay sessions (non-virtualxid): "+q(m,"SELECT count(*) FROM pg_locks l JOIN pg_stat_activity a USING(pid) WHERE a.application_name LIKE 'relay-%' AND l.locktype NOT IN ('virtualxid') AND l.granted"));
+      // stale token: force expiry of one claim, reclaim by a manual second claimer, then old-token ack must be no-op
+      String ev=q(m,"SELECT event_id||'|'||claim_token FROM audit_delivery_state WHERE status='CLAIMED' LIMIT 1").replace(";","");
+      if(!ev.isEmpty()){ String[] p=ev.split("\\|"); m.createStatement().execute("UPDATE audit_delivery_state SET lease_expires_at=now()-interval '1 second' WHERE event_id='"+p[0]+"'");
+        m.createStatement().execute("UPDATE audit_delivery_state SET claim_token=gen_random_uuid() WHERE event_id='"+p[0]+"' AND lease_expires_at<now()"); // simulates reclaim by another worker
+        int n=m.createStatement().executeUpdate("UPDATE audit_delivery_state SET status='PUBLISHED',published_at=now(),claim_owner=NULL,claim_token=NULL,lease_expires_at=NULL WHERE event_id='"+p[0]+"' AND claim_token='"+p[1]+"' AND status='CLAIMED'");
+        System.out.println("E02 stale-token ack rows updated="+n+" (expect 0)"); }
+      new ProcessBuilder(docker,"unpause","qa-audit-r2-broker").inheritIO().start().waitFor(); System.out.println("E02 PhaseB broker UNPAUSED");
+      t0=System.currentTimeMillis(); while(!q(m,"SELECT count(*) FROM audit_delivery_state WHERE status<>'PUBLISHED'").equals("0;") && System.currentTimeMillis()-t0<120000) Thread.sleep(500);
+      System.out.println("E02 PhaseB drained after unpause in "+(System.currentTimeMillis()-t0)+"ms; status="+q(m,"SELECT status,count(*),sum(attempts) FROM audit_delivery_state GROUP BY 1"));
+      stop=true; ex.shutdown(); ex.awaitTermination(30,TimeUnit.SECONDS); kp.close();
+      // verify no lost rows: distinct event ids on topic == 2300
+      Set<String> keys=new HashSet<>(); int total=0;
+      try(KafkaConsumer<String,String> c=new KafkaConsumer<>(Map.of("bootstrap.servers",BS,"group.id","e02-verify","auto.offset.reset","earliest","key.deserializer",StringDeserializer.class,"value.deserializer",StringDeserializer.class))){ c.subscribe(List.of(TOPIC)); int empty=0; while(empty<4){ ConsumerRecords<String,String> r=c.poll(java.time.Duration.ofSeconds(2)); if(r.isEmpty()) empty++; else {empty=0; for(ConsumerRecord<String,String> x:r){keys.add(x.key()); total++;}} } }
+      System.out.println("E02 topic: records="+total+" distinct event ids="+keys.size()+" duplicates="+(total-keys.size())+" ; ledger rows="+q(m,"SELECT count(*) FROM audit_source_event")+" staleNoop(app)="+staleNoop);
+      System.out.println("E02 not-published rows missing from topic="+q(m,"SELECT count(*) FROM audit_delivery_state WHERE status<>'PUBLISHED'"));
+    }
+    System.exit(0);
+  }
+}

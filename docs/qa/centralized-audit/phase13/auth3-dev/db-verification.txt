@@ -1,0 +1,61 @@
+## flyway identity_service: 1,2,3,4,5,6,7,8
+## flyway ticketing_platform: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23
+## flyway audit_service: 1,2,3,4
+## connections
+ERROR:  aggregate functions are not allowed in GROUP BY
+LINE 1: select datname||':'||usename||'='||count(*) from pg_stat_act...
+                                           ^
+## ledger owner
+identity_service|identity_app
+ticketing_platform|ticketing_app
+## tables owned by runtime roles (must be 0)
+0
+0
+0
+## runtime privileges on ledger
+identity_runtime|t|f|f|f
+ticketing_runtime|t|f|f|f
+audit_app update/delete audit_events|f|f
+## old databases untouched? old PG containers: postgres-provision Exited (0) 2 minutes ago
+postgres-identity-service Exited (0) 5 minutes ago
+postgres-ticketing-platform Exited (0) 5 minutes ago
+## connections by role
+audit_service:audit_app|10
+identity_service:identity_runtime|10
+ticketing_platform:ticketing_runtime|10
+## financial/legacy baseline (post-migration)
+payment_requests COMPLETED 320
+payment_requests FAILED 30
+payment_requests PENDING 1
+voided_tickets 350
+tickets CANCELLED 243
+tickets ISSUED 1112
+tickets RESERVED 1
+tickets TRANSFERRED 22
+tickets VOID 2
+payment_provider_events 0
+payment_financial_cases 10
+payment_dispositions 12
+checkin_records_legacy 543
+checkin_devices 200
+admin_user_audit 527
+security_event 12
+users 120
+## financial tables md5 now vs pre-cutover (rows may only grow via new labelled tests)
+payment_requests now=86d4eb2223859bcaa4316ed59f6c97cd pre=86d4eb2223859bcaa4316ed59f6c97cd
+payment_provider_events now=d41d8cd98f00b204e9800998ecf8427e pre=d41d8cd98f00b204e9800998ecf8427e
+payment_financial_cases now=1e90661df83e487bfb51b919fc890f99 pre=1e90661df83e487bfb51b919fc890f99
+payment_dispositions now=c8c0f3c63312565a5815ae95dee5a637 pre=c8c0f3c63312565a5815ae95dee5a637
+voided_tickets now=e4b445b93649b77db1d3e1231e09bb56 pre=e4b445b93649b77db1d3e1231e09bb56
+## ledger/delivery counts
+identity ledger 0
+ticketing ledger 0
+## legacy writer still active (AUTH-3 constraint: both legacy writers stay on)
+role change via API -> 200 | admin_user_audit/security_event before 527/12 after 528/12
+## historical financial integrity after smoke
+payment_provider_events now=d41d8cd98f00b204e9800998ecf8427e pre=d41d8cd98f00b204e9800998ecf8427e
+payment_financial_cases now=1e90661df83e487bfb51b919fc890f99 pre=1e90661df83e487bfb51b919fc890f99
+payment_dispositions now=c8c0f3c63312565a5815ae95dee5a637 pre=c8c0f3c63312565a5815ae95dee5a637
+voided_tickets now=e4b445b93649b77db1d3e1231e09bb56 pre=e4b445b93649b77db1d3e1231e09bb56
+payment_requests historical rows (created before cutover) now=86d4eb2223859bcaa4316ed59f6c97cd (pre = full-table md5 86d4eb2223859bcaa4316ed59f6c97cd; new rows are labelled smoke data)
+payment_requests PENDING: 1

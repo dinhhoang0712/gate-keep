@@ -1,0 +1,5 @@
+# WP12-10 clean backend reactor regression on the acceptance tree (mvnw -B -ntp clean verify -Pintegration-tests, run from backend/)
+started 20:07 +07 2026-12-16; BUILD SUCCESS
+surefire: audit-contract 72, audit-service 10, identity-service 50, ticketing-platform 366 = 498 (0 failures, 0 errors, 0 skipped)
+failsafe: audit-service 58, identity-service 74, ticketing-platform 529 = 661 (0 failures, 0 errors, 0 skipped)
+total 1159 executed, 0 failed, 0 skipped

@@ -1,0 +1,38 @@
+{
+  "eventId": "0193e0a0-0000-7000-8000-000000000002",
+  "schemaVersion": "1.0",
+  "sourceService": "identity-service",
+  "sourceSeq": 17,
+  "domain": "IDENTITY",
+  "actor": {
+    "type": "USER",
+    "id": "7a1e3c40-2b6d-4d1a-8f3e-aa00bb11cc22",
+    "authorizedRoles": [
+      "ADMIN"
+    ],
+    "roleSource": "SERVER_RESOLVED"
+  },
+  "action": "ROLE_CHANGED",
+  "resource": {
+    "type": "USER",
+    "id": "11111111-2222-4333-8444-555555555555"
+  },
+  "scope": {
+    "eventId": null
+  },
+  "outcome": "SUCCESS",
+  "reasonCode": null,
+  "occurredAt": "2026-12-13T09:00:00.000Z",
+  "clientObservedAt": null,
+  "correlationId": "corr-8d2a",
+  "causationId": null,
+  "requestId": "req-31f0",
+  "before": {
+    "roles": "USER"
+  },
+  "after": {
+    "roles": "USER,ORGANIZER"
+  },
+  "metadata": null,
+  "fingerprint": "e5b799a4d6f962fa26d4bdd0ad6f6541de014573d5084d787b1f4b82cd144aa5"
+}

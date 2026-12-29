@@ -1,0 +1,63 @@
+# preflight-env 2026-12-16T16:45:24Z
+== containers (name | image | status | ports)
+broker | confluentinc/cp-kafka:7.5.0 | Up 13 hours (healthy) | 127.0.0.1:9092->9092/tcp, 127.0.0.1:29092->29092/tcp
+frontend | a0322f368d2b | Exited (0) 2 weeks ago | 
+identity-service | de32298c9c41 | Exited (143) 2 weeks ago | 
+kafka-ui | provectuslabs/kafka-ui:v0.7.2 | Up 13 hours (healthy) | 127.0.0.1:8086->8080/tcp
+object-storage | 69bd3c4d8d79 | Up 13 hours (healthy) | 127.0.0.1:9000-9001->9000-9001/tcp
+postgres-identity-service | postgres:16-alpine | Up 13 hours (healthy) | 127.0.0.1:5436->5432/tcp
+postgres-ticketing-platform | postgres:16-alpine | Up 13 hours (healthy) | 127.0.0.1:5437->5432/tcp
+qa-b08-live-audit-service-1 | qa-b08/audit-service:live | Up 12 minutes (healthy) | 8092-8093/tcp
+qa-b08-live-broker-1 | confluentinc/cp-kafka:7.5.0 | Up 14 minutes (healthy) | 127.0.0.1:56092->9092/tcp
+qa-b08-live-frontend-1 | 9acc79b800e8 | Up 12 minutes (healthy) | 127.0.0.1:56173->8080/tcp
+qa-b08-live-identity-service-1 | qa-b08/identity-service:live | Up 13 minutes (healthy) | 127.0.0.1:56087->8087/tcp
+qa-b08-live-kafka-provision-1 | confluentinc/cp-kafka:7.5.0 | Exited (0) 13 minutes ago | 
+qa-b08-live-kafka-security-init-1 | confluentinc/cp-kafka:7.5.0 | Exited (0) 14 minutes ago | 
+qa-b08-live-object-storage-1 | 69bd3c4d8d79 | Up 14 minutes (healthy) | 127.0.0.1:56000->9000/tcp
+qa-b08-live-postgres-1 | postgres:16-alpine | Up 14 minutes (healthy) | 127.0.0.1:57436->5432/tcp
+qa-b08-live-postgres-provision-1 | postgres:16-alpine | Exited (0) 14 minutes ago | 
+qa-b08-live-ticketing-platform-1 | qa-b08/ticketing-platform:live | Up 7 minutes (healthy) | 127.0.0.1:56091->8080/tcp
+qa-b08-live-zookeeper-1 | confluentinc/cp-zookeeper:7.5.0 | Up 14 minutes (healthy) | 2181/tcp, 2888/tcp, 3888/tcp
+qa-b12-auth1-dummy | postgres:16-alpine | Up Less than a second | 5432/tcp
+qa-b12-auth1-pg | postgres:16-alpine | Up 45 seconds | 5432/tcp
+techradar-clustering | 79935ca125e2 | Exited (137) 7 days ago | 
+techradar-crawler | df0ab2aaef81 | Exited (137) 4 months ago | 
+techradar-data-platform | c42888578f4e | Exited (137) 13 days ago | 
+techradar-embedding-service | techradar-vn-embedding-service | Exited (137) 9 days ago | 
+techradar-grafana | grafana/grafana:11.1.0 | Exited (0) 13 days ago | 
+techradar-kafka | apache/kafka:3.7.0 | Exited (137) 7 days ago | 
+techradar-loki | grafana/loki:3.1.1 | Exited (137) 13 days ago | 
+techradar-mailhog | 8d76a3d4ffa3 | Exited (2) 13 days ago | 
+techradar-minio | minio/minio:RELEASE.2025-09-07T16-13-09Z | Exited (0) 7 days ago | 
+techradar-neo4j | neo4j:5 | Exited (137) 7 days ago | 
+techradar-postgres | postgres:16-alpine | Exited (0) 7 days ago | 
+techradar-prometheus | prom/prometheus:v2.55.1 | Exited (0) 13 days ago | 
+techradar-promtail | grafana/promtail:3.1.1 | Exited (0) 13 days ago | 
+techradar-qdrant | qdrant/qdrant:v1.18.2 | Exited (143) 13 days ago | 
+techradar-qdrant-writer | techradar-vn-qdrant-writer | Exited (137) 13 days ago | 
+techradar-rag | techradar/ai-rag-core:latest | Exited (137) 7 days ago | 
+techradar-redis | redis:7-alpine | Exited (0) 7 days ago | 
+techradar-spring-api | techradar/backend:latest | Exited (137) 7 days ago | 
+techradar-web | techradar/web:latest | Exited (0) 7 days ago | 
+ticketing-platform | 0e112e719371 | Exited (137) 2 weeks ago | 
+zookeeper | confluentinc/cp-zookeeper:7.5.0 | Up 13 hours (healthy) | 127.0.0.1:2181->2181/tcp
+== qa-b12-auth1-dummy
+image=postgres:16-alpine restart=no health=none started=2026-12-16T16:45:24.337771485Z
+-- mounts (type name destination)
+volume f172a452bbe82bd5372607dd11a02c7fdeaa866ffc3f7168f46e6018762454b3 /var/lib/postgresql/data
+-- environment keys (values only for allowlisted non-secret keys)
+AUDIT_RELAY_ENABLED=false
+DB_PASSWORD=<set>
+DOCKER_PG_LLVM_DEPS=<set>
+GOSU_VERSION=<set>
+LANG=<set>
+PATH=<set>
+PGDATA=<set>
+PG_MAJOR=<set>
+PG_SHA256=<set>
+PG_VERSION=<set>
+SOME_API_KEY=<set>
+SPRING_PROFILES_ACTIVE=dev
+TZ=Asia/Ho_Chi_Minh
+-- clock inside the container
++07 +0700

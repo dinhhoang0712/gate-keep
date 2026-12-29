@@ -1,0 +1,13 @@
+# AUTH-1 historical time-zone evidence for identity legacy tables (admin_user_audit, security_event), collected read-only 2026-12-16
+Columns: created_at is TIMESTAMP WITHOUT TIME ZONE in both legacy tables; every timestamp column of the identity database is zone-less; no TIMESTAMPTZ anchor exists in that database;
+pg_stat counters were reset; track_commit_timestamp=off; the Dev container identity-service exited ~2 weeks before the data window (the writer ran elsewhere, JVM zone unknown a priori).
+
+Absolute anchor used: identity outbox_events.published_at (written by the same identity process, zone-less) versus the Kafka record CreateTime (epoch milliseconds, absolute) of the
+corresponding message on topics email-verification-requested and password-reset-requested. Only timestamps were read (payload and key suppressed, assign mode, auto-commit off; no consumer group was created: verified with kafka-consumer-groups --list).
+Result: 768 of 768 published outbox rows match a Kafka message within 91 ms when published_at is read as UTC; 0 of 768 match under offsets -7, -5, +5, +7 or +8 hours.
+  => the identity process wrote UTC wall time (JVM zone UTC) for 2026-12-10 11:34 .. 2026-12-11 13:01:49.
+Coverage of the legacy rows by that anchored window:
+  admin_user_audit: 480 rows inside (+0 before) / 47 rows AFTER 2026-12-11 13:01:49 (unanchored)  -> 480 supported, 47 unresolved
+  security_event  :  10 rows inside / 2 rows AFTER the window                                      -> 10 supported, 2 unresolved
+  total 539 legacy rows: 490 supported by evidence, 49 unresolved (no outbox/Kafka activity exists after the window to anchor them).
+Not evidence: Flyway installed_on (zone follows the writing session, not an independent clock).

@@ -1,0 +1,11 @@
+E13-1 commit => business row + SUCCESS ledger + PENDING delivery: 1,1,1; PASS
+E13-2 business rollback => no extra SUCCESS ledger/delivery (totals stay 1 event): 0,1,1; PASS
+E13-3 ledger insert fails => exception => business mutation rolled back: threw=true bizRows=0; PASS
+E13-3b duplicate event_id => aborts business tx: PASS
+E13-4 DENIED via REQUIRES_NEW persists after business rollback, no SUCCESS claim: 0,1,0; PASS
+E13-4b NEGATIVE CONTROL: SUCCESS via REQUIRES_NEW then outer rollback => false success exists (0,1;); proves rule 'SUCCESS only in the business tx' CONFIRMED
+E13-5 UPDATE/DELETE on immutable ledger rejected: PASS
+E13-6 pool=4 with 4 concurrent outer tx each requesting REQUIRES_NEW connection: starved=4 completed=0 after 2643ms (connectionTimeout 2500ms) => nested REQUIRES_NEW under an open outer connection can exhaust the pool
+E13-6b mitigation (record DENIED after outer connection is released): ok=8 failed=0 in 20ms, pool=4, 8 callers
+E13-7 8 threads x 50 ledger-only txs: all committed rows=400; wall(max thread)=362ms, errors=0 (no shared-row lock; BIGSERIAL only)
+E13 assertions passed=7/7 (negative control counted when confirmed)

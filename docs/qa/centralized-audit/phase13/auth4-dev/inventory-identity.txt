@@ -1,0 +1,52 @@
+BEGIN
+SET
+## admin_user_audit by action
+ action | count 
+--------+-------
+ ROLES  |   442
+ STATUS |    86
+(2 rows)
+
+## admin_user_audit: rows with a live (post-AUTH-3) equivalent, orphan targets, null time/actor
+ null_time | no_actor_email | no_target | orphan_target | distinct_actor_emails 
+-----------+----------------+-----------+---------------+-----------------------
+         0 |              0 |         0 |           386 |                     4
+(1 row)
+
+## admin_user_audit time range and anchor split (anchor end 2026-12-11 13:01:49)
+            min             |            max             | anchored | unanchored_historical | written_after_auth3 
+----------------------------+----------------------------+----------+-----------------------+---------------------
+ 2026-12-10 14:19:37.455977 | 2026-12-16 17:29:52.139956 |      480 |                    47 |                   1
+(1 row)
+
+## security_event by type
+   event_type    | count 
+-----------------+-------
+ ACCOUNT_LOCKOUT |    12
+(1 row)
+
+## security_event anchor split / null subject
+            min             |            max             | anchored | unanchored_historical | written_after_auth3 | no_subject 
+----------------------------+----------------------------+----------+-----------------------+---------------------+------------
+ 2026-12-10 18:58:17.138773 | 2026-12-11 19:41:58.133047 |       10 |                     2 |                   0 |          0
+(1 row)
+
+## source ledger (live) overlap: events that reference a legacy row
+  legacy_source   | count 
+------------------+-------
+ admin_user_audit |     1
+(1 row)
+
+## source ledger: historical import markers present (must be 0 before AUTH-5)
+ count 
+-------
+     0
+(1 row)
+
+## ledger totals
+ count | min | max 
+-------+-----+-----
+    23 |   1 |  23
+(1 row)
+
+ROLLBACK

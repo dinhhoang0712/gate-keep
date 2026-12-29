@@ -1,0 +1,67 @@
+row_type,requirement_id,acceptance_id,title,priority,current_owner_batch,scope_impact,proposed_treatment,rationale,historical_dependency,requires_tl_approval,ac_count
+FR,FR-PAY-01,,Tạo payment request,Must,BATCH-05,MODIFY,MODIFY_ADD_MOCK_VARIANT,AC-PAY-01-01 is VNPay-specific; AC-01-02..05 are provider-agnostic,none,YES,5
+FR,FR-PAY-02,,Lặp yêu cầu thanh toán,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,provider-agnostic idempotency,none,NO,4
+FR,FR-PAY-03,,Xem trạng thái payment,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,status view for MOCK/FREE/historical VNPAY,historical row visible to owner,NO,4
+FR,FR-PAY-04,,Xác nhận IPN,Must,BATCH-05,EXCLUDE_ACCEPTANCE,RETAIN_SIMULATOR_ONLY,VNPay IPN: not a release behaviour; endpoint+code retained for historical record,historical PENDING,YES,3
+FR,FR-PAY-05,,Đồng bộ kết quả từ VNPay,Must,BATCH-05,EXCLUDE_ACCEPTANCE,RETAIN_SIMULATOR_ONLY,VNPay sync: not a release behaviour; bypasses recovery switch (F-01),historical PENDING,YES,3
+FR,FR-PAY-06,,Đối soát payment pending,Must,BATCH-05,EXCLUDE_ACCEPTANCE,RETAIN_SIMULATOR_ONLY + RETAIN_HISTORICAL_PROTECTION,reconciliation engine kept; recovery disabled at runtime,historical PENDING,YES,7
+FR,FR-PAY-07,,Hoàn tiền VNPay,Must,BATCH-05 (+B06 guard),EXCLUDE_ACCEPTANCE,EXCLUDE (07-01) / RETAIN (07-02) / SIMULATOR (07-03),provider refund excluded; refusal for MOCK/FREE required,no refund of historical record without provider evidence,YES,3
+FR,FR-PAY-08,,Xử lý đơn miễn phí,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,FREE acquisition is required,none,NO,3
+FR,FR-PAY-09,,Tra cứu payment,Must,BATCH-05 (B02 deferred),RETAIN,RETAIN_REQUIRED_RELEASE,admin lookup; closes B02 WP-08B partial once per-TC evidence exists,historical row visible,NO,3
+FR,FR-PAY-10,,Thu tiền đến muộn và nghĩa vụ hoàn tiền,Must,BATCH-05,EXCLUDE_ACCEPTANCE,RETAIN_SIMULATOR_ONLY (10-01..06) / RETAIN (10-07),late-capture financial safety kept on simulator; no real capture in release,protects historical PENDING if later captured,YES,7
+FR,FR-RES-03,,Hủy giữ chỗ hết hạn,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,BRule-003/PD-02: protected PENDING payment never auto-released; MOCK never stays PENDING so guard serves only the historical record,protected VNPAY PENDING hold,NO,4
+FR,FR-RES-04,,Giới hạn giữ chỗ,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,SUP-IV-03: stuck PENDING counts toward account cap,same,NO,3
+FR,FR-RES-05,,Người mua hủy giữ chỗ,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,buyer cancel refused for protected hold,same,NO,4
+FR,FR-EVT-03,,Hủy sự kiện nháp hoặc đã công bố,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,cancel event with unfulfilled obligations,same,NO,3
+FR,FR-EVT-10,,Xử lý nghĩa vụ sau hủy sự kiện,Must,see BA domain,CLARIFY,CLARIFY_BA_TEXT,"AC-EVT-10-01..03: ""refund"" wording must read as non-financial disposition for MOCK/FREE (PD-12); real obligation only for historical VNPAY",protected VNPAY PENDING,YES (wording clarification),3
+FR,FR-TKT-01,,Phát hành vé mua,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,issuance is payment-agnostic (outbox payment-completed),none,NO,3
+FR,FR-TKT-02,,Hủy vé khi thanh toán thất bại,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,failed MOCK payment cancels ticket and releases quota,none,NO,3
+FR,FR-TKT-08,,Phục hồi phát hành vé bị gián đoạn,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,recovery of interrupted issuance applies to MOCK/FREE; TC-TKT-08-S1 alert gap -> B12,none,NO,3
+FR,FR-TKT-06,,Vô hiệu hóa vé,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,void implies no refund,none,NO,3
+FR,FR-CPN-03,,Áp dụng coupon và bundle,Should,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,100% coupon -> FREE path,none,NO,6
+FR,FR-RPT-01,,Xem báo cáo sự kiện,Must,see BA domain,CLARIFY,CLARIFY_BA_TEXT,"BRule-020 counts ""confirmed (simulated/sandbox)"" payments, but B05 SUP-ENV-04 and B06 XB-B11-01 plan revenue = VNPAY_PRODUCTION only: dashboard revenue would be zero in a MOCK-only release (decision D-05)",none,YES,4
+FR,FR-RPT-02,,Xuất CSV,Should,see BA domain,CLARIFY,CLARIFY_BA_TEXT,payments CSV exposes provider column; keep MOCK rows labelled as simulated,none,YES (with RPT-01),3
+FR,FR-NTF-02,,Thông báo hủy sự kiện,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,event-cancellation notice must not promise monetary refund for MOCK/FREE,none,NO,3
+FR,FR-IDN-05,,Xác minh email,Must,see BA domain,RETAIN,RETAIN_WITH_REGRESSION,verified-email gate for new payment retained,none,NO,3
+AC,FR-PAY-01,AC-PAY-01-01,,Must,BATCH-05,MODIFY,MODIFY_ADD_MOCK_VARIANT,"Text says ""VNPay mode""; add MOCK variant (201 COMPLETED synchronously, amount=snapshot, tickets issued asynchronously); VNPay variant excluded from release acceptance, not deleted",see FR row,YES,1
+AC,FR-PAY-01,AC-PAY-01-02,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,provider-agnostic ownership/expiry guard,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-01,AC-PAY-01-03,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,client amount ignored; forceOutcome refused unless deployment allows it,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-01,AC-PAY-01-04,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,verified-email gate (BRule-004),see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-01,AC-PAY-01-05,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,existing obligation recoverable by unverified owner,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-02,AC-PAY-02-01,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-02,AC-PAY-02-02,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-02,AC-PAY-02-03,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,concurrent first requests -> one payment,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-02,AC-PAY-02-04,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-03,AC-PAY-03-01,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,MOCK/FREE/VNPAY(historical) lookup,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-03,AC-PAY-03-02,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-03,AC-PAY-03-03,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,"paid, ticket issuance in progress (async outbox) - applies to MOCK/FREE",see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-03,AC-PAY-03-04,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-04,AC-PAY-04-01,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,IPN stays reachable (bean-gated) for the historical record; prove on signed simulator; not a release demo behaviour,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-04,AC-PAY-04-02,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,bad signature/amount must never change state,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-04,AC-PAY-04-03,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,rollback on persistence fault,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-05,AC-PAY-05-01,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,sync/querydr; see finding F-01,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-05,AC-PAY-05-02,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,unverified answer never success,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-05,AC-PAY-05-03,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-06,AC-PAY-06-01,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,verified success on pending,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-06,AC-PAY-06-02,,Must,BATCH-05,HISTORICAL_PROTECTION,RETAIN_HISTORICAL_PROTECTION,timeout never releases hold: protects the historical PENDING payment,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-06,AC-PAY-06-03,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-06,AC-PAY-06-04,,Must,BATCH-05,HISTORICAL_PROTECTION,RETAIN_HISTORICAL_PROTECTION,durable alert at 5 min; cannot fire for the historical record while recovery is disabled -> finding F-05,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-06,AC-PAY-06-05,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-06,AC-PAY-06-06,,Must,BATCH-05,HISTORICAL_PROTECTION,RETAIN_HISTORICAL_PROTECTION,unresolved >24h stays in ADMIN follow-up queue,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-06,AC-PAY-06-07,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,late verified callback,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-07,AC-PAY-07-01,,Must,BATCH-05,EXCLUDE_ACCEPTANCE,EXCLUDE_FROM_RELEASE_ACCEPTANCE,provider refund execution disabled (refund-enabled=false); code retained,see FR row,YES,1
+AC,FR-PAY-07,AC-PAY-07-02,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,"MOCK/FREE/non-admin/scanned refused, no money command",see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-07,AC-PAY-07-03,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,F-09: ambiguous refund never permits a second command; financial safety,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-08,AC-PAY-08-01,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,FREE,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-08,AC-PAY-08-02,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,positive total never FREE,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-08,AC-PAY-08-03,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-09,AC-PAY-09-01,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,"ADMIN lookup FREE/MOCK/VNPAY(historical); read-only, no provider call",see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-09,AC-PAY-09-02,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-09,AC-PAY-09-03,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-10,AC-PAY-10-01,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,"late capture -> REFUND_REQUIRED, one obligation",see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-10,AC-PAY-10-02,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-10,AC-PAY-10-03,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-10,AC-PAY-10-04,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-10,AC-PAY-10-05,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-10,AC-PAY-10-06,,Must,BATCH-05,QA_ONLY_SIMULATION,RETAIN_SIMULATOR_ONLY,unresolved collection never auto-failed,see FR row,covered by CR-SCOPE-002 approval,1
+AC,FR-PAY-10,AC-PAY-10-07,,Must,BATCH-05,RETAIN,RETAIN_REQUIRED_RELEASE,ADMIN disposition with actor/time/evidence; MOCK obligations close as NON_FINANCIAL (never a monetary refund),see FR row,covered by CR-SCOPE-002 approval,1

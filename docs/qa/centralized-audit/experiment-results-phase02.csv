@@ -1,0 +1,11 @@
+experiment,status,headline,evidence_file
+F-ID-01,DEFECT_CONFIRMED,"Flyway 10.10.0 ignores identity V4_/V5_ (single underscore): fresh DB lacks admin_user_audit, security_event, users.password_throttle_until",experiments/F-ID-01-flyway-fresh-migration.txt
+E-01,EXECUTED_QUANTIFIED,"admission p50 12.25->14.11 ms (+15.2%), p95 24.01->31.46 ms (+31.0%) with two ledger inserts; TL acceptance required",experiments/E-01-harness-output.txt
+E-02,PASS,no row lock or open transaction while broker paused; stale token no-op; no lost row; 1 absorbed duplicate,experiments/E-02-harness-output.txt
+E-05,PASS_VALUES_DOCUMENTED,"auto-create=true, partitions=1, retention=168h, acks=-1, idempotence=true",experiments/E-05-broker-effective-config.txt; E-05-E-06-harness-output.txt
+E-06,PASS,auto-created DLT has 1 partition; DLT publish to partition 2 fails; explicit provisioning works,experiments/E-05-E-06-harness-output.txt
+E-07,OBSERVED_NOT_ACCEPTED,"25 s DB outage: paused, 0 DLT, no rebalance, backlog drained; acceptance withheld until D-A14",experiments/E-07-harness-output.txt
+E-09,PASS,Java 21 in-house canonicalizer 34/34 vs Python/Node,experiments/E-09-java-vector-results.json
+E-13,PASS,atomic commit/rollback; REQUIRES_NEW only for DENIED; pool starvation found with nested REQUIRES_NEW,experiments/E-13-harness-output.txt
+E-14,PASS_AFTER_DESIGN_CORRECTION,run 1 failed (non-idempotent failure rows); unique key added; run 2 passed,experiments/E-14-harness-output.txt; E-14-run1-FAIL-nonidempotent-failure-rows.txt
+"E-03,E-04,E-08,E-10,E-11,E-12",NOT_EXECUTED,outside the Phase 02 authorization,-

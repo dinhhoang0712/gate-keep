@@ -1,0 +1,6 @@
+AUTH-6 legacy dependency verification (admin_user_audit, security_event) 2026-12-16
+Code (identity-service main): only INSERT in AdminUserApplicationService.appendAudit (flag audit.legacy.admin-user-audit.enabled) and AccountLockoutRecorder.appendSecurityEvent (flag audit.legacy.security-event.enabled). No SELECT/UPDATE/DELETE of either table; no repository/entity/endpoint; frontend, mobile, docs/api, other services: no reference.
+Scheduled jobs: AnonymousDenialBudget flush, audit relay poll, OutboxRelayPublisher - none touch the tables.
+Database: 0 views/materialized views, 0 functions/triggers referencing them, 0 foreign keys; grants identity_runtime INSERT/SELECT/UPDATE/DELETE, identity_app owner. No other role has access (audit_readonly has no grant).
+Documented external integrations: none found in docs/. EXTERNAL READER CONFIRMATION = Project Owner decision, still open; writers remain ENABLED.
+Mechanism for cutover (approved, existing): env AUDIT_LEGACY_ADMIN_USER_AUDIT_ENABLED=false / AUDIT_LEGACY_SECURITY_EVENT_ENABLED=false, recreate identity-service only.

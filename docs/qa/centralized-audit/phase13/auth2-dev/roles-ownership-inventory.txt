@@ -1,0 +1,38 @@
+## roles (names/attributes only) identity
+identity_app|f|f|f|t|f
+postgres|t|t|t|t|t
+## roles ticketing
+postgres|t|t|t|t|t
+ticketing_app|f|f|f|t|f
+## db owners identity
+postgres|postgres
+identity_service|identity_app
+wp01_identity_20261210|identity_app
+## db owners ticketing
+postgres|postgres
+wp01_ticketing_20261210|postgres
+ticketing_platform|ticketing_app
+b06_restore_check|postgres
+## schema ACL / table grants identity
+identity_app|DELETE|8
+identity_app|INSERT|8
+identity_app|REFERENCES|8
+identity_app|SELECT|8
+identity_app|TRIGGER|8
+identity_app|TRUNCATE|8
+identity_app|UPDATE|8
+## table grants ticketing
+ticketing_app|DELETE|17
+ticketing_app|INSERT|17
+ticketing_app|REFERENCES|17
+ticketing_app|SELECT|17
+ticketing_app|TRIGGER|17
+ticketing_app|TRUNCATE|17
+ticketing_app|UPDATE|17
+## extensions
+identity_service|plpgsql
+ticketing_platform|plpgsql
+## financial fingerprints ticketing
+ERROR:  column "amount" does not exist
+LINE 1: select 'payment_requests',status,count(*),sum(amount) from p...
+                                                      ^

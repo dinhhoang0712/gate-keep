@@ -1,0 +1,120 @@
+# preflight identity 2026-12-16T16:45:40Z container=qa-b12-auth1-pg db=identity_service
+== 1 session and clock
+ transaction_read_only 
+-----------------------
+ on
+(1 row)
+
+ TimeZone 
+----------
+ UTC
+(1 row)
+
+          server_now           | pg_timezone 
+-------------------------------+-------------
+ 2026-12-16 16:45:40.595566+00 | UTC
+(1 row)
+
+== 2 flyway history (compare with the expected list in the runbook)
+ installed_rank | version | description | success | checksum 
+----------------+---------+-------------+---------+----------
+              1 | 1       | x           | t       |     1001
+              4 | 4       | x           | t       |     1004
+              5 | 5       | x           | t       |     1005
+(3 rows)
+
+== 3 legacy audit tables: column types (TIMESTAMP without zone => the source time zone must be evidenced)
+    table_name    | column_name |          data_type          
+------------------+-------------+-----------------------------
+ admin_user_audit | created_at  | timestamp without time zone
+ security_event   | created_at  | timestamp without time zone
+(2 rows)
+
+== 4 source inventory
+      source      |  action  | rows |      first_at       |       last_at       
+------------------+----------+------+---------------------+---------------------
+ admin_user_audit | PASSWORD |    1 | 2025-01-12 09:00:00 | 2025-01-12 09:00:00
+ admin_user_audit | ROLES    |    1 | 2025-01-10 09:00:00 | 2025-01-10 09:00:00
+ admin_user_audit | STATUS   |    1 | 2025-01-11 09:00:00 | 2025-01-11 09:00:00
+(3 rows)
+
+     source     |   event_type    | rows |      first_at       |       last_at       
+----------------+-----------------+------+---------------------+---------------------
+ security_event | ACCOUNT_LOCKOUT |    1 | 2025-02-01 08:00:00 | 2025-02-01 08:00:00
+ security_event | LOGIN_ANOMALY   |    1 | 2025-02-02 08:00:00 | 2025-02-02 08:00:00
+(2 rows)
+
+== 5 expected eligible rows (upper bound; the tool dry-run is authoritative)
+                        what                        | count 
+----------------------------------------------------+-------
+ admin_user_audit STATUS/ROLES with target and time |     2
+(1 row)
+
+                     what                     | count 
+----------------------------------------------+-------
+ security_event lockout/throttle with subject |     1
+(1 row)
+
+== 6 central audit objects already present? (expected absent before the audit migrations)
+ audit_source_event | audit_delivery_state 
+--------------------+----------------------
+                    | 
+(1 row)
+
+== 7 business baseline (must be identical after cutover)
+   t   | count 
+-------+-------
+ users |     1
+(1 row)
+
+        t        | status | count 
+-----------------+--------+-------
+ users by status | ACTIVE |     1
+(1 row)
+
+== 8 existing audit or identity roles (names only)
+ rolname 
+---------
+(0 rows)
+
+== 9 database, schema, ownership and role inventory (catalog metadata only; no password material is read)
+        db        |  owner   | encoding |                                      server_version                                      
+------------------+----------+----------+------------------------------------------------------------------------------------------
+ identity_service | postgres | UTF8     | PostgreSQL 16.14 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ schema |       owner       
+--------+-------------------
+ public | pg_database_owner
+(1 row)
+
+ schemaname |  owner   | tables 
+------------+----------+--------
+ public     | postgres |      8
+(1 row)
+
+      table_name       | approx_rows 
+-----------------------+-------------
+ admin_user_audit      |          -1
+ flyway_schema_history |          -1
+ outbox_events         |          -1
+ refresh_tokens        |          -1
+ security_event        |          -1
+ user_roles            |          -1
+ user_tokens           |          -1
+ users                 |          -1
+(8 rows)
+
+ rolname  | rolsuper | rolcreatedb | rolcreaterole | rolcanlogin | rolconnlimit 
+----------+----------+-------------+---------------+-------------+--------------
+ postgres | t        | t           | t             | t           |           -1
+(1 row)
+
+ member | member_of 
+--------+-----------
+(0 rows)
+
+ table_name | trigger_name 
+------------+--------------
+(0 rows)
+

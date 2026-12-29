@@ -1,0 +1,290 @@
+{
+ "description": "Cross-language canonicalization vectors for AuditEvent fingerprint v1 (PROPOSED). Expected values produced by the Python reference and re-verified by the Node implementation; Java verification is NOT_EXECUTED.",
+ "rules": "doc 06 and doc 28",
+ "vectors": [
+  {
+   "id": "V-01",
+   "kind": "canon",
+   "input": "{\"b\":1,\"a\":\"x\"}",
+   "note": "key order",
+   "expect": "ACCEPT",
+   "canonical": "{\"a\":\"x\",\"b\":1}",
+   "sha256": "cdab067e9f3beb32d1252cfd63e492592fecbf591b0d08cadb24bb17f3864246"
+  },
+  {
+   "id": "V-02",
+   "kind": "canon",
+   "input": "{\"z\":{\"b\":[3,2,1],\"a\":null},\"a\":true}",
+   "note": "nested order, array order preserved",
+   "expect": "ACCEPT",
+   "canonical": "{\"a\":true,\"z\":{\"a\":null,\"b\":[3,2,1]}}",
+   "sha256": "31cc52e0002885d14e4f86deab29a93db50e924bf64ac6cb8a8d76d3440abb04"
+  },
+  {
+   "id": "V-03",
+   "kind": "canon",
+   "input": "{\"t\":\"Đại học Khoa học Tự nhiên\"}",
+   "note": "non-ASCII BMP emitted raw (not \\u-escaped)",
+   "expect": "ACCEPT",
+   "canonical": "{\"t\":\"Đại học Khoa học Tự nhiên\"}",
+   "sha256": "859c48a98ecac82a2e3bec454753c0c73c87dad802b616448c4b21c86fc5748c"
+  },
+  {
+   "id": "V-04",
+   "kind": "canon",
+   "input": "{\"t\":\"🎫\"}",
+   "note": "astral code point emitted raw UTF-8",
+   "expect": "ACCEPT",
+   "canonical": "{\"t\":\"🎫\"}",
+   "sha256": "195279d6c70f80ea60d4ba1e6276e1f79df4cc5248cbfdf5ff7afffbba9d5214"
+  },
+  {
+   "id": "V-05a",
+   "kind": "canon",
+   "input": "{\"t\":\"\\u0111\"}",
+   "note": "escaped form of U+0111",
+   "expect": "ACCEPT",
+   "canonical": "{\"t\":\"đ\"}",
+   "sha256": "54c688a723ebe759ef806eaf3bd147111605f9b8eda61becd1df2da9617f7121"
+  },
+  {
+   "id": "V-05b",
+   "kind": "canon",
+   "input": "{\"t\":\"đ\"}",
+   "note": "raw form of U+0111: must equal V-05a canonical bytes",
+   "expect": "ACCEPT",
+   "canonical": "{\"t\":\"đ\"}",
+   "sha256": "54c688a723ebe759ef806eaf3bd147111605f9b8eda61becd1df2da9617f7121"
+  },
+  {
+   "id": "V-06",
+   "kind": "canon",
+   "input": "{\"t\":\"a\\\"b\\\\c\\n\\u0007\\u007f\\/\\u2028\"}",
+   "note": "escape set: quote, backslash, \\n, other controls as \\u00xx lowercase; DEL, solidus, U+2028 NOT escaped",
+   "expect": "ACCEPT",
+   "canonical": "{\"t\":\"a\\\"b\\\\c\\n\\u0007/ \"}",
+   "sha256": "737c703203fa5db357941d8eaf3c7ce69b1ddd15c7026a38c1112151a9241958"
+  },
+  {
+   "id": "V-07",
+   "kind": "canon",
+   "input": "[0,-1,9007199254740991,-9007199254740991]",
+   "note": "integers within +-(2^53-1)",
+   "expect": "ACCEPT",
+   "canonical": "[0,-1,9007199254740991,-9007199254740991]",
+   "sha256": "d1f4b91349edc7ebd49ff1de73304f618c38a7456b5e36df82573d372466fff6"
+  },
+  {
+   "id": "V-08",
+   "kind": "canon",
+   "input": " { \"a\" : 1 ,\n \"b\":[ 1 , 2 ] } ",
+   "note": "insignificant whitespace ignored",
+   "expect": "ACCEPT",
+   "canonical": "{\"a\":1,\"b\":[1,2]}",
+   "sha256": "8baa73198470c7bb4c3ce142a8fd651affc0310d878bb9bd159e37a573fb4874"
+  },
+  {
+   "id": "V-09",
+   "kind": "canon",
+   "input": "{\"\\uffff\":1,\"\\ud83c\\udfab\":2}",
+   "note": "UTF-16 code unit key order (U+1F3AB sorts before U+FFFF), NOT code point order",
+   "expect": "ACCEPT",
+   "canonical": "{\"🎫\":2,\"￿\":1}",
+   "sha256": "2d20e89db7f058309002d98ac8cc7309fb395ae28c13f03f639edcc294914bbd"
+  },
+  {
+   "id": "V-10a",
+   "kind": "canon",
+   "input": "{\"t\":\"é\"}",
+   "note": "NFC e-acute",
+   "expect": "ACCEPT",
+   "canonical": "{\"t\":\"é\"}",
+   "sha256": "5a4e86c58f34a06c3644a4e4593bf6b0fbdf422ebe55ba69d8c0497ed221acad"
+  },
+  {
+   "id": "V-10b",
+   "kind": "canon",
+   "input": "{\"t\":\"é\"}",
+   "note": "NFD e-acute: different bytes, different fingerprint - NO Unicode normalization is applied",
+   "expect": "ACCEPT",
+   "canonical": "{\"t\":\"é\"}",
+   "sha256": "82acf8eef379c4d8de882ddd312ca10688510defa5acfe42abce586b569e8f81"
+  },
+  {
+   "id": "V-11",
+   "kind": "canon",
+   "input": "{\"a\":1,\"a\":2}",
+   "note": "duplicate property",
+   "expect": "REJECT",
+   "reason": "DUPLICATE_KEY"
+  },
+  {
+   "id": "V-12",
+   "kind": "canon",
+   "input": "{\"a\":1.5}",
+   "note": "fraction",
+   "expect": "REJECT",
+   "reason": "NUMBER_NOT_INTEGER"
+  },
+  {
+   "id": "V-13",
+   "kind": "canon",
+   "input": "{\"a\":1e2}",
+   "note": "exponent",
+   "expect": "REJECT",
+   "reason": "NUMBER_NOT_INTEGER"
+  },
+  {
+   "id": "V-14",
+   "kind": "canon",
+   "input": "{\"a\":-0}",
+   "note": "negative zero",
+   "expect": "REJECT",
+   "reason": "NUMBER_NEGATIVE_ZERO"
+  },
+  {
+   "id": "V-15",
+   "kind": "canon",
+   "input": "{\"a\":9007199254740992}",
+   "note": "integer > 2^53-1",
+   "expect": "REJECT",
+   "reason": "NUMBER_OUT_OF_RANGE"
+  },
+  {
+   "id": "V-16",
+   "kind": "canon",
+   "input": "{\"a\":01}",
+   "note": "leading zero (invalid JSON)",
+   "expect": "REJECT",
+   "reason": "SYNTAX"
+  },
+  {
+   "id": "V-17",
+   "kind": "canon",
+   "input": "{\"a\":\"\\ud800\"}",
+   "note": "lone high surrogate",
+   "expect": "REJECT",
+   "reason": "LONE_SURROGATE"
+  },
+  {
+   "id": "V-18",
+   "kind": "canon",
+   "input": "{\"a\":\"\\udc00x\"}",
+   "note": "lone low surrogate",
+   "expect": "REJECT",
+   "reason": "LONE_SURROGATE"
+  },
+  {
+   "id": "V-19",
+   "kind": "canon",
+   "input": "{\"a\":1,}",
+   "note": "trailing comma",
+   "expect": "REJECT",
+   "reason": "SYNTAX"
+  },
+  {
+   "id": "V-20",
+   "kind": "canon",
+   "input": "{\"a\":NaN}",
+   "note": "NaN literal",
+   "expect": "REJECT",
+   "reason": "SYNTAX"
+  },
+  {
+   "id": "V-21",
+   "kind": "canon",
+   "input": "{\"a\":1} x",
+   "note": "trailing content",
+   "expect": "REJECT",
+   "reason": "TRAILING_CONTENT"
+  },
+  {
+   "id": "V-30",
+   "kind": "envelope",
+   "input": "{\"eventId\": \"0193e0a0-0000-7000-8000-000000000001\", \"schemaVersion\": \"1.0\", \"sourceService\": \"ticketing-platform\", \"sourceSeq\": 1, \"domain\": \"CHECKIN\", \"actor\": {\"type\": \"DEVICE\", \"id\": \"5b8d1d4e-1f0e-4c52-9a55-0d2f1b5a7c01\", \"authorizedRoles\": null, \"roleSource\": \"NONE\"}, \"action\": \"ADMISSION_ACCEPTED\", \"resource\": {\"type\": \"ADMISSION\", \"id\": \"9f2f5b2e-8a47-4f0e-b6a9-3f8c6d1e2a10\"}, \"scope\": {\"eventId\": \"c1c1c1c1-2222-4333-8444-555555555555\"}, \"outcome\": \"SUCCESS\", \"reasonCode\": null, \"occurredAt\": \"2026-12-13T09:00:00.000Z\", \"clientObservedAt\": \"2026-12-13T08:59:58.000Z\", \"correlationId\": \"corr-8d2a\", \"causationId\": null, \"requestId\": \"req-31f0\", \"before\": null, \"after\": {\"entry_no\": 1, \"outcome\": \"ACCEPTED\"}, \"metadata\": {\"record_id\": 4711, \"request_fingerprint_prefix\": \"a1b2c3d4\"}, \"fingerprint\": \"823be04a1d7a8e5d1e4f54c7c569b68343bd5c3513f6da0a1919d4ba03089f69\"}",
+   "note": "valid envelope: fingerprint of members except fingerprint",
+   "expect": "ACCEPT",
+   "sha256": "823be04a1d7a8e5d1e4f54c7c569b68343bd5c3513f6da0a1919d4ba03089f69"
+  },
+  {
+   "id": "V-31",
+   "kind": "envelope",
+   "input": "{\"eventId\": \"0193e0a0-0000-7000-8000-000000000001\", \"schemaVersion\": \"1.0\", \"sourceService\": \"ticketing-platform\", \"sourceSeq\": 1, \"domain\": \"CHECKIN\", \"actor\": {\"type\": \"DEVICE\", \"id\": \"5b8d1d4e-1f0e-4c52-9a55-0d2f1b5a7c01\", \"authorizedRoles\": null, \"roleSource\": \"NONE\"}, \"action\": \"ADMISSION_ACCEPTED\", \"resource\": {\"type\": \"ADMISSION\", \"id\": \"9f2f5b2e-8a47-4f0e-b6a9-3f8c6d1e2a10\"}, \"scope\": {\"eventId\": \"c1c1c1c1-2222-4333-8444-555555555555\"}, \"outcome\": \"SUCCESS\", \"reasonCode\": null, \"occurredAt\": \"2026-12-13T09:00:00.000Z\", \"clientObservedAt\": \"2026-12-13T08:59:58.000Z\", \"correlationId\": \"corr-8d2a\", \"requestId\": \"req-31f0\", \"before\": null, \"after\": {\"entry_no\": 1, \"outcome\": \"ACCEPTED\"}, \"metadata\": {\"record_id\": 4711, \"request_fingerprint_prefix\": \"a1b2c3d4\"}, \"fingerprint\": \"823be04a1d7a8e5d1e4f54c7c569b68343bd5c3513f6da0a1919d4ba03089f69\"}",
+   "note": "absent nullable member",
+   "expect": "REJECT",
+   "reason": "ABSENT_FIELD"
+  },
+  {
+   "id": "V-32",
+   "kind": "envelope",
+   "input": "{\"eventId\": \"0193e0a0-0000-7000-8000-000000000001\", \"schemaVersion\": \"1.0\", \"sourceService\": \"ticketing-platform\", \"sourceSeq\": 1, \"domain\": \"CHECKIN\", \"actor\": {\"type\": \"DEVICE\", \"id\": \"5b8d1d4e-1f0e-4c52-9a55-0d2f1b5a7c01\", \"authorizedRoles\": null, \"roleSource\": \"NONE\"}, \"action\": \"ADMISSION_ACCEPTED\", \"resource\": {\"type\": \"ADMISSION\", \"id\": \"9f2f5b2e-8a47-4f0e-b6a9-3f8c6d1e2a10\"}, \"scope\": {\"eventId\": \"c1c1c1c1-2222-4333-8444-555555555555\"}, \"outcome\": \"SUCCESS\", \"reasonCode\": null, \"occurredAt\": \"2026-12-13T16:00:00.000+07:00\", \"clientObservedAt\": \"2026-12-13T08:59:58.000Z\", \"correlationId\": \"corr-8d2a\", \"causationId\": null, \"requestId\": \"req-31f0\", \"before\": null, \"after\": {\"entry_no\": 1, \"outcome\": \"ACCEPTED\"}, \"metadata\": {\"record_id\": 4711, \"request_fingerprint_prefix\": \"a1b2c3d4\"}, \"fingerprint\": \"823be04a1d7a8e5d1e4f54c7c569b68343bd5c3513f6da0a1919d4ba03089f69\"}",
+   "note": "non-canonical timestamp: offset",
+   "expect": "REJECT",
+   "reason": "TIMESTAMP_NOT_CANONICAL"
+  },
+  {
+   "id": "V-33",
+   "kind": "envelope",
+   "input": "{\"eventId\": \"0193e0a0-0000-7000-8000-000000000001\", \"schemaVersion\": \"1.0\", \"sourceService\": \"ticketing-platform\", \"sourceSeq\": 1, \"domain\": \"CHECKIN\", \"actor\": {\"type\": \"DEVICE\", \"id\": \"5b8d1d4e-1f0e-4c52-9a55-0d2f1b5a7c01\", \"authorizedRoles\": null, \"roleSource\": \"NONE\"}, \"action\": \"ADMISSION_ACCEPTED\", \"resource\": {\"type\": \"ADMISSION\", \"id\": \"9f2f5b2e-8a47-4f0e-b6a9-3f8c6d1e2a10\"}, \"scope\": {\"eventId\": \"c1c1c1c1-2222-4333-8444-555555555555\"}, \"outcome\": \"SUCCESS\", \"reasonCode\": null, \"occurredAt\": \"2026-12-13T09:00:00Z\", \"clientObservedAt\": \"2026-12-13T08:59:58.000Z\", \"correlationId\": \"corr-8d2a\", \"causationId\": null, \"requestId\": \"req-31f0\", \"before\": null, \"after\": {\"entry_no\": 1, \"outcome\": \"ACCEPTED\"}, \"metadata\": {\"record_id\": 4711, \"request_fingerprint_prefix\": \"a1b2c3d4\"}, \"fingerprint\": \"823be04a1d7a8e5d1e4f54c7c569b68343bd5c3513f6da0a1919d4ba03089f69\"}",
+   "note": "non-canonical timestamp: no millis",
+   "expect": "REJECT",
+   "reason": "TIMESTAMP_NOT_CANONICAL"
+  },
+  {
+   "id": "V-34",
+   "kind": "envelope",
+   "input": "{\"eventId\": \"0193e0a0-0000-7000-8000-000000000001\", \"schemaVersion\": \"1.0\", \"sourceService\": \"ticketing-platform\", \"sourceSeq\": 1, \"domain\": \"CHECKIN\", \"actor\": {\"type\": \"DEVICE\", \"id\": \"5b8d1d4e-1f0e-4c52-9a55-0d2f1b5a7c01\", \"authorizedRoles\": null, \"roleSource\": \"NONE\"}, \"action\": \"ADMISSION_ACCEPTED\", \"resource\": {\"type\": \"ADMISSION\", \"id\": \"9f2f5b2e-8a47-4f0e-b6a9-3f8c6d1e2a10\"}, \"scope\": {\"eventId\": \"c1c1c1c1-2222-4333-8444-555555555555\"}, \"outcome\": \"SUCCESS\", \"reasonCode\": null, \"occurredAt\": \"2026-12-13T09:00:00.123456Z\", \"clientObservedAt\": \"2026-12-13T08:59:58.000Z\", \"correlationId\": \"corr-8d2a\", \"causationId\": null, \"requestId\": \"req-31f0\", \"before\": null, \"after\": {\"entry_no\": 1, \"outcome\": \"ACCEPTED\"}, \"metadata\": {\"record_id\": 4711, \"request_fingerprint_prefix\": \"a1b2c3d4\"}, \"fingerprint\": \"823be04a1d7a8e5d1e4f54c7c569b68343bd5c3513f6da0a1919d4ba03089f69\"}",
+   "note": "non-canonical timestamp: microseconds",
+   "expect": "REJECT",
+   "reason": "TIMESTAMP_NOT_CANONICAL"
+  },
+  {
+   "id": "V-40",
+   "kind": "timestamp",
+   "input": "2026-12-13T09:00:00Z",
+   "note": "producer-side normalization: add .000",
+   "expect": "ACCEPT",
+   "normalized": "2026-12-13T09:00:00.000Z"
+  },
+  {
+   "id": "V-41",
+   "kind": "timestamp",
+   "input": "2026-12-13T09:00:00.123456789Z",
+   "note": "producer-side normalization: truncate nanos to millis",
+   "expect": "ACCEPT",
+   "normalized": "2026-12-13T09:00:00.123Z"
+  },
+  {
+   "id": "V-42",
+   "kind": "timestamp",
+   "input": "2026-12-13T16:00:00.5+07:00",
+   "note": "producer-side normalization: offset to UTC, pad millis",
+   "expect": "ACCEPT",
+   "normalized": "2026-12-13T09:00:00.500Z"
+  },
+  {
+   "id": "V-43",
+   "kind": "timestamp",
+   "input": "2026-12-13T09:00:59.9999Z",
+   "note": "producer-side normalization: truncate, never round up",
+   "expect": "ACCEPT",
+   "normalized": "2026-12-13T09:00:59.999Z"
+  },
+  {
+   "id": "V-44",
+   "kind": "timestamp",
+   "input": "2026-12-13T23:30:00.000-02:00",
+   "note": "producer-side normalization: offset crosses date",
+   "expect": "ACCEPT",
+   "normalized": "2026-12-14T01:30:00.000Z"
+  },
+  {
+   "id": "V-45",
+   "kind": "timestamp",
+   "input": "not-a-time",
+   "note": "producer-side normalization: syntax",
+   "expect": "REJECT",
+   "reason": "TIMESTAMP_SYNTAX"
+  }
+ ]
+}

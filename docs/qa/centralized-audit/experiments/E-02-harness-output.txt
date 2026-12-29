@@ -1,0 +1,13 @@
+# E-02 final run (scratch PG 127.0.0.1:55432 + scratch broker 127.0.0.1:59092; 4 workers, batch 50, lease 20s; broker paused with docker pause). First attempt aborted: docker path without .exe (harness error, no data).
+E02 PhaseA drained=2000 events in 2486ms; status=PUBLISHED,2000; sent=2000 acked=2000 staleNoop=0
+E02 PhaseB broker PAUSED
+E02 PhaseB while-paused: status=CLAIMED,69;PUBLISHED,2131;PENDING,100;
+E02 PhaseB open worker transactions (xact_start not null, app like relay-%): 0; idle-in-transaction: 0;
+E02 PhaseB worker session states: relay-w0,idle,Client;relay-w1,idle,Client;relay-w2,idle,Client;relay-w3,idle,Client;
+E02 PhaseB NOWAIT lock probe over CLAIMED rows: acquired, count=69; (=> no row locks held by workers)
+E02 PhaseB pg_locks held by relay sessions (non-virtualxid): 0;
+E02 stale-token ack rows updated=0 (expect 0)
+E02 PhaseB broker UNPAUSED
+E02 PhaseB drained after unpause in 510ms; status=PUBLISHED,2300,2301;
+E02 topic: records=2301 distinct event ids=2300 duplicates=1 ; ledger rows=2300; staleNoop(app)=1
+E02 not-published rows missing from topic=0;

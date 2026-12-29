@@ -1,0 +1,23 @@
+id,batch,obligation,owner,blocking
+XA-01,BATCH-07,Persist actor for device revoke and register (revoked_by) before audit coverage can be MANDATORY (SRC-10),B07 / TL,FOR_AUDIT_MVP
+XA-02,BATCH-07,Keep V19 request_fingerprint semantics as input to admission audit fingerprint; do not alter,B07,FOR_AUDIT_MVP
+XA-03,BATCH-07,Decide V19 fate and migration number (XB-B08-06) before any audit source migration is numbered,B07/TL,BLOCKING_NUMBERING
+XA-04,BATCH-08,Offline events AE-OFF-001..011 contract aligned with M8-1..M8-6 designs; observation never ACCEPTED,B08,BLOCKING_FOR_B08_ACCEPTANCE
+XA-05,BATCH-08,Closure/cessation records feed AE-OFF-003 so legacy-device risk is auditable (XB-B08-09),B08,NON_BLOCKING
+XA-06,BATCH-09,"Event lifecycle audit (no history table today, SRC-05)",B09,FOR_COVERAGE
+XA-07,BATCH-09,Reservation/ticket lifecycle audit incl. actor on void/transfer (SRC-06),B09,FOR_COVERAGE
+XA-08,BATCH-10,Payment audit events built on payment_dispositions pattern; protected VNPay rows untouched,B10,FOR_COVERAGE
+XA-09,BATCH-11,"Reports read audit_events only through the query API, never source DBs",B11,NON_BLOCKING
+XA-10,BATCH-12,Source audit tables in identity and ticketing; Audit Service; nginx /api/audit/; init.sql handling for existing volumes,B12,IMPLEMENTATION
+XA-11,BATCH-12,"Correlation id filter in identity-service (absent today, SRC-22) and persisted request/correlation ids",B12,IMPLEMENTATION
+XA-12,BATCH-13,Admin Audit Center consumes doc 17 API only,B13,IMPLEMENTATION
+XA-13,BATCH-14,"Fault-injection, load and security tests of doc 21",B14,VERIFICATION
+XA-14,BATCH-16,Instructor APP-07 verification pack from audit-acceptance-criteria.csv,B16,VERIFICATION
+XA-15,ALL,"Shared contracts (compose, init.sql, nginx, topics) change only after TL approval",TL,GOVERNANCE
+XA-16,BATCH-07,Close CLOSURE-05 (durable revocation record). Audit AE-DEV-002 is derived from the approved store; no second actor store,B07 / TL,BLOCKING_FOR_AE-DEV-002
+XA-17,BATCH-08,Finalize offline envelopes (AE-OFF-*) incl. deterministic ids for designation/closure transitions,B08,BLOCKING_FOR_B08_ACCEPTANCE
+XA-18,BATCH-12,"Explicit topic provisioning (audit.events.identity.v1 / .ticketing.v1 + DLTs, partitions, retention) and DLT>=source partitions",B12 / Infra,IMPLEMENTATION
+XA-19,BATCH-12/14,Kafka SASL/SCRAM + ACL feasibility experiment E-08 and decision D-A15,TL / Infra,DECISION
+XA-20,BATCH-12,Java canonicalizer verified against canonicalization-vectors.json before any compatibility claim,B12,VERIFICATION
+XA-21,BATCH-12,nginx /api/admin/audit/ and /internal/ isolation; compose; init.sql; provisioning script,B12 / TL,IMPLEMENTATION
+XA-22,BATCH-14,Policy for noisy unauthenticated check-in traffic (D-A09 condition) - mandatory events are never sampled. DECIDED by TL 2026-12-16: bounded anonymous traffic + explicit rate limiting + no silent sampling of mandatory audit events; implementation still owed,TL / B14,DECISION_MADE_IMPLEMENTATION_OPEN

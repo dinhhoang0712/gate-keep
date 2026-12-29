@@ -1,0 +1,46 @@
+## topics
+Topic: payment-refunded	TopicId: W1Vh7c2gQW2JdNVmiX9C2w	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: email-verification-requested	TopicId: Bs8-a-kCRpyD83Ol4aPgmw	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: payment-failed	TopicId: yjuaGgxSQM-lq7Gps6Ssog	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: waitlist-offered	TopicId: eXLjO-EvSKGjgZjuPfehOA	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: ticket-issued	TopicId: j3uoe8Q4RbmcjPFzH-2qbA	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: ticket-resend-requested	TopicId: ROBmyGurQDS2Zdl201ZRwQ	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: ticket-voided	TopicId: N2MJOuzZR2uJuQwchXHSbw	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: __consumer_offsets	TopicId: JDQVJJ9uQdKTnefXVmyCNA	PartitionCount: 50	ReplicationFactor: 1	Configs: compression.type=producer,cleanup.policy=compact,segment.bytes=104857600
+Topic: password-reset-requested	TopicId: WmZUnDFlQ0m-HmcqGO5OVA	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: payment-completed	TopicId: TKdPbKvYSuKc2zCac_ZUzA	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+Topic: ticket-reserved	TopicId: MaucpUziTqOXTUv9vYoBjg	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+## end offsets
+email-verification-requested:0:895
+password-reset-requested:0:67
+payment-completed:0:423
+payment-failed:0:44
+payment-refunded:0:0
+ticket-issued:0:2297
+ticket-resend-requested:0:0
+ticket-reserved:0:11642
+ticket-voided:0:350
+waitlist-offered:0:125
+## consumer groups
+Consumer group 'ticketing-platform-catalog' has no active members.
+GROUP                      TOPIC             PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+ticketing-platform-catalog payment-refunded  0          0               0               0               -               -               -
+ticketing-platform-catalog payment-failed    0          44              44              0               -               -               -
+ticketing-platform-catalog payment-completed 0          423             423             0               -               -               -
+Consumer group 'ticketing-platform-checkin' has no active members.
+GROUP                      TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+ticketing-platform-checkin ticket-voided   0          350             350             0               -               -               -
+Consumer group 'ticketing-platform-notification' has no active members.
+GROUP                           TOPIC                        PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+ticketing-platform-notification password-reset-requested     0          67              67              0               -               -               -
+ticketing-platform-notification ticket-resend-requested      0          0               0               0               -               -               -
+ticketing-platform-notification ticket-issued                0          2297            2297            0               -               -               -
+ticketing-platform-notification ticket-voided                0          350             350             0               -               -               -
+ticketing-platform-notification email-verification-requested 0          895             895             0               -               -               -
+ticketing-platform-notification waitlist-offered             0          125             125             0               -               -               -
+## mounts
+6e15ed1d11a3b25bb023695e014fcd608dcfe25c1fb8d94b19605b2b11086213->/etc/kafka/secrets a0294a8de1135a0bd825ad4c2dadf9b8f0d60803f63eb35e09b59d7bdd1ebc10->/var/lib/kafka/data 
+## listener/security env (key names + non-secret values)
+KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://broker:29092,PLAINTEXT_HOST://localhost:9092
+KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1

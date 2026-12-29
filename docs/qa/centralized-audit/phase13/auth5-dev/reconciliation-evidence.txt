@@ -1,0 +1,9 @@
+AUTH-5 evidence (2026-12-16 UTC)
+Ledger identity 23->513 (490 historical), ticketing 51->824 (773 historical); delivery PUBLISHED 513/824, attempts=1, last_error=0
+Central audit_events 77 LIVE + 1263 IMPORTED = 1340; ingestion_failures 0; discrepancy_reviews 0
+md5(event_id:fingerprint) ledger == central: identity 2631de931459f4d4e3efb4ae4cd61eed (490), ticketing 940024c058a4514ef85fd69494d68bcf (773)
+md5(event_id:occurred_at ms) ledger == central: identity f14f0ed5c86db68eebbc07f38aaaad0a, ticketing ab1f2ecb8c6e86f47392fcaf9fdb86c4
+Legacy created_at(ms) == ledger occurred_at(ms): 0 mismatches (admin_user_audit)
+Reconciliation runs 18:07:26Z: identity 513/513/0, ticketing 824/824/0 COMPLETED
+Idempotency: re-execute -> all ALREADY_PRESENT, 0 INSERTED; verify identity rc=1 only due to 49 excluded:TIMEZONE_UNRESOLVED
+Legacy facts unchanged (diff pre/post shows only ledger/central lines)

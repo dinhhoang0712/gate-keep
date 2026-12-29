@@ -1,0 +1,146 @@
+[
+ {
+  "id": "TC-AUD-047",
+  "title": "email verification audit",
+  "level": "integration",
+  "acceptance": "AC-51",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "email verification audit (AC-51)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-048",
+  "title": "password-reset request audit without enumeration",
+  "level": "integration",
+  "acceptance": "AC-52",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "password-reset request audit without enumeration (AC-52)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-049",
+  "title": "ticket type creation audit (mandatory, denied path)",
+  "level": "integration",
+  "acceptance": "AC-53",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "ticket type creation audit (mandatory, denied path) (AC-53)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-050",
+  "title": "coupon create/update audit with secret exclusion",
+  "level": "integration",
+  "acceptance": "AC-54",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "coupon create/update audit with secret exclusion (AC-54)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-051",
+  "title": "guest invitation audit without PII",
+  "level": "integration",
+  "acceptance": "AC-55",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "guest invitation audit without PII (AC-55)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-052",
+  "title": "event image upload audit without bytes or storage keys",
+  "level": "integration",
+  "acceptance": "AC-56",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "event image upload audit without bytes or storage keys (AC-56)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-053",
+  "title": "ticket resend audit without email or QR",
+  "level": "integration",
+  "acceptance": "AC-57",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "ticket resend audit without email or QR (AC-57)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-054",
+  "title": "waitlist entry change audit with SYSTEM actor for promotion",
+  "level": "integration",
+  "acceptance": "AC-58",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "waitlist entry change audit with SYSTEM actor for promotion (AC-58)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-055",
+  "title": "financial case acknowledge audit with authenticated actor",
+  "level": "integration",
+  "acceptance": "AC-59",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "financial case acknowledge audit with authenticated actor (AC-59)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-056",
+  "title": "report export audit (attendees.csv, payments.csv)",
+  "level": "integration",
+  "acceptance": "AC-60",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "report export audit (attendees.csv, payments.csv) (AC-60)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-057",
+  "title": "business rollback leaves no SUCCESS event; ledger failure rolls back the business mutation (E-13 as automated test)",
+  "level": "integration",
+  "acceptance": "AC-61",
+  "environment": "Testcontainers PostgreSQL",
+  "assertions": [
+   "business rollback leaves no SUCCESS event; ledger failure rolls back the business mutation (E-13 as automated test) (AC-61)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ },
+ {
+  "id": "TC-AUD-058",
+  "title": "concurrent/replayed delivery yields one central row; conflict recorded once and idempotently; original untouched (E-14 as automated test)",
+  "level": "integration",
+  "acceptance": "AC-62",
+  "environment": "Testcontainers PostgreSQL + Kafka",
+  "assertions": [
+   "concurrent/replayed delivery yields one central row; conflict recorded once and idempotently; original untouched (E-14 as automated test) (AC-62)"
+  ],
+  "round2": "PHASE02_NEW",
+  "status": "NOT_EXECUTED"
+ }
+]

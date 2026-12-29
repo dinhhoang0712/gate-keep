@@ -1,0 +1,29 @@
+import time, run_deploy as R
+from run_deploy import *
+def go():
+    R.dc("build", "identity-service", "ticketing-platform", timeout=1500)
+    R.dc("up", "-d", "--no-deps", "identity-service", "ticketing-platform", timeout=600)
+    R.wait("apps healthy", lambda: all(any(l.startswith(s+"|running|healthy") for l in R.dk(*R.COMPOSE, "ps", "--format", "{{.Service}}|{{.State}}|{{.Health}}").splitlines()) for s in ("identity-service","ticketing-platform")), 300, 5)
+    time.sleep(40)
+    for svc, port in (("identity-service", 9087), ("ticketing-platform", 9091)):
+        mm = R.metric(svc, r"^audit_relay_(backlog_events|oldest_unpublished_age_seconds)", port=port)
+        R.say("at rest", svc, mm)
+        R.ok("D10b %s gauges numeric at rest (not NaN)" % svc, len(mm) == 2 and all("NaN" not in x for x in mm), str(mm))
+    org = mkuser("org"); promote(org, "ORGANIZER"); t_org = token(org)
+    R.dc("stop", "broker", timeout=120)
+    for i in range(3):
+        mkuser("outage"); mk_event(t_org, 10)
+    time.sleep(25)
+    bl = R.metric("identity-service", r"^audit_relay_backlog_events", port=9087) + R.metric("ticketing-platform", r"^audit_relay_backlog_events", port=9091)
+    R.say("backlog during outage:", bl)
+    R.ok("D10b relay backlog grows while the broker is down", any(float(x.split()[-1]) > 0 for x in bl), str(bl))
+    ag = R.metric("identity-service", r"^audit_relay_oldest_unpublished_age_seconds", port=9087)
+    R.say("oldest age:", ag)
+    R.dc("start", "broker", timeout=120)
+    R.wait("broker healthy", lambda: any(l.startswith("broker|running|healthy") for l in R.dk(*R.COMPOSE, "ps", "--format", "{{.Service}}|{{.State}}|{{.Health}}").splitlines()), 180, 3)
+    R.wait("backlog drained", lambda: all(int(R.psql(d, "SELECT count(*) FROM audit_delivery_state WHERE status <> 'PUBLISHED'")[1]) == 0 for d in ("identity_service", "ticketing_platform")), 240, 3)
+    R.ok("D10b backlog drained after broker returns", True)
+    time.sleep(15)
+    bl = R.metric("identity-service", r"^audit_relay_backlog_events", port=9087)
+    R.ok("D10b backlog gauge returns to 0", all(float(x.split()[-1]) == 0 for x in bl), str(bl))
+go()

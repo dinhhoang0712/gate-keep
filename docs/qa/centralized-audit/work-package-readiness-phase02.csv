@@ -1,0 +1,12 @@
+wp,readiness,blocked_by,notes
+WP12-01,PARTIAL,TL gate; E-03/E-04/E-08/E-10/E-11/E-12 not run,E-01/02/05/06/07/09/13/14 executed
+WP12-02,READY_AFTER_TL_APPROVAL,D-A10,recommended first production package
+WP12-03,READY_AFTER_TL_APPROVAL,D-A16,E-09 passed in Java
+WP12-04,BLOCKED,F-ID-01 remediation approval; D-A15,identity V6 idempotent migration first
+WP12-05,PARTLY_BLOCKED,B07 acceptance + V20 + A7-0056 for check-in; D-A15,catalog/payment modules could start earlier
+WP12-06,READY_AFTER_WP12-02/03,D-A14 for alert numbers,E-05/E-06/E-07/E-14 supply parameters
+WP12-07,BLOCKED,"E-03, E-04 not run; WP12-04/05/06",
+WP12-08,WAITING,WP12-06,
+WP12-09,WAITING,"D-A07, D-A14, D-A15; E-11 not run",
+WP12-10,WAITING,WP12-04..09,
+WP13-01,WAITING,WP12-08,

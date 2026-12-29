@@ -1,0 +1,6 @@
+identity_service|admin_user_audit=528,audit_delivery_state=23,audit_source_event=23,flyway_schema_history=8,outbox_events=779,refresh_tokens=1143,security_event=12,user_roles=164,user_tokens=130,users=131
+ticketing_platform|audit_delivery_state=55,audit_source_event=51,checkin_devices=203,checkin_records=552,coupons=0,event_images=60,event_views=8,events=153,flyway_schema_history=23,outbox_events=2480,payment_dispositions=12,payment_financial_cases=10,payment_provider_events=0,payment_requests=357,ticket_email_deliveries=2297,ticket_types=348,tickets=1386,voided_tickets=350,waitlist_entries=0
+audit_service|audit_discrepancy_reviews=0,audit_events=77,audit_ingestion_failures=0,audit_leases=5,audit_reconciliation_items=0,audit_reconciliation_runs=8,audit_source_checkpoints=2,flyway_schema_history=4
+ledger|23|23
+ledger|51|51
+central|77

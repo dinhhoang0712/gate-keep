@@ -1,0 +1,19 @@
+# E-05 broker effective config (scratch cp-kafka 7.5.0 started with the same environment as docker-compose.yml broker; no overrides)
+  auto.create.topics.enable=true synonyms={DEFAULT_CONFIG:auto.create.topics.enable=true}
+  default.replication.factor=1 synonyms={DEFAULT_CONFIG:default.replication.factor=1}
+  delete.topic.enable=true synonyms={DEFAULT_CONFIG:delete.topic.enable=true}
+  log.cleanup.policy=delete synonyms={DEFAULT_CONFIG:log.cleanup.policy=delete}
+  log.retention.bytes=-1 synonyms={DEFAULT_CONFIG:log.retention.bytes=-1}
+  log.retention.check.interval.ms=300000 synonyms={DEFAULT_CONFIG:log.retention.check.interval.ms=300000}
+  log.retention.hours=168 synonyms={DEFAULT_CONFIG:log.retention.hours=168}
+  log.retention.minutes=null synonyms={}
+  log.retention.ms=null synonyms={}
+  log.segment.bytes=1073741824 synonyms={DEFAULT_CONFIG:log.segment.bytes=1073741824}
+  message.max.bytes=1048588 synonyms={DEFAULT_CONFIG:message.max.bytes=1048588}
+  min.insync.replicas=1 synonyms={DEFAULT_CONFIG:min.insync.replicas=1}
+  num.partitions=1 synonyms={DEFAULT_CONFIG:num.partitions=1}
+  offsets.retention.check.interval.ms=600000 synonyms={DEFAULT_CONFIG:offsets.retention.check.interval.ms=600000}
+  offsets.retention.minutes=10080 synonyms={DEFAULT_CONFIG:offsets.retention.minutes=10080}
+  offsets.topic.replication.factor=1 synonyms={STATIC_BROKER_CONFIG:offsets.topic.replication.factor=1, DEFAULT_CONFIG:offsets.topic.replication.factor=3}
+  transaction.state.log.replication.factor=3 synonyms={DEFAULT_CONFIG:transaction.state.log.replication.factor=3}
+  unclean.leader.election.enable=false synonyms={DEFAULT_CONFIG:unclean.leader.election.enable=false}

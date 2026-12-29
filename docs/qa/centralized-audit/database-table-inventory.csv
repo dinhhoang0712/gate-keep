@@ -1,0 +1,12 @@
+table,database,classification,responsibility,rationale
+audit_events,audit_service,REQUIRED_MVP,Append-only central store of AuditEvent envelopes (relational columns + JSONB); also holds audit-service self-events (export/replay/sensitive reads),Core responsibility; APP-07 audit trail
+audit_ingestion_failures,audit_service,REQUIRED_MVP,Poison/invalid/conflicting messages with sanitized evidence; never silently dropped,INTEGRITY_CONFLICT and SOURCE_MISMATCH must be recorded without overwrite
+audit_source_checkpoints,audit_service,REQUIRED_MVP,"Per source: last COMPLETE full-scope reconciliation (start time, counts, open discrepancies). NOT a skip-watermark and NOT a deletion permit",Round-2: redefined (doc 28)
+audit_reconciliation_runs,audit_service,REQUIRED_MVP,One row per reconciliation execution,Evidence that a full-scope run completed
+audit_reconciliation_items,audit_service,REQUIRED_MVP,Open/closed discrepancies per event id (8 kinds incl. ORPHAN_IN_CENTRAL),Distinguishes the required gap kinds
+audit_access_logs,audit_service,DEFERRED,(not created) sensitive access/export is audited as AuditEvents in audit_events,D-A12 APPROVED: a separate table is not mandatory
+audit_export_jobs,audit_service,DEFERRED,(not created) bounded synchronous export,D-A13 APPROVED_WITH_CONDITIONS
+audit_integrity_checkpoints,audit_service,DEFERRED,(not created) cryptographic tamper-evidence,D-A11 DEFERRED
+audit_retention_runs,audit_service,REJECTED,No retention execution exists in the MVP (D-A08: no automatic deletion),Rejected
+audit_source_event,identity_service + ticketing_platform,REQUIRED_MVP,IMMUTABLE audit event content (envelope + fingerprint); written in the business transaction,D-A03 APPROVED: content separated from delivery state
+audit_delivery_state,identity_service + ticketing_platform,REQUIRED_MVP,"MUTABLE relay state: status, lease owner/token/expiry, attempts, published_at; created atomically with the event",D-A03 APPROVED

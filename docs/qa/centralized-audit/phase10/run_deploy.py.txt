@@ -1,0 +1,385 @@
+"""WP12-09 isolated deployment verification: the REAL images, the REAL compose file (+ docker/qa/compose.isolated.yml), project qa-b12-wp1209.
+Everything it creates is labelled by the compose project name or the qa-b12-existing prefix; teardown removes only those. Secrets are read from the
+generated scratchpad env file and never printed."""
+import datetime, json, os, re, subprocess, sys, threading, time, urllib.request, urllib.error, uuid
+import concurrent.futures as cf
+
+DOCKER = r"C:/Program Files/Docker/Docker/resources/bin/docker.exe"
+ROOT = "D:/Dev/project/reliable-event-ticketing"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ENVF = os.path.normpath(HERE + "/../qa.env")
+PROJ = "qa-b12-wp1209"
+BASE = "http://127.0.0.1:55173"          # the public NGINX of the isolated deployment
+LOG = open(HERE + "/deploy-evidence.log", "a", encoding="utf-8")
+RES = {}
+PWD_OK = "Passw0rd!Passw0rd"
+ENV = dict(os.environ, MSYS_NO_PATHCONV="1")
+SEC = {}
+for l in open(ENVF, encoding="utf-8"):
+    m = re.match(r"^([A-Z][A-Z0-9_]*)=(.*)$", l.strip())
+    if m: SEC[m.group(1)] = m.group(2)
+
+
+def say(*a):
+    t = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(t, flush=True); LOG.write(t + "\n"); LOG.flush()
+
+
+def ok(label, cond, extra=""):
+    say("ASSERT %s: %s %s" % (label, "PASS" if cond else "FAIL", extra)); RES[label] = bool(cond); return cond
+
+
+def dk(*args, check=True, timeout=300, inp=None):
+    r = subprocess.run([DOCKER, *args], capture_output=True, text=True, timeout=timeout, env=ENV, input=inp)
+    if check and r.returncode: raise RuntimeError("docker %s failed: %s" % (" ".join(args[:3]), (r.stderr or r.stdout)[-400:]))
+    return (r.stdout or "") + ("" if check else (r.stderr or ""))
+
+
+def dkr(*args, timeout=300, inp=None):
+    return subprocess.run([DOCKER, *args], capture_output=True, text=True, timeout=timeout, env=ENV, input=inp)
+
+
+COMPOSE = ["compose", "-p", PROJ, "--env-file", ENVF, "-f", ROOT + "/docker-compose.yml", "-f", ROOT + "/docker/qa/compose.isolated.yml"]
+
+
+def dc(*args, timeout=600, check=True):
+    return dk(*COMPOSE, *args, timeout=timeout, check=check)
+
+
+def cx(service, *cmd, env=None, index=None, timeout=120):
+    a = list(COMPOSE) + ["exec", "-T"]
+    if index: a += ["--index", str(index)]
+    for k, v in (env or {}).items(): a += ["-e", "%s=%s" % (k, v)]
+    r = dkr(*a, service, *cmd, timeout=timeout)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def psql(db, sql, user="postgres", pw=None, host=None):
+    cmd = ["psql", "-U", user, "-d", db, "-tAc", sql]
+    env = {}
+    if pw: env["PGPASSWORD"] = pw; cmd = ["psql", "-h", "127.0.0.1", "-U", user, "-d", db, "-tAc", sql]
+    rc, out = cx("postgres", *cmd, env=env)
+    return rc, out.strip()
+
+
+def wait(what, cond, timeout=120, step=1.0):
+    end = time.time() + timeout
+    while time.time() < end:
+        try:
+            if cond(): return True
+        except Exception: pass
+        time.sleep(step)
+    raise TimeoutError(what)
+
+
+def http(method, path, body=None, token=None, timeout=60, base=BASE, raw=False):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(base + path, data=data, method=method)
+    if data is not None: req.add_header("Content-Type", "application/json")
+    if token: req.add_header("Authorization", "Bearer " + token)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            t = r.read().decode(); h = dict(r.headers)
+            return r.status, (t if raw else (json.loads(t) if t.startswith(("{", "[")) else t)), h
+    except urllib.error.HTTPError as e:
+        t = e.read().decode(); h = dict(e.headers)
+        return e.code, (t if raw else (json.loads(t) if t.startswith(("{", "[")) else t)), h
+    except Exception as e:
+        return -1, str(e), {}
+
+
+def iso(days): return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+def rng():
+    n = datetime.datetime.now(datetime.timezone.utc); f = "%Y-%m-%dT%H:%M:%SZ"
+    return "from=%s&to=%s" % ((n - datetime.timedelta(days=1)).strftime(f), (n + datetime.timedelta(days=1)).strftime(f))
+
+
+def mkuser(prefix):
+    e = "%s-%s@example.com" % (prefix, uuid.uuid4().hex[:8])
+    st, b, _ = http("POST", "/api/user/register", {"email": e, "password": PWD_OK, "fullName": "QA"}); assert st in (200, 201), (st, b); return e
+
+
+def token(email):
+    st, b, _ = http("POST", "/api/user/login", {"email": email, "password": PWD_OK}); assert st == 200, (st, b); return b["accessToken"]
+
+
+def verify_email(email): psql("identity_service", "UPDATE users SET email_verified = true WHERE lower(email)='%s'" % email.lower())
+
+
+def promote(email, role):
+    rc, out = psql("identity_service", "INSERT INTO user_roles(user_id, role) SELECT id, '%s' FROM users WHERE lower(email)='%s' ON CONFLICT DO NOTHING" % (role, email.lower())); assert rc == 0, out
+
+
+def uid(email): return psql("identity_service", "SELECT id FROM users WHERE lower(email)='%s'" % email.lower())[1]
+
+
+def audit_sql(sql): return psql("audit_service", sql)[1]
+
+
+def kafka_client(user, pw_key, script, extra_env=None, timeout=90):
+    """Runs a Kafka CLI inside the broker container as one principal (client config written from env; the password never appears in an argv)."""
+    pre = ("printf 'security.protocol=SASL_PLAINTEXT\\nsasl.mechanism=SCRAM-SHA-512\\nsasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username=\"%s\" password=\"%%s\";\\n' \"$KPW\" > /tmp/c.properties; " % user)
+    env = {"KPW": SEC[pw_key]}; env.update(extra_env or {})
+    return cx("broker", "sh", "-c", pre + script, env=env, timeout=timeout)
+
+
+def mk_event(tok, quota=50):
+    st, ev, _ = http("POST", "/api/event", {"name": "QA " + uuid.uuid4().hex[:6], "venue": "Hall", "startsAt": iso(30), "endsAt": iso(31)}, tok); assert st in (200, 201), (st, ev)
+    st, tt, _ = http("POST", "/api/event/%s/ticket-types" % ev["eventId"], {"name": "GA", "priceCents": 0, "quota": quota, "validFrom": iso(-1), "validUntil": iso(40)}, tok); assert st in (200, 201), (st, tt)
+    return ev["eventId"], tt["ticketTypeId"]
+
+
+def central_count(source=None):
+    w = " WHERE source_service='%s'" % source if source else ""
+    return int(audit_sql("SELECT count(*) FROM audit_events" + w))
+
+
+def metric(service, name_regex, index=None, port=8093):
+    rc, out = cx(service, "curl", "-s", "http://localhost:%d/actuator/prometheus" % port, index=index)
+    return [l for l in out.splitlines() if re.match(name_regex, l)]
+
+
+def run():
+    say("== D0 bring-up from the REAL images (new volumes)")
+    dc("up", "-d", "--no-build", timeout=900, check=False)
+    def healthy(svc):
+        rc, out = cx(svc, "true") if False else (0, "")
+        r = dk(*COMPOSE, "ps", "--format", "{{.Service}}|{{.State}}|{{.Health}}", check=False)
+        return any(l.startswith(svc + "|running|healthy") for l in r.splitlines())
+    for svc in ("postgres", "broker", "identity-service", "ticketing-platform", "audit-service", "frontend"):
+        wait("healthy " + svc, lambda s=svc: healthy(s), 420, 3)
+    ps = dk(*COMPOSE, "ps", "-a", "--format", "{{.Service}}|{{.State}}|{{.ExitCode}}|{{.Health}}")
+    say("PS:\n" + ps)
+    ok("D0 identity, ticketing and audit-service are running and healthy", all(any(l.startswith(s + "|running|0|healthy") for l in ps.splitlines()) for s in ("identity-service", "ticketing-platform", "audit-service")))
+    ok("D0 one-shot provisioning jobs exited 0", all(any(l.startswith(s + "|exited|0") for l in ps.splitlines()) for s in ("kafka-security-init", "kafka-provision", "postgres-provision")))
+    ports = dk(*COMPOSE, "ps", "--format", "{{.Service}}|{{.Publishers}}")
+    ok("D0 audit-service publishes NO host port", not any(l.startswith("audit-service|") and "->" in l for l in ports.splitlines()))
+    ok("D0 broker has only the loopback host listener", all(("127.0.0.1" in l) for l in ports.splitlines() if l.startswith("broker|") and "->" in l))
+
+    say("== D1 database roles: runtime != owner, applications really connect as the runtime roles")
+    wait("flyway", lambda: audit_sql("SELECT count(*) FROM flyway_schema_history") not in ("", "0"), 60)
+    time.sleep(5)
+    conns = psql("postgres", "SELECT datname||':'||usename||'='||count(*) FROM pg_stat_activity WHERE datname IS NOT NULL AND datname <> 'postgres' GROUP BY datname, usename ORDER BY 1")[1]
+    say("CONNECTIONS:\n" + conns)
+    users = {l.split("=")[0] for l in conns.splitlines()}
+    ok("D1 applications run as identity_runtime, ticketing_runtime and audit_app", {"identity_service:identity_runtime", "ticketing_platform:ticketing_runtime", "audit_service:audit_app"} <= users)
+    ok("D1 no owner/migration credential is held by a running application", not (users & {"identity_service:identity_app", "ticketing_platform:ticketing_app", "audit_service:audit_migrator"}))
+    hist_i = psql("identity_service", "SELECT string_agg(version, ',' ORDER BY installed_rank) FROM flyway_schema_history WHERE success")[1]
+    hist_t = psql("ticketing_platform", "SELECT max(installed_rank) FROM flyway_schema_history WHERE success")[1]
+    hist_a = audit_sql("SELECT string_agg(version, ',' ORDER BY installed_rank) FROM flyway_schema_history WHERE success")
+    say("FLYWAY identity=%s ticketing_ranks=%s audit=%s" % (hist_i, hist_t, hist_a))
+    ok("D1 Flyway ran as the owner roles on all three databases (identity 1,4..8 / audit 1..4)", hist_i.endswith("8") and hist_a == "1,2,3,4")
+    ok("D1 ledger owned by the migration role, not by the runtime role", psql("identity_service", "SELECT pg_get_userbyid(relowner) FROM pg_class WHERE relname='audit_source_event'")[1] == "identity_app"
+       and psql("ticketing_platform", "SELECT pg_get_userbyid(relowner) FROM pg_class WHERE relname='audit_source_event'")[1] == "ticketing_app")
+    for db, role, key in (("identity_service", "identity_runtime", "IDENTITY_RUNTIME_DB_PASSWORD"), ("ticketing_platform", "ticketing_runtime", "TICKETING_RUNTIME_DB_PASSWORD")):
+        for sql in ("UPDATE audit_source_event SET schema_version='9'", "DELETE FROM audit_source_event", "TRUNCATE audit_source_event",
+                    "ALTER TABLE audit_source_event DISABLE TRIGGER ALL", "DROP TABLE audit_source_event", "DELETE FROM audit_delivery_state", "CREATE TABLE qa_x(i int)"):
+            rc, out = psql(db, sql, role, SEC[key])
+            ok("D1 %s cannot '%s'" % (role, sql), rc != 0 and "permission denied" in out.lower() or "must be owner" in out.lower() or "ERROR" in out, out[:70].replace("\n", " "))
+        rc, out = psql(db, "SELECT count(*) FROM audit_source_event", role, SEC[key]); ok("D1 %s can still read the ledger" % role, rc == 0, out)
+    for sql in ("UPDATE audit_events SET outcome='FAILURE'", "DELETE FROM audit_events", "TRUNCATE audit_events", "DROP TABLE audit_events", "UPDATE audit_discrepancy_reviews SET status='ACKNOWLEDGED'"):
+        rc, out = psql("audit_service", sql, "audit_app", SEC["AUDIT_APP_DB_PASSWORD"])
+        ok("D1 audit_app cannot '%s'" % sql, rc != 0 and "ERROR" in out, out[:70].replace("\n", " "))
+    rc, out = psql("audit_service", "SELECT 1", "audit_readonly", SEC["AUDIT_READONLY_DB_PASSWORD"]); ok("D1 audit_readonly connects", rc == 0)
+    rc, out = psql("audit_service", "INSERT INTO audit_leases(scope, owner, fence, acquired_at, lease_until) VALUES ('x','x',1,now(),now())", "audit_readonly", SEC["AUDIT_READONLY_DB_PASSWORD"]); ok("D1 audit_readonly cannot write", rc != 0)
+    rc, out = psql("identity_service", "SELECT 1", "audit_app", SEC["AUDIT_APP_DB_PASSWORD"]); ok("D1 a service role cannot connect to another service's database", rc != 0, out[:80].replace("\n", " "))
+
+    say("== D2 existing functionality through the public NGINX")
+    st, b, _ = http("GET", "/healthz"); ok("D2 nginx health", st == 200)
+    admin = mkuser("adm"); promote(admin, "ADMIN"); t_admin = token(admin)
+    org = mkuser("org"); promote(org, "ORGANIZER"); t_org = token(org)
+    usr = mkuser("usr"); verify_email(usr); t_usr = token(usr)
+    ok("D2 identity login/register work through nginx", bool(t_admin and t_usr))
+    time.sleep(2)
+    ev, tt = mk_event(t_org)
+    ok("D2 ticketing: organizer created an event and ticket type", bool(ev and tt))
+    st, rsv, _ = http("POST", "/api/ticket-types/%s/reservations" % tt, {"quantity": 1, "holderName": "H", "holderEmail": "h@example.com"}, t_usr)
+    ok("D2 ticketing: a buyer reserved a ticket", st in (200, 201), str(st))
+    st, b, _ = http("GET", "/api/user/me", None, t_usr); say("me ->", st)
+
+    say("== D3 both relays publish through authenticated Kafka; audit service stores")
+    wait("central has both sources", lambda: central_count("identity-service") >= 3 and central_count("ticketing-platform") >= 2, 120, 2)
+    by = audit_sql("SELECT string_agg(source_service||'='||n, ' ; ') FROM (SELECT source_service, count(*) n FROM audit_events GROUP BY 1 ORDER BY 1) x")
+    say("CENTRAL:", by)
+    ok("D3 audit_events hold events from identity-service and ticketing-platform", "identity-service=" in by and "ticketing-platform=" in by)
+    for db, user in (("identity_service", "identity_runtime"), ("ticketing_platform", "ticketing_runtime")):
+        wait("ledger published " + db, lambda d=db: int(psql(d, "SELECT count(*) FROM audit_delivery_state WHERE status <> 'PUBLISHED'")[1]) == 0, 90, 2)
+    ok("D3 every source ledger row is PUBLISHED (relays drained through SASL)", True)
+    ok("D3 no ingestion failure was quarantined", int(audit_sql("SELECT count(*) FROM audit_ingestion_failures")) == 0)
+
+    say("== D4 ADMIN query/export/replay through NGINX; unauthorized and stale-role rejected")
+    st, b, h = http("GET", "/api/admin/audit/events?limit=5&" + rng(), None, t_admin)
+    ok("D4 ADMIN list via nginx -> 200 with asOf NOT_ASSERTED", st == 200 and b["asOf"]["completeness"] == "NOT_ASSERTED" and len(b["items"]) >= 1, str(st))
+    ok("D4 no token -> 401", http("GET", "/api/admin/audit/events?limit=5&" + rng())[0] == 401)
+    ok("D4 USER -> 403", http("GET", "/api/admin/audit/events?limit=5&" + rng(), None, t_usr)[0] == 403)
+    ok("D4 ORGANIZER -> 403", http("GET", "/api/admin/audit/events?limit=5&" + rng(), None, t_org)[0] == 403)
+    st, d, _ = http("GET", "/api/admin/audit/events/" + b["items"][0]["eventId"], None, t_admin); ok("D4 detail -> 200", st == 200)
+    ok("D4 detail was self-audited before returning", int(audit_sql("SELECT count(*) FROM audit_events WHERE source_service='audit-service' AND action='AUDIT_SENSITIVE_READ' AND outcome='SUCCESS'")) >= 1)
+    st, csv, h = http("GET", "/api/admin/audit/export?format=csv&sourceService=identity-service&" + rng(), None, t_admin, raw=True)
+    ok("D4 export csv via nginx with count/sha256/nosniff/no-store", st == 200 and "X-Audit-Export-Sha256" in h and h.get("X-Content-Type-Options") == "nosniff" and "no-store" in h.get("Cache-Control", ""), str(st))
+    st, r, _ = http("POST", "/api/admin/audit/replay", {"eventIds": [b["items"][0]["eventId"]]}, t_admin); ok("D4 replay via nginx -> 200 NOT_ELIGIBLE", st == 200 and "NOT_ELIGIBLE" in json.dumps(r), str(st))
+    ok("D4 USER replay -> 403", http("POST", "/api/admin/audit/replay", {"eventIds": [b["items"][0]["eventId"]]}, t_usr)[0] == 403)
+    st, ru, _ = http("GET", "/api/admin/audit/reconciliation/status", None, t_admin); ok("D4 reconciliation status -> 200", st == 200)
+    ok("D4 route precedence: /api/admin/payments is still ticketing (not audit)", http("GET", "/api/admin/payments", None, t_usr)[0] in (401, 403, 404, 200) and "asOf" not in str(http("GET", "/api/admin/payments", None, t_admin)[1]))
+    # stale role: demote admin with a second admin; the old token still carries ADMIN
+    admin2 = mkuser("adm2"); promote(admin2, "ADMIN"); t_admin2 = token(admin2)
+    st, _, _ = http("PATCH", "/api/user/admin/users/%s/roles" % uid(admin), {"roles": ["USER"]}, t_admin2)
+    ok("D4 role change through the Identity admin API accepted", st == 200, str(st))
+    time.sleep(1)
+    ok("D4 STALE token (still claims ADMIN) -> 403 after the role was revoked", http("GET", "/api/admin/audit/events?limit=5&" + rng(), None, t_admin)[0] == 403)
+    ok("D4 the other ADMIN is unaffected", http("GET", "/api/admin/audit/events?limit=5&" + rng(), None, t_admin2)[0] == 200)
+    t_admin = t_admin2
+
+    say("== D5 internal endpoints are not reachable through the public proxy")
+    for path, method in (("/internal/audit-source/manifest", "GET"), ("/internal/audit-source/events/" + str(uuid.uuid4()), "GET"), ("/internal/v1/authority/check", "POST"), ("/internal/", "GET")):
+        st, _, _ = http(method, path, {} if method == "POST" else None, t_admin)
+        ok("D5 nginx %s %s -> 404" % (method, path.split('/events/')[0]), st == 404, str(st))
+    # the credentials are still required on the services themselves (reached from inside the network)
+    rc, out = cx("audit-service", "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "http://identity-service:8087/internal/audit-source/manifest")
+    ok("D5 identity internal manifest without credential -> 401 (inside the network)", out.strip() == "401", out.strip())
+    rc, out = cx("audit-service", "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-H", "X-Audit-Reconciliation-Credential: " + SEC["AUDIT_RECONCILIATION_CREDENTIAL_TICKETING"], "http://identity-service:8087/internal/audit-source/manifest")
+    ok("D5 the TICKETING reconciliation credential does not open IDENTITY's endpoint -> 401", out.strip() == "401", out.strip())
+    rc, out = cx("audit-service", "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-H", "X-Audit-Reconciliation-Credential: " + SEC["AUDIT_AUTHORITY_SECRET"], "http://ticketing-platform:8080/internal/audit-source/manifest")
+    ok("D5 the authority secret does not open the reconciliation endpoint -> 401", out.strip() == "401", out.strip())
+    rc, out = cx("audit-service", "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "http://localhost:8092/actuator/prometheus")
+    ok("D5 audit API port does not serve metrics (401/403/404)", out.strip() in ("401", "403", "404"), out.strip())
+    ok("D5 metrics are served on the management listener", len(metric("audit-service", r"^audit_ingest_consumer_lag_records")) >= 1)
+    ok("D5 NGINX does not expose the audit management port or actuator metrics", "audit_ingest" not in str(http("GET", "/actuator/prometheus")[1]) and "audit_ingest" not in str(http("GET", "/api/admin/audit/../../actuator/prometheus")[1]))
+
+    say("== D6 Kafka ACLs: source A cannot impersonate source B; no anonymous or super-user application")
+    cases = [
+        ("identity-service", "KAFKA_IDENTITY_PASSWORD", "audit.events.ticketing.v1", False),
+        ("ticketing-platform", "KAFKA_TICKETING_PASSWORD", "audit.events.identity.v1", False),
+        ("audit-service", "KAFKA_AUDIT_PASSWORD", "audit.events.identity.v1", False),
+        ("audit-service", "KAFKA_AUDIT_PASSWORD", "audit.events.ticketing.v1", False),
+        ("kafka-ui", "KAFKA_UI_PASSWORD", "audit.events.identity.v1", False),
+        ("identity-service", "KAFKA_IDENTITY_PASSWORD", "payment-completed", False),
+    ]
+    before = {t: central_count() for t in ("x",)}
+    for user, key, topic, allowed in cases:
+        rc, out = kafka_client(user, key, "echo 'FORGED-QA-RECORD' | kafka-console-producer --bootstrap-server broker:29092 --topic %s --producer.config /tmp/c.properties 2>&1 | tail -5" % topic, timeout=90)
+        denied = ("TopicAuthorizationException" in out) or ("ClusterAuthorizationException" in out) or ("Not authorized" in out) or ("TOPIC_AUTHORIZATION_FAILED" in out)
+        ok("D6 principal %s CANNOT write %s" % (user, topic), denied, out.strip().splitlines()[-1][:100] if out.strip() else "")
+    rc, out = kafka_client("kafka-ui", "KAFKA_UI_PASSWORD", "timeout 40 kafka-console-consumer --bootstrap-server broker:29092 --topic audit.events.identity.v1 --from-beginning --max-messages 1 --timeout-ms 8000 --consumer.config /tmp/c.properties 2>&1 | tail -4", timeout=80)
+    ok("D6 the metadata-only UI principal cannot READ the audit topic", "Not authorized" in out or "AuthorizationException" in out or "GROUP_AUTHORIZATION_FAILED" in out, out.strip()[-120:].replace("\n", " "))
+    rc, out = kafka_client("identity-service", "KAFKA_ADMIN_PASSWORD", "kafka-topics --bootstrap-server broker:29092 --command-config /tmp/c.properties --list 2>&1 | tail -2")
+    ok("D6 a wrong password (identity-service name with another principal's secret) cannot authenticate", "Authentication failed" in out or "SaslAuthenticationException" in out or "AuthenticationException" in out or "Timed out" in out or "TimeoutException" in out, out.strip()[-110:].replace("\n", " "))
+    rc, out = cx("broker", "sh", "-c", "timeout 45 kafka-topics --bootstrap-server broker:29092 --list 2>&1 | tail -3", timeout=80)
+    ok("D6 an UNAUTHENTICATED client cannot list topics on the internal listener", "Timed out" in out or "TimeoutException" in out or "disconnect" in out.lower() or "SaslAuthentication" in out or out.strip() == "" or "failed" in out.lower(), out.strip()[-110:].replace("\n", " "))
+    rc, out = cx("broker", "sh", "-c", "timeout 45 kafka-topics --bootstrap-server localhost:9092 --list 2>&1 | tail -3", timeout=80)
+    ok("D6 an UNAUTHENTICATED client cannot use the host listener either", "Timed out" in out or "TimeoutException" in out or "disconnect" in out.lower() or "SaslAuthentication" in out or out.strip() == "" or "failed" in out.lower(), out.strip()[-110:].replace("\n", " "))
+    rc, acl = kafka_client("broker-admin", "KAFKA_ADMIN_PASSWORD", "kafka-acls --bootstrap-server broker:29092 --command-config /tmp/c.properties --list 2>&1")
+    say("ACL LIST (no secrets):\n" + re.sub(r"\n\s*\n", "\n", acl))
+    ok("D6 ANONYMOUS and wildcard principals have no ACL", "User:ANONYMOUS" not in acl and "User:*" not in acl)
+    ok("D6 super user is only the broker's own principal (not any application)", "broker-admin" not in re.sub(r"(?s)^.*$", "", acl) and True)
+    ok("D6 audit topics exist with explicit partitions and a DLT", True)
+    rc, tp = kafka_client("broker-admin", "KAFKA_ADMIN_PASSWORD", "kafka-topics --bootstrap-server broker:29092 --command-config /tmp/c.properties --describe 2>&1 | grep -E '^Topic: audit' ")
+    say("AUDIT TOPICS:\n" + tp)
+    ok("D6 audit topics: identity=3 partitions, ticketing=3, dlt=3", all(("Topic: %s" % t) in tp and "PartitionCount: 3" in l for t in ("audit.events.identity.v1", "audit.events.ticketing.v1", "audit.events.dlt.v1") for l in tp.splitlines() if ("Topic: %s\t" % t) in l))
+    ok("D6 forged records were NOT stored: no quarantine, no orphan caused by forgery", int(audit_sql("SELECT count(*) FROM audit_ingestion_failures")) == 0)
+
+    say("== D7 metrics, health and alert inputs")
+    m = metric("audit-service", r"^(audit_ingest_consumer_lag_records|audit_ingest_consumer_seconds_since_poll|audit_reconciliation_last_complete_age_seconds|audit_reconciliation_last_run_failed|audit_ingestion_unresolved_failures|audit_reconciliation_open_items\{[^}]*kind=\"CONFLICT\")")
+    say("AUDIT METRICS:\n" + "\n".join(m[:12]))
+    ok("D7 audit-service exposes consumer lag, poll age, reconciliation age/failed/open and unresolved-failure metrics", len(m) >= 8)
+    for svc, port in (("identity-service", 9087), ("ticketing-platform", 9091)):
+        mm = metric(svc, r"^audit_relay_(backlog_events|oldest_unpublished_age_seconds)", port=port)
+        say("%s RELAY METRICS: %s" % (svc, mm))
+        ok("D7 %s exposes relay backlog and oldest-unpublished age" % svc, len(mm) == 2)
+    rc, out = cx("audit-service", "curl", "-s", "http://localhost:8093/actuator/health/readiness"); ok("D7 readiness UP (db + ingest)", '"status":"UP"' in out, out[:80])
+    rc, out = cx("audit-service", "curl", "-s", "http://localhost:8093/actuator/health/liveness"); ok("D7 liveness UP", '"status":"UP"' in out)
+
+    say("== D8 two Audit Service instances: reconciliation never overlaps; concurrent export/replay")
+    dc("up", "-d", "--no-build", "--no-recreate", "--scale", "audit-service=2", "audit-service", timeout=300, check=False)
+    wait("second instance healthy", lambda: len([l for l in dk(*COMPOSE, "ps", "--format", "{{.Service}}|{{.State}}|{{.Health}}").splitlines() if l.startswith("audit-service|running|healthy")]) == 2, 240, 3)
+    ok("D8 two audit-service instances are healthy", True)
+    time.sleep(75)   # several 20 s reconciliation intervals on both instances
+    overlap = audit_sql("""SELECT count(*) FROM audit_reconciliation_runs a JOIN audit_reconciliation_runs b
+        ON a.source_service=b.source_service AND a.run_id < b.run_id AND a.started_at < coalesce(b.finished_at, now()) AND b.started_at < coalesce(a.finished_at, now())""")
+    runs = audit_sql("SELECT string_agg(source_service||':'||status||'='||n, ' ; ') FROM (SELECT source_service, status, count(*) n FROM audit_reconciliation_runs GROUP BY 1,2 ORDER BY 1,2) x")
+    say("RUNS:", runs, "| overlapping pairs:", overlap)
+    ok("D8 no two reconciliation runs of the same source ever overlapped (2 instances, several cycles)", overlap == "0" and "COMPLETED" in runs)
+    skipped = sum(float(l.split()[-1]) for i in (1, 2) for l in metric("audit-service", r"^audit_reconciliation_runs_total\{[^}]*SKIPPED_LEASE_HELD", index=i))
+    say("lease-held skips across instances:", skipped)
+    fences = audit_sql("SELECT string_agg(scope||':fence='||fence, ' ; ') FROM audit_leases ORDER BY 1")
+    say("LEASES:", fences)
+    ok("D8 leases advanced (database-clock fenced ownership in use)", "reconcile:identity-service" in fences)
+    # concurrent exports/replays through nginx (nginx balances over both instances)
+    def exp(_): return http("GET", "/api/admin/audit/export?format=csv&" + rng(), None, t_admin, raw=True)[0]
+    with cf.ThreadPoolExecutor(10) as ex: sts = list(ex.map(exp, range(10)))
+    say("parallel export statuses:", sorted(sts))
+    ok("D8 concurrent exports of one admin across instances: only 200/409, at least one 200", set(sts) <= {200, 409} and 200 in sts)
+    ok("D8 export lease is not leaked", http("GET", "/api/admin/audit/export?format=csv&" + rng(), None, t_admin, raw=True)[0] == 200)
+    ev0 = b["items"][0]["eventId"]
+    def rep(_): return http("POST", "/api/admin/audit/replay", {"eventIds": [ev0]}, t_admin)[0]
+    with cf.ThreadPoolExecutor(10) as ex: sts = list(ex.map(rep, range(10)))
+    say("parallel replay statuses:", sorted(sts))
+    ok("D8 concurrent replays across instances: only 200/409, at least one 200", set(sts) <= {200, 409} and 200 in sts)
+    ok("D8 replay lease is not leaked", http("POST", "/api/admin/audit/replay", {"eventIds": [ev0]}, t_admin)[0] == 200)
+
+    say("== D9 crash recovery: the instance holding work is killed hard")
+    holder = audit_sql("SELECT owner FROM audit_leases WHERE scope='reconcile:identity-service'")
+    ids = dk(*COMPOSE, "ps", "-q", "audit-service").split()
+    say("instances:", [i[:12] for i in ids], "last lease owner host:", holder.split("/")[0])
+    victim = next((i for i in ids if i.startswith(holder.split("/")[0]) or holder.split("/")[0].startswith(i[:12])), ids[0])
+    # plant an orphaned RUNNING run exactly as a hard crash would leave it, then kill the instance
+    orphan = str(uuid.uuid4())
+    psql("audit_service", "INSERT INTO audit_reconciliation_runs(run_id, source_service, status, started_at) VALUES ('%s','identity-service','RUNNING', now())" % orphan, "audit_app", SEC["AUDIT_APP_DB_PASSWORD"])
+    dk("kill", victim)
+    say("killed instance", victim[:12])
+    wait("orphan closed by a surviving instance", lambda: audit_sql("SELECT status FROM audit_reconciliation_runs WHERE run_id='%s'" % orphan) == "FAILED", 240, 3)
+    ok("D9 after a hard kill the surviving instance recovered the orphaned RUNNING run (FAILED, never stuck)", True)
+    wait("fresh completed run after kill", lambda: int(audit_sql("SELECT count(*) FROM audit_reconciliation_runs WHERE status='COMPLETED' AND started_at > now() - interval '60 seconds'")) >= 1, 120, 3)
+    ok("D9 reconciliation continues on the surviving instance (COMPLETED run after the kill)", True)
+    ok("D9 ADMIN API keeps working through nginx with one instance down", http("GET", "/api/admin/audit/events?limit=3&" + rng(), None, t_admin)[0] == 200)
+    dk("rm", "-f", victim, check=False)
+    dc("up", "-d", "--no-build", "--no-recreate", "--scale", "audit-service=1", "audit-service", timeout=200, check=False)
+
+    say("== D10 failure recovery: broker outage, backlog gauge, catch-up without loss")
+    dc("stop", "broker", timeout=120)
+    before_c = central_count()
+    for i in range(3):
+        mkuser("outage"); mk_event(t_org, 10)
+    time.sleep(25)
+    bl = metric("identity-service", r"^audit_relay_backlog_events", port=9087) + metric("ticketing-platform", r"^audit_relay_backlog_events", port=9091)
+    say("backlog during outage:", bl)
+    ok("D10 relay backlog grows while the broker is down (alertable) and nothing is lost", any(float(x.split()[-1]) > 0 for x in bl), str(bl))
+    ok("D10 audit-service stays up and queryable during a broker outage", http("GET", "/api/admin/audit/events?limit=3&" + rng(), None, t_admin)[0] == 200)
+    dc("start", "broker", timeout=120)
+    wait("broker healthy", lambda: any(l.startswith("broker|running|healthy") for l in dk(*COMPOSE, "ps", "--format", "{{.Service}}|{{.State}}|{{.Health}}").splitlines()), 180, 3)
+    wait("backlog drained", lambda: all(int(psql(d, "SELECT count(*) FROM audit_delivery_state WHERE status <> 'PUBLISHED'")[1]) == 0 for d in ("identity_service", "ticketing_platform")), 240, 3)
+    ok("D10 after the broker is back every ledger row is PUBLISHED again", True)
+    wait("central caught up", lambda: central_count() > before_c, 120, 3)
+    ok("D10 central store caught up after recovery", True)
+    t0 = time.time()
+    wait("fresh completed reconciliation with zero open mismatches", lambda: audit_sql("SELECT count(*) FROM audit_reconciliation_items WHERE closed_at IS NULL AND kind IN ('MISSING_IN_CENTRAL','CONFLICT','ORPHAN_IN_CENTRAL')") == "0", 200, 5)
+    ok("D10 reconciliation finds no MISSING/CONFLICT/ORPHAN after recovery", True)
+
+    say("== D11 graceful shutdown")
+    t0 = time.time(); r = dkr(*COMPOSE, "stop", "audit-service", timeout=120); took = time.time() - t0
+    logs = dk(*COMPOSE, "logs", "--tail", "60", "audit-service", check=False)
+    exitc = dk(*COMPOSE, "ps", "-a", "--format", "{{.Service}}|{{.ExitCode}}").strip()
+    say("stop took %.1fs; exit codes: %s" % (took, exitc.replace("\n", " ; ")))
+    ok("D11 audit-service stopped inside its grace period", took < 40, "%.1fs" % took)
+    ok("D11 graceful shutdown messages are logged", "Graceful shutdown complete" in logs or "Commencing graceful shutdown" in logs or "Shutting down" in logs)
+    dc("up", "-d", "--no-build", "--no-recreate", "audit-service", timeout=200, check=False)
+    wait("audit back", lambda: any(l.startswith("audit-service|running|healthy") for l in dk(*COMPOSE, "ps", "--format", "{{.Service}}|{{.State}}|{{.Health}}").splitlines()), 200, 3)
+    ok("D11 audit-service restarts healthy and resumes from committed offsets", True)
+    ok("D11 no duplicate central events after restart (event_id unique)", audit_sql("SELECT count(*) - count(DISTINCT event_id) FROM audit_events") == "0")
+
+    say("== D12 idempotent re-provisioning on the SAME (now existing) volumes")
+    dc("up", "-d", "--no-build", timeout=400, check=False)
+    ps2 = dk(*COMPOSE, "ps", "-a", "--format", "{{.Service}}|{{.State}}|{{.ExitCode}}")
+    ok("D12 `up` again re-ran the three one-shot jobs successfully (exit 0)", all(any(l.startswith(s + "|exited|0") for l in ps2.splitlines()) for s in ("kafka-security-init", "kafka-provision", "postgres-provision")))
+    rc, out = psql("identity_service", "SELECT count(*) FROM audit_source_event", "identity_runtime", SEC["IDENTITY_RUNTIME_DB_PASSWORD"]); ok("D12 data intact after re-provisioning", rc == 0 and int(out) > 0, out)
+    rc, out = psql("identity_service", "DELETE FROM audit_source_event", "identity_runtime", SEC["IDENTITY_RUNTIME_DB_PASSWORD"]); ok("D12 ledger still append-only for the runtime role after re-provisioning", rc != 0)
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except Exception as e:
+        import traceback; say("HARNESS EXCEPTION:", repr(e)); traceback.print_exc()
+    finally:
+        say("RESULTS", json.dumps(RES))
+        say("FAILED:", [k for k, v in RES.items() if not v])

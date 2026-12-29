@@ -1,0 +1,95 @@
+import java.sql.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+import com.zaxxer.hikari.*;
+import org.apache.kafka.clients.admin.*;
+import org.apache.kafka.clients.consumer.*;
+import org.apache.kafka.clients.producer.*;
+import org.apache.kafka.common.serialization.*;
+import org.apache.kafka.common.TopicPartition;
+
+/** E-14: idempotent persistence, fingerprint conflict, append-only, rollback + consumer replay. */
+public class E14 {
+  static final String BS="127.0.0.1:59092";
+  static HikariDataSource ds;
+  static String q(Connection c,String sql) throws Exception { try(Statement s=c.createStatement(); ResultSet r=s.executeQuery(sql)){ StringBuilder b=new StringBuilder(); int n=r.getMetaData().getColumnCount(); while(r.next()){ for(int i=1;i<=n;i++) b.append(r.getString(i)).append(i<n?",":""); b.append(";"); } return b.toString(); } }
+  static final AtomicInteger inserted=new AtomicInteger(), duplicate=new AtomicInteger(), conflict=new AtomicInteger();
+  enum R { INSERTED, DUPLICATE, CONFLICT }
+  /** one DB transaction per record; offset is acknowledged by the caller only after this returns */
+  static R persist(Connection c,UUID id,String fp,String envelope,boolean failBeforeCommit) throws Exception {
+    c.setAutoCommit(false);
+    try{
+      int n; try(PreparedStatement p=c.prepareStatement("INSERT INTO audit_events(event_id,source_service,fingerprint,envelope) VALUES (?,?,?,?::jsonb) ON CONFLICT (event_id) DO NOTHING")){ p.setObject(1,id); p.setString(2,"ticketing-platform"); p.setString(3,fp); p.setString(4,envelope); n=p.executeUpdate(); }
+      if(failBeforeCommit) throw new IllegalStateException("simulated crash before commit");
+      if(n==1){ c.commit(); return R.INSERTED; }
+      String stored; try(PreparedStatement p=c.prepareStatement("SELECT fingerprint FROM audit_events WHERE event_id=?")){ p.setObject(1,id); ResultSet r=p.executeQuery(); r.next(); stored=r.getString(1).trim(); }
+      if(stored.equals(fp)){ c.commit(); return R.DUPLICATE; }
+      try(PreparedStatement p=c.prepareStatement("INSERT INTO audit_ingestion_failures(event_id,kind,stored_fingerprint,incoming_fingerprint) VALUES (?,?,?,?) ON CONFLICT (event_id,kind,incoming_fingerprint) DO UPDATE SET occurrences=audit_ingestion_failures.occurrences+1")){ p.setObject(1,id); p.setString(2,"FINGERPRINT_CONFLICT"); p.setString(3,stored); p.setString(4,fp); p.executeUpdate(); }
+      c.commit(); return R.CONFLICT;
+    }catch(Exception e){ c.rollback(); throw e; }
+  }
+  static void count(R r){ switch(r){case INSERTED->inserted.incrementAndGet(); case DUPLICATE->duplicate.incrementAndGet(); case CONFLICT->conflict.incrementAndGet();} }
+  static String fp(char c){ return String.valueOf(c).repeat(64); }
+  public static void main(String[] a) throws Exception {
+    HikariConfig hc=new HikariConfig(); hc.setJdbcUrl("jdbc:postgresql://127.0.0.1:55432/e14_audit"); hc.setUsername("postgres"); hc.setPassword("scratchpw"); hc.setMaximumPoolSize(16); ds=new HikariDataSource(hc);
+    List<String> out=new ArrayList<>();
+    try(Connection m=ds.getConnection(); Statement s=m.createStatement()){
+      s.execute("DROP TABLE IF EXISTS audit_ingestion_failures; DROP TABLE IF EXISTS audit_events;");
+      s.execute("CREATE TABLE audit_events(id BIGSERIAL PRIMARY KEY,event_id UUID NOT NULL UNIQUE,source_service VARCHAR(40) NOT NULL,fingerprint CHAR(64) NOT NULL CHECK (fingerprint ~ '^[0-9a-f]{64}$'),envelope JSONB NOT NULL,ingested_at TIMESTAMPTZ NOT NULL DEFAULT now())");
+      s.execute("CREATE TABLE audit_ingestion_failures(id BIGSERIAL PRIMARY KEY,event_id UUID,kind VARCHAR(40) NOT NULL,stored_fingerprint CHAR(64),incoming_fingerprint CHAR(64),created_at TIMESTAMPTZ NOT NULL DEFAULT now(),occurrences INT NOT NULL DEFAULT 1)");
+      s.execute("CREATE UNIQUE INDEX uq_ingest_conflict ON audit_ingestion_failures(event_id,kind,incoming_fingerprint)");
+      s.execute("CREATE FUNCTION audit_ro() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'audit_events is append-only'; END $$ LANGUAGE plpgsql");
+      s.execute("CREATE TRIGGER trg_ro BEFORE UPDATE OR DELETE ON audit_events FOR EACH ROW EXECUTE FUNCTION audit_ro()");
+      s.execute("CREATE TRIGGER trg_ro_t BEFORE TRUNCATE ON audit_events FOR EACH STATEMENT EXECUTE FUNCTION audit_ro()");
+    }
+    // 1 concurrent identical events: 16 threads x same 200 events, shuffled
+    List<UUID> ids=new ArrayList<>(); for(int i=0;i<200;i++) ids.add(UUID.randomUUID());
+    ExecutorService ex=Executors.newFixedThreadPool(16); List<Future<?>> fs=new ArrayList<>(); CyclicBarrier bar=new CyclicBarrier(16);
+    for(int t=0;t<16;t++) fs.add(ex.submit(()->{ try(Connection c=ds.getConnection()){ bar.await(); List<UUID> l=new ArrayList<>(ids); Collections.shuffle(l); for(UUID id:l) count(persist(c,id,fp('a'),"{\"n\":1}",false)); }catch(Exception e){ System.out.println("E14 worker error "+e); } }));
+    for(Future<?> f:fs) f.get();
+    try(Connection c=ds.getConnection()){ String rows=q(c,"SELECT count(*),count(DISTINCT event_id) FROM audit_events"); boolean ok=rows.equals("200,200;")&&inserted.get()==200&&duplicate.get()==3000&&conflict.get()==0; out.add("E14-1 16 concurrent writers x 200 identical events: rows="+rows+" inserted="+inserted+" duplicatesAbsorbed="+duplicate+" conflicts="+conflict+" failuresRows="+q(c,"SELECT count(*) FROM audit_ingestion_failures")+" => "+(ok?"PASS":"FAIL")); }
+    // snapshot of originals
+    String snap; try(Connection c=ds.getConnection()){ snap=q(c,"SELECT md5(string_agg(event_id||fingerprint||envelope::text||id,'|' ORDER BY id)) FROM audit_events"); }
+    // 2 conflicting fingerprints concurrently for 50 NEW events (8 writers fp A, 8 writers fp B)
+    List<UUID> cids=new ArrayList<>(); for(int i=0;i<50;i++) cids.add(UUID.randomUUID()); inserted.set(0); duplicate.set(0); conflict.set(0);
+    CyclicBarrier b2=new CyclicBarrier(16); List<Future<?>> f2=new ArrayList<>();
+    for(int t=0;t<16;t++){ char f=(t%2==0)?'c':'d'; f2.add(ex.submit(()->{ try(Connection c=ds.getConnection()){ b2.await(); for(UUID id:cids) count(persist(c,id,fp(f),"{\"v\":\""+f+"\"}",false)); }catch(Exception e){ System.out.println("E14 worker error "+e); } })); }
+    for(Future<?> f:f2) f.get();
+    try(Connection c=ds.getConnection()){ String rows=q(c,"SELECT count(*),count(DISTINCT event_id) FROM audit_events WHERE event_id IN (SELECT event_id FROM audit_ingestion_failures UNION SELECT unnest(ARRAY[]::uuid[]))"); 
+      String total=q(c,"SELECT count(*) FROM audit_events WHERE fingerprint IN ('"+fp('c')+"','"+fp('d')+"')"); String fails=q(c,"SELECT count(*),count(DISTINCT event_id) FROM audit_ingestion_failures WHERE kind='FINGERPRINT_CONFLICT'");
+      String mix=q(c,"SELECT count(*) FROM audit_events e WHERE e.fingerprint IN ('"+fp('c')+"','"+fp('d')+"') AND envelope->>'v' <> substr(fingerprint,1,1)");
+      boolean ok=total.equals("50;")&&inserted.get()==50&&mix.equals("0;")&&conflict.get()>0&&fails.equals("50,50;");
+      out.add("E14-2 same event_id, two fingerprints raced by 16 writers on 50 events: centralRows="+total+" inserted="+inserted+" conflictsRecorded="+fails+" (counter="+conflict+") duplicatesAbsorbed="+duplicate+" envelope/fingerprint pairs consistent(mismatch="+mix+") => "+(ok?"PASS":"FAIL")+" [first writer wins; later differing fingerprint recorded, never overwrites]"); }
+    // 3 originals untouched by step 2 + immutability
+    try(Connection c=ds.getConnection()){ String snap2=q(c,"SELECT md5(string_agg(event_id||fingerprint||envelope::text||id,'|' ORDER BY id)) FROM audit_events WHERE event_id=ANY(ARRAY["+String.join(",",ids.stream().map(u->"'"+u+"'::uuid").toList())+"])");
+      String upd="none",del="none",trunc="none"; try{ c.createStatement().execute("UPDATE audit_events SET fingerprint='"+fp('e')+"'"); upd="NOT_BLOCKED"; }catch(SQLException e){ upd=e.getMessage().contains("append-only")?"blocked":"other:"+e.getMessage(); }
+      try{ c.createStatement().execute("DELETE FROM audit_events"); del="NOT_BLOCKED"; }catch(SQLException e){ del=e.getMessage().contains("append-only")?"blocked":"other"; }
+      try{ c.createStatement().execute("TRUNCATE audit_events"); trunc="NOT_BLOCKED"; }catch(SQLException e){ trunc=e.getMessage().contains("append-only")?"blocked":"other"; }
+      boolean ok=upd.equals("blocked")&&del.equals("blocked")&&trunc.equals("blocked"); out.add("E14-3 UPDATE="+upd+" DELETE="+del+" TRUNCATE="+trunc+" (original rows md5 before/after step 2 on first 200: "+snap.equals(q(c,"SELECT md5(string_agg(event_id||fingerprint||envelope::text||id,'|' ORDER BY id)) FROM audit_events WHERE event_id=ANY(ARRAY["+String.join(",",ids.stream().map(u->"'"+u+"'::uuid").toList())+"])"))+") => "+(ok?"PASS":"FAIL")); }
+    // 4 rollback + replay
+    UUID rid=UUID.randomUUID(); try(Connection c=ds.getConnection()){ boolean threw=false; try{ persist(c,rid,fp('f'),"{\"r\":1}",true);}catch(IllegalStateException e){ threw=true; }
+      String after=q(c,"SELECT count(*) FROM audit_events WHERE event_id='"+rid+"'"); R r=persist(c,rid,fp('f'),"{\"r\":1}",false); R again=persist(c,rid,fp('f'),"{\"r\":1}",false);
+      boolean ok=threw&&after.equals("0;")&&r==R.INSERTED&&again==R.DUPLICATE; out.add("E14-4 crash before commit => no row ("+after+"); replay => "+r+"; second replay => "+again+" => "+(ok?"PASS":"FAIL")); }
+    ex.shutdown();
+    // 5 Kafka at-least-once with consumer crash after DB commit / before offset commit
+    String topic="e14b.audit.v1"; try(Admin ad=Admin.create(Map.of("bootstrap.servers",BS))){ ad.createTopics(List.of(new NewTopic(topic,3,(short)1))).all().get(); }
+    List<UUID> kids=new ArrayList<>(); for(int i=0;i<300;i++) kids.add(UUID.randomUUID());
+    try(KafkaProducer<String,String> p=new KafkaProducer<>(Map.of("bootstrap.servers",BS,"key.serializer",StringSerializer.class,"value.serializer",StringSerializer.class))){
+      for(UUID id:kids) p.send(new ProducerRecord<>(topic,id.toString(),id+"|"+fp('1')));
+      for(int i=0;i<60;i++) p.send(new ProducerRecord<>(topic,kids.get(i).toString(),kids.get(i)+"|"+fp('1')));     // duplicate publish
+      for(int i=0;i<10;i++) p.send(new ProducerRecord<>(topic,kids.get(i).toString(),kids.get(i)+"|"+fp('2')));      // conflicting fingerprint
+      p.flush(); }
+    inserted.set(0); duplicate.set(0); conflict.set(0);
+    Map<String,Object> cp=new HashMap<>(Map.of("bootstrap.servers",BS,"group.id","e14-audit2","auto.offset.reset","earliest","enable.auto.commit",false,"key.deserializer",StringDeserializer.class,"value.deserializer",StringDeserializer.class,"max.poll.records",50));
+    int processedA=0;
+    try(KafkaConsumer<String,String> c=new KafkaConsumer<>(cp); Connection db=ds.getConnection()){ c.subscribe(List.of(topic)); int commits=0;
+      while(processedA<150){ ConsumerRecords<String,String> rs=c.poll(java.time.Duration.ofSeconds(2)); for(ConsumerRecord<String,String> r:rs){ String[] v=r.value().split("\\|"); count(persist(db,UUID.fromString(v[0]),v[1],"{\"k\":1}",false)); processedA++; }
+        if(commits<1 && processedA>=50){ c.commitSync(); commits++; } } /* "crash": ~100 records persisted in DB but offsets NOT committed */ }
+    int insA=inserted.get(), dupA=duplicate.get(), conA=conflict.get();
+    int processedB=0; try(KafkaConsumer<String,String> c=new KafkaConsumer<>(cp); Connection db=ds.getConnection()){ c.subscribe(List.of(topic)); int empty=0; while(empty<3){ ConsumerRecords<String,String> rs=c.poll(java.time.Duration.ofSeconds(2)); if(rs.isEmpty()){empty++;continue;} empty=0; for(ConsumerRecord<String,String> r:rs){ String[] v=r.value().split("\\|"); count(persist(db,UUID.fromString(v[0]),v[1],"{\"k\":1}",false)); processedB++; } c.commitSync(); } }
+    try(Connection c=ds.getConnection()){ String kr=q(c,"SELECT count(*) FROM audit_events WHERE event_id=ANY(ARRAY["+String.join(",",kids.stream().map(u->"'"+u+"'::uuid").toList())+"])"); String kfail=q(c,"SELECT count(*) FROM audit_ingestion_failures WHERE kind='FINGERPRINT_CONFLICT' AND incoming_fingerprint='"+fp('2')+"'");
+      boolean ok=kr.equals("300;")&&inserted.get()==300&&kfail.equals("10;"); out.add("E14-5 Kafka: 370 messages (300 unique,60 duplicate publishes,10 conflicts); consumer A persisted "+processedA+" then crashed before committing offsets (A: ins="+insA+" dup="+dupA+" conf="+conA+"); consumer B resumed and processed "+processedB+" => central rows for the 300 ids="+kr+" inserted="+inserted+" duplicateAbsorbed="+duplicate+" conflictsThisRun="+conflict+" conflictFailureRows(fp2)="+kfail+" => "+(ok?"PASS":"FAIL")); }
+    for(String s:out) System.out.println(s); ds.close(); System.exit(0);
+  }
+}

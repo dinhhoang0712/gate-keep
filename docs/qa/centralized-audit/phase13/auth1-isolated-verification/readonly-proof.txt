@@ -1,0 +1,2 @@
+ERROR:  cannot execute INSERT in a read-only transaction
+exit=3

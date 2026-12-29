@@ -1,0 +1,54 @@
+import org.apache.kafka.clients.admin.*;
+import org.apache.kafka.clients.producer.*;
+import org.apache.kafka.clients.consumer.*;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.*;
+import org.springframework.kafka.core.*;
+import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
+import java.time.Duration;
+import java.util.*;
+
+public class E0506 {
+  static final String BS="127.0.0.1:59092";
+  public static void main(String[] a) throws Exception {
+    System.out.println("kafka-clients=" + org.apache.kafka.common.utils.AppInfoParser.getVersion() + " spring-kafka=" + org.springframework.kafka.core.KafkaTemplate.class.getPackage().getImplementationVersion());
+    // ---- E-05: effective producer config as the relay builds it (Spring Boot sets only bootstrap + String serializers)
+    Map<String,Object> p=new HashMap<>(); p.put("bootstrap.servers",BS); p.put("key.serializer",StringSerializer.class); p.put("value.serializer",StringSerializer.class);
+    ProducerConfig pc=new ProducerConfig(p);
+    for(String k:List.of("acks","enable.idempotence","retries","max.in.flight.requests.per.connection","delivery.timeout.ms","request.timeout.ms","max.block.ms","linger.ms","compression.type"))
+      System.out.println("E05 producer."+k+"="+pc.values().get(k));
+    // idempotent producer is really in effect: producer id obtained => transactionManager path active
+    try(KafkaProducer<String,String> kp=new KafkaProducer<>(p)){ kp.send(new ProducerRecord<>("e05.probe","k","v")).get(); System.out.println("E05 auto-created topic on first send (auto.create=true)"); }
+    try(Admin ad=Admin.create(Map.of("bootstrap.servers",BS))){
+      System.out.println("E05 auto-created topic e05.probe partitions="+ad.describeTopics(List.of("e05.probe")).allTopicNames().get().get("e05.probe").partitions().size());
+      // ---- E-06
+      ad.createTopics(List.of(new NewTopic("e06.source",3,(short)1))).all().get();
+      System.out.println("E06 source created explicitly partitions=3");
+    }
+    Map<String,Object> pp=new HashMap<>(p); pp.put("max.block.ms",5000); pp.put("delivery.timeout.ms",8000); pp.put("request.timeout.ms",4000);
+    KafkaTemplate<String,String> tpl=new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(pp));
+    DeadLetterPublishingRecoverer rec=new DeadLetterPublishingRecoverer(tpl);
+    ConsumerRecord<String,String> cr=new ConsumerRecord<>("e06.source",2,0L,"k","poison");
+    long t0=System.currentTimeMillis();
+    try{ rec.accept(cr,new RuntimeException("synthetic permanent failure")); Thread.sleep(6000); System.out.println("E06 DLT publish to partition 2 of auto-created DLT: no exception raised synchronously (async)"); }
+    catch(Throwable t){ System.out.println("E06 DLT publish attempt threw: "+t.getClass().getSimpleName()); }
+    tpl.flush();
+    try(Admin ad=Admin.create(Map.of("bootstrap.servers",BS))){
+      Set<String> names=ad.listTopics().names().get();
+      System.out.println("E06 DLT topic exists after attempt="+names.contains("e06.source.DLT")+" elapsedMs="+(System.currentTimeMillis()-t0));
+      if(names.contains("e06.source.DLT")) System.out.println("E06 auto-created DLT partitions="+ad.describeTopics(List.of("e06.source.DLT")).allTopicNames().get().get("e06.source.DLT").partitions().size());
+    }
+    // count what landed in the DLT
+    Map<String,Object> cp=new HashMap<>(Map.of("bootstrap.servers",BS,"group.id","e06-check","auto.offset.reset","earliest","key.deserializer",StringDeserializer.class,"value.deserializer",StringDeserializer.class));
+    try(KafkaConsumer<String,String> c=new KafkaConsumer<>(cp)){ c.subscribe(List.of("e06.source.DLT")); int n=0; for(int i=0;i<5;i++) n+=c.poll(Duration.ofSeconds(1)).count(); System.out.println("E06 records in auto-created DLT="+n); }
+    // alternative A: KafkaAdmin NewTopic (programmatic) with DLT partitions >= source
+    org.springframework.kafka.core.KafkaAdmin ka=new org.springframework.kafka.core.KafkaAdmin(Map.of("bootstrap.servers",BS));
+    ka.createOrModifyTopics(new NewTopic("e06b.source",3,(short)1), new NewTopic("e06b.source.DLT",3,(short)1));
+    DeadLetterPublishingRecoverer rec2=new DeadLetterPublishingRecoverer(tpl);
+    rec2.accept(new ConsumerRecord<>("e06b.source",2,0L,"k","poison"),new RuntimeException("synthetic"));
+    tpl.flush();
+    try(KafkaConsumer<String,String> c=new KafkaConsumer<>(cp)){ c.assign(List.of(new TopicPartition("e06b.source.DLT",2))); c.seekToBeginning(c.assignment()); int n=0; for(int i=0;i<5;i++) n+=c.poll(Duration.ofSeconds(1)).count(); System.out.println("E06 explicit DLT(3 partitions): records on partition 2="+n); }
+    // alternative B: script (kafka-topics) result is the same broker API; verified separately via CLI
+    System.exit(0);
+  }
+}

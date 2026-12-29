@@ -1,0 +1,42 @@
+package com.ticketing.exp;
+
+import com.ticketing.catalog.application.port.InviteGuestsUseCase.Guest;
+import com.ticketing.catalog.application.port.InviteGuestsUseCase.InviteGuestsCommand;
+import com.ticketing.catalog.domain.model.Ticket;
+import com.ticketing.support.AdmissionITSupport;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.support.TransactionTemplate;
+import java.util.*;
+
+/** E-01: overhead of two ledger INSERTs appended (last statement) to the real B07 admission transaction. Test-only emulation; no production source changed. */
+class E01Probe extends AdmissionITSupport {
+  @Autowired TransactionTemplate tx;
+
+  static double pct(List<Long> l,double p){ List<Long> s=new ArrayList<>(l); Collections.sort(s); return s.get((int)Math.min(s.size()-1,Math.floor(p*s.size())))/1e6; }
+  static double mean(List<Long> l){ return l.stream().mapToLong(x->x).average().orElse(0)/1e6; }
+
+  @Test
+  void ledgerOverhead() {
+    jdbc.execute("CREATE TABLE audit_source_event(source_seq BIGSERIAL PRIMARY KEY,event_id UUID NOT NULL UNIQUE,schema_version VARCHAR(8) NOT NULL,fingerprint CHAR(64) NOT NULL,envelope JSONB NOT NULL,occurred_at TIMESTAMPTZ NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())");
+    jdbc.execute("CREATE TABLE audit_delivery_state(event_id UUID PRIMARY KEY REFERENCES audit_source_event(event_id),status VARCHAR(10) NOT NULL DEFAULT 'PENDING',claim_owner VARCHAR(64),claim_token UUID,lease_expires_at TIMESTAMPTZ,attempts INT NOT NULL DEFAULT 0,next_attempt_at TIMESTAMPTZ NOT NULL DEFAULT now(),last_error VARCHAR(200),published_at TIMESTAMPTZ,updated_at TIMESTAMPTZ NOT NULL DEFAULT now())");
+    jdbc.execute("CREATE INDEX idx_delivery_open ON audit_delivery_state(next_attempt_at) WHERE status<>'PUBLISHED'");
+    UUID eventId = newEvent();
+    int perMode = Integer.getInteger("e01.n", 300), warm = 40, total = (perMode + warm) * 2 * 2; // two rounds
+    List<Guest> gs = new ArrayList<>(); for (int i = 0; i < total; i++) gs.add(new Guest("G", "g" + UUID.randomUUID() + "@example.com"));
+    List<Ticket> tickets = new ArrayList<>(); for (int i = 0; i < gs.size(); i += 50) tickets.addAll(invite.inviteGuests(new InviteGuestsCommand(eventId, newType(eventId, 1).getTicketTypeId(), gs.subList(i, Math.min(gs.size(), i + 50)), ORG)));
+    String key = globalKey(); String env = "{\"eventId\":\"x\",\"schemaVersion\":\"1.0\",\"sourceService\":\"ticketing-platform\",\"domain\":\"CHECKIN\",\"actor\":{\"type\":\"DEVICE\",\"id\":\"d\"},\"action\":\"ADMISSION_ACCEPTED\",\"resource\":{\"type\":\"TICKET\",\"id\":\"t\"},\"outcome\":\"SUCCESS\",\"metadata\":{\"padding\":\"" + "p".repeat(300) + "\"}}";
+    Map<String,List<Long>> res = new LinkedHashMap<>(); res.put("OFF", new ArrayList<>()); res.put("ON", new ArrayList<>());
+    int idx = 0;
+    for (int round = 0; round < 2; round++) for (int i = 0; i < (perMode + warm) * 2; i++) {
+      boolean on = (i % 2 == 1); Ticket t = tickets.get(idx++); boolean measured = i >= warm * 2; long t0 = System.nanoTime();
+      var rec = tx.execute(s -> { var r = scan(key, t.getQrPayload());
+        if (on) { UUID id = UUID.randomUUID(); jdbc.update("INSERT INTO audit_source_event(event_id,schema_version,fingerprint,envelope,occurred_at) VALUES (?,?,?,?::jsonb,now())", id, "1.0", "a".repeat(64), env);
+                  jdbc.update("INSERT INTO audit_delivery_state(event_id) VALUES (?)", id); } return r; });
+      long dt = System.nanoTime() - t0; if (measured && rec.getOutcome().name().equals("ACCEPTED")) res.get(on ? "ON" : "OFF").add(dt);
+    }
+    for (var e : res.entrySet()) System.out.println("E01RESULT mode=" + e.getKey() + " n=" + e.getValue().size() + " p50=" + String.format("%.2f", pct(e.getValue(), .5)) + "ms p95=" + String.format("%.2f", pct(e.getValue(), .95)) + "ms p99=" + String.format("%.2f", pct(e.getValue(), .99)) + "ms mean=" + String.format("%.2f", mean(e.getValue())) + "ms");
+    double d50 = pct(res.get("ON"), .5) - pct(res.get("OFF"), .5), d95 = pct(res.get("ON"), .95) - pct(res.get("OFF"), .95);
+    System.out.println("E01RESULT overhead p50=+" + String.format("%.2f", d50) + "ms (" + String.format("%.1f", 100 * d50 / pct(res.get("OFF"), .5)) + "%) p95=+" + String.format("%.2f", d95) + "ms (" + String.format("%.1f", 100 * d95 / pct(res.get("OFF"), .95)) + "%) ; ledgerRows=" + jdbc.queryForObject("SELECT count(*) FROM audit_source_event", Long.class) + " acceptedRecords=" + jdbc.queryForObject("SELECT count(*) FROM checkin_records WHERE outcome='ACCEPTED'", Long.class));
+  }
+}

@@ -1,0 +1,165 @@
+import os, sys, json, time, subprocess, secrets, urllib.request, urllib.error, shutil, uuid, threading
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import canon
+DOCKER = r"C:/Program Files/Docker/Docker/resources/bin/docker.exe"
+ENV = dict(os.environ, MSYS_NO_PATHCONV="1")
+ROOT = r"D:/Dev/project/reliable-event-ticketing"
+BE = ROOT + "/backend"
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = HERE + "/work"
+P = "qa-b12-e2e-"
+PW = "pw-" + secrets.token_hex(6)
+SRC_PG, AUD_PG, KAFKA = P + "srcpg", P + "auditpg", P + "kafka"
+PORT = dict(srcpg=55501, audpg=55502, kafka=55503, identity=55511, ticketing=55512, audit=55513)
+SECRET = secrets.token_hex(16)
+MIG_PW, APP_PW, RO_PW = "m" + secrets.token_hex(6), "a" + secrets.token_hex(6), "r" + secrets.token_hex(6)
+LOG = open(HERE + "/e2e-evidence.log", "a", encoding="utf-8")
+procs = {}
+
+def say(*a):
+    s = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(s, flush=True); LOG.write(s + "\n"); LOG.flush()
+
+def dk(*args, check=True, inp=None, timeout=120):
+    r = subprocess.run([DOCKER, *args], env=ENV, capture_output=True, text=True, input=inp, timeout=timeout)
+    if check and r.returncode != 0:
+        raise RuntimeError("docker %s failed: %s" % (args[:3], r.stderr[:300]))
+    return r.stdout
+
+def psql(container, db, sql, user="postgres"):
+    return dk("exec", container, "psql", "-U", user, "-d", db, "-At", "-F", "|", "-c", sql).strip()
+
+def wait(what, cond, timeout=90, step=0.5):
+    end = time.time() + timeout
+    while time.time() < end:
+        try:
+            if cond(): return True
+        except Exception: pass
+        time.sleep(step)
+    raise AssertionError("timeout waiting for " + what)
+
+def broker_cmd(script, *args, inp=None, check=True):
+    return dk("exec", *(["-i"] if inp is not None else []), KAFKA, "/opt/kafka/bin/" + script, *args, inp=inp, check=check)
+
+def start_infra():
+    owned = dk("ps", "-a", "--filter", "name=" + P, "--format", "{{.Names}}").split()
+    for n in owned: dk("rm", "-f", n)
+    dk("run", "-d", "--name", SRC_PG, "-p", "127.0.0.1:%d:5432" % PORT["srcpg"], "-e", "POSTGRES_PASSWORD=" + PW, "-e", "POSTGRES_HOST_AUTH_METHOD=scram-sha-256", "postgres:16-alpine")
+    dk("run", "-d", "--name", AUD_PG, "-p", "127.0.0.1:%d:5432" % PORT["audpg"], "-e", "POSTGRES_PASSWORD=" + PW, "postgres:16-alpine")
+    env = ["KAFKA_NODE_ID=1", "KAFKA_PROCESS_ROLES=broker,controller", "KAFKA_LISTENERS=PLAINTEXT://:9092,INTERNAL://:9094,CONTROLLER://:9093", "KAFKA_INTER_BROKER_LISTENER_NAME=INTERNAL",
+           "KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:%d,INTERNAL://localhost:9094" % PORT["kafka"], "KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER",
+           "KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT", "KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093",
+           "KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1", "KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1", "KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1",
+           "KAFKA_AUTO_CREATE_TOPICS_ENABLE=false", "KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0"]
+    args = ["run", "-d", "--name", KAFKA, "-p", "127.0.0.1:%d:9092" % PORT["kafka"]]
+    for e in env: args += ["-e", e]
+    dk(*args, "apache/kafka:3.7.0")
+    for c in (SRC_PG, AUD_PG):
+        wait(c + " ready", lambda c=c: "accepting" in dk("exec", c, "pg_isready", "-U", "postgres", check=False) or True and dk("exec", c, "pg_isready", "-U", "postgres", check=False).find("accepting connections") >= 0, 60)
+    time.sleep(3)
+    for db in ("identity_e2e", "ticketing_e2e"): psql(SRC_PG, "postgres", "CREATE DATABASE " + db)
+    roles = open(BE + "/audit-service/scripts/postgres/01-audit-roles.sql", encoding="utf-8").read().replace("__AUDIT_MIGRATOR_PASSWORD__", MIG_PW).replace("__AUDIT_APP_PASSWORD__", APP_PW).replace("__AUDIT_READONLY_PASSWORD__", RO_PW)
+    dk("exec", "-i", AUD_PG, "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", inp=roles)
+    psql(AUD_PG, "postgres", "CREATE DATABASE audit_service OWNER audit_migrator")
+    psql(AUD_PG, "audit_service", "REVOKE ALL ON SCHEMA public FROM PUBLIC; ALTER SCHEMA public OWNER TO audit_migrator")
+    wait("kafka", lambda: "Kafka Server started" in dk("logs", KAFKA, check=False) or "Kafka Server started" in subprocess.run([DOCKER, "logs", KAFKA], env=ENV, capture_output=True, text=True).stderr, 90)
+    time.sleep(2)
+    for t, parts in [("audit.events.identity.v1", 3), ("audit.events.ticketing.v1", 3), ("audit.events.dlt.v1", 1)] + [(t, 1) for t in
+        ["email-verification-requested", "password-reset-requested", "payment-completed", "payment-failed", "payment-refunded", "ticket-issued", "ticket-reserved", "ticket-voided", "ticket-resend-requested", "waitlist-offered"]]:
+        if t == "audit.events.dlt.v1": continue   # DLT is created later, on purpose (DLT outage scenario)
+        broker_cmd("kafka-topics.sh", "--bootstrap-server", "localhost:9094", "--create", "--topic", t, "--partitions", str(parts), "--replication-factor", "1")
+    say("infra up: containers", SRC_PG, AUD_PG, KAFKA)
+
+def stop_infra():
+    for p in list(procs): kill(p)
+    for n in dk("ps", "-a", "--filter", "name=" + P, "--format", "{{.Names}}").split(): dk("rm", "-f", n); say("removed container", n)
+
+def jar(mod):
+    import glob
+    c = [f for f in glob.glob("%s/%s/target/%s-*.jar" % (BE, mod, mod)) if not f.endswith(".original")]
+    return c[0]
+
+def spawn(name, mod, env, extra=()):
+    os.makedirs(WORK, exist_ok=True)
+    lf = open("%s/%s.log" % (WORK, name), "ab")
+    e = dict(os.environ); e.update(env)
+    procs[name] = subprocess.Popen(["java", "-Xmx384m", "-jar", jar(mod), *extra], env=e, stdout=lf, stderr=subprocess.STDOUT)
+    say("started", name, "pid", procs[name].pid)
+
+def kill(name):
+    p = procs.pop(name, None)
+    if p and p.poll() is None:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)  # process tree of the JVM this harness started
+        p.wait(); say("killed (hard)", name, "pid", p.pid)
+
+def common_kafka(): return {"SPRING_KAFKA_BOOTSTRAP_SERVERS": "127.0.0.1:%d" % PORT["kafka"]}
+
+def start_identity():
+    spawn("identity", "identity-service", dict(common_kafka(), SERVER_PORT=str(PORT["identity"]),
+        SPRING_DATASOURCE_URL="jdbc:postgresql://127.0.0.1:%d/identity_e2e" % PORT["srcpg"], SPRING_DATASOURCE_USERNAME="postgres", SPRING_DATASOURCE_PASSWORD=PW,
+        SECURITY_JWT_PRIVATE_KEY_PATH=WORK + "/id_private.pem", SECURITY_INTERNAL_AUTHORITY_SHARED_SECRET=SECRET,
+        SECURITY_RATE_LIMIT_AUTH_MAX_REQUESTS="100000", SECURITY_ACCOUNT_MAX_FAILED_LOGIN_ATTEMPTS="1000",
+        AUDIT_RELAY_ENABLED="true", AUDIT_RELAY_POLL_DELAY_MS="500", AUDIT_RELAY_LEASE_SECONDS="8", AUDIT_RELAY_BACKOFF_MAX_SECONDS="5", AUDIT_RELAY_SEND_TIMEOUT_MS="8000"))
+    wait("identity up", lambda: http("GET", "identity", "/actuator/health/liveness")[0] == 200, 120)
+
+def start_ticketing():
+    spawn("ticketing", "ticketing-platform", dict(common_kafka(), SERVER_PORT=str(PORT["ticketing"]),
+        SPRING_DATASOURCE_URL="jdbc:postgresql://127.0.0.1:%d/ticketing_e2e" % PORT["srcpg"], SPRING_DATASOURCE_USERNAME="postgres", SPRING_DATASOURCE_PASSWORD=PW,
+        SECURITY_JWT_JWK_SET_URI="http://127.0.0.1:%d/.well-known/jwks.json" % PORT["identity"], SECURITY_CURRENT_AUTHORITY_BASE_URL="http://127.0.0.1:%d" % PORT["identity"],
+        SECURITY_INTERNAL_AUTHORITY_SHARED_SECRET=SECRET, SECURITY_CURRENT_AUTHORITY_CONNECT_TIMEOUT_MS="2000", SECURITY_CURRENT_AUTHORITY_READ_TIMEOUT_MS="3000",
+        TICKETING_QR_PRIVATE_KEY_PATH=WORK + "/qr_private.pem", TICKETING_REQUIRE_VERIFIED_EMAIL="false", TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME="true",
+        TICKETING_PAYMENT_PROVIDER="mock", OBJECT_STORAGE_APP_ACCESS_KEY="x", OBJECT_STORAGE_APP_SECRET_KEY="x", OBJECT_STORAGE_ENDPOINT="http://127.0.0.1:1",
+        TICKETING_RATE_LIMIT_RESERVATIONS="100000", TICKETING_RATE_LIMIT_PAYMENTS="100000", MAIL_HOST="127.0.0.1",
+        AUDIT_RELAY_ENABLED="true", AUDIT_RELAY_POLL_DELAY_MS="500", AUDIT_RELAY_LEASE_SECONDS="8", AUDIT_RELAY_BACKOFF_MAX_SECONDS="5", AUDIT_RELAY_SEND_TIMEOUT_MS="8000"))
+    wait("ticketing up", lambda: http("GET", "ticketing", "/actuator/health/liveness")[0] == 200, 150)
+
+def start_audit(ingest=True):
+    spawn("audit", "audit-service", dict(SERVER_PORT=str(PORT["audit"]),
+        AUDIT_DATASOURCE_URL="jdbc:postgresql://127.0.0.1:%d/audit_service" % PORT["audpg"], AUDIT_DATASOURCE_USERNAME="audit_app", AUDIT_DATASOURCE_PASSWORD=APP_PW,
+        AUDIT_MIGRATION_USERNAME="audit_migrator", AUDIT_MIGRATION_PASSWORD=MIG_PW, AUDIT_INGEST_ENABLED="true" if ingest else "false",
+        KAFKA_BOOTSTRAP_SERVERS="127.0.0.1:%d" % PORT["kafka"]))
+    wait("audit up", lambda: http("GET", "audit", "/actuator/health/liveness")[0] == 200, 90)
+
+def http(method, svc, path, body=None, token=None, timeout=30):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request("http://127.0.0.1:%d%s" % (PORT[svc], path), data=data, method=method)
+    if data is not None: req.add_header("Content-Type", "application/json")
+    if token: req.add_header("Authorization", "Bearer " + token)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            t = r.read().decode(); return r.status, (json.loads(t) if t.startswith(("{", "[")) else t)
+    except urllib.error.HTTPError as e:
+        t = e.read().decode(); return e.code, (json.loads(t) if t.startswith(("{", "[")) else t)
+    except Exception as e:
+        return -1, str(e)
+
+# ---- ledger / central views
+def src_rows(db): return {l.split("|")[0]: l.split("|")[1] for l in psql(SRC_PG, db, "SELECT event_id, trim(fingerprint) FROM audit_source_event").splitlines() if l}
+def src_status(db): return dict(l.split("|") for l in psql(SRC_PG, db, "SELECT status, count(*) FROM audit_delivery_state GROUP BY 1").splitlines() if l)
+def central_rows(): return {l.split("|")[0]: l.split("|")[1] for l in psql(AUD_PG, "audit_service", "SELECT event_id, trim(fingerprint) FROM audit_events").splitlines() if l}
+def central_by_source(): return dict(l.split("|") for l in psql(AUD_PG, "audit_service", "SELECT source_service, count(*) FROM audit_events GROUP BY 1").splitlines() if l)
+
+def reconcile(label, timeout=120):
+    """Every source event is in the central store with the identical fingerprint and every delivery state is PUBLISHED."""
+    def ok():
+        s = {**src_rows("identity_e2e"), **src_rows("ticketing_e2e")}; c = central_rows()
+        return set(s) <= set(c) and all(c[k] == s[k] for k in s) and set(src_status("identity_e2e")) <= {"PUBLISHED"} and set(src_status("ticketing_e2e")) <= {"PUBLISHED"}
+    try:
+        wait("reconcile " + label, ok, timeout, 1)
+        res = "MATCH"
+    except AssertionError:
+        res = "MISMATCH"
+    s = {**src_rows("identity_e2e"), **src_rows("ticketing_e2e")}; c = central_rows()
+    missing = [k for k in s if k not in c]; diff = [k for k in s if k in c and c[k] != s[k]]
+    say("RECONCILE[%s] %s source=%d (identity=%d ticketing=%d) central=%d missing=%d fingerprintDiff=%d states identity=%s ticketing=%s" % (
+        label, res, len(s), len(src_rows("identity_e2e")), len(src_rows("ticketing_e2e")), len(c), len(missing), len(diff), src_status("identity_e2e"), src_status("ticketing_e2e")))
+    return res == "MATCH", len(s), len(c)
+
+def publish_raw(topic, key, value):
+    broker_cmd("kafka-console-producer.sh", "--bootstrap-server", "localhost:9094", "--topic", topic, "--property", "parse.key=true", "--property", "key.separator=@@", inp="%s@@%s\n" % (key, value))
+
+def refingerprint(env_json, tweak):
+    m = json.loads(env_json); tweak(m)
+    m.pop("fingerprint", None)
+    m["fingerprint"] = canon.sha(canon.canon(m))  # canonical form without the fingerprint member
+    return json.dumps(m, separators=(",", ":"), ensure_ascii=False)

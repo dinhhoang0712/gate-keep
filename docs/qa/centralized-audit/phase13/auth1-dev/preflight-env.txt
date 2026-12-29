@@ -1,0 +1,221 @@
+# preflight-env 2026-12-16T16:49:23Z
+== containers (name | image | status | ports)
+broker | confluentinc/cp-kafka:7.5.0 | Up 13 hours (healthy) | 127.0.0.1:9092->9092/tcp, 127.0.0.1:29092->29092/tcp
+frontend | a0322f368d2b | Exited (0) 2 weeks ago | 
+identity-service | de32298c9c41 | Exited (143) 2 weeks ago | 
+kafka-ui | provectuslabs/kafka-ui:v0.7.2 | Up 13 hours (healthy) | 127.0.0.1:8086->8080/tcp
+object-storage | 69bd3c4d8d79 | Up 13 hours (healthy) | 127.0.0.1:9000-9001->9000-9001/tcp
+postgres-identity-service | postgres:16-alpine | Up 13 hours (healthy) | 127.0.0.1:5436->5432/tcp
+postgres-ticketing-platform | postgres:16-alpine | Up 13 hours (healthy) | 127.0.0.1:5437->5432/tcp
+qa-b08-live-audit-service-1 | qa-b08/audit-service:live | Up 16 minutes (healthy) | 8092-8093/tcp
+qa-b08-live-broker-1 | confluentinc/cp-kafka:7.5.0 | Up 18 minutes (healthy) | 127.0.0.1:56092->9092/tcp
+qa-b08-live-frontend-1 | 9acc79b800e8 | Up 16 minutes (healthy) | 127.0.0.1:56173->8080/tcp
+qa-b08-live-identity-service-1 | qa-b08/identity-service:live | Up 17 minutes (healthy) | 127.0.0.1:56087->8087/tcp
+qa-b08-live-kafka-provision-1 | confluentinc/cp-kafka:7.5.0 | Exited (0) 17 minutes ago | 
+qa-b08-live-kafka-security-init-1 | confluentinc/cp-kafka:7.5.0 | Exited (0) 18 minutes ago | 
+qa-b08-live-object-storage-1 | 69bd3c4d8d79 | Up 18 minutes (healthy) | 127.0.0.1:56000->9000/tcp
+qa-b08-live-postgres-1 | postgres:16-alpine | Up 18 minutes (healthy) | 127.0.0.1:57436->5432/tcp
+qa-b08-live-postgres-provision-1 | postgres:16-alpine | Exited (0) 18 minutes ago | 
+qa-b08-live-ticketing-platform-1 | qa-b08/ticketing-platform:live | Up 11 minutes (healthy) | 127.0.0.1:56091->8080/tcp
+qa-b08-live-zookeeper-1 | confluentinc/cp-zookeeper:7.5.0 | Up 18 minutes (healthy) | 2181/tcp, 2888/tcp, 3888/tcp
+techradar-clustering | 79935ca125e2 | Exited (137) 7 days ago | 
+techradar-crawler | df0ab2aaef81 | Exited (137) 4 months ago | 
+techradar-data-platform | c42888578f4e | Exited (137) 13 days ago | 
+techradar-embedding-service | techradar-vn-embedding-service | Exited (137) 9 days ago | 
+techradar-grafana | grafana/grafana:11.1.0 | Exited (0) 13 days ago | 
+techradar-kafka | apache/kafka:3.7.0 | Exited (137) 7 days ago | 
+techradar-loki | grafana/loki:3.1.1 | Exited (137) 13 days ago | 
+techradar-mailhog | 8d76a3d4ffa3 | Exited (2) 13 days ago | 
+techradar-minio | minio/minio:RELEASE.2025-09-07T16-13-09Z | Exited (0) 7 days ago | 
+techradar-neo4j | neo4j:5 | Exited (137) 7 days ago | 
+techradar-postgres | postgres:16-alpine | Exited (0) 7 days ago | 
+techradar-prometheus | prom/prometheus:v2.55.1 | Exited (0) 13 days ago | 
+techradar-promtail | grafana/promtail:3.1.1 | Exited (0) 13 days ago | 
+techradar-qdrant | qdrant/qdrant:v1.18.2 | Exited (143) 13 days ago | 
+techradar-qdrant-writer | techradar-vn-qdrant-writer | Exited (137) 13 days ago | 
+techradar-rag | techradar/ai-rag-core:latest | Exited (137) 7 days ago | 
+techradar-redis | redis:7-alpine | Exited (0) 7 days ago | 
+techradar-spring-api | techradar/backend:latest | Exited (137) 7 days ago | 
+techradar-web | techradar/web:latest | Exited (0) 7 days ago | 
+ticketing-platform | 0e112e719371 | Exited (137) 2 weeks ago | 
+zookeeper | confluentinc/cp-zookeeper:7.5.0 | Up 13 hours (healthy) | 127.0.0.1:2181->2181/tcp
+== postgres-identity-service
+image=postgres:16-alpine restart=unless-stopped health=healthy started=2026-12-16T04:07:22.21520098Z
+-- mounts (type name destination)
+volume reliable-event-ticketing_postgres-identity-data /var/lib/postgresql/data
+-- environment keys (values only for allowlisted non-secret keys)
+DOCKER_PG_LLVM_DEPS=<set>
+GOSU_VERSION=<set>
+LANG=<set>
+PATH=<set>
+PGDATA=<set>
+PG_MAJOR=<set>
+PG_SHA256=<set>
+PG_VERSION=<set>
+POSTGRES_DB=<set>
+POSTGRES_PASSWORD=<set>
+POSTGRES_USER=<set>
+-- clock inside the container
+UTC +0000
+== postgres-ticketing-platform
+image=postgres:16-alpine restart=unless-stopped health=healthy started=2026-12-16T04:07:22.213754491Z
+-- mounts (type name destination)
+volume reliable-event-ticketing_postgres-ticketing-platform-data /var/lib/postgresql/data
+-- environment keys (values only for allowlisted non-secret keys)
+DOCKER_PG_LLVM_DEPS=<set>
+GOSU_VERSION=<set>
+LANG=<set>
+PATH=<set>
+PGDATA=<set>
+PG_MAJOR=<set>
+PG_SHA256=<set>
+PG_VERSION=<set>
+POSTGRES_DB=<set>
+POSTGRES_PASSWORD=<set>
+POSTGRES_USER=<set>
+-- clock inside the container
+UTC +0000
+== identity-service
+image=identity-service:local restart=unless-stopped health=unhealthy started=2026-11-28T12:53:21.465955943Z
+-- mounts (type name destination)
+volume reliable-event-ticketing_identity-service-keys /app/keys
+-- environment keys (values only for allowlisted non-secret keys)
+CORS_ALLOWED_ORIGINS=<set>
+JAVA_HOME=<set>
+JAVA_VERSION=<set>
+LANG=<set>
+LANGUAGE=<set>
+LC_ALL=<set>
+PATH=<set>
+SECURITY_JWT_PRIVATE_KEY_PATH=<set>
+SPRING_DATASOURCE_PASSWORD=<set>
+SPRING_DATASOURCE_URL=<set>
+SPRING_DATASOURCE_USERNAME=<set>
+SPRING_FLYWAY_LOCATIONS=<set>
+SPRING_KAFKA_BOOTSTRAP_SERVERS=broker:29092
+-- clock inside the container
+(exec unavailable)
+== ticketing-platform
+image=ticketing-platform:local restart=unless-stopped health=unhealthy started=2026-11-28T12:53:21.468067248Z
+-- mounts (type name destination)
+volume reliable-event-ticketing_ticketing-platform-keys /app/keys
+-- environment keys (values only for allowlisted non-secret keys)
+CORS_ALLOWED_ORIGINS=<set>
+FRONTEND_BASE_URL=<set>
+JAVA_HOME=<set>
+JAVA_VERSION=<set>
+LANG=<set>
+LANGUAGE=<set>
+LC_ALL=<set>
+MAIL_FROM=<set>
+MAIL_SMTP_AUTH=<set>
+MAIL_STARTTLS=<set>
+PATH=<set>
+SECURITY_JWT_JWK_SET_URI=<set>
+SERVER_PORT=8080
+SPRING_DATASOURCE_PASSWORD=<set>
+SPRING_DATASOURCE_URL=<set>
+SPRING_DATASOURCE_USERNAME=<set>
+SPRING_KAFKA_BOOTSTRAP_SERVERS=broker:29092
+SPRING_MAIL_HOST=<set>
+SPRING_MAIL_PASSWORD=<set>
+SPRING_MAIL_PORT=<set>
+SPRING_MAIL_USERNAME=<set>
+TICKETING_PAYMENT_ALLOW_FORCE_OUTCOME=<set>
+TICKETING_PAYMENT_PROVIDER=vnpay
+TICKETING_PAYMENT_RECONCILE_MS=<set>
+TICKETING_QR_PRIVATE_KEY_PATH=<set>
+TICKETING_QR_REQUIRE_EXISTING_KEY=<set>
+TICKETING_RATE_LIMIT_TRUST_FORWARDED_FOR=<set>
+TICKETING_REQUIRE_VERIFIED_EMAIL=<set>
+TICKETING_TRANSFER_CUTOFF_MINUTES=<set>
+TICKETING_TRANSFER_MAX=<set>
+TICKETING_WAITLIST_INTERVAL_MS=<set>
+VNPAY_API_URL=<set>
+VNPAY_HASH_SECRET=<set>
+VNPAY_PAY_URL=<set>
+VNPAY_RETURN_URL=<set>
+VNPAY_TMN_CODE=<set>
+-- clock inside the container
+(exec unavailable)
+== broker
+image=confluentinc/cp-kafka:7.5.0 restart=unless-stopped health=healthy started=2026-12-16T04:08:10.203014232Z
+-- mounts (type name destination)
+volume 6e15ed1d11a3b25bb023695e014fcd608dcfe25c1fb8d94b19605b2b11086213 /etc/kafka/secrets
+volume a0294a8de1135a0bd825ad4c2dadf9b8f0d60803f63eb35e09b59d7bdd1ebc10 /var/lib/kafka/data
+-- environment keys (values only for allowlisted non-secret keys)
+CLUSTER_ID=<set>
+COMPONENT=<set>
+CUB_CLASSPATH=<set>
+KAFKA_ADVERTISED_LISTENERS=<set>
+KAFKA_BROKER_ID=<set>
+KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=<set>
+KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=<set>
+KAFKA_ZOOKEEPER_CONNECT=<set>
+LANG=<set>
+PATH=<set>
+container=<set>
+-- clock inside the container
+UTC +0000
+== zookeeper
+image=confluentinc/cp-zookeeper:7.5.0 restart=unless-stopped health=healthy started=2026-12-16T04:07:22.218186481Z
+-- mounts (type name destination)
+volume 76e10d6071b69adade4a401a8085c8ff33cfa695b6ab05f59f75d194e681fb49 /var/lib/zookeeper/log
+volume f3ac63c8cb4018a73528708d453d9b6ec9b491726517ad5e45a000c443fd5d34 /etc/zookeeper/secrets
+volume 1e65b46441182c20009c118dc99f9b33cc9a740208a1efdae72e31332c958cd9 /var/lib/zookeeper/data
+-- environment keys (values only for allowlisted non-secret keys)
+COMPONENT=<set>
+CUB_CLASSPATH=<set>
+LANG=<set>
+PATH=<set>
+ZOOKEEPER_CLIENT_PORT=<set>
+ZOOKEEPER_TICK_TIME=<set>
+container=<set>
+-- clock inside the container
+UTC +0000
+== kafka-ui
+image=provectuslabs/kafka-ui:v0.7.2 restart=unless-stopped health=healthy started=2026-12-16T04:07:22.219278276Z
+-- mounts (type name destination)
+-- environment keys (values only for allowlisted non-secret keys)
+DYNAMIC_CONFIG_ENABLED=<set>
+JAVA_HOME=<set>
+JAVA_OPTS=<set>
+KAFKA_CLUSTERS_BOOTSTRAP_SERVERS=<set>
+KAFKA_CLUSTERS_NAME=<set>
+LANG=<set>
+LANGUAGE=<set>
+LC_ALL=<set>
+PATH=<set>
+TZ=Etc/UTC
+-- clock inside the container
+UTC +0000
+== object-storage
+image=rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c restart=unless-stopped health=healthy started=2026-12-16T04:07:22.214403776Z
+-- mounts (type name destination)
+volume reliable-event-ticketing_object-storage-data /data
+-- environment keys (values only for allowlisted non-secret keys)
+PATH=<set>
+RUSTFS_ACCESS_KEY=<set>
+RUSTFS_ADDRESS=<set>
+RUSTFS_CONSOLE_ADDRESS=<set>
+RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS=<set>
+RUSTFS_CONSOLE_ENABLE=<set>
+RUSTFS_OBS_ENVIRONMENT=<set>
+RUSTFS_OBS_LOGGER_LEVEL=<set>
+RUSTFS_OBS_LOG_DIRECTORY=<set>
+RUSTFS_SECRET_KEY=<set>
+RUSTFS_VOLUMES=<set>
+-- clock inside the container
+UTC +0000
+== frontend
+image=reliable-event-ticketing-frontend:local restart=unless-stopped health=unhealthy started=2026-11-28T12:53:21.474793613Z
+-- mounts (type name destination)
+-- environment keys (values only for allowlisted non-secret keys)
+DYNPKG_RELEASE=<set>
+NGINX_VERSION=<set>
+NJS_RELEASE=<set>
+NJS_VERSION=<set>
+PATH=<set>
+PKG_RELEASE=<set>
+-- clock inside the container
+(exec unavailable)

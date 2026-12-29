@@ -1,0 +1,72 @@
+## volumes
+b02-wp01-20261210_postgres-data
+qa-b08-live_object-storage-data
+qa-b08-live_postgres-data
+reliable-event-ticketing_identity-service-keys
+reliable-event-ticketing_object-storage-data
+reliable-event-ticketing_postgres-data
+reliable-event-ticketing_postgres-identity-data
+reliable-event-ticketing_postgres-ticketing-platform-data
+reliable-event-ticketing_ticketing-platform-keys
+techradar-vn_postgres_data
+test_postgres_data
+### reliable-event-ticketing_postgres-data
+/var/lib/docker/volumes/reliable-event-ticketing_postgres-data/_data created=2026-11-03T14:42:14Z labels=map[com.docker.compose.config-hash:2c8dbf408e1a91a1eb6ea5f0d995b5bd5ccbdac95a088ccd65f7e2125a88e798 com.docker.compose.project:reliable-event-ticketing com.docker.compose.version:5.0.2 com.docker.compose.volume:postgres-data]
+Unable to find image 'alpine:latest' locally
+latest: Pulling from library/alpine
+da0a1c98e295: Pulling fs layer
+3110d30f97bb: Download complete
+19992df94a42: Download complete
+da0a1c98e295: Download complete
+da0a1c98e295: Pull complete
+Digest: sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+Status: Downloaded newer image for alpine:latest
+files=1681
+16
+70.5M
+PG_VERSION
+base
+global
+pg_commit_ts
+pg_dynshmem
+5
+### reliable-event-ticketing_postgres-identity-data
+/var/lib/docker/volumes/reliable-event-ticketing_postgres-identity-data/_data created=2026-10-28T03:37:27Z labels=map[com.docker.compose.config-hash:63b876c4ee3ac76c96a840748d27f4665c876430a9df24a8b2965da97618722e com.docker.compose.project:reliable-event-ticketing com.docker.compose.version:5.0.2 com.docker.compose.volume:postgres-identity-data]
+files=1660
+16
+71.9M
+PG_VERSION
+base
+global
+pg_commit_ts
+pg_dynshmem
+5
+### reliable-event-ticketing_postgres-ticketing-platform-data
+/var/lib/docker/volumes/reliable-event-ticketing_postgres-ticketing-platform-data/_data created=2026-10-28T03:37:27Z labels=map[com.docker.compose.config-hash:f078deb2fb2120271a2db7aad5ae53a625033f221d8d5e0524107c479b1057cd com.docker.compose.project:reliable-event-ticketing com.docker.compose.version:5.0.2 com.docker.compose.volume:postgres-ticketing-platform-data]
+files=2225
+16
+89.9M
+PG_VERSION
+base
+global
+pg_commit_ts
+pg_dynshmem
+6
+## mounts in use
+/postgres-identity-service reliable-event-ticketing_postgres-identity-data->/var/lib/postgresql/data 
+/postgres-ticketing-platform reliable-event-ticketing_postgres-ticketing-platform-data->/var/lib/postgresql/data 
+## containers referencing postgres-data
+## content of COPY of volume postgres-data (original untouched, mounted :ro for copy)
+postgres|postgres|7519 kB
+identity_service|identity_app|7737 kB
+ticketing_platform|ticketing_app|8177 kB
+postgres
+identity_app
+ticketing_app
+identity_service: tables=6 flyway_max=3 rows=3
+ticketing_platform: tables=13 flyway_max=11 rows=11
+payment_requests|0
+checkin_records|0
+ERROR:  relation "admin_user_audit" does not exist
+LINE 1: ...union all select 'admin_user_audit',count(*) from admin_user...
+                                                             ^

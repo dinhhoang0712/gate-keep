@@ -1,0 +1,57 @@
+import java.util.*;
+import java.util.concurrent.atomic.*;
+import org.apache.kafka.clients.admin.*;
+import org.apache.kafka.clients.consumer.*;
+import org.apache.kafka.clients.producer.*;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.*;
+import org.springframework.kafka.core.*;
+import org.springframework.kafka.listener.*;
+import org.springframework.util.backoff.FixedBackOff;
+
+/** E-07b: a permanently invalid record whose DLT publication FAILS must not be skipped or acknowledged; once the DLT is reachable it is published and only then acked. */
+public class E07b {
+  static final String BS = "127.0.0.1:59092", TOPIC = "e07b.audit.v1", DLT = "e07b.audit.v1.DLT", GROUP = "e07b";
+  public static void main(String[] a) throws Exception {
+    try (Admin ad = Admin.create(Map.of("bootstrap.servers", BS))) { ad.createTopics(List.of(new NewTopic(TOPIC, 1, (short) 1), new NewTopic(DLT, 1, (short) 1))).all().get(); }
+    Map<String, Object> pp = Map.of("bootstrap.servers", BS, "key.serializer", StringSerializer.class, "value.serializer", StringSerializer.class);
+    KafkaProducer<String, String> prod = new KafkaProducer<>(pp);
+    Map<String, Object> bad = new HashMap<>(Map.of("bootstrap.servers", "127.0.0.1:1", "key.serializer", StringSerializer.class, "value.serializer", StringSerializer.class, "max.block.ms", 1500, "request.timeout.ms", 1500, "delivery.timeout.ms", 2000));
+    KafkaTemplate<String, String> brokenDlt = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(bad));
+    KafkaTemplate<String, String> healthyDlt = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(pp));
+    AtomicBoolean dltHealthy = new AtomicBoolean(false);
+    AtomicInteger recoveryAttempts = new AtomicInteger(), recoveryFailures = new AtomicInteger(), valid = new AtomicInteger(), poisonSeen = new AtomicInteger();
+    ConsumerRecordRecoverer rec = (r, ex) -> {
+      recoveryAttempts.incrementAndGet();
+      try {
+        KafkaTemplate<String, String> t = dltHealthy.get() ? healthyDlt : brokenDlt;
+        t.send(DLT, String.valueOf(r.key()), String.valueOf(r.value())).get(4, java.util.concurrent.TimeUnit.SECONDS);
+      } catch (Exception e) { recoveryFailures.incrementAndGet(); throw new IllegalStateException("DLT publish failed", e); }
+    };
+    Map<String, Object> cp = new HashMap<>(Map.of("bootstrap.servers", BS, "group.id", GROUP, "auto.offset.reset", "earliest", "enable.auto.commit", false, "key.deserializer", StringDeserializer.class, "value.deserializer", StringDeserializer.class));
+    ContainerProperties props = new ContainerProperties(TOPIC); props.setAckMode(ContainerProperties.AckMode.RECORD);
+    props.setMessageListener((MessageListener<String, String>) r -> { if ("POISON".equals(r.value())) { poisonSeen.incrementAndGet(); throw new IllegalArgumentException("schema-invalid event"); } valid.incrementAndGet(); });
+    KafkaMessageListenerContainer<String, String> c = new KafkaMessageListenerContainer<>(new DefaultKafkaConsumerFactory<>(cp), props);
+    DefaultErrorHandler eh = new DefaultErrorHandler(rec, new FixedBackOff(500, 2));
+    eh.addNotRetryableExceptions(); c.setCommonErrorHandler(eh); c.start();
+    prod.send(new ProducerRecord<>(TOPIC, "k0", "valid-before")).get();
+    prod.send(new ProducerRecord<>(TOPIC, "k1", "POISON")).get();
+    prod.send(new ProducerRecord<>(TOPIC, "k2", "valid-after")).get(); prod.flush();
+    Thread.sleep(15000);
+    long committed1 = committed();
+    System.out.println("E07b DLT BROKEN 15s: validProcessed=" + valid + " poisonDeliveries=" + poisonSeen + " recoveryAttempts=" + recoveryAttempts + " recoveryFailures=" + recoveryFailures + " committedOffset=" + committed1 + " (poison is offset 1; committed must stay <= 1 and valid-after must not be acked)");
+    dltHealthy.set(true);
+    Thread.sleep(12000);
+    long committed2 = committed();
+    long dltCount = count(DLT);
+    System.out.println("E07b DLT HEALTHY 12s: validProcessed=" + valid + " recoveryAttempts=" + recoveryAttempts + " dltRecords=" + dltCount + " committedOffset=" + committed2);
+    boolean ok = committed1 <= 1 && recoveryFailures.get() >= 1 && valid.get() == 2 && dltCount == 1 && committed2 == 3;
+    System.out.println("E07b RESULT " + (ok ? "PASS" : "FAIL") + ": failed DLT publication never acknowledged the poison record; after DLT recovery it was published exactly once and the stream advanced");
+    c.stop(); prod.close(); System.exit(0);
+  }
+  static long committed() throws Exception { try (Admin ad = Admin.create(Map.of("bootstrap.servers", BS))) { var m = ad.listConsumerGroupOffsets(GROUP).partitionsToOffsetAndMetadata().get(); var o = m.get(new TopicPartition(TOPIC, 0)); return o == null ? 0 : o.offset(); } }
+  static long count(String t) throws Exception {
+    Map<String, Object> cp = Map.of("bootstrap.servers", BS, "key.deserializer", StringDeserializer.class, "value.deserializer", StringDeserializer.class);
+    try (KafkaConsumer<String, String> k = new KafkaConsumer<>(cp)) { var tp = new TopicPartition(t, 0); k.assign(List.of(tp)); return k.endOffsets(List.of(tp)).get(tp) - k.beginningOffsets(List.of(tp)).get(tp); }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "consolidation-b01-b06-manifest/1",
+  "review": "BATCH-01..06 consolidation under MOCK-only payment decision",
+  "proposed_change_request": "CR-SCOPE-002 (PROPOSED, not approved)",
+  "reviewed_head": "01ad01fff18f9706ccfa13cce5d891aa7fbad530",
+  "branch": "main",
+  "origin_main_at_review": "d153b0879ef43242f79aa9d8b2abab7faad57d75",
+  "ba_baseline": {
+    "version": "2.1.1",
+    "functional_requirements": 70,
+    "acceptance_scenarios": 277,
+    "requirements_sha256": "19f3ad2a90a410e93a017c5a9b1d27df50119d44ac776da35e530f23b6a5e401",
+    "modified_by_review": false
+  },
+  "hash_policy": "sha256 over bytes with CRLF normalised to LF",
+  "files": [
+    {
+      "path": "docs/design/consolidation-b01-b06/00-Baseline-And-Review-Scope.md",
+      "sha256": "966f1815786b159b41e61f40458e1619737776edc5a93a248fdd976ab9ff1b80",
+      "bytes": 8268
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/01-B01-B06-Consolidated-Status.md",
+      "sha256": "04b37406dc45a7b709e36b10cbc93b3a24df0de898e4b076f7710535565e3dbf",
+      "bytes": 6229
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/02-APP07-Assignment-Traceability.md",
+      "sha256": "bacd87305244b1a33d6fcff524e4ee378af99b569d96c101a06781dedb01a41a",
+      "bytes": 5124
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/03-Mock-Only-Scope-Change-Proposal.md",
+      "sha256": "85ec97fdbc6be3edf9009763e3049df6c8153f4c3c74cf497d1fdf8952017207",
+      "bytes": 9169
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/04-BA-Impact-Analysis.md",
+      "sha256": "cd06ec66aa867a65c02983cc24036ad05475f93a0e24b19ef45cc4c7ed322d37",
+      "bytes": 6082
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/05-Payment-Architecture-Review.md",
+      "sha256": "e20ca768db65e931fc8a8bf618b89f306bd0e64ce5f476c03eeeec12a982b355",
+      "bytes": 8644
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/06-External-Payment-Exposure-Audit.md",
+      "sha256": "873f0bf4498d7410b4b8c23b4f7879383da87e2188c50fca84add0556029afc5",
+      "bytes": 8622
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/07-Historical-Payment-Protection.md",
+      "sha256": "9fb4130978a959ed92935d99c93e577bce4fa92a1fe561c961ec4a60dc198f46",
+      "bytes": 5604
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/09-B06-Ticket-And-Issuance-Review.md",
+      "sha256": "5a968f1b5e320319d95e33204ee6803a0b5f344da40c8cbe279cfd9efe02b341",
+      "bytes": 6702
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/10-Cross-Domain-Integrity.md",
+      "sha256": "9645a712770a7ebdfde73ba97903f0f556ccad6bc4da7da8315e371b4c313aa0",
+      "bytes": 9620
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/11-Remaining-Work-And-Priorities.md",
+      "sha256": "ce9811ac42a640ad2519b4d54985a376fb1aae2691d6dd36c96e5fef8c203f93",
+      "bytes": 5936
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/12-Technical-Lead-Decision-Register.md",
+      "sha256": "0604b8c1125ea36cd53c6b77209d0a7f4621dd8e325f26205292cfd2f0a48355",
+      "bytes": 5354
+    },
+    {
+      "path": "docs/design/consolidation-b01-b06/final-report-vi.md",
+      "sha256": "dbe0717f7616594688eae8d4b93801ebd93c9f20f2c1122ff38ae25f6954303d",
+      "bytes": 13743
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/08-B05-QA-Debt-Reconciliation.md",
+      "sha256": "0663c880cf04b7af4e99c7e1e6cb4ef16318f55528e5d037133ccd3dd985b561",
+      "bytes": 8039
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/assignment-traceability.csv",
+      "sha256": "3f0b1c3f2236e44fc5a5629ddedc92d54ef5fb7fe599486a8f470d8fe33d39f3",
+      "bytes": 4662
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/b05-test-case-reconciliation.csv",
+      "sha256": "6034bd4c713eb79bc532c44c3b39b4dc56c238773c74fd741461921cba08b966",
+      "bytes": 78003
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/batch-status.csv",
+      "sha256": "2c0faf3c42d1fcde398f726276493b2a412541f34380cfc5f6efca719611895c",
+      "bytes": 4197
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/cross-batch-obligations.csv",
+      "sha256": "1258b7648c25c86d4853feedbe062fa0663cc00d399c5524007b040ce1b2dc5e",
+      "bytes": 3616
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/findings.csv",
+      "sha256": "d9e6cc1545259ce46a860964eb6d81f489e1ec37a79428f4df30591102306b0b",
+      "bytes": 10566
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/generators/gen_b05.py",
+      "sha256": "7b5d44a0fd7f93b3b73b60e66e394cfcd029ebd11fa7e575efd53122b7336c48",
+      "bytes": 14853
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/generators/gen_find.py",
+      "sha256": "ce0252dd9f1a329238f7f2bd4393cfd511d5af43cf837fc5603a8f31b5eb7f06",
+      "bytes": 16021
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/generators/gen_rest.py",
+      "sha256": "bec14c7f276ed353489460ee12390fe0da71789e33fcd630cb2d45318920f985",
+      "bytes": 36210
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/generators/validate_consolidation.py",
+      "sha256": "1eaadf6e92ddd0769755a3d42c98ac4bee7b0d98056b90bd99daefc224ca977a",
+      "bytes": 11496
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/payment-component-classification.csv",
+      "sha256": "39d5516b9fb83377d9218aa7a552d96cce782d311a4045ae61e9436ec58b97c7",
+      "bytes": 11237
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/payment-entry-point-inventory.csv",
+      "sha256": "16e30362f1188fa1c6ca7f9c22c3faea55cdd1d38b2de2d7a7676c2e715d9e48",
+      "bytes": 5046
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/remaining-assertion-worklist.csv",
+      "sha256": "b1fa6d34d272599ff14ba35353873841fdd2c2133b183121b5c41200db43a8b3",
+      "bytes": 75785
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/requirement-scope-impact.csv",
+      "sha256": "3977bd237807b7d10311b33e14509def241d0b8078b43a1de0068d53db085b0a",
+      "bytes": 11416
+    },
+    {
+      "path": "docs/qa/consolidation-b01-b06/validation-report.json",
+      "sha256": "6bc190dbdd18fb3dfdf37de1da64cbeb8c7206e3921113e7a1305ed2b7a1bfa8",
+      "bytes": 4494
+    }
+  ],
+  "excluded_from_hash": [
+    "manifest.json (self)"
+  ],
+  "governance": "read-only review; no production change, no migration, no database mutation, no runtime, no commit/tag/push"
+}

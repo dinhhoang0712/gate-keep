@@ -1,0 +1,27 @@
+import java.util.*;
+import org.apache.kafka.clients.admin.*;
+import org.apache.kafka.common.acl.*;
+import org.apache.kafka.common.resource.*;
+
+public class E08Setup {
+  static AclBinding acl(String user, ResourceType t, String name, AclOperation op) {
+    return new AclBinding(new ResourcePattern(t, name, PatternType.LITERAL), new AccessControlEntry("User:" + user, "*", op, AclPermissionType.ALLOW));
+  }
+  public static void main(String[] a) throws Exception {
+    Map<String, Object> m = new HashMap<>();
+    m.put("bootstrap.servers", "127.0.0.1:59093"); m.put("security.protocol", "SASL_PLAINTEXT"); m.put("sasl.mechanism", "SCRAM-SHA-512");
+    m.put("sasl.jaas.config", "org.apache.kafka.common.security.scram.ScramLoginModule required username=\"admin\" password=\"adminpw-r3\";");
+    try (Admin ad = Admin.create(m)) {
+      List<NewTopic> ts = new ArrayList<>();
+      for (String t : List.of("audit.events.identity.v1", "audit.events.identity.v1.DLT", "audit.events.ticketing.v1", "audit.events.ticketing.v1.DLT")) ts.add(new NewTopic(t, 3, (short) 1));
+      ad.createTopics(ts).all().get();
+      List<AclBinding> b = new ArrayList<>();
+      for (AclOperation op : List.of(AclOperation.WRITE, AclOperation.DESCRIBE)) { b.add(acl("identity-src", ResourceType.TOPIC, "audit.events.identity.v1", op)); b.add(acl("ticketing-src", ResourceType.TOPIC, "audit.events.ticketing.v1", op)); }
+      for (String t : List.of("audit.events.identity.v1", "audit.events.ticketing.v1")) for (AclOperation op : List.of(AclOperation.READ, AclOperation.DESCRIBE)) b.add(acl("audit-consumer", ResourceType.TOPIC, t, op));
+      for (String t : List.of("audit.events.identity.v1.DLT", "audit.events.ticketing.v1.DLT")) for (AclOperation op : List.of(AclOperation.WRITE, AclOperation.READ, AclOperation.DESCRIBE)) b.add(acl("audit-consumer", ResourceType.TOPIC, t, op));
+      b.add(acl("audit-consumer", ResourceType.GROUP, "audit-central", AclOperation.READ));
+      ad.createAcls(b).all().get();
+      System.out.println("E08SETUP topics=" + ad.listTopics().names().get() + " acls=" + ad.describeAcls(AclBindingFilter.ANY).values().get().size());
+    }
+  }
+}
