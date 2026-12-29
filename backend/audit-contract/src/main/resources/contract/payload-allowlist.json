@@ -1,0 +1,666 @@
+{
+  "description": "Central per-action allowlist of before/after/metadata keys (fail-closed), owned by the shared audit-contract library. Merged from the audit-service baseline, the Identity event contracts (WP12-04) and the Ticketing delta (WP12-05). An empty list means NO payload members are accepted for that part. Keys never include secrets, tokens, credentials, raw QR payloads or personal data. legacy_source/legacy_id link an event to the legacy row written in the same transaction (BATCH-12B deduplication).",
+  "actions": {
+    "USER_REGISTERED": {
+      "before": [],
+      "after": [
+        "status",
+        "roles",
+        "email_verified"
+      ],
+      "metadata": [
+        "window_seconds"
+      ]
+    },
+    "LOGIN": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "auth_method",
+        "failed_attempts",
+        "suppressed_count",
+        "window_seconds"
+      ]
+    },
+    "ACCOUNT_LOCKED": {
+      "before": [
+        "status",
+        "failed_attempts"
+      ],
+      "after": [
+        "status",
+        "sessions_revoked"
+      ],
+      "metadata": [
+        "trigger",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "ADMIN_PASSWORD_THROTTLED": {
+      "before": [
+        "failed_attempts"
+      ],
+      "after": [
+        "throttle_seconds"
+      ],
+      "metadata": [
+        "trigger",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "ROLE_CHANGED": {
+      "before": [
+        "roles"
+      ],
+      "after": [
+        "roles"
+      ],
+      "metadata": [
+        "legacy_source",
+        "legacy_id",
+        "actor_id_source",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "ACCOUNT_STATUS_CHANGED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status",
+        "sessions_revoked"
+      ],
+      "metadata": [
+        "legacy_source",
+        "legacy_id",
+        "actor_id_source",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "PASSWORD_RESET_COMPLETED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status",
+        "sessions_revoked"
+      ],
+      "metadata": []
+    },
+    "REFRESH_TOKEN_REVOKED": {
+      "before": [],
+      "after": [
+        "revoked"
+      ],
+      "metadata": [
+        "reason"
+      ]
+    },
+    "EVENT_CREATED": {
+      "before": [],
+      "after": [
+        "title",
+        "status",
+        "category"
+      ],
+      "metadata": []
+    },
+    "EVENT_UPDATED": {
+      "before": [
+        "title"
+      ],
+      "after": [
+        "title"
+      ],
+      "metadata": [
+        "note",
+        "changed_fields"
+      ]
+    },
+    "EVENT_PUBLISHED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": []
+    },
+    "EVENT_CANCELLED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": []
+    },
+    "RESERVATION_CREATED": {
+      "before": [],
+      "after": [
+        "status",
+        "ticket_count",
+        "total_cents",
+        "discount_cents",
+        "coupon_applied"
+      ],
+      "metadata": [
+        "ticket_type_id",
+        "source",
+        "coupon_id"
+      ]
+    },
+    "RESERVATION_CONFIRMED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "ticket_count"
+      ]
+    },
+    "RESERVATION_EXPIRED_OR_CANCELLED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "ticket_count",
+        "coupon_id"
+      ]
+    },
+    "TICKET_ISSUED": {
+      "before": [],
+      "after": [
+        "status",
+        "source"
+      ],
+      "metadata": [
+        "reservation_id",
+        "ticket_type_id"
+      ]
+    },
+    "TICKET_VOIDED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "reservation_id"
+      ]
+    },
+    "TICKET_TRANSFERRED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "new_ticket_id",
+        "transfer_count"
+      ]
+    },
+    "TICKET_REFUNDED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "reservation_id"
+      ]
+    },
+    "PAYMENT_CAPTURED_OR_CONFIRMED": {
+      "before": [],
+      "after": [
+        "status",
+        "provider",
+        "amount_cents"
+      ],
+      "metadata": [
+        "reservation_id"
+      ]
+    },
+    "PAYMENT_REFUND_REQUESTED": {
+      "before": [],
+      "after": [
+        "refund_state",
+        "refund_kind"
+      ],
+      "metadata": [
+        "reservation_id",
+        "refund_request_id"
+      ]
+    },
+    "FINANCIAL_CASE_OPENED": {
+      "before": [],
+      "after": [
+        "state",
+        "case_type",
+        "severity"
+      ],
+      "metadata": [
+        "payment_request_id",
+        "reservation_id",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "FINANCIAL_CASE_DISPOSITION": {
+      "before": [
+        "state"
+      ],
+      "after": [
+        "state"
+      ],
+      "metadata": [
+        "disposition_id",
+        "disposition_action",
+        "payment_request_id",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "DEVICE_REGISTERED": {
+      "before": [],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "DEVICE_REVOKED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "DEVICE_AUTHENTICATED": {
+      "before": [],
+      "after": [],
+      "metadata": []
+    },
+    "ADMISSION_ACCEPTED": {
+      "before": [],
+      "after": [
+        "entry_no",
+        "outcome"
+      ],
+      "metadata": [
+        "record_id",
+        "request_fingerprint_prefix",
+        "ticket_id",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "ADMISSION_REJECTED": {
+      "before": [],
+      "after": [
+        "outcome"
+      ],
+      "metadata": [
+        "record_id",
+        "request_fingerprint_prefix",
+        "ticket_id",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "ADMISSION_DUPLICATE": {
+      "before": [],
+      "after": [
+        "outcome"
+      ],
+      "metadata": [
+        "record_id",
+        "request_fingerprint_prefix",
+        "ticket_id",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "ADMISSION_IDEMPOTENT_REPLAY": {
+      "before": [],
+      "after": [],
+      "metadata": []
+    },
+    "ADMISSION_IDEMPOTENCY_CONFLICT": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "request_fingerprint_prefix",
+        "ticket_id"
+      ]
+    },
+    "ADMISSION_REJECTED_UNAUTHENTICATED": {
+      "before": [],
+      "after": [
+        "outcome"
+      ],
+      "metadata": [
+        "record_id",
+        "ticket_id",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "OFFLINE_AUTHORITY_DESIGNATED": {
+      "before": [],
+      "after": [
+        "state",
+        "epoch"
+      ],
+      "metadata": [
+        "device_id"
+      ]
+    },
+    "OFFLINE_AUTHORITY_STATE_CHANGED": {
+      "before": [
+        "state"
+      ],
+      "after": [
+        "state",
+        "epoch"
+      ],
+      "metadata": [
+        "device_id",
+        "reason"
+      ]
+    },
+    "OFFLINE_AUTHORITY_CLOSED": {
+      "before": [
+        "state"
+      ],
+      "after": [
+        "state",
+        "resolution"
+      ],
+      "metadata": [
+        "device_id",
+        "evidence_kind",
+        "evidence_ref_digest"
+      ]
+    },
+    "OFFLINE_SNAPSHOT_CREATED": {
+      "before": [],
+      "after": [
+        "version",
+        "denied_count"
+      ],
+      "metadata": [
+        "designation_id",
+        "deny_digest"
+      ]
+    },
+    "CLOCK_UNCERTAINTY_OBSERVED": {
+      "before": [],
+      "after": [],
+      "metadata": []
+    },
+    "LOCAL_PROVISIONAL_ADMISSION_OBSERVED": {
+      "before": [],
+      "after": [
+        "local_decision"
+      ],
+      "metadata": [
+        "offline_seq",
+        "designation_id",
+        "authority_epoch",
+        "source",
+        "client_reported_at",
+        "server_received_at",
+        "local_reason",
+        "ticket_id",
+        "authoritative_outcome",
+        "record_id",
+        "reconciliation_status"
+      ]
+    },
+    "SYNC_BATCH_RECEIVED": {
+      "before": [],
+      "after": [
+        "item_count"
+      ],
+      "metadata": [
+        "designation_id",
+        "authority_epoch",
+        "closing"
+      ]
+    },
+    "SYNC_BATCH_ACKNOWLEDGED": {
+      "before": [],
+      "after": [
+        "item_count",
+        "acked_count"
+      ],
+      "metadata": [
+        "designation_id",
+        "authority_epoch"
+      ]
+    },
+    "SYNC_CONFLICT_DETECTED": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "batch_id",
+        "designation_id",
+        "authority_epoch",
+        "offline_seq"
+      ]
+    },
+    "AUDIT_SENSITIVE_READ": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "target_kind",
+        "result_count"
+      ]
+    },
+    "AUDIT_REPLAY_REQUESTED": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "requested_count"
+      ]
+    },
+    "AUDIT_EXPORT_CREATED": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "format",
+        "row_count",
+        "filter_names"
+      ]
+    },
+    "EMAIL_VERIFIED": {
+      "before": [
+        "email_verified"
+      ],
+      "after": [
+        "email_verified"
+      ],
+      "metadata": []
+    },
+    "PASSWORD_RESET_REQUESTED": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "reset_window_seconds",
+        "window_seconds",
+        "suppressed_count"
+      ]
+    },
+    "TICKET_TYPE_CREATED": {
+      "before": [],
+      "after": [
+        "name",
+        "price_cents",
+        "quota",
+        "max_entries",
+        "bundle_size"
+      ],
+      "metadata": []
+    },
+    "TICKET_TYPE_QUOTA_CHANGED": {
+      "before": [
+        "quota"
+      ],
+      "after": [
+        "quota"
+      ],
+      "metadata": [
+        "reason"
+      ]
+    },
+    "COUPON_CREATED": {
+      "before": [],
+      "after": [
+        "discount_type",
+        "discount_value",
+        "max_redemptions",
+        "active"
+      ],
+      "metadata": [
+        "ticket_type_id"
+      ]
+    },
+    "COUPON_UPDATED": {
+      "before": [
+        "active"
+      ],
+      "after": [
+        "active"
+      ],
+      "metadata": []
+    },
+    "GUESTS_INVITED": {
+      "before": [],
+      "after": [
+        "guest_count"
+      ],
+      "metadata": [
+        "ticket_type_id"
+      ]
+    },
+    "EVENT_IMAGE_UPLOADED": {
+      "before": [],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "image_id"
+      ]
+    },
+    "TICKET_RESENT": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "requester_role"
+      ]
+    },
+    "WAITLIST_ENTRY_CHANGED": {
+      "before": [
+        "status"
+      ],
+      "after": [
+        "status"
+      ],
+      "metadata": [
+        "ticket_type_id",
+        "quantity"
+      ]
+    },
+    "FINANCIAL_CASE_ACKNOWLEDGED": {
+      "before": [
+        "state"
+      ],
+      "after": [
+        "state"
+      ],
+      "metadata": [
+        "disposition_id",
+        "payment_request_id",
+        "legacy_source",
+        "legacy_id",
+        "historical_import",
+        "actor_state"
+      ]
+    },
+    "REPORT_EXPORTED": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "report_kind",
+        "format"
+      ]
+    },
+    "EMAIL_VERIFICATION_REQUESTED": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "window_seconds",
+        "suppressed_count"
+      ]
+    },
+    "TOKEN_REFRESHED": {
+      "before": [],
+      "after": [],
+      "metadata": [
+        "auth_method",
+        "suppressed_count",
+        "window_seconds"
+      ]
+    },
+    "OFFLINE_OBSERVATIONS_RECOVERED": {
+      "before": [],
+      "after": [
+        "item_count"
+      ],
+      "metadata": [
+        "device_id",
+        "batch_id"
+      ]
+    }
+  }
+}
