@@ -1,0 +1,177 @@
+{
+  "version": "2.2",
+  "source": "12-Role-Permission.md",
+  "permissions": [
+    {
+      "action": "Public event/type/quote/view analytics event",
+      "guest": "Yes",
+      "user": "Yes",
+      "organizer": "Yes",
+      "admin": "Yes",
+      "device": "Public only",
+      "trace": "EVT-04,TYP-02,RPT-04"
+    },
+    {
+      "action": "Register/login/forgot/reset",
+      "guest": "Yes",
+      "user": "Yes",
+      "organizer": "Yes",
+      "admin": "Yes",
+      "device": "No",
+      "trace": "IDN-01..08"
+    },
+    {
+      "action": "Own profile/refresh/logout",
+      "guest": "No (refresh token separately)",
+      "user": "Own; ACTIVE unverified included",
+      "organizer": "Own; ACTIVE unverified included",
+      "admin": "Own",
+      "device": "No",
+      "trace": "IDN-02,03,04,09"
+    },
+    {
+      "action": "Admin list/role/lock",
+      "guest": "No",
+      "user": "No",
+      "organizer": "No",
+      "admin": "All (last admin guard)",
+      "device": "No",
+      "trace": "IDN-10..12"
+    },
+    {
+      "action": "Reserve/create new payment/waitlist",
+      "guest": "No",
+      "user": "Verified own",
+      "organizer": "Verified own",
+      "admin": "Verified own",
+      "device": "No",
+      "trace": "RES-01..05,PAY-01,WLT-01..03"
+    },
+    {
+      "action": "Create event / upload image",
+      "guest": "No",
+      "user": "No",
+      "organizer": "Yes",
+      "admin": "Yes",
+      "device": "No",
+      "trace": "EVT-01,09"
+    },
+    {
+      "action": "Manage event, schedule, type, coupon, guest",
+      "guest": "No",
+      "user": "No",
+      "organizer": "Own event",
+      "admin": "All",
+      "device": "No",
+      "trace": "EVT-02,03,05..08,TYP-01,CPN-01..02,GST-01"
+    },
+    {
+      "action": "Read ticket detail/resend",
+      "guest": "No",
+      "user": "Own",
+      "organizer": "Own as buyer",
+      "admin": "All eligible resend to persisted holderEmail",
+      "device": "No",
+      "trace": "TKT-03,04"
+    },
+    {
+      "action": "Transfer ticket",
+      "guest": "No",
+      "user": "Own eligible",
+      "organizer": "Own eligible",
+      "admin": "Own eligible only",
+      "device": "No",
+      "trace": "TKT-05"
+    },
+    {
+      "action": "Void/manage event tickets",
+      "guest": "No",
+      "user": "No",
+      "organizer": "Own event; no QR list",
+      "admin": "All; no QR list",
+      "device": "No",
+      "trace": "TKT-06,07"
+    },
+    {
+      "action": "Refund & payment admin lookup",
+      "guest": "No",
+      "user": "No",
+      "organizer": "No",
+      "admin": "All eligible",
+      "device": "No",
+      "trace": "PAY-07,09,10"
+    },
+    {
+      "action": "Create/list/revoke/designate device",
+      "guest": "No",
+      "user": "No",
+      "organizer": "Own event; one offline authority, designate online",
+      "admin": "All/global; designate online",
+      "device": "No",
+      "trace": "CHK-01..03,06"
+    },
+    {
+      "action": "Submit scans",
+      "guest": "No",
+      "user": "No JWT alone",
+      "organizer": "No JWT alone",
+      "admin": "No JWT alone",
+      "device": "Active scoped or global",
+      "trace": "CHK-04..09"
+    },
+    {
+      "action": "Reports / export / analytics",
+      "guest": "No",
+      "user": "No",
+      "organizer": "Own event",
+      "admin": "All",
+      "device": "No",
+      "trace": "RPT-01..03,05"
+    },
+    {
+      "action": "Read or resolve existing payment obligation",
+      "guest": "No",
+      "user": "Own; ACTIVE account",
+      "organizer": "Own; ACTIVE account",
+      "admin": "All within current authority",
+      "device": "No",
+      "trace": "PAY-03,06,07,09,10"
+    },
+    {
+      "action": "Cancel existing hold or waitlist entry",
+      "guest": "No",
+      "user": "Own eligible resource; ACTIVE account",
+      "organizer": "Own eligible resource; ACTIVE account",
+      "admin": "Only where explicitly granted",
+      "device": "No",
+      "trace": "RES-05,WLT-02"
+    },
+    {
+      "action": "Central audit search/detail/export/reconciliation/replay",
+      "guest": "No",
+      "user": "No",
+      "organizer": "No",
+      "admin": "All",
+      "device": "No",
+      "trace": "AUD-01..05"
+    },
+    {
+      "action": "Scan history",
+      "guest": "No",
+      "user": "No",
+      "organizer": "Own event",
+      "admin": "All",
+      "device": "Own device only",
+      "trace": "CHK-10"
+    },
+    {
+      "action": "Notification delivery status",
+      "guest": "No",
+      "user": "No",
+      "organizer": "Own event",
+      "admin": "All",
+      "device": "No",
+      "trace": "NTF-03"
+    }
+  ]
+}

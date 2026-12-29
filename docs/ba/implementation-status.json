@@ -1,0 +1,1117 @@
+{
+  "version": "2.2.0",
+  "as_of": "2026-12-18",
+  "code_revision": "038e6ac + thay đổi chưa commit",
+  "requirements": [
+    {
+      "requirement_id": "FR-IDN-01",
+      "title": "Đăng ký tài khoản USER",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
+        "backend/identity-service/src/test/java/com/ticketing/identity/migration/IdentityPersistenceIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "title": "Đăng nhập",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AccountLockoutRecorderTest.java",
+        "backend/identity-service/src/test/java/com/ticketing/identity/config/PasswordEncoderTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "title": "Làm mới phiên",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "title": "Đăng xuất",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "title": "Xác minh email",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "title": "Gửi lại email xác minh",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "title": "Yêu cầu đặt lại mật khẩu",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "title": "Đặt lại mật khẩu",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
+        "backend/identity-service/src/test/java/com/ticketing/identity/config/PasswordEncoderTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "title": "Xem hồ sơ của mình",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/web/dto/UserResponseProjectionTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "title": "Tra cứu người dùng",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/web/AdminUserControllerListTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "title": "Thay đổi role",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AdminUserApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "title": "Khóa hoặc mở khóa tài khoản",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AdminUserApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "title": "Tra cứu payment",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/web/AdminPaymentControllerTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "title": "Tạo sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventApiIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "title": "Xuất bản sự kiện nháp",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/EventLifecyclePostgresIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "title": "Hủy sự kiện nháp hoặc đã công bố",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/EventLifecyclePostgresIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "title": "Tìm và xem sự kiện công khai",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventApiIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/web/EventApiContractTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "title": "Xem danh sách sự kiện quản lý",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventAccessApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventAccessApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "title": "Chỉnh sửa sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "title": "Lịch mở bán",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalReservationApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "title": "Danh mục và lọc sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/web/EventController.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "title": "Ảnh bìa sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/web/EventImageController.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventImageIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalUploadLimitIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "title": "Xử lý nghĩa vụ sau hủy sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch06LifecycleIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "title": "Tạo loại vé",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketTypeApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/domain/model/TicketTypeQuotaTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "title": "Xem loại vé và báo giá",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketTypeApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/domain/model/PriceCalculatorTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/domain/model/PriceCalculatorQaTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "title": "Đặt chỗ vé",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ReserveTicketApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalReservationApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "title": "Bảo vệ quota khi đặt đồng thời",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalConcurrencyIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch04ReservationConcurrencyIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "title": "Hủy giữ chỗ hết hạn",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/infrastructure/scheduling/ExpireReservationsJob.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/infrastructure/scheduling/ExpireReservationsJobTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ReservationExpiryServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "title": "Giới hạn giữ chỗ",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch04RateLimitIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch04ConcurrencyMatrixIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "title": "Người mua hủy giữ chỗ",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CancelReservationApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/CancelReservationApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "title": "Tạo payment request",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/web/PaymentControllerTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "title": "Lặp yêu cầu thanh toán",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/ReservationPaymentFlowIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "title": "Xem trạng thái payment",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/GetReservationPaymentApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/GetReservationPaymentApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "title": "Xác nhận IPN",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/VnpayPaymentFlowIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/infrastructure/vnpay/VnpaySignerTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": "VNPay chỉ kiểm bằng giả lập; chưa chạy với sandbox thật."
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "title": "Đồng bộ kết quả từ VNPay",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/infrastructure/vnpay/VnpayQueryRetryPropertyTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/infrastructure/persistence/PaymentSyncTransactionIntegrationTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": "VNPay chỉ kiểm bằng giả lập."
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "title": "Đối soát payment pending",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/infrastructure/scheduling/PaymentReconciliationJob.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/PaymentRecoveryIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "title": "Xử lý đơn miễn phí",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/ReservationPaymentFlowIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "title": "Thu tiền đến muộn và nghĩa vụ hoàn tiền",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalLateIpnIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "title": "Hoàn tiền VNPay",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/PaymentRefundApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/RefundReservationApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/payment/application/service/PaymentRefundBoundaryTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": "Hoàn tiền VNPay chưa chạy với nhà cung cấp thật; phụ thuộc CR-SCOPE-002."
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "title": "Phát hành vé mua",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/LifecycleIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "title": "Hủy vé khi thanh toán thất bại",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CancelReservationApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/LifecycleIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "title": "Xem vé của mình",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketQueryApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/TicketQueryApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "title": "Gửi lại vé",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ResendTicketApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ResendTicketApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "title": "Chuyển nhượng vé",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TransferTicketApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/TransferTicketApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "title": "Vô hiệu hóa vé",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/VoidTicketApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/VoidTicketApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "title": "Xem vé sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketQueryApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/TicketQueryApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "title": "Phục hồi phát hành vé bị gián đoạn",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch06MessagingIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "title": "Đăng ký thiết bị",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/RegisterDeviceApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/DeviceApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "title": "Xem thiết bị",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/ListDevicesApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/DeviceApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "title": "Thu hồi thiết bị",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/RevokeDeviceApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/DeviceApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "title": "Xác thực vé online",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07AdmissionIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "title": "Chống vượt lượt vào",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/infrastructure/persistence/CheckinRecordConcurrencyIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07ClosureConcurrencyIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "title": "Lưu audit check-in",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07AdmissionIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "title": "Replay check-in có ràng buộc thiết bị",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07HttpIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/MigrationV19CheckinIdempotencyIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "title": "Xem lịch sử lượt quét",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/web/CheckinHistoryController.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07HttpIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "title": "Xác thực offline tạm thời",
+      "code": "PRESENT",
+      "code_evidence": [
+        "frontend/src/offline/offlineSession.js",
+        "frontend/src/pages/CheckinPage/useOfflineScanner.js"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch08OfflineAuthorityIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "title": "Đồng bộ hàng đợi",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch08OfflineSyncIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": "Sửa lỗi thử lại đồng bộ đang nằm trên nhánh fix/offline-scan-retry, chưa commit."
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "title": "Tạo và xem coupon",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CouponApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/CouponApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "title": "Bật/tắt coupon",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CouponApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/CouponApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "title": "Áp dụng coupon và bundle",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch09CouponBundleWaitlistIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "title": "Tham gia waitlist",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/WaitlistApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch09WaitlistApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "title": "Xem và rời waitlist",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch09WaitlistApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "title": "Cấp offer khi có quota",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistPromotionService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/WaitlistPromotionServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/infrastructure/scheduling/WaitlistPromotionJobTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "title": "Phát hành vé khách mời",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/InviteGuestsApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/InviteGuestsApplicationServiceTest.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "title": "Gửi email vé và thông báo",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/notification/application/service/TicketNotificationApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch10NotificationIT.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/notification/TicketEmailKafkaIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "title": "Thông báo hủy sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/notification/application/service/TicketNotificationApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch10NotificationIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "title": "Theo dõi trạng thái gửi thông báo",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/notification/web/NotificationStatusController.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch10NotificationIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "title": "Xem báo cáo sự kiện",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventReportService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "title": "Xuất CSV",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventReportService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/reporting/application/CsvWriterTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "title": "Theo dõi check-in",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/GetCheckinStatsApplicationService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "title": "Ghi nhận lượt xem",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/web/EventAnalyticsController.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "title": "Phân tích theo khoảng ngày",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventAnalyticsService.java"
+      ],
+      "automated_tests": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "DEFERRED",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "title": "Tra cứu nhật ký kiểm toán tập trung",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java",
+        "backend/audit-service/src/main/java/com/ticketing/audit/query/EventFilter.java"
+      ],
+      "automated_tests": [
+        "backend/audit-service/src/test/java/com/ticketing/audit/query/AuditQueryApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "title": "Xem chi tiết và dòng thời gian kiểm toán",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java",
+        "backend/audit-service/src/main/java/com/ticketing/audit/security/SelfAuditRecorder.java"
+      ],
+      "automated_tests": [
+        "backend/audit-service/src/test/java/com/ticketing/audit/query/AuditQueryApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "title": "Xuất nhật ký kiểm toán",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditExportController.java",
+        "backend/audit-service/src/main/java/com/ticketing/audit/query/CsvSafety.java"
+      ],
+      "automated_tests": [
+        "backend/audit-service/src/test/java/com/ticketing/audit/query/AuditQueryApiIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "title": "Theo dõi đối soát và ghi nhận xem xét sai lệch",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReviewController.java",
+        "backend/audit-service/src/main/java/com/ticketing/audit/reconcile/Reconciler.java"
+      ],
+      "automated_tests": [
+        "backend/audit-service/src/test/java/com/ticketing/audit/reconcile/ReconciliationIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "title": "Phát lại bản ghi kiểm toán bị thiếu",
+      "code": "PRESENT",
+      "code_evidence": [
+        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReplayController.java",
+        "backend/audit-service/src/main/java/com/ticketing/audit/reconcile/ReplayService.java"
+      ],
+      "automated_tests": [
+        "backend/audit-service/src/test/java/com/ticketing/audit/reconcile/ReconciliationIT.java"
+      ],
+      "verification": "NOT_RUN_FOR_THIS_BASELINE",
+      "mobile": "NOT_APPLICABLE",
+      "note": ""
+    }
+  ]
+}

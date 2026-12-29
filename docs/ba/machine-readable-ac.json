@@ -1,0 +1,3334 @@
+{
+  "acceptance": [
+    {
+      "requirement_id": "FR-IDN-01",
+      "id": "AC-IDN-01-01",
+      "test_id": "TC-IDN-01-01",
+      "kind": "positive",
+      "given": "New email, an 8-code-point ASCII password and a nonblank name",
+      "when": "đăng ký",
+      "then": "201; một user ACTIVE role USER, emailVerified=false; có yêu cầu xác minh.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "id": "AC-IDN-01-02",
+      "test_id": "TC-IDN-01-02",
+      "kind": "negative",
+      "given": "Email a@example.test đã tồn tại",
+      "when": "đăng ký với A@example.test",
+      "then": "409; không có user thứ hai.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "id": "AC-IDN-01-03",
+      "test_id": "TC-IDN-01-03",
+      "kind": "boundary_or_risk",
+      "given": "New email with password below 8 or above 128 Unicode code points, or fullName blank/over 120 code points",
+      "when": "đăng ký từng dữ liệu",
+      "then": "400; no user/outbox mutation; supplied ADMIN role is never granted.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "id": "AC-IDN-01-04",
+      "test_id": "TC-IDN-01-04",
+      "kind": "positive",
+      "given": "Password is valid ASCII or multibyte Unicode at exactly 8 code points; fullName has 1 code point after trim",
+      "when": "register",
+      "then": "201; exact password is accepted and later verified without transformation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "id": "AC-IDN-01-05",
+      "test_id": "TC-IDN-01-05",
+      "kind": "positive",
+      "given": "Password contains supplementary Unicode characters and has exactly 8 code points",
+      "when": "register then login with the exact string",
+      "then": "Registration and login accept the same 8 code points; UTF-16 surrogate pairs count as one code point each.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "id": "AC-IDN-01-06",
+      "test_id": "TC-IDN-01-06",
+      "kind": "boundary_or_risk",
+      "given": "Two passwords differ only by composed versus decomposed Unicode sequence",
+      "when": "register/login with each exact sequence",
+      "then": "The sequences are not normalized or treated as interchangeable; only the exact registered sequence authenticates.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "id": "AC-IDN-01-07",
+      "test_id": "TC-IDN-01-07",
+      "kind": "boundary_or_risk",
+      "given": "Password has exactly 128 code points, then a separate value has 129",
+      "when": "register each value",
+      "then": "128 is accepted; 129 returns 400 before user or outbox mutation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-01",
+      "test_id": "TC-IDN-02-01",
+      "kind": "positive",
+      "given": "User ACTIVE đã xác minh, mật khẩu đúng",
+      "when": "login",
+      "then": "200 có Bearer access, refresh; exp mặc định 900s; claim email_verified=true.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-02",
+      "test_id": "TC-IDN-02-02",
+      "kind": "negative",
+      "given": "User ACTIVE, mật khẩu sai",
+      "when": "login",
+      "then": "401, không có token.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-03",
+      "test_id": "TC-IDN-02-03",
+      "kind": "boundary_or_risk",
+      "given": "ACTIVE non-ADMIN account has five consecutive failed password attempts",
+      "when": "login đúng mật khẩu sau đó",
+      "then": "423 LOCKED; no new token; its failure state is serialized and persisted.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-04",
+      "test_id": "TC-IDN-02-04",
+      "kind": "positive",
+      "given": "ACTIVE USER account with valid unverified email and correct password",
+      "when": "login",
+      "then": "200 access/refresh; claim email_verified=false; may use allowed recovery/profile/logout actions.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-05",
+      "test_id": "TC-IDN-02-05",
+      "kind": "boundary_or_risk",
+      "given": "ACTIVE ADMIN target and at least one other ACTIVE ADMIN; five consecutive wrong passwords",
+      "when": "submit the fifth failed password login",
+      "then": "Target becomes LOCKED under the shared ADMIN serialization guard; security event is recorded without credential data; another ACTIVE ADMIN remains.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-06",
+      "test_id": "TC-IDN-02-06",
+      "kind": "boundary_or_risk",
+      "given": "Exactly one ACTIVE ADMIN has reached five consecutive wrong passwords",
+      "when": "submit the threshold attempt",
+      "then": "Return 429 with Retry-After; ADMIN remains ACTIVE; no token is issued; existing sessions are not revoked solely for the failures.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-07",
+      "test_id": "TC-IDN-02-07",
+      "kind": "boundary_or_risk",
+      "given": "Final ADMIN is within its 15-minute throttle window",
+      "when": "submit another password login before expiry",
+      "then": "Return 429 with remaining Retry-After; expiry is unchanged; no new token and no session revocation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-08",
+      "test_id": "TC-IDN-02-08",
+      "kind": "boundary_or_risk",
+      "given": "Final ADMIN throttle expiry is reached at a known server time",
+      "when": "submit a password login at/after expiry",
+      "then": "Throttle and previous failure window are cleared atomically before evaluation; the next eligible window starts at zero and receives the normal five-attempt threshold.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-09",
+      "test_id": "TC-IDN-02-09",
+      "kind": "positive",
+      "given": "Final ACTIVE ADMIN is throttled and presents a valid authorized password-reset token",
+      "when": "complete password reset",
+      "then": "204; throttle and failure state are cleared; existing refresh sessions are revoked as the established reset contract requires; new password login is eligible.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "id": "AC-IDN-02-10",
+      "test_id": "TC-IDN-02-10",
+      "kind": "boundary_or_risk",
+      "given": "Automatic ADMIN lockout races with a role/status mutation under separate database transactions",
+      "when": "release both mutations through a barrier",
+      "then": "Shared serialization guard preserves at least one ACTIVE ADMIN; conflicting reduction returns 409 and rolls back its user/audit/session effects.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "id": "AC-IDN-03-01",
+      "test_id": "TC-IDN-03-01",
+      "kind": "positive",
+      "given": "Refresh hợp lệ, role vừa đổi",
+      "when": "refresh",
+      "then": "cặp token mới mang role mới; token cũ không dùng lại.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "id": "AC-IDN-03-02",
+      "test_id": "TC-IDN-03-02",
+      "kind": "negative",
+      "given": "Refresh hết hạn hoặc revoked",
+      "when": "refresh",
+      "then": "401; không cấp token.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "id": "AC-IDN-03-03",
+      "test_id": "TC-IDN-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Một token dùng đồng thời hai request",
+      "when": "refresh qua barrier",
+      "then": "tối đa một cặp token mới hợp lệ; token cũ không tái sử dụng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "id": "AC-IDN-04-01",
+      "test_id": "TC-IDN-04-01",
+      "kind": "positive",
+      "given": "User đăng nhập",
+      "when": "logout",
+      "then": "204; client về trạng thái khách, refresh token không dùng được.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "id": "AC-IDN-04-02",
+      "test_id": "TC-IDN-04-02",
+      "kind": "negative",
+      "given": "Refresh đã revoked",
+      "when": "gọi refresh",
+      "then": "không cấp token; không tạo phiên mới.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "id": "AC-IDN-04-03",
+      "test_id": "TC-IDN-04-03",
+      "kind": "boundary_or_risk",
+      "given": "Refresh token well-formed đã revoked hoặc expired",
+      "when": "gọi logout lặp",
+      "then": "204 idempotent; không cấp token; client đã clear local session.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "id": "AC-IDN-04-04",
+      "test_id": "TC-IDN-04-04",
+      "kind": "negative",
+      "given": "Thiếu refreshToken hoặc token sai cấu trúc",
+      "when": "logout",
+      "then": "400; không tuyên bố revoke thành công.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "id": "AC-IDN-04-05",
+      "test_id": "TC-IDN-04-05",
+      "kind": "boundary_or_risk",
+      "given": "Kho persistence không xác nhận được việc revoke",
+      "when": "logout",
+      "then": "không trả kết quả thành công giả; client giữ phân biệt local logout và server revocation chưa xác nhận.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "id": "AC-IDN-05-01",
+      "test_id": "TC-IDN-05-01",
+      "kind": "positive",
+      "given": "User chưa xác minh, token hợp lệ",
+      "when": "verify",
+      "then": "204; emailVerified=true; token mới có claim true.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "id": "AC-IDN-05-02",
+      "test_id": "TC-IDN-05-02",
+      "kind": "negative",
+      "given": "Token sai hoặc hết hạn",
+      "when": "verify",
+      "then": "400; trạng thái không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "id": "AC-IDN-05-03",
+      "test_id": "TC-IDN-05-03",
+      "kind": "boundary_or_risk",
+      "given": "Token đã dùng thành công",
+      "when": "gửi lại",
+      "then": "không cấp quyền mới; user vẫn verified, không tạo token khác.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "id": "AC-IDN-06-01",
+      "test_id": "TC-IDN-06-01",
+      "kind": "positive",
+      "given": "User chưa verified",
+      "when": "resend",
+      "then": "204; yêu cầu email cho chính user.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "id": "AC-IDN-06-02",
+      "test_id": "TC-IDN-06-02",
+      "kind": "negative",
+      "given": "Anonymous",
+      "when": "resend",
+      "then": "401; không gửi email.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "id": "AC-IDN-06-03",
+      "test_id": "TC-IDN-06-03",
+      "kind": "boundary_or_risk",
+      "given": "Cùng IP thực hiện lần thứ 6 trong 60s",
+      "when": "resend",
+      "then": "429; không tạo yêu cầu gửi mới cho lần bị từ chối.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "id": "AC-IDN-07-01",
+      "test_id": "TC-IDN-07-01",
+      "kind": "positive",
+      "given": "Email tài khoản tồn tại",
+      "when": "forgot password",
+      "then": "204; tạo yêu cầu reset một lần cho request hợp lệ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "id": "AC-IDN-07-02",
+      "test_id": "TC-IDN-07-02",
+      "kind": "negative",
+      "given": "Email hợp lệ không tồn tại",
+      "when": "forgot password",
+      "then": "204 cùng kiểu phản hồi; không tạo tài khoản/token.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "id": "AC-IDN-07-03",
+      "test_id": "TC-IDN-07-03",
+      "kind": "boundary_or_risk",
+      "given": "Email sai định dạng",
+      "when": "forgot password",
+      "then": "400; lần thứ 6/60s/IP với email hợp lệ trả 429.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "id": "AC-IDN-08-01",
+      "test_id": "TC-IDN-08-01",
+      "kind": "positive",
+      "given": "LOCKED user có token hợp lệ",
+      "when": "reset password",
+      "then": "204; login password mới thành công; refresh cũ bị từ chối.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "id": "AC-IDN-08-02",
+      "test_id": "TC-IDN-08-02",
+      "kind": "negative",
+      "given": "Reset token đã hết hạn",
+      "when": "reset",
+      "then": "400; password và trạng thái không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "id": "AC-IDN-08-03",
+      "test_id": "TC-IDN-08-03",
+      "kind": "negative",
+      "given": "Reset token đã được consume",
+      "when": "reset với password khác",
+      "then": "400; password không đổi lần hai; session hợp lệ được thiết lập sau reset đầu không bị revoke bởi replay.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "id": "AC-IDN-08-04",
+      "test_id": "TC-IDN-08-04",
+      "kind": "negative",
+      "given": "Reset token không tồn tại",
+      "when": "reset",
+      "then": "400; credential và trạng thái không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "id": "AC-IDN-08-05",
+      "test_id": "TC-IDN-08-05",
+      "kind": "boundary_or_risk",
+      "given": "Hai request đồng thời consume cùng reset token hợp lệ",
+      "when": "reset qua barrier",
+      "then": "đúng một request đổi password và trả 204; request còn lại 400; password/session state nhất quán.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "id": "AC-IDN-08-06",
+      "test_id": "TC-IDN-08-06",
+      "kind": "negative",
+      "given": "Reset token hợp lệ nhưng newPassword ngoài giới hạn",
+      "when": "reset",
+      "then": "400; password, token consumption và refresh session state không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "id": "AC-IDN-08-07",
+      "test_id": "TC-IDN-08-07",
+      "kind": "positive",
+      "given": "User có nhiều refresh token/session đang tồn tại và reset token hợp lệ",
+      "when": "reset password",
+      "then": "204; mọi refresh token cũ bị revoke cùng lần đổi password; trạng thái credential/token nhất quán.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "id": "AC-IDN-09-01",
+      "test_id": "TC-IDN-09-01",
+      "kind": "positive",
+      "given": "User A có JWT",
+      "when": "GET me",
+      "then": "chỉ hồ sơ A gồm id,email,fullName,roles,status,emailVerified.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "id": "AC-IDN-09-02",
+      "test_id": "TC-IDN-09-02",
+      "kind": "negative",
+      "given": "Thiếu JWT hoặc token hết hạn",
+      "when": "GET me",
+      "then": "401; không trả hồ sơ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "id": "AC-IDN-09-03",
+      "test_id": "TC-IDN-09-03",
+      "kind": "boundary_or_risk",
+      "given": "User A thêm email B vào query",
+      "when": "GET me",
+      "then": "vẫn chỉ A hoặc reject input, không lộ B.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "id": "AC-IDN-10-01",
+      "test_id": "TC-IDN-10-01",
+      "kind": "positive",
+      "given": "ADMIN ACTIVE, có 21 users",
+      "when": "list page0 size20 rồi page1",
+      "then": "20 và 1, không trùng; detail đúng ID.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "id": "AC-IDN-10-02",
+      "test_id": "TC-IDN-10-02",
+      "kind": "negative",
+      "given": "USER hoặc ORGANIZER",
+      "when": "list/detail admin",
+      "then": "403; không lộ dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "id": "AC-IDN-10-03",
+      "test_id": "TC-IDN-10-03",
+      "kind": "boundary_or_risk",
+      "given": "ADMIN yêu cầu detail với ID không đúng định dạng UUID",
+      "when": "detail",
+      "then": "400; không tạo user.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "id": "AC-IDN-10-04",
+      "test_id": "TC-IDN-10-04",
+      "kind": "boundary_or_risk",
+      "given": "ADMIN yêu cầu detail với UUID hợp lệ nhưng không tồn tại",
+      "when": "detail",
+      "then": "404; không tạo user.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "id": "AC-IDN-11-01",
+      "test_id": "TC-IDN-11-01",
+      "kind": "positive",
+      "given": "ADMIN cấp ORGANIZER cho B",
+      "when": "update và B refresh",
+      "then": "roles mới có ORGANIZER; B được tạo event.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "id": "AC-IDN-11-02",
+      "test_id": "TC-IDN-11-02",
+      "kind": "negative",
+      "given": "USER không có role ADMIN tự cấp ADMIN cho mình",
+      "when": "PATCH roles",
+      "then": "403; không thay role.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "id": "AC-IDN-11-03",
+      "test_id": "TC-IDN-11-03",
+      "kind": "negative",
+      "given": "Đây là ADMIN ACTIVE cuối cùng",
+      "when": "gỡ role ADMIN",
+      "then": "409; role và audit state không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "id": "AC-IDN-11-04",
+      "test_id": "TC-IDN-11-04",
+      "kind": "negative",
+      "given": "B giữ JWT phát hành trước khi ADMIN thu role",
+      "when": "B gọi thao tác quản trị mới",
+      "then": "403; không đọc dữ liệu hạn chế hoặc ghi thay đổi quản trị.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "id": "AC-IDN-11-05",
+      "test_id": "TC-IDN-11-05",
+      "kind": "boundary_or_risk",
+      "given": "Các cập nhật role/status ADMIN đồng thời có thể làm mất ADMIN cuối",
+      "when": "chạy đồng thời qua barrier",
+      "then": "mọi thao tác được tuần tự hóa/kiểm soát để luôn còn ít nhất một ADMIN ACTIVE; thao tác xung đột bị từ chối 409.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "id": "AC-IDN-11-06",
+      "test_id": "TC-IDN-11-06",
+      "kind": "negative",
+      "given": "ADMIN gửi một role không tồn tại",
+      "when": "PATCH roles",
+      "then": "400; không thay role.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "id": "AC-IDN-12-01",
+      "test_id": "TC-IDN-12-01",
+      "kind": "positive",
+      "given": "ADMIN khóa B ACTIVE rồi mở",
+      "when": "PATCH hai lần",
+      "then": "LOCKED chặn login/refresh; ACTIVE cho login hợp lệ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "id": "AC-IDN-12-02",
+      "test_id": "TC-IDN-12-02",
+      "kind": "negative",
+      "given": "ORGANIZER khóa người khác",
+      "when": "PATCH",
+      "then": "403; không đổi trạng thái.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "id": "AC-IDN-12-03",
+      "test_id": "TC-IDN-12-03",
+      "kind": "negative",
+      "given": "B giữ access token phát hành trước khi tài khoản bị khóa",
+      "when": "đọc restricted personal/admin data hoặc thực hiện protected write",
+      "then": "403; không có dữ liệu hạn chế hoặc mutation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "id": "AC-IDN-12-04",
+      "test_id": "TC-IDN-12-04",
+      "kind": "negative",
+      "given": "Tài khoản mục tiêu là ADMIN ACTIVE cuối",
+      "when": "khóa tài khoản",
+      "then": "409; tài khoản vẫn ACTIVE.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "id": "AC-IDN-12-05",
+      "test_id": "TC-IDN-12-05",
+      "kind": "boundary_or_risk",
+      "given": "Các thao tác lock/role đồng thời có thể làm mất ADMIN ACTIVE cuối",
+      "when": "chạy song song qua barrier",
+      "then": "ít nhất một ADMIN vẫn ACTIVE; thao tác xung đột bị từ chối 409.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "id": "AC-PAY-09-01",
+      "test_id": "TC-PAY-09-01",
+      "kind": "positive",
+      "given": "ADMIN có ID payment FREE/MOCK/VNPAY",
+      "when": "lookup",
+      "then": "trả record đúng, không đổi state.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "id": "AC-PAY-09-02",
+      "test_id": "TC-PAY-09-02",
+      "kind": "negative",
+      "given": "ORGANIZER hoặc USER",
+      "when": "lookup",
+      "then": "403; không lộ payment.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "id": "AC-PAY-09-03",
+      "test_id": "TC-PAY-09-03",
+      "kind": "boundary_or_risk",
+      "given": "ADMIN gửi ID payment không đúng định dạng UUID",
+      "when": "lookup",
+      "then": "400; không gọi provider.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "id": "AC-PAY-09-04",
+      "test_id": "TC-PAY-09-04",
+      "kind": "boundary_or_risk",
+      "given": "ADMIN gửi UUID hợp lệ nhưng không có payment",
+      "when": "lookup",
+      "then": "404; không gọi provider.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "id": "AC-EVT-01-01",
+      "test_id": "TC-EVT-01-01",
+      "kind": "positive",
+      "given": "Organizer A nhập dữ liệu hợp lệ status DRAFT",
+      "when": "tạo",
+      "then": "201; owner=A; công chúng không xem được.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "id": "AC-EVT-01-02",
+      "test_id": "TC-EVT-01-02",
+      "kind": "negative",
+      "given": "startsAt ở quá khứ hoặc endsAt<=startsAt",
+      "when": "tạo",
+      "then": "400; không tạo event.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "id": "AC-EVT-01-03",
+      "test_id": "TC-EVT-01-03",
+      "kind": "boundary_or_risk",
+      "given": "USER thường gửi ownerEmail hoặc role giả",
+      "when": "tạo event",
+      "then": "403; không tạo event.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "id": "AC-EVT-01-04",
+      "test_id": "TC-EVT-01-04",
+      "kind": "boundary_or_risk",
+      "given": "Organizer gửi ownerEmail của người khác",
+      "when": "tạo event",
+      "then": "Ownership lấy từ danh tính đã xác thực, không đổi theo ownerEmail trong request.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "id": "AC-EVT-02-01",
+      "test_id": "TC-EVT-02-01",
+      "kind": "positive",
+      "given": "DRAFT của A, endsAt tương lai",
+      "when": "A publish",
+      "then": "PUBLISHED; có trong public list và detail.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "id": "AC-EVT-02-02",
+      "test_id": "TC-EVT-02-02",
+      "kind": "negative",
+      "given": "Organizer B biết eventId A",
+      "when": "publish",
+      "then": "404; trạng thái không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "id": "AC-EVT-02-03",
+      "test_id": "TC-EVT-02-03",
+      "kind": "boundary_or_risk",
+      "given": "CANCELLED hoặc COMPLETED",
+      "when": "publish",
+      "then": "409; không mở bán lại.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "id": "AC-EVT-03-01",
+      "test_id": "TC-EVT-03-01",
+      "kind": "positive",
+      "given": "DRAFT và PUBLISHED chưa kết thúc của A",
+      "when": "A hủy từng event",
+      "then": "CANCELLED; không còn mua mới, event ẩn công khai.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "id": "AC-EVT-03-02",
+      "test_id": "TC-EVT-03-02",
+      "kind": "negative",
+      "given": "B hủy event A",
+      "when": "PATCH",
+      "then": "404; không đổi state.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "id": "AC-EVT-03-03",
+      "test_id": "TC-EVT-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Event đã CANCELLED",
+      "when": "hủy lại",
+      "then": "Retry không sinh nghĩa vụ trùng và không đánh dấu REFUNDED hàng loạt.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "id": "AC-EVT-03-04",
+      "test_id": "TC-EVT-03-04",
+      "kind": "boundary_or_risk",
+      "given": "Event đã CANCELLED",
+      "when": "publish",
+      "then": "409; không mở bán lại.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "id": "AC-EVT-04-01",
+      "test_id": "TC-EVT-04-01",
+      "kind": "positive",
+      "given": "Có 25 event công khai match, 5 nháp",
+      "when": "search và page0/1 size20",
+      "then": "20+5, không trùng, không nháp; detail chỉ event đủ quyền.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "id": "AC-EVT-04-02",
+      "test_id": "TC-EVT-04-02",
+      "kind": "negative",
+      "given": "Guest biết UUID DRAFT/CANCELLED",
+      "when": "GET detail",
+      "then": "404; không lộ owner/PII.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "id": "AC-EVT-04-03",
+      "test_id": "TC-EVT-04-03",
+      "kind": "boundary_or_risk",
+      "given": "Event PUBLISHED endsAt=now",
+      "when": "list/detail",
+      "then": "không công khai; UI đã đóng, không thể reserve.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "id": "AC-EVT-05-01",
+      "test_id": "TC-EVT-05-01",
+      "kind": "positive",
+      "given": "A và B mỗi người 2 event",
+      "when": "A mở quản lý",
+      "then": "chỉ 2 event A.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "id": "AC-EVT-05-02",
+      "test_id": "TC-EVT-05-02",
+      "kind": "negative",
+      "given": "USER thường",
+      "when": "manage events",
+      "then": "403; không trả danh sách.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "id": "AC-EVT-05-03",
+      "test_id": "TC-EVT-05-03",
+      "kind": "boundary_or_risk",
+      "given": "ADMIN ACTIVE cùng Organizer A và Organizer B; mỗi Organizer có event riêng",
+      "when": "ADMIN list quản lý, sau đó Organizer A gọi resource quản lý event của B",
+      "then": "ADMIN thấy cả hai event; request của Organizer A tới event B trả 404.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "id": "AC-EVT-06-01",
+      "test_id": "TC-EVT-06-01",
+      "kind": "positive",
+      "given": "A sửa tên event có lịch bán",
+      "when": "PATCH name",
+      "then": "tên mới, lịch/owner/ticket data giữ nguyên.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "id": "AC-EVT-06-02",
+      "test_id": "TC-EVT-06-02",
+      "kind": "negative",
+      "given": "Organizer B sửa event của Organizer A",
+      "when": "PATCH",
+      "then": "404; không sửa.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "id": "AC-EVT-06-03",
+      "test_id": "TC-EVT-06-03",
+      "kind": "boundary_or_risk",
+      "given": "Event đã có reservation",
+      "when": "sửa startsAt/endsAt",
+      "then": "409; name/description vẫn sửa được khi event chưa hủy/kết thúc.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "id": "AC-EVT-06-04",
+      "test_id": "TC-EVT-06-04",
+      "kind": "negative",
+      "given": "Chủ event gửi endsAt<=startsAt",
+      "when": "PATCH",
+      "then": "400; không sửa.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "id": "AC-EVT-07-01",
+      "test_id": "TC-EVT-07-01",
+      "kind": "positive",
+      "given": "Lịch từ10:00 đến12:00, event end15:00",
+      "when": "save và reserve lúc10:00",
+      "then": "lịch lưu, reserve được nếu đủ điều kiện.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "id": "AC-EVT-07-02",
+      "test_id": "TC-EVT-07-02",
+      "kind": "negative",
+      "given": "Chỉ một mốc hoặc close<=open hoặc sau event end",
+      "when": "save",
+      "then": "400; lịch cũ giữ nguyên.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "id": "AC-EVT-07-03",
+      "test_id": "TC-EVT-07-03",
+      "kind": "boundary_or_risk",
+      "given": "Lịch mở bán [10:00,12:00) và giờ server là 09:59",
+      "when": "reserve",
+      "then": "409; không giữ chỗ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "id": "AC-EVT-07-04",
+      "test_id": "TC-EVT-07-04",
+      "kind": "boundary_or_risk",
+      "given": "Lịch mở bán [10:00,12:00) và giờ server đúng 10:00",
+      "when": "reserve",
+      "then": "Được giữ chỗ nếu các điều kiện khác đạt.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "id": "AC-EVT-07-05",
+      "test_id": "TC-EVT-07-05",
+      "kind": "boundary_or_risk",
+      "given": "Lịch mở bán [10:00,12:00) và giờ server đúng 12:00",
+      "when": "reserve",
+      "then": "409; không giữ chỗ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "id": "AC-EVT-07-06",
+      "test_id": "TC-EVT-07-06",
+      "kind": "boundary_or_risk",
+      "given": "Đã có hold còn TTL, organizer sửa lịch mở bán sau đó",
+      "when": "thanh toán hold",
+      "then": "Hold cũ tiếp tục thanh toán được trong TTL.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "id": "AC-EVT-08-01",
+      "test_id": "TC-EVT-08-01",
+      "kind": "positive",
+      "given": "25 event MUSIC phân bố nhiều trang, có SPORTS",
+      "when": "lọc MUSIC size20",
+      "then": "20+5 đúng category.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "id": "AC-EVT-08-02",
+      "test_id": "TC-EVT-08-02",
+      "kind": "negative",
+      "given": "category=UNKNOWN",
+      "when": "create/filter",
+      "then": "400; không ghi event.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "id": "AC-EVT-08-03",
+      "test_id": "TC-EVT-08-03",
+      "kind": "boundary_or_risk",
+      "given": "UI đang page2 đổi filter có1 result",
+      "when": "filter",
+      "then": "reset page0, hiện1 kết quả; không chỉ lọc client trang cũ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "id": "AC-EVT-09-01",
+      "test_id": "TC-EVT-09-01",
+      "kind": "positive",
+      "given": "Organizer chọn PNG 1MiB hợp lệ",
+      "when": "upload rồi save event",
+      "then": "ảnh hiển thị, URL trả và persisted.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "id": "AC-EVT-09-02",
+      "test_id": "TC-EVT-09-02",
+      "kind": "negative",
+      "given": "File mang đuôi .png nhưng nội dung là executable",
+      "when": "upload",
+      "then": "400; không gắn banner.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "id": "AC-EVT-09-03",
+      "test_id": "TC-EVT-09-03",
+      "kind": "boundary_or_risk",
+      "given": "USER không có quyền quản lý event",
+      "when": "upload banner",
+      "then": "403; không đổi banner.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "id": "AC-EVT-09-04",
+      "test_id": "TC-EVT-09-04",
+      "kind": "negative",
+      "given": "File ảnh lớn hơn 5MiB 1 byte",
+      "when": "upload",
+      "then": "413; không gắn banner.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "id": "AC-EVT-09-05",
+      "test_id": "TC-EVT-09-05",
+      "kind": "negative",
+      "given": "Ảnh có số điểm ảnh lớn hơn 20 triệu",
+      "when": "upload",
+      "then": "400; không gắn banner.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "id": "AC-EVT-09-06",
+      "test_id": "TC-EVT-09-06",
+      "kind": "boundary_or_risk",
+      "given": "Organizer lưu bannerUrl dạng javascript:",
+      "when": "submit",
+      "then": "400; không đổi banner; dữ liệu trên form còn nguyên.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "id": "AC-EVT-10-01",
+      "test_id": "TC-EVT-10-01",
+      "kind": "positive",
+      "given": "Event có hold unpaid, pending và issued paid",
+      "when": "cancel/process",
+      "then": "unpaid released, pending protected, issued không tự REFUNDED; cổng reject event; admin thấy nghĩa vụ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "id": "AC-EVT-10-02",
+      "test_id": "TC-EVT-10-02",
+      "kind": "negative",
+      "given": "Cancellation job thất bại giữa batch",
+      "when": "retry",
+      "then": "không mất obligation hoặc double release/refund; pending giữ an toàn.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "id": "AC-EVT-10-03",
+      "test_id": "TC-EVT-10-03",
+      "kind": "boundary_or_risk",
+      "given": "IPN success đồng thời cancellation",
+      "when": "barrier",
+      "then": "không cấp quyền mới sau cancel; khoản thu phải được track REFUND_REQUIRED/obligation, không tự hoàn.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "id": "AC-TYP-01-01",
+      "test_id": "TC-TYP-01-01",
+      "kind": "positive",
+      "given": "Event hợp lệ, quota10,price5000000, entries2,bundle2",
+      "when": "tạo",
+      "then": "201; issued/reserved=0, remaining10.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "id": "AC-TYP-01-02",
+      "test_id": "TC-TYP-01-02",
+      "kind": "negative",
+      "given": "quota0 hoặc maxEntries51 hoặc bundle21 hoặc window đảo",
+      "when": "tạo riêng",
+      "then": "400; không tạo type.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "id": "AC-TYP-01-03",
+      "test_id": "TC-TYP-01-03",
+      "kind": "boundary_or_risk",
+      "given": "Organizer B tạo type cho A",
+      "when": "POST",
+      "then": "404; không tạo dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "id": "AC-TYP-02-01",
+      "test_id": "TC-TYP-02-01",
+      "kind": "positive",
+      "given": "Type bundle2, giá10001 cents, quantity2",
+      "when": "quote",
+      "then": "ticketCount4, gross20002; quota và coupon count không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "id": "AC-TYP-02-02",
+      "test_id": "TC-TYP-02-02",
+      "kind": "negative",
+      "given": "Coupon đã hết hạn",
+      "when": "quote",
+      "then": "400; không tiêu quota.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "id": "AC-TYP-02-03",
+      "test_id": "TC-TYP-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Giá/coupon đổi giữa quote và reserve",
+      "when": "reserve sau đó",
+      "then": "giá được tính lại theo chính sách tại reserve; UI hiển thị tổng mới trước thanh toán.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "id": "AC-TYP-02-04",
+      "test_id": "TC-TYP-02-04",
+      "kind": "negative",
+      "given": "quantity=0",
+      "when": "quote",
+      "then": "400; không tiêu quota.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-01",
+      "test_id": "TC-RES-01-01",
+      "kind": "positive",
+      "given": "Quota5, bundle2, buyer verified, quantity2",
+      "when": "reserve",
+      "then": "201; 4 vé RESERVED, remaining1, giá snapshot; expiresAt=now+10min.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-02",
+      "test_id": "TC-RES-01-02",
+      "kind": "negative",
+      "given": "Buyer ACTIVE chưa xác minh; event cũng ngoài sales window",
+      "when": "reserve",
+      "then": "403 theo precedence; không tạo reservation/ticket/redemption và không mutation inventory.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-03",
+      "test_id": "TC-RES-01-03",
+      "kind": "negative",
+      "given": "Buyer eligible nhưng physical quota không đủ",
+      "when": "reserve",
+      "then": "409; inventory và reservation không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-04",
+      "test_id": "TC-RES-01-04",
+      "kind": "negative",
+      "given": "Request hợp lệ về cấu trúc nhưng thiếu hoặc JWT không hợp lệ",
+      "when": "reserve",
+      "then": "401 trước khi kiểm tra business state; không mutation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-05",
+      "test_id": "TC-RES-01-05",
+      "kind": "negative",
+      "given": "JWT hợp lệ nhưng account hiện không ACTIVE/authorized",
+      "when": "reserve",
+      "then": "403 trước email/event checks; không mutation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-06",
+      "test_id": "TC-RES-01-06",
+      "kind": "negative",
+      "given": "Buyer verified; event resource không tồn tại hoặc ngoài visibility/ownership scope",
+      "when": "reserve",
+      "then": "404; không mutation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-07",
+      "test_id": "TC-RES-01-07",
+      "kind": "negative",
+      "given": "Buyer eligible; active reservation cap đã đạt",
+      "when": "reserve",
+      "then": "429 trước quota check; không mutation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-08",
+      "test_id": "TC-RES-01-08",
+      "kind": "negative",
+      "given": "Buyer eligible; physical ticket quota thiếu",
+      "when": "reserve",
+      "then": "409; inventory và reservation không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-09",
+      "test_id": "TC-RES-01-09",
+      "kind": "negative",
+      "given": "Buyer eligible; waitlist priority đang có quyền ưu tiên quota",
+      "when": "reserve",
+      "then": "409; inventory và waitlist state không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-10",
+      "test_id": "TC-RES-01-10",
+      "kind": "negative",
+      "given": "Buyer eligible; coupon invalid",
+      "when": "reserve",
+      "then": "400; redemption, inventory và reservation không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-11",
+      "test_id": "TC-RES-01-11",
+      "kind": "positive",
+      "given": "Request eligible; body có ownerEmail khác email của authenticated buyer",
+      "when": "reserve",
+      "then": "201 nếu các điều kiện khác đạt; owner lấy từ authenticated identity, không lấy ownerEmail.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "id": "AC-RES-01-12",
+      "test_id": "TC-RES-01-12",
+      "kind": "negative",
+      "given": "Buyer ACTIVE đã xác minh; event đang ngoài sales window",
+      "when": "reserve",
+      "then": "409; không đổi quota.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "id": "AC-RES-02-01",
+      "test_id": "TC-RES-02-01",
+      "kind": "positive",
+      "given": "Quota còn1, hai buyer khác nhau",
+      "when": "reserve 1 cùng barrier",
+      "then": "đúng một 201, một 409; remaining0.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "id": "AC-RES-02-02",
+      "test_id": "TC-RES-02-02",
+      "kind": "negative",
+      "given": "Quota0",
+      "when": "reserve",
+      "then": "409; không có vé mới.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "id": "AC-RES-02-03",
+      "test_id": "TC-RES-02-03",
+      "kind": "boundary_or_risk",
+      "given": "60 task tranh 10 vé, mỗi task 1 và buyer đủ cap",
+      "when": "chạy đồng thời",
+      "then": "tối đa 10 success, tổng counters không vượt quota, không 5xx ngoài lỗi có chủ đích.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "id": "AC-RES-03-01",
+      "test_id": "TC-RES-03-01",
+      "kind": "positive",
+      "given": "Hold 1 không payment, expiresAt=now",
+      "when": "chạy expiry",
+      "then": "CANCELLED; reserved giảm1, coupon trả nếu có.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "id": "AC-RES-03-02",
+      "test_id": "TC-RES-03-02",
+      "kind": "negative",
+      "given": "Hold quá hạn có PENDING/COMPLETED",
+      "when": "chạy expiry",
+      "then": "không giải phóng hoặc hủy chỉ vì TTL.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "id": "AC-RES-03-03",
+      "test_id": "TC-RES-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Job chạy 2 lần cùng hold",
+      "when": "expiry",
+      "then": "release quota/coupon đúng một lần; không negative count.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "id": "AC-RES-03-04",
+      "test_id": "TC-RES-03-04",
+      "kind": "boundary_or_risk",
+      "given": "Payment result unresolved/provider timeout tại reservation expiry",
+      "when": "expiry job",
+      "then": "hold vẫn được bảo vệ; không cancel/release quota/coupon cho tới khi có verified eligible terminal result.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "id": "AC-RES-04-01",
+      "test_id": "TC-RES-04-01",
+      "kind": "positive",
+      "given": "Owner có9 hold, reserve1 còn quota",
+      "when": "gửi",
+      "then": "201; tổng10.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "id": "AC-RES-04-02",
+      "test_id": "TC-RES-04-02",
+      "kind": "negative",
+      "given": "Owner có10 hold, reserve1",
+      "when": "gửi",
+      "then": "429; không tăng count.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "id": "AC-RES-04-03",
+      "test_id": "TC-RES-04-03",
+      "kind": "boundary_or_risk",
+      "given": "Owner có9, 2 request đồng thời mỗi type1",
+      "when": "gửi qua barrier",
+      "then": "tối đa một thành công; tổng<=10; lần 11/IP/60s cũng 429.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "id": "AC-RES-05-01",
+      "test_id": "TC-RES-05-01",
+      "kind": "positive",
+      "given": "Hold RESERVED chưa pay, coupon used",
+      "when": "cancel",
+      "then": "CANCELLED, quota/coupon release đúng1.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "id": "AC-RES-05-02",
+      "test_id": "TC-RES-05-02",
+      "kind": "negative",
+      "given": "Hold đang PENDING hoặc COMPLETED, người gọi là owner",
+      "when": "cancel",
+      "then": "409; không giải phóng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "id": "AC-RES-05-03",
+      "test_id": "TC-RES-05-03",
+      "kind": "boundary_or_risk",
+      "given": "Create payment và cancel cùng hold",
+      "when": "barrier",
+      "then": "nếu payment thắng giữ hold; nếu cancel thắng không tạo payment; không mất tiền/quota.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "id": "AC-RES-05-04",
+      "test_id": "TC-RES-05-04",
+      "kind": "positive",
+      "given": "Owner ACTIVE chưa verified có hold eligible chưa có payment",
+      "when": "cancel hold",
+      "then": "CANCELLED; release quota/coupon exactly once; email verification does not block resolving this eligible existing hold.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "id": "AC-RES-05-05",
+      "test_id": "TC-RES-05-05",
+      "kind": "negative",
+      "given": "Người gọi không phải owner của hold",
+      "when": "cancel",
+      "then": "404; không giải phóng và không lộ hold.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "id": "AC-PAY-01-01",
+      "test_id": "TC-PAY-01-01",
+      "kind": "positive",
+      "given": "Hold tổng5000000, VNPay mode",
+      "when": "create",
+      "then": "201 PENDING, amount đúng snapshot, txnRef/paymentUrl, vé chưa QR.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "id": "AC-PAY-01-02",
+      "test_id": "TC-PAY-01-02",
+      "kind": "negative",
+      "given": "Buyer B gửi reservation của Buyer A",
+      "when": "create payment",
+      "then": "404; không charge.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "id": "AC-PAY-01-03",
+      "test_id": "TC-PAY-01-03",
+      "kind": "boundary_or_risk",
+      "given": "Client gửi amountCents=1; reservation total5000000",
+      "when": "create",
+      "then": "amount vẫn5000000; forceOutcome trong VNPay/ngoài demo 400.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "id": "AC-PAY-01-04",
+      "test_id": "TC-PAY-01-04",
+      "kind": "negative",
+      "given": "Owner ACTIVE chưa xác minh yêu cầu tạo payment mới cho hold chưa có payment",
+      "when": "create payment",
+      "then": "403; không tạo payment/charge.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "id": "AC-PAY-01-05",
+      "test_id": "TC-PAY-01-05",
+      "kind": "positive",
+      "given": "Owner ACTIVE chưa xác minh có payment/obligation đã tồn tại cần truy vấn hoặc giải quyết",
+      "when": "truy vấn/tiếp tục resolution hiện hữu",
+      "then": "không từ chối chỉ vì email chưa verified; áp dụng authorization, ownership và payment state hiện hành; không tạo charge mới.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "id": "AC-PAY-01-06",
+      "test_id": "TC-PAY-01-06",
+      "kind": "negative",
+      "given": "Owner gửi reservation đã hết hạn giữ",
+      "when": "create payment",
+      "then": "409; không charge.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "id": "AC-PAY-02-01",
+      "test_id": "TC-PAY-02-01",
+      "kind": "positive",
+      "given": "Payment đã tồn tại cho A",
+      "when": "A create lại",
+      "then": "cùng paymentRequestId/amount/txnRef; không tạo charge mới.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "id": "AC-PAY-02-02",
+      "test_id": "TC-PAY-02-02",
+      "kind": "negative",
+      "given": "B biết reservation A có payment",
+      "when": "create replay",
+      "then": "404; không lộ payment.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "id": "AC-PAY-02-03",
+      "test_id": "TC-PAY-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Hai request cùng reservation mới",
+      "when": "gửi đồng thời",
+      "then": "một payment row và một giao dịch logic; không nhân đôi event settlement.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "id": "AC-PAY-02-04",
+      "test_id": "TC-PAY-02-04",
+      "kind": "positive",
+      "given": "Owner ACTIVE chưa verified có payment request hiện hữu trên reservation",
+      "when": "retry/replay payment request",
+      "then": "trả cùng payment state/link hiện hữu; không tạo charge mới và không từ chối chỉ vì chưa verified.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "id": "AC-PAY-03-01",
+      "test_id": "TC-PAY-03-01",
+      "kind": "positive",
+      "given": "A có MOCK hoặc VNPay payment đã lưu",
+      "when": "GET trạng thái",
+      "then": "trả đúng payment của A, không thay đổi tiền/state.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "id": "AC-PAY-03-02",
+      "test_id": "TC-PAY-03-02",
+      "kind": "negative",
+      "given": "B đọc reservation A",
+      "when": "GET",
+      "then": "404; không lộ dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "id": "AC-PAY-03-03",
+      "test_id": "TC-PAY-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Payment COMPLETED nhưng vé chưa ISSUED",
+      "when": "mở checkout/result",
+      "then": "hiển thị đã trả, đang phát hành; không có nút trả lại lần hai.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "id": "AC-PAY-03-04",
+      "test_id": "TC-PAY-03-04",
+      "kind": "positive",
+      "given": "Owner ACTIVE chưa xác minh có payment/issuance obligation hiện hữu",
+      "when": "GET trạng thái",
+      "then": "trả đúng trạng thái sở hữu gồm pending/refund-required; không tạo charge mới và không từ chối chỉ do email chưa verified.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "id": "AC-PAY-04-01",
+      "test_id": "TC-PAY-04-01",
+      "kind": "positive",
+      "given": "PENDING và IPN hợp lệ amount đúng, hai code00",
+      "when": "callback",
+      "then": "200 RspCode00; COMPLETED, một settlement event.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "id": "AC-PAY-04-02",
+      "test_id": "TC-PAY-04-02",
+      "kind": "negative",
+      "given": "IPN có chữ ký sai",
+      "when": "callback",
+      "then": "RspCode 97; không đổi payment hoặc vé.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "id": "AC-PAY-04-03",
+      "test_id": "TC-PAY-04-03",
+      "kind": "boundary_or_risk",
+      "given": "IPN hợp lệ nhưng DB/outbox ghi lỗi",
+      "when": "callback",
+      "then": "non-2xx; rollback; retry sau phục hồi xử lý đúng một lần logic.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "id": "AC-PAY-04-04",
+      "test_id": "TC-PAY-04-04",
+      "kind": "negative",
+      "given": "IPN đúng chữ ký nhưng sai amount",
+      "when": "callback",
+      "then": "RspCode 04; không đổi payment hoặc vé.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "id": "AC-PAY-05-01",
+      "test_id": "TC-PAY-05-01",
+      "kind": "positive",
+      "given": "PENDING, fake provider verified success sau 1 HTTP503",
+      "when": "sync",
+      "then": "COMPLETED; 2 query, một event.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "id": "AC-PAY-05-02",
+      "test_id": "TC-PAY-05-02",
+      "kind": "negative",
+      "given": "Query timeout hết budget hoặc signature sai",
+      "when": "sync",
+      "then": "không phát hành; giữ trạng thái chưa xác định, không coi success.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "id": "AC-PAY-05-03",
+      "test_id": "TC-PAY-05-03",
+      "kind": "boundary_or_risk",
+      "given": "IPN và sync cùng verified success",
+      "when": "chạy đồng thời",
+      "then": "một transition/event; persistence failure không báo thành công.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "id": "AC-PAY-06-01",
+      "test_id": "TC-PAY-06-01",
+      "kind": "positive",
+      "given": "PENDING 91s provider verified success",
+      "when": "job",
+      "then": "COMPLETED, phát hành theo TKT-01.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "id": "AC-PAY-06-02",
+      "test_id": "TC-PAY-06-02",
+      "kind": "negative",
+      "given": "Provider timeout/malformed/không xác minh",
+      "when": "job",
+      "then": "PENDING, hold không release chỉ vì timeout.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "id": "AC-PAY-06-03",
+      "test_id": "TC-PAY-06-03",
+      "kind": "boundary_or_risk",
+      "given": "PENDING có xác nhận không thu tiền hoặc terminal failure",
+      "when": "job",
+      "then": "FAILED và cancel hold; nếu sau đó thu tiền verified chuyển PAY-10.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "id": "AC-PAY-06-04",
+      "test_id": "TC-PAY-06-04",
+      "kind": "boundary_or_risk",
+      "given": "Giao dịch vẫn unresolved 5 phút",
+      "when": "reconciliation",
+      "then": "tạo durable operational alert; payment/hold không bị đánh dấu FAILED hoặc giải phóng vì timeout.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "id": "AC-PAY-06-05",
+      "test_id": "TC-PAY-06-05",
+      "kind": "boundary_or_risk",
+      "given": "Expired VNPay risk record unresolved sau phút thứ 30 và trước 24h",
+      "when": "scheduler follow-up",
+      "then": "thực hiện bounded query khoảng mỗi 60 phút nếu provider interface hỗ trợ; nếu không, giữ trạng thái/alert và không bịa kết quả.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "id": "AC-PAY-06-06",
+      "test_id": "TC-PAY-06-06",
+      "kind": "boundary_or_risk",
+      "given": "Risk record unresolved sau 24h",
+      "when": "scheduled follow-up",
+      "then": "giữ unresolved trong ADMIN follow-up queue; không tự đóng record.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "id": "AC-PAY-06-07",
+      "test_id": "TC-PAY-06-07",
+      "kind": "positive",
+      "given": "Provider gửi late callback đã xác minh sau 30 phút hoặc sau 24h",
+      "when": "process callback",
+      "then": "xử lý idempotent theo trạng thái thực; nếu collection không thể fulfillment thì tạo đúng một REFUND_REQUIRED obligation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "id": "AC-PAY-08-01",
+      "test_id": "TC-PAY-08-01",
+      "kind": "positive",
+      "given": "Coupon100%, hold hợp lệ",
+      "when": "create",
+      "then": "FREE COMPLETED, amount0, phát hành đúng vé.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "id": "AC-PAY-08-02",
+      "test_id": "TC-PAY-08-02",
+      "kind": "negative",
+      "given": "Total dương",
+      "when": "create",
+      "then": "không dùng FREE; đúng provider cấu hình.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "id": "AC-PAY-08-03",
+      "test_id": "TC-PAY-08-03",
+      "kind": "boundary_or_risk",
+      "given": "Gọi FREE hai lần cùng reservation",
+      "when": "create",
+      "then": "một payment và không thêm vé/outbox logic trùng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-01",
+      "test_id": "TC-PAY-10-01",
+      "kind": "positive",
+      "given": "FAILED payment bị hủy hold, provider verified success đúng tiền",
+      "when": "IPN/sync",
+      "then": "REFUND_REQUIRED, vé không ISSUED, admin thấy record.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-02",
+      "test_id": "TC-PAY-10-02",
+      "kind": "negative",
+      "given": "Late callback có chữ ký sai",
+      "when": "receive",
+      "then": "RspCode 97; không đổi state hoặc obligation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-03",
+      "test_id": "TC-PAY-10-03",
+      "kind": "boundary_or_risk",
+      "given": "Callback lặp và reconciliation đồng thời",
+      "when": "process",
+      "then": "một obligation, no duplicate refund; refund confirmed mới REFUNDED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-04",
+      "test_id": "TC-PAY-10-04",
+      "kind": "positive",
+      "given": "Collection được xác minh qua callback sau 30 phút/24h",
+      "when": "xử lý callback",
+      "then": "ghi trạng thái/obligation phù hợp một lần; không bỏ callback chỉ vì cửa sổ reconciliation đã qua.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-05",
+      "test_id": "TC-PAY-10-05",
+      "kind": "boundary_or_risk",
+      "given": "Hai late callback verified trùng cùng transaction",
+      "when": "process concurrent/replay",
+      "then": "chỉ một durable REFUND_REQUIRED obligation; không tạo refund trùng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-06",
+      "test_id": "TC-PAY-10-06",
+      "kind": "boundary_or_risk",
+      "given": "Provider query chưa xác định được collection",
+      "when": "reconcile và tới hạn operational SLA",
+      "then": "giữ unresolved; không tự mark FAILED/REFUNDED/resolved; giữ hold khi collection chưa chắc.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-07",
+      "test_id": "TC-PAY-10-07",
+      "kind": "positive",
+      "given": "ADMIN được authorize xử lý một unresolved/refund obligation",
+      "when": "điều tra và lưu disposition",
+      "then": "lưu disposition, actor, thời điểm và evidence/reference; alert acknowledgment ≤24h; action mục tiêu ≤48h từ khi obligation được xác định; SLA không chứng minh bank settlement.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "id": "AC-PAY-10-08",
+      "test_id": "TC-PAY-10-08",
+      "kind": "negative",
+      "given": "Late callback đúng chữ ký nhưng sai amount",
+      "when": "receive",
+      "then": "RspCode 04; không đổi state hoặc obligation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "id": "AC-PAY-07-01",
+      "test_id": "TC-PAY-07-01",
+      "kind": "positive",
+      "given": "COMPLETED VNPay, unused, trước start>=24h",
+      "when": "ADMIN refund, provider confirmed full",
+      "then": "payment REFUNDED, vé sống REFUNDED, report refunded đúng amount.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "id": "AC-PAY-07-02",
+      "test_id": "TC-PAY-07-02",
+      "kind": "negative",
+      "given": "Người gọi là USER hoặc ORGANIZER",
+      "when": "refund",
+      "then": "403; không gửi lệnh tiền.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "id": "AC-PAY-07-03",
+      "test_id": "TC-PAY-07-03",
+      "kind": "boundary_or_risk",
+      "given": "Provider timeout rồi retry trước20s và sau20s",
+      "when": "refund/query",
+      "then": "không gửi refund thứ hai; chưa confirmed không REFUNDED; confirmed một lần cập nhật.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "id": "AC-PAY-07-04",
+      "test_id": "TC-PAY-07-04",
+      "kind": "negative",
+      "given": "Payment có provider MOCK hoặc FREE",
+      "when": "ADMIN refund",
+      "then": "409; không gửi lệnh tiền.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "id": "AC-PAY-07-05",
+      "test_id": "TC-PAY-07-05",
+      "kind": "negative",
+      "given": "Vé đã được quét trong trường hợp hoàn tiền tự nguyện",
+      "when": "ADMIN refund",
+      "then": "409; không gửi lệnh tiền.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "id": "AC-TKT-01-01",
+      "test_id": "TC-TKT-01-01",
+      "kind": "positive",
+      "given": "Hold 2 vé, payment COMPLETED",
+      "when": "consume event",
+      "then": "2 ISSUED, QR mới, counters chuyển 2; email queued.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "id": "AC-TKT-01-02",
+      "test_id": "TC-TKT-01-02",
+      "kind": "negative",
+      "given": "Payment chưa verified/PENDING hoặc event/reservation canceled",
+      "when": "consume giả/lỗi",
+      "then": "không ISSUED; nếu đã thu thì REFUND_REQUIRED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "id": "AC-TKT-01-03",
+      "test_id": "TC-TKT-01-03",
+      "kind": "boundary_or_risk",
+      "given": "Consumer redelivery cùng event",
+      "when": "consume 2 lần",
+      "then": "không tăng issued hoặc tạo QR/ticket logic mới.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "id": "AC-TKT-02-01",
+      "test_id": "TC-TKT-02-01",
+      "kind": "positive",
+      "given": "Hold1, payment FAILED verified",
+      "when": "consume",
+      "then": "CANCELLED, quota release, coupon trả đúng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "id": "AC-TKT-02-02",
+      "test_id": "TC-TKT-02-02",
+      "kind": "negative",
+      "given": "Payment hiện COMPLETED, nhận failed event cũ",
+      "when": "consume",
+      "then": "không hủy vé/hold bảo vệ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "id": "AC-TKT-02-03",
+      "test_id": "TC-TKT-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Redelivery payment-failed",
+      "when": "consume hai lần",
+      "then": "counter/coupon không giảm lần hai.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "id": "AC-TKT-03-01",
+      "test_id": "TC-TKT-03-01",
+      "kind": "positive",
+      "given": "A sở hữu issued ticket holder B",
+      "when": "A xem detail",
+      "then": "vé đúng, QR nếu eligible; B không tự có quyền owner chỉ vì holder.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "id": "AC-TKT-03-02",
+      "test_id": "TC-TKT-03-02",
+      "kind": "negative",
+      "given": "Buyer B không owner",
+      "when": "GET ticket A",
+      "then": "404; không lộ QR/PII.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "id": "AC-TKT-03-03",
+      "test_id": "TC-TKT-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Ticket RESERVED/VOID/REFUNDED/TRANSFERRED hoặc refund unresolved",
+      "when": "xem",
+      "then": "không hiển thị QR có thể dùng; state rõ; ADMIN detail theo quyền, organizer list không QR.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "id": "AC-TKT-04-01",
+      "test_id": "TC-TKT-04-01",
+      "kind": "positive",
+      "given": "A là owner issued ticket",
+      "when": "resend",
+      "then": "202; yêu cầu email tới holderEmail cũ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "id": "AC-TKT-04-02",
+      "test_id": "TC-TKT-04-02",
+      "kind": "negative",
+      "given": "Buyer B không sở hữu vé",
+      "when": "resend",
+      "then": "404; không gửi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "id": "AC-TKT-04-03",
+      "test_id": "TC-TKT-04-03",
+      "kind": "boundary_or_risk",
+      "given": "Lần thứ6 trong60s/IP",
+      "when": "resend",
+      "then": "429; không sinh request email mới.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "id": "AC-TKT-04-04",
+      "test_id": "TC-TKT-04-04",
+      "kind": "positive",
+      "given": "ADMIN được authorize; vé ISSUED và eligible; holderEmail đã persisted",
+      "when": "request resend không truyền destination tùy ý",
+      "then": "202; tạo async delivery request duy nhất theo policy/rate limit tới persisted holderEmail.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "id": "AC-TKT-04-05",
+      "test_id": "TC-TKT-04-05",
+      "kind": "negative",
+      "given": "Owner yêu cầu gửi lại vé đã VOID",
+      "when": "resend",
+      "then": "409; không gửi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "id": "AC-TKT-05-01",
+      "test_id": "TC-TKT-05-01",
+      "kind": "positive",
+      "given": "Vé unused, count1, now trước cutoff, recipient B",
+      "when": "transfer",
+      "then": "old TRANSFERRED; new ISSUED id/QR khác, count2, quota như cũ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "id": "AC-TKT-05-02",
+      "test_id": "TC-TKT-05-02",
+      "kind": "negative",
+      "given": "Vé count2 hoặc now=startsAt−60min hoặc toEmail=owner",
+      "when": "transfer riêng",
+      "then": "409; không đổi vé.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "id": "AC-TKT-05-03",
+      "test_id": "TC-TKT-05-03",
+      "kind": "boundary_or_risk",
+      "given": "Check-in và transfer cùng vé đồng thời",
+      "when": "barrier",
+      "then": "nếu scan accepted trước, transfer fail; nếu transfer thắng, old QR bị reject; không cả hai thành công.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "id": "AC-TKT-06-01",
+      "test_id": "TC-TKT-06-01",
+      "kind": "positive",
+      "given": "ISSUED, đúng organizer, reason gian lận",
+      "when": "VOID",
+      "then": "vé VOID, old QR reject, không đổi collected/refunded money.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "id": "AC-TKT-06-02",
+      "test_id": "TC-TKT-06-02",
+      "kind": "negative",
+      "given": "Organizer B vô hiệu vé thuộc event của Organizer A",
+      "when": "void",
+      "then": "404; không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "id": "AC-TKT-06-03",
+      "test_id": "TC-TKT-06-03",
+      "kind": "boundary_or_risk",
+      "given": "Vé VNPay chưa refund confirmed",
+      "when": "manual REFUNDED",
+      "then": "409; không ghi tiền đã hoàn; nếu confirmed dùng PAY-07.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "id": "AC-TKT-06-04",
+      "test_id": "TC-TKT-06-04",
+      "kind": "negative",
+      "given": "Chủ event vô hiệu vé đang RESERVED hoặc TRANSFERRED",
+      "when": "void",
+      "then": "409; không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "id": "AC-TKT-07-01",
+      "test_id": "TC-TKT-07-01",
+      "kind": "positive",
+      "given": "Event A có 21 tickets",
+      "when": "A list page0/1",
+      "then": "20+1; qrPayload null.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "id": "AC-TKT-07-02",
+      "test_id": "TC-TKT-07-02",
+      "kind": "negative",
+      "given": "Organizer B biết eventId A",
+      "when": "list",
+      "then": "404; không dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "id": "AC-TKT-07-03",
+      "test_id": "TC-TKT-07-03",
+      "kind": "boundary_or_risk",
+      "given": "Event có transferred/refunded/voided tickets",
+      "when": "list",
+      "then": "trạng thái đúng, không tính chúng là valid/ISSUED; không lộ QR.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "id": "AC-TKT-08-01",
+      "test_id": "TC-TKT-08-01",
+      "kind": "positive",
+      "given": "DB payment COMPLETED, Kafka consumer dừng, hold protected",
+      "when": "restart/recover",
+      "then": "vé ISSUED đúng số lượng trong 5 phút mục tiêu; không charge lại.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "id": "AC-TKT-08-02",
+      "test_id": "TC-TKT-08-02",
+      "kind": "negative",
+      "given": "Event canceled trước recovery",
+      "when": "recover",
+      "then": "không issue mới; REFUND_REQUIRED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "id": "AC-TKT-08-03",
+      "test_id": "TC-TKT-08-03",
+      "kind": "boundary_or_risk",
+      "given": "Recovery và redelivered completed event chạy đồng thời",
+      "when": "process",
+      "then": "cùng số vé, không duplicate issuance/counter/email logic.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "id": "AC-CHK-01-01",
+      "test_id": "TC-CHK-01-01",
+      "kind": "positive",
+      "given": "A quản lý event A",
+      "when": "register device",
+      "then": "201, key một lần, device scope A.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "id": "AC-CHK-01-02",
+      "test_id": "TC-CHK-01-02",
+      "kind": "negative",
+      "given": "Organizer đăng ký nhưng thiếu eventId",
+      "when": "register",
+      "then": "403; không tạo device.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "id": "AC-CHK-01-03",
+      "test_id": "TC-CHK-01-03",
+      "kind": "boundary_or_risk",
+      "given": "ADMIN tạo global device",
+      "when": "register rồi GET list",
+      "then": "global eventId null; key không xuất hiện lại.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "id": "AC-CHK-01-04",
+      "test_id": "TC-CHK-01-04",
+      "kind": "negative",
+      "given": "Organizer A tham chiếu event thuộc Organizer B",
+      "when": "register",
+      "then": "404; không tạo device.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "id": "AC-CHK-01-05",
+      "test_id": "TC-CHK-01-05",
+      "kind": "positive",
+      "given": "ADMIN đăng ký thiết bị global không eventId",
+      "when": "register",
+      "then": "201; scope global; key chỉ hiển thị một lần.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "id": "AC-CHK-01-06",
+      "test_id": "TC-CHK-01-06",
+      "kind": "boundary_or_risk",
+      "given": "Event đã có ACTIVE offline-designated device",
+      "when": "Organizer/Admin thử designation device thứ hai",
+      "then": "409; event vẫn chỉ có tối đa một ACTIVE offline authority.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "id": "AC-CHK-01-07",
+      "test_id": "TC-CHK-01-07",
+      "kind": "positive",
+      "given": "Organizer/Admin đang online và device thuộc event được authorize, chưa có offline authority ACTIVE",
+      "when": "register và designate device",
+      "then": "device được designation duy nhất cho event; identity/key/cache cần thiết được provision trước khi cho phép offline admission.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "id": "AC-CHK-02-01",
+      "test_id": "TC-CHK-02-01",
+      "kind": "positive",
+      "given": "A có2 devices",
+      "when": "list event A",
+      "then": "2 records không có key/hash.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "id": "AC-CHK-02-02",
+      "test_id": "TC-CHK-02-02",
+      "kind": "negative",
+      "given": "Organizer list devices nhưng thiếu eventId",
+      "when": "list",
+      "then": "403; không lộ dữ liệu device.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "id": "AC-CHK-02-03",
+      "test_id": "TC-CHK-02-03",
+      "kind": "boundary_or_risk",
+      "given": "ADMIN list global/all",
+      "when": "GET",
+      "then": "thiết bị global và scoped, không có raw key/hash.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "id": "AC-CHK-02-04",
+      "test_id": "TC-CHK-02-04",
+      "kind": "negative",
+      "given": "Organizer A list device của event thuộc Organizer B",
+      "when": "list",
+      "then": "404; không lộ dữ liệu device.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "id": "AC-CHK-03-01",
+      "test_id": "TC-CHK-03-01",
+      "kind": "positive",
+      "given": "Device ACTIVE thuộc A",
+      "when": "A revoke",
+      "then": "REVOKED; scan mới bằng key trả DEVICE_REVOKED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "id": "AC-CHK-03-02",
+      "test_id": "TC-CHK-03-02",
+      "kind": "negative",
+      "given": "B revoke device A",
+      "when": "PATCH",
+      "then": "404; state không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "id": "AC-CHK-03-03",
+      "test_id": "TC-CHK-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Device offline có queue, đã revoked trước sync",
+      "when": "sync",
+      "then": "không ACCEPTED; kết quả lỗi ghi nhận, không xóa âm thầm.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-01",
+      "test_id": "TC-CHK-04-01",
+      "kind": "positive",
+      "given": "Device active A, QR issued event A, server time trong window",
+      "when": "scan",
+      "then": "200 ACCEPTED, entryNo1, audit.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-02",
+      "test_id": "TC-CHK-04-02",
+      "kind": "negative",
+      "given": "QR bị sửa nội dung hoặc chữ ký",
+      "when": "scan",
+      "then": "INVALID_SIGNATURE; không ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-03",
+      "test_id": "TC-CHK-04-03",
+      "kind": "boundary_or_risk",
+      "given": "Giờ server đúng bằng validFrom, vé đủ điều kiện",
+      "when": "scan",
+      "then": "ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-04",
+      "test_id": "TC-CHK-04-04",
+      "kind": "negative",
+      "given": "QR hợp lệ của event khác phạm vi thiết bị",
+      "when": "scan",
+      "then": "WRONG_EVENT; không ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-05",
+      "test_id": "TC-CHK-04-05",
+      "kind": "negative",
+      "given": "Vé đã bị VOID",
+      "when": "scan",
+      "then": "TICKET_VOIDED; không ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-06",
+      "test_id": "TC-CHK-04-06",
+      "kind": "negative",
+      "given": "X-Device-Key không tồn tại",
+      "when": "scan",
+      "then": "DEVICE_NOT_FOUND; không ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-07",
+      "test_id": "TC-CHK-04-07",
+      "kind": "boundary_or_risk",
+      "given": "Giờ server đúng bằng validUntil",
+      "when": "scan",
+      "then": "EXPIRED_WINDOW; không ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-08",
+      "test_id": "TC-CHK-04-08",
+      "kind": "boundary_or_risk",
+      "given": "Event đã CANCELLED",
+      "when": "scan",
+      "then": "EVENT_CANCELLED; không ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "id": "AC-CHK-04-09",
+      "test_id": "TC-CHK-04-09",
+      "kind": "boundary_or_risk",
+      "given": "Event đang DRAFT hoặc đã COMPLETED",
+      "when": "scan",
+      "then": "EVENT_NOT_ACTIVE; không ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "id": "AC-CHK-05-01",
+      "test_id": "TC-CHK-05-01",
+      "kind": "positive",
+      "given": "Vé maxEntries2, 2 scan mới hợp lệ",
+      "when": "scan",
+      "then": "ACCEPTED entry1,entry2.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "id": "AC-CHK-05-02",
+      "test_id": "TC-CHK-05-02",
+      "kind": "negative",
+      "given": "Lượt thứ3 với UUID mới",
+      "when": "scan",
+      "then": "DUPLICATE, không tăng accepted count.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "id": "AC-CHK-05-03",
+      "test_id": "TC-CHK-05-03",
+      "kind": "boundary_or_risk",
+      "given": "10 devices cùng quét vé N=2",
+      "when": "barrier",
+      "then": "đúng2 ACCEPTED khác entryNo, còn lại DUPLICATE; không thêm lượt.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "id": "AC-CHK-08-01",
+      "test_id": "TC-CHK-08-01",
+      "kind": "positive",
+      "given": "Scan mới accepted, duplicate và invalid signature",
+      "when": "submit",
+      "then": "mỗi attempt mới có audit outcome; chỉ accepted có entryNo.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "id": "AC-CHK-08-02",
+      "test_id": "TC-CHK-08-02",
+      "kind": "negative",
+      "given": "Exact same active device/payload/key",
+      "when": "replay",
+      "then": "không thêm record hoặc count.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "id": "AC-CHK-08-03",
+      "test_id": "TC-CHK-08-03",
+      "kind": "boundary_or_risk",
+      "given": "Key sai dùng UUID trùng scan khác",
+      "when": "submit",
+      "then": "audit lỗi thiết bị riêng; không trả bản ghi cũ, không chiếm quyền replay hợp lệ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "id": "AC-CHK-09-01",
+      "test_id": "TC-CHK-09-01",
+      "kind": "positive",
+      "given": "Device A gửi key X rồi retry cùng payload",
+      "when": "submit",
+      "then": "same outcome/entryNo/serverReceivedAt, không thêm lượt.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "id": "AC-CHK-09-02",
+      "test_id": "TC-CHK-09-02",
+      "kind": "negative",
+      "given": "Device B dùng X hoặc A đổi QR/time với X",
+      "when": "submit",
+      "then": "409 protocol conflict, không trả ticketId/outcome cũ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "id": "AC-CHK-09-03",
+      "test_id": "TC-CHK-09-03",
+      "kind": "boundary_or_risk",
+      "given": "Revoked A dùng X; fixture riêng active A đã ghi X, invalid key dùng X",
+      "when": "submit",
+      "then": "DEVICE_REVOKED/DEVICE_NOT_FOUND, không lộ record; ở fixture active A, replay hợp lệ vẫn trả kết quả cũ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "id": "AC-CHK-10-01",
+      "test_id": "TC-CHK-10-01",
+      "kind": "positive",
+      "given": "Chủ event có các lượt quét",
+      "when": "xem lịch sử với outcome=DUPLICATE",
+      "then": "200; chỉ các lượt DUPLICATE của event đó, có phân trang.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "id": "AC-CHK-10-02",
+      "test_id": "TC-CHK-10-02",
+      "kind": "negative",
+      "given": "Organizer B đọc lịch sử event của Organizer A",
+      "when": "GET records",
+      "then": "404; không lộ dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "id": "AC-CHK-10-03",
+      "test_id": "TC-CHK-10-03",
+      "kind": "negative",
+      "given": "Thiết bị đã thu hồi",
+      "when": "GET device records",
+      "then": "401 DEVICE_NOT_AUTHORIZED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "id": "AC-CHK-06-01",
+      "test_id": "TC-CHK-06-01",
+      "kind": "positive",
+      "given": "Đã chuẩn bị cache/device, network off, QR hợp lệ",
+      "when": "scan",
+      "then": "PROVISIONAL + queue persisted, hiển thị chưa được server xác nhận.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "id": "AC-CHK-06-02",
+      "test_id": "TC-CHK-06-02",
+      "kind": "negative",
+      "given": "Cache thiếu key hoặc QR sai signature",
+      "when": "scan offline",
+      "then": "không cho vào tạm, ghi lỗi local; không giả ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "id": "AC-CHK-06-03",
+      "test_id": "TC-CHK-06-03",
+      "kind": "boundary_or_risk",
+      "given": "Defensive fixture chứa queue từ legacy device conflict",
+      "when": "restart và server adjudication",
+      "then": "queue không mất; kết quả local vẫn PROVISIONAL; test không cho phép vận hành nhiều offline authority.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "id": "AC-CHK-06-04",
+      "test_id": "TC-CHK-06-04",
+      "kind": "negative",
+      "given": "Một device khác không được designation cho event",
+      "when": "scan khi offline",
+      "then": "không cấp PROVISIONAL; yêu cầu online.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "id": "AC-CHK-06-05",
+      "test_id": "TC-CHK-06-05",
+      "kind": "negative",
+      "given": "Device offline không có designation đã chuẩn bị",
+      "when": "thử self-designate rồi scan",
+      "then": "self-designation thất bại; không cấp PROVISIONAL.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "id": "AC-CHK-06-06",
+      "test_id": "TC-CHK-06-06",
+      "kind": "boundary_or_risk",
+      "given": "Authority cũ chưa được xác nhận đã kết thúc an toàn",
+      "when": "thử enable offline cho replacement device",
+      "then": "replacement chỉ online; không tạo second offline authority.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "id": "AC-CHK-06-07",
+      "test_id": "TC-CHK-06-07",
+      "kind": "negative",
+      "given": "Thiết bị designated có key/cache sai hoặc đã biết event cancellation/device revocation",
+      "when": "scan khi offline",
+      "then": "không cấp PROVISIONAL; yêu cầu online hoặc quy trình thủ công không làm giả ACCEPTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "id": "AC-CHK-07-01",
+      "test_id": "TC-CHK-07-01",
+      "kind": "positive",
+      "given": "Queue3 scan, mạng trở lại trong window",
+      "when": "sync",
+      "then": "3 outcomes đúng thứ tự; mục đã ACK không gửi mới.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "id": "AC-CHK-07-02",
+      "test_id": "TC-CHK-07-02",
+      "kind": "negative",
+      "given": "Mất response sau commit",
+      "when": "retry cùng UUID",
+      "then": "không thêm accepted; kết quả cũ cho same device.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "id": "AC-CHK-07-03",
+      "test_id": "TC-CHK-07-03",
+      "kind": "boundary_or_risk",
+      "given": "Hai queued scan cùng single-entry ticket được sync trong valid window",
+      "when": "sync theo thứ tự server nhận",
+      "then": "một ACCEPTED và một DUPLICATE; retry UUID giữ nguyên result.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "id": "AC-CHK-07-04",
+      "test_id": "TC-CHK-07-04",
+      "kind": "negative",
+      "given": "Local scan trước validUntil nhưng server nhận tại hoặc sau validUntil",
+      "when": "sync",
+      "then": "EXPIRED_WINDOW; giữ acknowledged result và không đổi timestamp.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "id": "AC-CHK-07-05",
+      "test_id": "TC-CHK-07-05",
+      "kind": "boundary_or_risk",
+      "given": "Defensive fixture có hai queue/device cũ mâu thuẫn",
+      "when": "server adjudicate",
+      "then": "server trả kết quả theo thứ tự commit; test này không định nghĩa cho phép vận hành đồng thời nhiều offline device.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "id": "AC-CPN-01-01",
+      "test_id": "TC-CPN-01-01",
+      "kind": "positive",
+      "given": "A tạo PERCENT10 code SALE, max1",
+      "when": "create/list",
+      "then": "coupon active, redeemed0; list A có code.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "id": "AC-CPN-01-02",
+      "test_id": "TC-CPN-01-02",
+      "kind": "negative",
+      "given": "Code đã tồn tại trong cùng event",
+      "when": "create coupon",
+      "then": "409; không tạo.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "id": "AC-CPN-01-03",
+      "test_id": "TC-CPN-01-03",
+      "kind": "boundary_or_risk",
+      "given": "Cùng code ở hai event khác nhau",
+      "when": "create mỗi event",
+      "then": "được phép, không dùng coupon event A cho B.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "id": "AC-CPN-01-04",
+      "test_id": "TC-CPN-01-04",
+      "kind": "negative",
+      "given": "Coupon PERCENT có value=101",
+      "when": "create coupon",
+      "then": "400; không tạo.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "id": "AC-CPN-01-05",
+      "test_id": "TC-CPN-01-05",
+      "kind": "negative",
+      "given": "ticketTypeId thuộc event khác",
+      "when": "create coupon",
+      "then": "404; không tạo.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "id": "AC-CPN-02-01",
+      "test_id": "TC-CPN-02-01",
+      "kind": "positive",
+      "given": "Coupon active có hold cũ",
+      "when": "disable",
+      "then": "inactive; hold vẫn giá snapshot.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "id": "AC-CPN-02-02",
+      "test_id": "TC-CPN-02-02",
+      "kind": "negative",
+      "given": "B sửa coupon A",
+      "when": "PATCH",
+      "then": "404; không thay đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "id": "AC-CPN-02-03",
+      "test_id": "TC-CPN-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Sau disable",
+      "when": "reserve mới với code",
+      "then": "400; hold cũ vẫn thanh toán theo giá đã chốt nếu eligible.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "id": "AC-CPN-03-01",
+      "test_id": "TC-CPN-03-01",
+      "kind": "positive",
+      "given": "Bundle3, quantity1, giá10001 không coupon",
+      "when": "reserve",
+      "then": "3334+3334+3333; tổng10001, quota3.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "id": "AC-CPN-03-02",
+      "test_id": "TC-CPN-03-02",
+      "kind": "negative",
+      "given": "Coupon hết lượt hoặc không đúng type",
+      "when": "reserve",
+      "then": "400; không đổi counters.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "id": "AC-CPN-03-03",
+      "test_id": "TC-CPN-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Coupon maxRedemptions=1, hai buyer cạnh tranh đồng thời",
+      "when": "reserve qua barrier",
+      "then": "tối đa một redemption thành công; counter không vượt 1.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "id": "AC-CPN-03-04",
+      "test_id": "TC-CPN-03-04",
+      "kind": "boundary_or_risk",
+      "given": "Hold chưa issue được hủy hợp lệ; lệnh cancel có thể retry",
+      "when": "cancel lặp",
+      "then": "coupon redemption được restore đúng một lần.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "id": "AC-CPN-03-05",
+      "test_id": "TC-CPN-03-05",
+      "kind": "boundary_or_risk",
+      "given": "Ticket đã issue rồi được refund",
+      "when": "refund",
+      "then": "coupon redemption không được restore.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "id": "AC-CPN-03-06",
+      "test_id": "TC-CPN-03-06",
+      "kind": "positive",
+      "given": "T=10001 monetary units, N=3 physical tickets, stable ticket order",
+      "when": "allocate discounted net",
+      "then": "giá lần lượt 3334, 3334, 3333; tổng đúng 10001; phép tính integer, không float.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "id": "AC-WLT-01-01",
+      "test_id": "TC-WLT-01-01",
+      "kind": "positive",
+      "given": "Quota0, verified buyer quantity1",
+      "when": "join",
+      "then": "WAITING, quota không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "id": "AC-WLT-01-02",
+      "test_id": "TC-WLT-01-02",
+      "kind": "negative",
+      "given": "Đã có live entry same type hoặc có đủ quota không bị ưu tiên",
+      "when": "join",
+      "then": "409; không tạo thêm.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "id": "AC-WLT-01-03",
+      "test_id": "TC-WLT-01-03",
+      "kind": "boundary_or_risk",
+      "given": "Owner đã có 5 entry đang sống",
+      "when": "join",
+      "then": "409; không thêm.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "id": "AC-WLT-01-04",
+      "test_id": "TC-WLT-01-04",
+      "kind": "negative",
+      "given": "Account ACTIVE nhưng email chưa verified",
+      "when": "join waitlist",
+      "then": "403; không tạo entry, hold hoặc thay đổi thứ tự waitlist.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "id": "AC-WLT-01-05",
+      "test_id": "TC-WLT-01-05",
+      "kind": "boundary_or_risk",
+      "given": "quantity×bundle lớn hơn 10",
+      "when": "join",
+      "then": "400; không thêm.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "id": "AC-WLT-02-01",
+      "test_id": "TC-WLT-02-01",
+      "kind": "positive",
+      "given": "Owner có OFFERED chưa payment",
+      "when": "decline",
+      "then": "CANCELLED, hold release đúng một lần.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "id": "AC-WLT-02-02",
+      "test_id": "TC-WLT-02-02",
+      "kind": "negative",
+      "given": "Buyer B xóa entry A",
+      "when": "DELETE",
+      "then": "404; không thay đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "id": "AC-WLT-02-03",
+      "test_id": "TC-WLT-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Owner decline OFFERED có payment PENDING",
+      "when": "DELETE",
+      "then": "409; hold/payment vẫn được đối soát.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "id": "AC-WLT-02-04",
+      "test_id": "TC-WLT-02-04",
+      "kind": "positive",
+      "given": "Owner có entry WAITING",
+      "when": "cancel qua waitlist endpoint",
+      "then": "CANCELLED; không tạo/release reservation và không mutation quota.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "id": "AC-WLT-02-05",
+      "test_id": "TC-WLT-02-05",
+      "kind": "negative",
+      "given": "Entry đã CONVERTED",
+      "when": "cancel qua waitlist endpoint",
+      "then": "409; reservation/ticket hiện hữu không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "id": "AC-WLT-02-06",
+      "test_id": "TC-WLT-02-06",
+      "kind": "positive",
+      "given": "Owner ACTIVE chưa verified có entry WAITING của mình",
+      "when": "cancel waitlist entry",
+      "then": "CANCELLED; email verification không chặn giải quyết entry hiện hữu; không mutation quota.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "id": "AC-WLT-03-01",
+      "test_id": "TC-WLT-03-01",
+      "kind": "positive",
+      "given": "Quota2, entry1 cần3, entry2 cần2, cap đủ",
+      "when": "promotion",
+      "then": "entry2 OFFERED với reservation2; entry1 vẫn WAITING.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "id": "AC-WLT-03-02",
+      "test_id": "TC-WLT-03-02",
+      "kind": "negative",
+      "given": "Event ngoài lịch/hủy hoặc mọi entry không vừa/cap",
+      "when": "job",
+      "then": "không tạo offer.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "id": "AC-WLT-03-03",
+      "test_id": "TC-WLT-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Hai job cùng quota2 và entry phù hợp",
+      "when": "chạy đồng thời",
+      "then": "một offer/entry và không oversell; direct reserve không chen ngang.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "id": "AC-GST-01-01",
+      "test_id": "TC-GST-01-01",
+      "kind": "positive",
+      "given": "Quota2, DRAFT, 2 khách hợp lệ",
+      "when": "invite",
+      "then": "201,2 ISSUED GUEST price0, quota giảm2, response no QR.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "id": "AC-GST-01-02",
+      "test_id": "TC-GST-01-02",
+      "kind": "negative",
+      "given": "Quota1, 2 khách",
+      "when": "invite",
+      "then": "409, không vé nào, counter không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "id": "AC-GST-01-03",
+      "test_id": "TC-GST-01-03",
+      "kind": "negative",
+      "given": "Số guest >200",
+      "when": "invite",
+      "then": "400; không issue ticket và mọi quota/redemption/revenue state giữ nguyên.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "id": "AC-GST-01-04",
+      "test_id": "TC-GST-01-04",
+      "kind": "negative",
+      "given": "Event CANCELLED hoặc otherwise ineligible",
+      "when": "invite",
+      "then": "409; không mutation.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "id": "AC-GST-01-05",
+      "test_id": "TC-GST-01-05",
+      "kind": "negative",
+      "given": "Event hợp lệ nhưng eligible waitlist priority conflict",
+      "when": "invite",
+      "then": "409; all-or-none, quota/redemption/revenue giữ nguyên.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "id": "AC-GST-01-06",
+      "test_id": "TC-GST-01-06",
+      "kind": "negative",
+      "given": "Guest count ≤200 nhưng một hay nhiều request fields invalid",
+      "when": "invite",
+      "then": "400; không issue ticket và mọi quota/redemption/revenue state giữ nguyên.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "id": "AC-NTF-01-01",
+      "test_id": "TC-NTF-01-01",
+      "kind": "positive",
+      "given": "Ticket ISSUED, SMTP available",
+      "when": "consume event",
+      "then": "delivery sent, email đúng holder, không lộ QR cho organizer.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "id": "AC-NTF-01-02",
+      "test_id": "TC-NTF-01-02",
+      "kind": "negative",
+      "given": "SMTP unavailable",
+      "when": "consume",
+      "then": "delivery failed/pending retry; ticket vẫn ISSUED, user xem được.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "id": "AC-NTF-01-03",
+      "test_id": "TC-NTF-01-03",
+      "kind": "boundary_or_risk",
+      "given": "SMTP phục hồi ở retry1; duplicate cùng eventId",
+      "when": "process",
+      "then": "một logical delivery; không cam kết SMTP exactly-once nếu ack mất, log rõ.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "id": "AC-NTF-02-01",
+      "test_id": "TC-NTF-02-01",
+      "kind": "positive",
+      "given": "Event có holders/owners distinct, payment pending",
+      "when": "cancel",
+      "then": "notification đúng đối tượng, nêu canceled/pending, không hứa refund done.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "id": "AC-NTF-02-02",
+      "test_id": "TC-NTF-02-02",
+      "kind": "negative",
+      "given": "SMTP down",
+      "when": "cancel notification",
+      "then": "event vẫn CANCELLED, retry recorded; UI thấy status.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "id": "AC-NTF-02-03",
+      "test_id": "TC-NTF-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Same cancellation event redelivery",
+      "when": "consume",
+      "then": "một logical delivery/recipient; không nhầm email của event khác.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "id": "AC-NTF-03-01",
+      "test_id": "TC-NTF-03-01",
+      "kind": "positive",
+      "given": "Event có thông báo ở nhiều trạng thái",
+      "when": "lọc status=FAILED",
+      "then": "200; chỉ mục FAILED, người nhận đã che.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "id": "AC-NTF-03-02",
+      "test_id": "TC-NTF-03-02",
+      "kind": "negative",
+      "given": "Organizer B đọc event của Organizer A",
+      "when": "GET",
+      "then": "404; không lộ dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "id": "AC-NTF-03-03",
+      "test_id": "TC-NTF-03-03",
+      "kind": "boundary_or_risk",
+      "given": "size=101 hoặc status không hợp lệ",
+      "when": "GET",
+      "then": "400; không trả dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "id": "AC-RPT-01-01",
+      "test_id": "TC-RPT-01-01",
+      "kind": "positive",
+      "given": "Một paid 5000000, một FREE, một GUEST, paid refunded confirmed",
+      "when": "report",
+      "then": "collected5000000, refunded5000000, net0; guest không tăng tiền.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "id": "AC-RPT-01-02",
+      "test_id": "TC-RPT-01-02",
+      "kind": "negative",
+      "given": "B đọc report A",
+      "when": "GET",
+      "then": "404; không lộ dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "id": "AC-RPT-01-03",
+      "test_id": "TC-RPT-01-03",
+      "kind": "boundary_or_risk",
+      "given": "Payment REFUND_REQUIRED/timeout chưa confirmed",
+      "when": "report",
+      "then": "không cộng refunded; không suy giá hiện tại thành doanh thu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "id": "AC-RPT-01-04",
+      "test_id": "TC-RPT-01-04",
+      "kind": "boundary_or_risk",
+      "given": "Payment unresolved hoặc REFUND_REQUIRED chưa có provider-confirmed refund",
+      "when": "view report",
+      "then": "hiển thị obligation/status riêng; refundedCents không tăng cho obligation chưa confirmed; captured history không bị viết lại.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "id": "AC-RPT-02-01",
+      "test_id": "TC-RPT-02-01",
+      "kind": "positive",
+      "given": "Attendee tên =SUM(1,1), email hợp lệ",
+      "when": "export attendees và payments",
+      "then": "CSV parse đúng; tên được prefix; payments theo confirmed values.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "id": "AC-RPT-02-02",
+      "test_id": "TC-RPT-02-02",
+      "kind": "negative",
+      "given": "Organizer B export A",
+      "when": "GET",
+      "then": "404, không có file dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "id": "AC-RPT-02-03",
+      "test_id": "TC-RPT-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Tên tiếng Việt chứa dấu phẩy/quote/newline",
+      "when": "export",
+      "then": "parser đọc đúng field; không formula injection, không QR/device key.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "id": "AC-RPT-03-01",
+      "test_id": "TC-RPT-03-01",
+      "kind": "positive",
+      "given": "Vé multi2 có2 ACCEPTED,1 DUPLICATE",
+      "when": "stats/timeline",
+      "then": "acceptedCount2, duplicate1, totalIssued1.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "id": "AC-RPT-03-02",
+      "test_id": "TC-RPT-03-02",
+      "kind": "negative",
+      "given": "bucket=0 hoặc bucket=1441",
+      "when": "GET timeline",
+      "then": "400; không trả dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "id": "AC-RPT-03-03",
+      "test_id": "TC-RPT-03-03",
+      "kind": "boundary_or_risk",
+      "given": "Client timestamp tương lai hoặc sớm hơn server",
+      "when": "record",
+      "then": "timeline dùng min; không ảnh hưởng accepted priority; eventId không xác minh không gán vào event dashboard.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "id": "AC-RPT-03-04",
+      "test_id": "TC-RPT-03-04",
+      "kind": "negative",
+      "given": "Organizer B đọc dashboard event của Organizer A",
+      "when": "GET stats hoặc timeline",
+      "then": "404; không trả dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "id": "AC-RPT-04-01",
+      "test_id": "TC-RPT-04-01",
+      "kind": "positive",
+      "given": "Guest mở detail một lần viewId X",
+      "when": "record",
+      "then": "views tăng1.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "id": "AC-RPT-04-02",
+      "test_id": "TC-RPT-04-02",
+      "kind": "negative",
+      "given": "Event đang DRAFT",
+      "when": "ghi nhận lượt xem",
+      "then": "404; bộ đếm không tăng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "id": "AC-RPT-04-03",
+      "test_id": "TC-RPT-04-03",
+      "kind": "boundary_or_risk",
+      "given": "Retry X rồi reload Y",
+      "when": "record",
+      "then": "tăng tổng2 cho X,Y; analytics timeout vẫn xem/đặt vé được.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "id": "AC-RPT-04-04",
+      "test_id": "TC-RPT-04-04",
+      "kind": "negative",
+      "given": "eventId không đúng định dạng UUID",
+      "when": "ghi nhận lượt xem",
+      "then": "400; bộ đếm không tăng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "id": "AC-RPT-05-01",
+      "test_id": "TC-RPT-05-01",
+      "kind": "positive",
+      "given": "Fixture views/payments 2 ngày, days7 Asia/Ho_Chi_Minh",
+      "when": "analytics",
+      "then": "7 buckets, đúng ngày local, ngày trống0, tiền đúng.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "id": "AC-RPT-05-02",
+      "test_id": "TC-RPT-05-02",
+      "kind": "negative",
+      "given": "Organizer B đọc analytics event của Organizer A",
+      "when": "GET",
+      "then": "404; không lộ dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "id": "AC-RPT-05-03",
+      "test_id": "TC-RPT-05-03",
+      "kind": "boundary_or_risk",
+      "given": "Payment at 17:30Z hôm trước tức 00:30+07 hôm sau",
+      "when": "analytics với UTC và +07 zone",
+      "then": "bucket đúng timezone; sum toàn khoảng theo fixture.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "id": "AC-RPT-05-04",
+      "test_id": "TC-RPT-05-04",
+      "kind": "negative",
+      "given": "days=8 hoặc timezone không hợp lệ",
+      "when": "GET",
+      "then": "400; không trả dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "id": "AC-AUD-01-01",
+      "test_id": "TC-AUD-01-01",
+      "kind": "positive",
+      "given": "ADMIN ACTIVE; khoảng from-to 7 ngày có bản ghi",
+      "when": "GET events",
+      "then": "200; items, nextCursor và asOf với completeness=NOT_ASSERTED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "id": "AC-AUD-01-02",
+      "test_id": "TC-AUD-01-02",
+      "kind": "negative",
+      "given": "Người gọi là USER hoặc ORGANIZER",
+      "when": "GET events",
+      "then": "403; không trả bản ghi; lần từ chối được ghi lại.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "id": "AC-AUD-01-03",
+      "test_id": "TC-AUD-01-03",
+      "kind": "boundary_or_risk",
+      "given": "Không có mỏ neo và khoảng thời gian thiếu hoặc dài hơn 31 ngày",
+      "when": "GET events",
+      "then": "400 RANGE_REQUIRED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "id": "AC-AUD-01-04",
+      "test_id": "TC-AUD-01-04",
+      "kind": "boundary_or_risk",
+      "given": "limit=201",
+      "when": "GET events",
+      "then": "400 INVALID_LIMIT.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "id": "AC-AUD-02-01",
+      "test_id": "TC-AUD-02-01",
+      "kind": "positive",
+      "given": "ADMIN xem chi tiết một bản ghi tồn tại",
+      "when": "GET event detail",
+      "then": "200; before/after đã che; có một bản ghi đọc kiểm toán.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "id": "AC-AUD-02-02",
+      "test_id": "TC-AUD-02-02",
+      "kind": "negative",
+      "given": "eventId hợp lệ nhưng không tồn tại",
+      "when": "GET event detail",
+      "then": "404 EVENT_NOT_FOUND.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "id": "AC-AUD-02-03",
+      "test_id": "TC-AUD-02-03",
+      "kind": "boundary_or_risk",
+      "given": "Không lưu được bản ghi đọc kiểm toán",
+      "when": "GET event detail",
+      "then": "503 SELF_AUDIT_UNAVAILABLE; không trả dữ liệu.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "id": "AC-AUD-03-01",
+      "test_id": "TC-AUD-03-01",
+      "kind": "positive",
+      "given": "Bộ lọc trả dưới 10.000 dòng",
+      "when": "export csv",
+      "then": "200; tệp đính kèm, header số dòng và SHA-256; có bản ghi AUDIT_EXPORT_CREATED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "id": "AC-AUD-03-02",
+      "test_id": "TC-AUD-03-02",
+      "kind": "boundary_or_risk",
+      "given": "Bộ lọc trả hơn 10.000 dòng",
+      "when": "export",
+      "then": "422 EXPORT_TOO_LARGE; không có tệp.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "id": "AC-AUD-03-03",
+      "test_id": "TC-AUD-03-03",
+      "kind": "negative",
+      "given": "Cùng ADMIN đang có một lượt xuất chạy",
+      "when": "export lần hai",
+      "then": "409 EXPORT_ALREADY_RUNNING.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "id": "AC-AUD-03-04",
+      "test_id": "TC-AUD-03-04",
+      "kind": "negative",
+      "given": "format không phải csv hoặc ndjson",
+      "when": "export",
+      "then": "400 INVALID_FORMAT.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "id": "AC-AUD-04-01",
+      "test_id": "TC-AUD-04-01",
+      "kind": "positive",
+      "given": "Mục sai lệch đang mở",
+      "when": "ADMIN ghi INVESTIGATING với lý do hợp lệ",
+      "then": "201; thêm một bản ghi xem xét; mục không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "id": "AC-AUD-04-02",
+      "test_id": "TC-AUD-04-02",
+      "kind": "negative",
+      "given": "Lý do ngắn hơn 10 ký tự",
+      "when": "ghi xem xét",
+      "then": "400 INVALID_JUSTIFICATION.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "id": "AC-AUD-04-03",
+      "test_id": "TC-AUD-04-03",
+      "kind": "negative",
+      "given": "Mục đã được đối soát đóng",
+      "when": "ghi xem xét",
+      "then": "409 ITEM_ALREADY_CLOSED.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "id": "AC-AUD-05-01",
+      "test_id": "TC-AUD-05-01",
+      "kind": "positive",
+      "given": "Bản ghi được đối soát đánh dấu thiếu",
+      "when": "replay",
+      "then": "200; bản ghi vào kho tập trung; dữ liệu nghiệp vụ không đổi.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "id": "AC-AUD-05-02",
+      "test_id": "TC-AUD-05-02",
+      "kind": "boundary_or_risk",
+      "given": "Danh sách hơn 1000 ID",
+      "when": "replay",
+      "then": "422 REPLAY_TOO_LARGE.",
+      "result": "NOT_RUN"
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "id": "AC-AUD-05-03",
+      "test_id": "TC-AUD-05-03",
+      "kind": "negative",
+      "given": "Đang có một lượt replay",
+      "when": "replay",
+      "then": "409 REPLAY_ALREADY_RUNNING.",
+      "result": "NOT_RUN"
+    }
+  ]
+}

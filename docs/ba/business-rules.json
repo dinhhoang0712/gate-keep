@@ -1,0 +1,203 @@
+{
+  "version": "2.2",
+  "rules": [
+    {
+      "id": "BRule-001",
+      "rule": "Chỉ PUBLISHED trong cửa sổ bán, event chưa end; hủy dừng bán; hậu quả theo EVT-10.",
+      "policies": "PD-03,PD-11",
+      "trace": "FR-EVT-03,FR-RES-01"
+    },
+    {
+      "id": "BRule-002",
+      "rule": "issuedCount+reservedCount<=quota; đếm physical ticket, transfer không tăng.",
+      "policies": "PD-01,PD-16",
+      "trace": "FR-RES-02"
+    },
+    {
+      "id": "BRule-003",
+      "rule": "TTL 10 phút; expiresAt exclusive; protected payment không tự release.",
+      "policies": "PD-02",
+      "trace": "FR-RES-03,FR-RES-05"
+    },
+    {
+      "id": "BRule-004",
+      "rule": "ACTIVE unverified users may login with email_verified=false; verification gates new reserve, waitlist and payment creation, not recovery or existing payment obligation resolution.",
+      "policies": "PD-08",
+      "trace": "FR-RES-01,FR-WLT-01"
+    },
+    {
+      "id": "BRule-005",
+      "rule": "Tiền nguyên cents=1/100 VND; giá chốt ở reserve; server tính.",
+      "policies": "PD-16",
+      "trace": "FR-PAY-01,FR-CPN-03"
+    },
+    {
+      "id": "BRule-006",
+      "rule": "Một payment/reservation; authorize trước replay.",
+      "policies": "PD-13",
+      "trace": "FR-PAY-02"
+    },
+    {
+      "id": "BRule-007",
+      "rule": "Chỉ verified payment mới issue PURCHASE; FREE cũng completed; GUEST/TRANSFER là ngoại lệ hợp lệ.",
+      "policies": "PD-17",
+      "trace": "FR-TKT-01,FR-GST-01"
+    },
+    {
+      "id": "BRule-008",
+      "rule": "VNPay signature+amount+state verified; browser không authoritative.",
+      "policies": "PD-13",
+      "trace": "FR-PAY-04,FR-PAY-05"
+    },
+    {
+      "id": "BRule-009",
+      "rule": "Verified late collection without fulfillment creates one durable REFUND_REQUIRED obligation; unresolved collection is never auto-failed/refunded; only provider-confirmed full refund records REFUNDED; ADMIN follows durable alert and 24h/48h operational targets.",
+      "policies": "PD-12",
+      "trace": "FR-PAY-07,FR-PAY-10"
+    },
+    {
+      "id": "BRule-010",
+      "rule": "Device key một lần, hash at rest, global chỉ ADMIN.",
+      "policies": "PD-13,PD-15",
+      "trace": "FR-CHK-01,FR-CHK-03"
+    },
+    {
+      "id": "BRule-011",
+      "rule": "maxEntries 1..50, distinct accepted entries <= N; atomic.",
+      "policies": "PD-05,PD-13",
+      "trace": "FR-CHK-05"
+    },
+    {
+      "id": "BRule-012",
+      "rule": "Offline admission is PROVISIONAL and server commit order/time is final; only one event-scoped ACTIVE designated device may admit offline; late sync rejects; no global uniqueness guarantee during partition.",
+      "policies": "PD-04,PD-05",
+      "trace": "FR-CHK-06,FR-CHK-07"
+    },
+    {
+      "id": "BRule-013",
+      "rule": "Organizer chỉ own event; wrong ownership 404; admin role hiện hành.",
+      "policies": "PD-08",
+      "trace": "FR-EVT-05,FR-TKT-07"
+    },
+    {
+      "id": "BRule-014",
+      "rule": "Transfer old→TRANSFERRED, new ID/QR; max2, cutoff exclusive, unused.",
+      "policies": "PD-06",
+      "trace": "FR-TKT-05"
+    },
+    {
+      "id": "BRule-015",
+      "rule": "Coupon one redemption/reservation; rollback/release đúng một lần.",
+      "policies": "PD-16",
+      "trace": "FR-CPN-03"
+    },
+    {
+      "id": "BRule-016",
+      "rule": "Bundle 1..20; integer net allocation orders physical tickets by reservation ordinal 1..N, uses base=floor(T/N), remainder=T mod N, gives base+1 to first remainder tickets; sum exactly T; no floating-point.",
+      "policies": "PD-16",
+      "trace": "FR-TYP-01,FR-CPN-03"
+    },
+    {
+      "id": "BRule-017",
+      "rule": "First-fitting waitlist, live cap5, one per type; offer real hold.",
+      "policies": "PD-07",
+      "trace": "FR-WLT-01,FR-WLT-03"
+    },
+    {
+      "id": "BRule-018",
+      "rule": "Guest 1..200 all-or-none, 0 cash, no QR list.",
+      "policies": "PD-16",
+      "trace": "FR-GST-01"
+    },
+    {
+      "id": "BRule-019",
+      "rule": "Audit fresh attempt; exact authenticated replay no new count.",
+      "policies": "PD-13",
+      "trace": "FR-CHK-08,FR-CHK-09"
+    },
+    {
+      "id": "BRule-020",
+      "rule": "Revenue from actual confirmed (simulated/sandbox) payment, CSV safe.",
+      "policies": "PD-12,PD-15",
+      "trace": "FR-RPT-01,FR-RPT-02"
+    },
+    {
+      "id": "BRule-021",
+      "rule": "Cap active reserved 10 physical/account across types; rate10/min/IP.",
+      "policies": "PD-01",
+      "trace": "FR-RES-04"
+    },
+    {
+      "id": "BRule-022",
+      "rule": "Schedule half-open; existing holds survive schedule edit, cancel special.",
+      "policies": "PD-11",
+      "trace": "FR-EVT-07"
+    },
+    {
+      "id": "BRule-023",
+      "rule": "Cancel event classifications durable; no new rights, no fabricated refunds.",
+      "policies": "PD-03",
+      "trace": "FR-EVT-10"
+    },
+    {
+      "id": "BRule-024",
+      "rule": "Refund full reservation; 24h inclusive voluntary; unresolved locks rights; no partial.",
+      "policies": "PD-12",
+      "trace": "FR-PAY-07"
+    },
+    {
+      "id": "BRule-025",
+      "rule": "Current authority is required; preserve the last ACTIVE ADMIN. Ordinary accounts lock after five consecutive wrong passwords; ADMIN automatic lockout is allowed only when another ACTIVE ADMIN remains. Final ADMIN remains ACTIVE under a fixed 15-minute password-login throttle; automatic lockout and all other ADMIN-count-reducing mutations use one shared PostgreSQL serialization guard.",
+      "policies": "PD-08",
+      "trace": "FR-IDN-11,FR-IDN-12"
+    },
+    {
+      "id": "BRule-026",
+      "rule": "Replay bound device and canonical request; conflicting UUID no data disclosure.",
+      "policies": "PD-13",
+      "trace": "FR-CHK-09"
+    },
+    {
+      "id": "BRule-027",
+      "rule": "Delivery failure never changes entitlement; retry and visible status.",
+      "policies": "PD-17",
+      "trace": "FR-NTF-01,FR-NTF-02"
+    },
+    {
+      "id": "BRule-028",
+      "rule": "Retention minimizes PII, preserves unresolved payment.",
+      "policies": "PD-15",
+      "trace": "NFR-05,NFR-10,NFR-12"
+    },
+    {
+      "id": "BRule-029",
+      "rule": "Analytics unique per viewId, calendar buckets timezone, no buyer flow dependency.",
+      "policies": "PD-14",
+      "trace": "FR-RPT-04,FR-RPT-05"
+    },
+    {
+      "id": "BRule-030",
+      "rule": "Server validation is mandatory and precedes prohibited mutations. Password length is 8..128 Unicode code points without trim/case conversion/normalization; fullName is trimmed then validated at 1..120 code points; email retains normalized <=254 contract. Web/Mobile mirror password code-point counting. Owner/price are server-owned.",
+      "policies": "PD-18",
+      "trace": "FR-RES-01,FR-PAY-01"
+    },
+    {
+      "id": "BRule-031",
+      "rule": "Đọc nhạy cảm, xuất và replay kiểm toán phải được ghi nhận trước khi thực hiện; không ghi được thì từ chối.",
+      "policies": "PD-13,PD-15",
+      "trace": "FR-AUD-02,FR-AUD-03,FR-AUD-05"
+    },
+    {
+      "id": "BRule-032",
+      "rule": "Không cắt bớt im lặng kết quả xuất kiểm toán; kết quả tra cứu không khẳng định đã đầy đủ.",
+      "policies": "PD-15",
+      "trace": "FR-AUD-01,FR-AUD-03"
+    },
+    {
+      "id": "BRule-033",
+      "rule": "Bằng chứng kiểm toán chỉ được thêm; xem xét sai lệch không sửa, đóng hay xóa dữ liệu; replay không lặp lại nghiệp vụ.",
+      "policies": "PD-13",
+      "trace": "FR-AUD-04,FR-AUD-05"
+    }
+  ]
+}

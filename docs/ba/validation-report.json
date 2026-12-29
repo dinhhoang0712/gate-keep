@@ -1,0 +1,151 @@
+{
+  "scope": "BA structural and integrity validation only; no application tests",
+  "integrity_patch_version": "2.0.1",
+  "hash_policy": "Read UTF-8 text preserving BOM, then replace CRLF pairs with LF before UTF-8 encoding and hashing. Preserve all other characters and trailing newlines.",
+  "checks": [
+    {
+      "check": "77 unique FR and Feature IDs",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "17 domains",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "18 unique policy IDs and valid FR references",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "12 unique NFR IDs",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Dynamic acceptance and test ID uniqueness",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Every FR maps to BO, story, and nonempty GWT cases",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Stable suffix chain",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Only delegated decisions and no false implementation or test status",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Feature projection matches canonical",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "AC JSON projection matches canonical",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "RTM rows with exact ordered FR/AC/TC mapping",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "RTM evidence and status truthfulness",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "All exact canonical acceptance rows in Markdown AC pack",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "All exact canonical behavior and AC rows in FSD",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "All canonical normative behavior in SRS",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "All exact canonical policy decisions in decision log",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "33 unique business rules",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "462 exact FR/layer skeleton rows, all UNKNOWN",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Dynamic AC and 12 NFR audit template NOT_RUN",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Layer applicability defined",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Implementation status register covers every FR with existing evidence",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Local Markdown links resolve",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Gap JSON Schema validation",
+      "status": "SKIPPED",
+      "details": "jsonschema package is unavailable (ModuleNotFoundError)."
+    },
+    {
+      "check": "Manifest counts match canonical",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Canonical SHA-256 matches manifest",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Manifest file count and explicit exclusions",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "check": "Manifest file hashes",
+      "status": "PASS",
+      "details": ""
+    }
+  ],
+  "passed": 26,
+  "failed": 0,
+  "skipped": 1,
+  "total": 27,
+  "schema_validation": {
+    "status": "SKIPPED",
+    "details": "jsonschema package is unavailable (ModuleNotFoundError)."
+  },
+  "result": "PASS_WITH_SKIPS"
+}

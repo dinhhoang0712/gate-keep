@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BA v2.2 Gap audit",
+  "type": "object",
+  "required": [
+    "baseline_version",
+    "audited_sha",
+    "audit_status",
+    "rows",
+    "acceptance",
+    "quality_attributes"
+  ],
+  "properties": {
+    "baseline_version": {
+      "const": "2.2"
+    },
+    "audited_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audit_status": {
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "COMPLETE",
+        "BLOCKED"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "requirement_id",
+          "layer",
+          "status",
+          "evidence",
+          "not_applicable_reason"
+        ],
+        "properties": {
+          "requirement_id": {
+            "enum": [
+              "FR-IDN-01",
+              "FR-IDN-02",
+              "FR-IDN-03",
+              "FR-IDN-04",
+              "FR-IDN-05",
+              "FR-IDN-06",
+              "FR-IDN-07",
+              "FR-IDN-08",
+              "FR-IDN-09",
+              "FR-IDN-10",
+              "FR-IDN-11",
+              "FR-IDN-12",
+              "FR-PAY-09",
+              "FR-EVT-01",
+              "FR-EVT-02",
+              "FR-EVT-03",
+              "FR-EVT-04",
+              "FR-EVT-05",
+              "FR-EVT-06",
+              "FR-EVT-07",
+              "FR-EVT-08",
+              "FR-EVT-09",
+              "FR-EVT-10",
+              "FR-TYP-01",
+              "FR-TYP-02",
+              "FR-RES-01",
+              "FR-RES-02",
+              "FR-RES-03",
+              "FR-RES-04",
+              "FR-RES-05",
+              "FR-PAY-01",
+              "FR-PAY-02",
+              "FR-PAY-03",
+              "FR-PAY-04",
+              "FR-PAY-05",
+              "FR-PAY-06",
+              "FR-PAY-08",
+              "FR-PAY-10",
+              "FR-PAY-07",
+              "FR-TKT-01",
+              "FR-TKT-02",
+              "FR-TKT-03",
+              "FR-TKT-04",
+              "FR-TKT-05",
+              "FR-TKT-06",
+              "FR-TKT-07",
+              "FR-TKT-08",
+              "FR-CHK-01",
+              "FR-CHK-02",
+              "FR-CHK-03",
+              "FR-CHK-04",
+              "FR-CHK-05",
+              "FR-CHK-08",
+              "FR-CHK-09",
+              "FR-CHK-10",
+              "FR-CHK-06",
+              "FR-CHK-07",
+              "FR-CPN-01",
+              "FR-CPN-02",
+              "FR-CPN-03",
+              "FR-WLT-01",
+              "FR-WLT-02",
+              "FR-WLT-03",
+              "FR-GST-01",
+              "FR-NTF-01",
+              "FR-NTF-02",
+              "FR-NTF-03",
+              "FR-RPT-01",
+              "FR-RPT-02",
+              "FR-RPT-03",
+              "FR-RPT-04",
+              "FR-RPT-05",
+              "FR-AUD-01",
+              "FR-AUD-02",
+              "FR-AUD-03",
+              "FR-AUD-04",
+              "FR-AUD-05"
+            ]
+          },
+          "layer": {
+            "enum": [
+              "DB",
+              "BE",
+              "API",
+              "WEB",
+              "MOBILE",
+              "QA"
+            ]
+          },
+          "status": {
+            "enum": [
+              "COMPLETE_VERIFIED",
+              "IMPLEMENTED_UNVERIFIED",
+              "PARTIAL",
+              "MISSING",
+              "DEFECTIVE",
+              "CONFLICT",
+              "BLOCKED",
+              "NOT_APPLICABLE",
+              "UNKNOWN"
+            ]
+          },
+          "evidence": {
+            "type": "array"
+          },
+          "not_applicable_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "COMPLETE_VERIFIED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "NOT_APPLICABLE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "not_applicable_reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "requirement_id",
+          "acceptance_id",
+          "test_id",
+          "verification",
+          "evidence"
+        ],
+        "properties": {
+          "verification": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL",
+              "BLOCKED"
+            ]
+          },
+          "evidence": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "quality_attributes": {
+      "type": "array"
+    }
+  }
+}

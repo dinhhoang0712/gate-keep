@@ -1,0 +1,7818 @@
+{
+  "baseline_version": "2.2",
+  "baseline_snapshot": "cbb099ed650dd603fee5e03a798c63ebaff5377a",
+  "audited_sha": null,
+  "audit_status": "NOT_STARTED",
+  "rows": [
+    {
+      "requirement_id": "FR-IDN-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "layer": "DB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "layer": "BE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "layer": "API",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "layer": "WEB",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "layer": "MOBILE",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "layer": "QA",
+      "status": "UNKNOWN",
+      "evidence": [],
+      "gap": null,
+      "severity": null,
+      "proposed_action": null,
+      "dependencies": [],
+      "not_applicable_reason": null
+    }
+  ],
+  "acceptance": [
+    {
+      "requirement_id": "FR-IDN-01",
+      "acceptance_id": "AC-IDN-01-01",
+      "test_id": "TC-IDN-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "acceptance_id": "AC-IDN-01-02",
+      "test_id": "TC-IDN-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "acceptance_id": "AC-IDN-01-03",
+      "test_id": "TC-IDN-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "acceptance_id": "AC-IDN-01-04",
+      "test_id": "TC-IDN-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "acceptance_id": "AC-IDN-01-05",
+      "test_id": "TC-IDN-01-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "acceptance_id": "AC-IDN-01-06",
+      "test_id": "TC-IDN-01-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-01",
+      "acceptance_id": "AC-IDN-01-07",
+      "test_id": "TC-IDN-01-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-01",
+      "test_id": "TC-IDN-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-02",
+      "test_id": "TC-IDN-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-03",
+      "test_id": "TC-IDN-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-04",
+      "test_id": "TC-IDN-02-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-05",
+      "test_id": "TC-IDN-02-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-06",
+      "test_id": "TC-IDN-02-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-07",
+      "test_id": "TC-IDN-02-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-08",
+      "test_id": "TC-IDN-02-08",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-09",
+      "test_id": "TC-IDN-02-09",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-02",
+      "acceptance_id": "AC-IDN-02-10",
+      "test_id": "TC-IDN-02-10",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "acceptance_id": "AC-IDN-03-01",
+      "test_id": "TC-IDN-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "acceptance_id": "AC-IDN-03-02",
+      "test_id": "TC-IDN-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-03",
+      "acceptance_id": "AC-IDN-03-03",
+      "test_id": "TC-IDN-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "acceptance_id": "AC-IDN-04-01",
+      "test_id": "TC-IDN-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "acceptance_id": "AC-IDN-04-02",
+      "test_id": "TC-IDN-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "acceptance_id": "AC-IDN-04-03",
+      "test_id": "TC-IDN-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "acceptance_id": "AC-IDN-04-04",
+      "test_id": "TC-IDN-04-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-04",
+      "acceptance_id": "AC-IDN-04-05",
+      "test_id": "TC-IDN-04-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "acceptance_id": "AC-IDN-05-01",
+      "test_id": "TC-IDN-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "acceptance_id": "AC-IDN-05-02",
+      "test_id": "TC-IDN-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-05",
+      "acceptance_id": "AC-IDN-05-03",
+      "test_id": "TC-IDN-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "acceptance_id": "AC-IDN-06-01",
+      "test_id": "TC-IDN-06-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "acceptance_id": "AC-IDN-06-02",
+      "test_id": "TC-IDN-06-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-06",
+      "acceptance_id": "AC-IDN-06-03",
+      "test_id": "TC-IDN-06-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "acceptance_id": "AC-IDN-07-01",
+      "test_id": "TC-IDN-07-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "acceptance_id": "AC-IDN-07-02",
+      "test_id": "TC-IDN-07-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-07",
+      "acceptance_id": "AC-IDN-07-03",
+      "test_id": "TC-IDN-07-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "acceptance_id": "AC-IDN-08-01",
+      "test_id": "TC-IDN-08-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "acceptance_id": "AC-IDN-08-02",
+      "test_id": "TC-IDN-08-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "acceptance_id": "AC-IDN-08-03",
+      "test_id": "TC-IDN-08-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "acceptance_id": "AC-IDN-08-04",
+      "test_id": "TC-IDN-08-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "acceptance_id": "AC-IDN-08-05",
+      "test_id": "TC-IDN-08-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "acceptance_id": "AC-IDN-08-06",
+      "test_id": "TC-IDN-08-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-08",
+      "acceptance_id": "AC-IDN-08-07",
+      "test_id": "TC-IDN-08-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "acceptance_id": "AC-IDN-09-01",
+      "test_id": "TC-IDN-09-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "acceptance_id": "AC-IDN-09-02",
+      "test_id": "TC-IDN-09-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-09",
+      "acceptance_id": "AC-IDN-09-03",
+      "test_id": "TC-IDN-09-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "acceptance_id": "AC-IDN-10-01",
+      "test_id": "TC-IDN-10-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "acceptance_id": "AC-IDN-10-02",
+      "test_id": "TC-IDN-10-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "acceptance_id": "AC-IDN-10-03",
+      "test_id": "TC-IDN-10-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-10",
+      "acceptance_id": "AC-IDN-10-04",
+      "test_id": "TC-IDN-10-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "acceptance_id": "AC-IDN-11-01",
+      "test_id": "TC-IDN-11-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "acceptance_id": "AC-IDN-11-02",
+      "test_id": "TC-IDN-11-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "acceptance_id": "AC-IDN-11-03",
+      "test_id": "TC-IDN-11-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "acceptance_id": "AC-IDN-11-04",
+      "test_id": "TC-IDN-11-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "acceptance_id": "AC-IDN-11-05",
+      "test_id": "TC-IDN-11-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-11",
+      "acceptance_id": "AC-IDN-11-06",
+      "test_id": "TC-IDN-11-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "acceptance_id": "AC-IDN-12-01",
+      "test_id": "TC-IDN-12-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "acceptance_id": "AC-IDN-12-02",
+      "test_id": "TC-IDN-12-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "acceptance_id": "AC-IDN-12-03",
+      "test_id": "TC-IDN-12-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "acceptance_id": "AC-IDN-12-04",
+      "test_id": "TC-IDN-12-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-IDN-12",
+      "acceptance_id": "AC-IDN-12-05",
+      "test_id": "TC-IDN-12-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "acceptance_id": "AC-PAY-09-01",
+      "test_id": "TC-PAY-09-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "acceptance_id": "AC-PAY-09-02",
+      "test_id": "TC-PAY-09-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "acceptance_id": "AC-PAY-09-03",
+      "test_id": "TC-PAY-09-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-09",
+      "acceptance_id": "AC-PAY-09-04",
+      "test_id": "TC-PAY-09-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "acceptance_id": "AC-EVT-01-01",
+      "test_id": "TC-EVT-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "acceptance_id": "AC-EVT-01-02",
+      "test_id": "TC-EVT-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "acceptance_id": "AC-EVT-01-03",
+      "test_id": "TC-EVT-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-01",
+      "acceptance_id": "AC-EVT-01-04",
+      "test_id": "TC-EVT-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "acceptance_id": "AC-EVT-02-01",
+      "test_id": "TC-EVT-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "acceptance_id": "AC-EVT-02-02",
+      "test_id": "TC-EVT-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-02",
+      "acceptance_id": "AC-EVT-02-03",
+      "test_id": "TC-EVT-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "acceptance_id": "AC-EVT-03-01",
+      "test_id": "TC-EVT-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "acceptance_id": "AC-EVT-03-02",
+      "test_id": "TC-EVT-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "acceptance_id": "AC-EVT-03-03",
+      "test_id": "TC-EVT-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-03",
+      "acceptance_id": "AC-EVT-03-04",
+      "test_id": "TC-EVT-03-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "acceptance_id": "AC-EVT-04-01",
+      "test_id": "TC-EVT-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "acceptance_id": "AC-EVT-04-02",
+      "test_id": "TC-EVT-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-04",
+      "acceptance_id": "AC-EVT-04-03",
+      "test_id": "TC-EVT-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "acceptance_id": "AC-EVT-05-01",
+      "test_id": "TC-EVT-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "acceptance_id": "AC-EVT-05-02",
+      "test_id": "TC-EVT-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-05",
+      "acceptance_id": "AC-EVT-05-03",
+      "test_id": "TC-EVT-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "acceptance_id": "AC-EVT-06-01",
+      "test_id": "TC-EVT-06-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "acceptance_id": "AC-EVT-06-02",
+      "test_id": "TC-EVT-06-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "acceptance_id": "AC-EVT-06-03",
+      "test_id": "TC-EVT-06-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-06",
+      "acceptance_id": "AC-EVT-06-04",
+      "test_id": "TC-EVT-06-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "acceptance_id": "AC-EVT-07-01",
+      "test_id": "TC-EVT-07-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "acceptance_id": "AC-EVT-07-02",
+      "test_id": "TC-EVT-07-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "acceptance_id": "AC-EVT-07-03",
+      "test_id": "TC-EVT-07-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "acceptance_id": "AC-EVT-07-04",
+      "test_id": "TC-EVT-07-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "acceptance_id": "AC-EVT-07-05",
+      "test_id": "TC-EVT-07-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-07",
+      "acceptance_id": "AC-EVT-07-06",
+      "test_id": "TC-EVT-07-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "acceptance_id": "AC-EVT-08-01",
+      "test_id": "TC-EVT-08-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "acceptance_id": "AC-EVT-08-02",
+      "test_id": "TC-EVT-08-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-08",
+      "acceptance_id": "AC-EVT-08-03",
+      "test_id": "TC-EVT-08-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "acceptance_id": "AC-EVT-09-01",
+      "test_id": "TC-EVT-09-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "acceptance_id": "AC-EVT-09-02",
+      "test_id": "TC-EVT-09-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "acceptance_id": "AC-EVT-09-03",
+      "test_id": "TC-EVT-09-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "acceptance_id": "AC-EVT-09-04",
+      "test_id": "TC-EVT-09-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "acceptance_id": "AC-EVT-09-05",
+      "test_id": "TC-EVT-09-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-09",
+      "acceptance_id": "AC-EVT-09-06",
+      "test_id": "TC-EVT-09-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "acceptance_id": "AC-EVT-10-01",
+      "test_id": "TC-EVT-10-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "acceptance_id": "AC-EVT-10-02",
+      "test_id": "TC-EVT-10-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-EVT-10",
+      "acceptance_id": "AC-EVT-10-03",
+      "test_id": "TC-EVT-10-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "acceptance_id": "AC-TYP-01-01",
+      "test_id": "TC-TYP-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "acceptance_id": "AC-TYP-01-02",
+      "test_id": "TC-TYP-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TYP-01",
+      "acceptance_id": "AC-TYP-01-03",
+      "test_id": "TC-TYP-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "acceptance_id": "AC-TYP-02-01",
+      "test_id": "TC-TYP-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "acceptance_id": "AC-TYP-02-02",
+      "test_id": "TC-TYP-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "acceptance_id": "AC-TYP-02-03",
+      "test_id": "TC-TYP-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TYP-02",
+      "acceptance_id": "AC-TYP-02-04",
+      "test_id": "TC-TYP-02-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-01",
+      "test_id": "TC-RES-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-02",
+      "test_id": "TC-RES-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-03",
+      "test_id": "TC-RES-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-04",
+      "test_id": "TC-RES-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-05",
+      "test_id": "TC-RES-01-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-06",
+      "test_id": "TC-RES-01-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-07",
+      "test_id": "TC-RES-01-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-08",
+      "test_id": "TC-RES-01-08",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-09",
+      "test_id": "TC-RES-01-09",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-10",
+      "test_id": "TC-RES-01-10",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-11",
+      "test_id": "TC-RES-01-11",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-01",
+      "acceptance_id": "AC-RES-01-12",
+      "test_id": "TC-RES-01-12",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "acceptance_id": "AC-RES-02-01",
+      "test_id": "TC-RES-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "acceptance_id": "AC-RES-02-02",
+      "test_id": "TC-RES-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-02",
+      "acceptance_id": "AC-RES-02-03",
+      "test_id": "TC-RES-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "acceptance_id": "AC-RES-03-01",
+      "test_id": "TC-RES-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "acceptance_id": "AC-RES-03-02",
+      "test_id": "TC-RES-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "acceptance_id": "AC-RES-03-03",
+      "test_id": "TC-RES-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-03",
+      "acceptance_id": "AC-RES-03-04",
+      "test_id": "TC-RES-03-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "acceptance_id": "AC-RES-04-01",
+      "test_id": "TC-RES-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "acceptance_id": "AC-RES-04-02",
+      "test_id": "TC-RES-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-04",
+      "acceptance_id": "AC-RES-04-03",
+      "test_id": "TC-RES-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "acceptance_id": "AC-RES-05-01",
+      "test_id": "TC-RES-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "acceptance_id": "AC-RES-05-02",
+      "test_id": "TC-RES-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "acceptance_id": "AC-RES-05-03",
+      "test_id": "TC-RES-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "acceptance_id": "AC-RES-05-04",
+      "test_id": "TC-RES-05-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RES-05",
+      "acceptance_id": "AC-RES-05-05",
+      "test_id": "TC-RES-05-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "acceptance_id": "AC-PAY-01-01",
+      "test_id": "TC-PAY-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "acceptance_id": "AC-PAY-01-02",
+      "test_id": "TC-PAY-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "acceptance_id": "AC-PAY-01-03",
+      "test_id": "TC-PAY-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "acceptance_id": "AC-PAY-01-04",
+      "test_id": "TC-PAY-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "acceptance_id": "AC-PAY-01-05",
+      "test_id": "TC-PAY-01-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-01",
+      "acceptance_id": "AC-PAY-01-06",
+      "test_id": "TC-PAY-01-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "acceptance_id": "AC-PAY-02-01",
+      "test_id": "TC-PAY-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "acceptance_id": "AC-PAY-02-02",
+      "test_id": "TC-PAY-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "acceptance_id": "AC-PAY-02-03",
+      "test_id": "TC-PAY-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-02",
+      "acceptance_id": "AC-PAY-02-04",
+      "test_id": "TC-PAY-02-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "acceptance_id": "AC-PAY-03-01",
+      "test_id": "TC-PAY-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "acceptance_id": "AC-PAY-03-02",
+      "test_id": "TC-PAY-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "acceptance_id": "AC-PAY-03-03",
+      "test_id": "TC-PAY-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-03",
+      "acceptance_id": "AC-PAY-03-04",
+      "test_id": "TC-PAY-03-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "acceptance_id": "AC-PAY-04-01",
+      "test_id": "TC-PAY-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "acceptance_id": "AC-PAY-04-02",
+      "test_id": "TC-PAY-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "acceptance_id": "AC-PAY-04-03",
+      "test_id": "TC-PAY-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-04",
+      "acceptance_id": "AC-PAY-04-04",
+      "test_id": "TC-PAY-04-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "acceptance_id": "AC-PAY-05-01",
+      "test_id": "TC-PAY-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "acceptance_id": "AC-PAY-05-02",
+      "test_id": "TC-PAY-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-05",
+      "acceptance_id": "AC-PAY-05-03",
+      "test_id": "TC-PAY-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "acceptance_id": "AC-PAY-06-01",
+      "test_id": "TC-PAY-06-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "acceptance_id": "AC-PAY-06-02",
+      "test_id": "TC-PAY-06-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "acceptance_id": "AC-PAY-06-03",
+      "test_id": "TC-PAY-06-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "acceptance_id": "AC-PAY-06-04",
+      "test_id": "TC-PAY-06-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "acceptance_id": "AC-PAY-06-05",
+      "test_id": "TC-PAY-06-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "acceptance_id": "AC-PAY-06-06",
+      "test_id": "TC-PAY-06-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-06",
+      "acceptance_id": "AC-PAY-06-07",
+      "test_id": "TC-PAY-06-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "acceptance_id": "AC-PAY-08-01",
+      "test_id": "TC-PAY-08-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "acceptance_id": "AC-PAY-08-02",
+      "test_id": "TC-PAY-08-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-08",
+      "acceptance_id": "AC-PAY-08-03",
+      "test_id": "TC-PAY-08-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-01",
+      "test_id": "TC-PAY-10-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-02",
+      "test_id": "TC-PAY-10-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-03",
+      "test_id": "TC-PAY-10-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-04",
+      "test_id": "TC-PAY-10-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-05",
+      "test_id": "TC-PAY-10-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-06",
+      "test_id": "TC-PAY-10-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-07",
+      "test_id": "TC-PAY-10-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-10",
+      "acceptance_id": "AC-PAY-10-08",
+      "test_id": "TC-PAY-10-08",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "acceptance_id": "AC-PAY-07-01",
+      "test_id": "TC-PAY-07-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "acceptance_id": "AC-PAY-07-02",
+      "test_id": "TC-PAY-07-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "acceptance_id": "AC-PAY-07-03",
+      "test_id": "TC-PAY-07-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "acceptance_id": "AC-PAY-07-04",
+      "test_id": "TC-PAY-07-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-PAY-07",
+      "acceptance_id": "AC-PAY-07-05",
+      "test_id": "TC-PAY-07-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "acceptance_id": "AC-TKT-01-01",
+      "test_id": "TC-TKT-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "acceptance_id": "AC-TKT-01-02",
+      "test_id": "TC-TKT-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-01",
+      "acceptance_id": "AC-TKT-01-03",
+      "test_id": "TC-TKT-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "acceptance_id": "AC-TKT-02-01",
+      "test_id": "TC-TKT-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "acceptance_id": "AC-TKT-02-02",
+      "test_id": "TC-TKT-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-02",
+      "acceptance_id": "AC-TKT-02-03",
+      "test_id": "TC-TKT-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "acceptance_id": "AC-TKT-03-01",
+      "test_id": "TC-TKT-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "acceptance_id": "AC-TKT-03-02",
+      "test_id": "TC-TKT-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-03",
+      "acceptance_id": "AC-TKT-03-03",
+      "test_id": "TC-TKT-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "acceptance_id": "AC-TKT-04-01",
+      "test_id": "TC-TKT-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "acceptance_id": "AC-TKT-04-02",
+      "test_id": "TC-TKT-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "acceptance_id": "AC-TKT-04-03",
+      "test_id": "TC-TKT-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "acceptance_id": "AC-TKT-04-04",
+      "test_id": "TC-TKT-04-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-04",
+      "acceptance_id": "AC-TKT-04-05",
+      "test_id": "TC-TKT-04-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "acceptance_id": "AC-TKT-05-01",
+      "test_id": "TC-TKT-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "acceptance_id": "AC-TKT-05-02",
+      "test_id": "TC-TKT-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-05",
+      "acceptance_id": "AC-TKT-05-03",
+      "test_id": "TC-TKT-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "acceptance_id": "AC-TKT-06-01",
+      "test_id": "TC-TKT-06-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "acceptance_id": "AC-TKT-06-02",
+      "test_id": "TC-TKT-06-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "acceptance_id": "AC-TKT-06-03",
+      "test_id": "TC-TKT-06-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-06",
+      "acceptance_id": "AC-TKT-06-04",
+      "test_id": "TC-TKT-06-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "acceptance_id": "AC-TKT-07-01",
+      "test_id": "TC-TKT-07-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "acceptance_id": "AC-TKT-07-02",
+      "test_id": "TC-TKT-07-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-07",
+      "acceptance_id": "AC-TKT-07-03",
+      "test_id": "TC-TKT-07-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "acceptance_id": "AC-TKT-08-01",
+      "test_id": "TC-TKT-08-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "acceptance_id": "AC-TKT-08-02",
+      "test_id": "TC-TKT-08-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-TKT-08",
+      "acceptance_id": "AC-TKT-08-03",
+      "test_id": "TC-TKT-08-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "acceptance_id": "AC-CHK-01-01",
+      "test_id": "TC-CHK-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "acceptance_id": "AC-CHK-01-02",
+      "test_id": "TC-CHK-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "acceptance_id": "AC-CHK-01-03",
+      "test_id": "TC-CHK-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "acceptance_id": "AC-CHK-01-04",
+      "test_id": "TC-CHK-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "acceptance_id": "AC-CHK-01-05",
+      "test_id": "TC-CHK-01-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "acceptance_id": "AC-CHK-01-06",
+      "test_id": "TC-CHK-01-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-01",
+      "acceptance_id": "AC-CHK-01-07",
+      "test_id": "TC-CHK-01-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "acceptance_id": "AC-CHK-02-01",
+      "test_id": "TC-CHK-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "acceptance_id": "AC-CHK-02-02",
+      "test_id": "TC-CHK-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "acceptance_id": "AC-CHK-02-03",
+      "test_id": "TC-CHK-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-02",
+      "acceptance_id": "AC-CHK-02-04",
+      "test_id": "TC-CHK-02-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "acceptance_id": "AC-CHK-03-01",
+      "test_id": "TC-CHK-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "acceptance_id": "AC-CHK-03-02",
+      "test_id": "TC-CHK-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-03",
+      "acceptance_id": "AC-CHK-03-03",
+      "test_id": "TC-CHK-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-01",
+      "test_id": "TC-CHK-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-02",
+      "test_id": "TC-CHK-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-03",
+      "test_id": "TC-CHK-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-04",
+      "test_id": "TC-CHK-04-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-05",
+      "test_id": "TC-CHK-04-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-06",
+      "test_id": "TC-CHK-04-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-07",
+      "test_id": "TC-CHK-04-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-08",
+      "test_id": "TC-CHK-04-08",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-04",
+      "acceptance_id": "AC-CHK-04-09",
+      "test_id": "TC-CHK-04-09",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "acceptance_id": "AC-CHK-05-01",
+      "test_id": "TC-CHK-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "acceptance_id": "AC-CHK-05-02",
+      "test_id": "TC-CHK-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-05",
+      "acceptance_id": "AC-CHK-05-03",
+      "test_id": "TC-CHK-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "acceptance_id": "AC-CHK-08-01",
+      "test_id": "TC-CHK-08-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "acceptance_id": "AC-CHK-08-02",
+      "test_id": "TC-CHK-08-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-08",
+      "acceptance_id": "AC-CHK-08-03",
+      "test_id": "TC-CHK-08-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "acceptance_id": "AC-CHK-09-01",
+      "test_id": "TC-CHK-09-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "acceptance_id": "AC-CHK-09-02",
+      "test_id": "TC-CHK-09-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-09",
+      "acceptance_id": "AC-CHK-09-03",
+      "test_id": "TC-CHK-09-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "acceptance_id": "AC-CHK-10-01",
+      "test_id": "TC-CHK-10-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "acceptance_id": "AC-CHK-10-02",
+      "test_id": "TC-CHK-10-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-10",
+      "acceptance_id": "AC-CHK-10-03",
+      "test_id": "TC-CHK-10-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "acceptance_id": "AC-CHK-06-01",
+      "test_id": "TC-CHK-06-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "acceptance_id": "AC-CHK-06-02",
+      "test_id": "TC-CHK-06-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "acceptance_id": "AC-CHK-06-03",
+      "test_id": "TC-CHK-06-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "acceptance_id": "AC-CHK-06-04",
+      "test_id": "TC-CHK-06-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "acceptance_id": "AC-CHK-06-05",
+      "test_id": "TC-CHK-06-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "acceptance_id": "AC-CHK-06-06",
+      "test_id": "TC-CHK-06-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-06",
+      "acceptance_id": "AC-CHK-06-07",
+      "test_id": "TC-CHK-06-07",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "acceptance_id": "AC-CHK-07-01",
+      "test_id": "TC-CHK-07-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "acceptance_id": "AC-CHK-07-02",
+      "test_id": "TC-CHK-07-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "acceptance_id": "AC-CHK-07-03",
+      "test_id": "TC-CHK-07-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "acceptance_id": "AC-CHK-07-04",
+      "test_id": "TC-CHK-07-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CHK-07",
+      "acceptance_id": "AC-CHK-07-05",
+      "test_id": "TC-CHK-07-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "acceptance_id": "AC-CPN-01-01",
+      "test_id": "TC-CPN-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "acceptance_id": "AC-CPN-01-02",
+      "test_id": "TC-CPN-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "acceptance_id": "AC-CPN-01-03",
+      "test_id": "TC-CPN-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "acceptance_id": "AC-CPN-01-04",
+      "test_id": "TC-CPN-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-01",
+      "acceptance_id": "AC-CPN-01-05",
+      "test_id": "TC-CPN-01-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "acceptance_id": "AC-CPN-02-01",
+      "test_id": "TC-CPN-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "acceptance_id": "AC-CPN-02-02",
+      "test_id": "TC-CPN-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-02",
+      "acceptance_id": "AC-CPN-02-03",
+      "test_id": "TC-CPN-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "acceptance_id": "AC-CPN-03-01",
+      "test_id": "TC-CPN-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "acceptance_id": "AC-CPN-03-02",
+      "test_id": "TC-CPN-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "acceptance_id": "AC-CPN-03-03",
+      "test_id": "TC-CPN-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "acceptance_id": "AC-CPN-03-04",
+      "test_id": "TC-CPN-03-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "acceptance_id": "AC-CPN-03-05",
+      "test_id": "TC-CPN-03-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-CPN-03",
+      "acceptance_id": "AC-CPN-03-06",
+      "test_id": "TC-CPN-03-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "acceptance_id": "AC-WLT-01-01",
+      "test_id": "TC-WLT-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "acceptance_id": "AC-WLT-01-02",
+      "test_id": "TC-WLT-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "acceptance_id": "AC-WLT-01-03",
+      "test_id": "TC-WLT-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "acceptance_id": "AC-WLT-01-04",
+      "test_id": "TC-WLT-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-01",
+      "acceptance_id": "AC-WLT-01-05",
+      "test_id": "TC-WLT-01-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "acceptance_id": "AC-WLT-02-01",
+      "test_id": "TC-WLT-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "acceptance_id": "AC-WLT-02-02",
+      "test_id": "TC-WLT-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "acceptance_id": "AC-WLT-02-03",
+      "test_id": "TC-WLT-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "acceptance_id": "AC-WLT-02-04",
+      "test_id": "TC-WLT-02-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "acceptance_id": "AC-WLT-02-05",
+      "test_id": "TC-WLT-02-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-02",
+      "acceptance_id": "AC-WLT-02-06",
+      "test_id": "TC-WLT-02-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "acceptance_id": "AC-WLT-03-01",
+      "test_id": "TC-WLT-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "acceptance_id": "AC-WLT-03-02",
+      "test_id": "TC-WLT-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-WLT-03",
+      "acceptance_id": "AC-WLT-03-03",
+      "test_id": "TC-WLT-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "acceptance_id": "AC-GST-01-01",
+      "test_id": "TC-GST-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "acceptance_id": "AC-GST-01-02",
+      "test_id": "TC-GST-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "acceptance_id": "AC-GST-01-03",
+      "test_id": "TC-GST-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "acceptance_id": "AC-GST-01-04",
+      "test_id": "TC-GST-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "acceptance_id": "AC-GST-01-05",
+      "test_id": "TC-GST-01-05",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-GST-01",
+      "acceptance_id": "AC-GST-01-06",
+      "test_id": "TC-GST-01-06",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "acceptance_id": "AC-NTF-01-01",
+      "test_id": "TC-NTF-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "acceptance_id": "AC-NTF-01-02",
+      "test_id": "TC-NTF-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-01",
+      "acceptance_id": "AC-NTF-01-03",
+      "test_id": "TC-NTF-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "acceptance_id": "AC-NTF-02-01",
+      "test_id": "TC-NTF-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "acceptance_id": "AC-NTF-02-02",
+      "test_id": "TC-NTF-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-02",
+      "acceptance_id": "AC-NTF-02-03",
+      "test_id": "TC-NTF-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "acceptance_id": "AC-NTF-03-01",
+      "test_id": "TC-NTF-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "acceptance_id": "AC-NTF-03-02",
+      "test_id": "TC-NTF-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-NTF-03",
+      "acceptance_id": "AC-NTF-03-03",
+      "test_id": "TC-NTF-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "acceptance_id": "AC-RPT-01-01",
+      "test_id": "TC-RPT-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "acceptance_id": "AC-RPT-01-02",
+      "test_id": "TC-RPT-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "acceptance_id": "AC-RPT-01-03",
+      "test_id": "TC-RPT-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-01",
+      "acceptance_id": "AC-RPT-01-04",
+      "test_id": "TC-RPT-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "acceptance_id": "AC-RPT-02-01",
+      "test_id": "TC-RPT-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "acceptance_id": "AC-RPT-02-02",
+      "test_id": "TC-RPT-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-02",
+      "acceptance_id": "AC-RPT-02-03",
+      "test_id": "TC-RPT-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "acceptance_id": "AC-RPT-03-01",
+      "test_id": "TC-RPT-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "acceptance_id": "AC-RPT-03-02",
+      "test_id": "TC-RPT-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "acceptance_id": "AC-RPT-03-03",
+      "test_id": "TC-RPT-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-03",
+      "acceptance_id": "AC-RPT-03-04",
+      "test_id": "TC-RPT-03-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "acceptance_id": "AC-RPT-04-01",
+      "test_id": "TC-RPT-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "acceptance_id": "AC-RPT-04-02",
+      "test_id": "TC-RPT-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "acceptance_id": "AC-RPT-04-03",
+      "test_id": "TC-RPT-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-04",
+      "acceptance_id": "AC-RPT-04-04",
+      "test_id": "TC-RPT-04-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "acceptance_id": "AC-RPT-05-01",
+      "test_id": "TC-RPT-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "acceptance_id": "AC-RPT-05-02",
+      "test_id": "TC-RPT-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "acceptance_id": "AC-RPT-05-03",
+      "test_id": "TC-RPT-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-RPT-05",
+      "acceptance_id": "AC-RPT-05-04",
+      "test_id": "TC-RPT-05-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "acceptance_id": "AC-AUD-01-01",
+      "test_id": "TC-AUD-01-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "acceptance_id": "AC-AUD-01-02",
+      "test_id": "TC-AUD-01-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "acceptance_id": "AC-AUD-01-03",
+      "test_id": "TC-AUD-01-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-01",
+      "acceptance_id": "AC-AUD-01-04",
+      "test_id": "TC-AUD-01-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "acceptance_id": "AC-AUD-02-01",
+      "test_id": "TC-AUD-02-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "acceptance_id": "AC-AUD-02-02",
+      "test_id": "TC-AUD-02-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-02",
+      "acceptance_id": "AC-AUD-02-03",
+      "test_id": "TC-AUD-02-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "acceptance_id": "AC-AUD-03-01",
+      "test_id": "TC-AUD-03-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "acceptance_id": "AC-AUD-03-02",
+      "test_id": "TC-AUD-03-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "acceptance_id": "AC-AUD-03-03",
+      "test_id": "TC-AUD-03-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-03",
+      "acceptance_id": "AC-AUD-03-04",
+      "test_id": "TC-AUD-03-04",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "acceptance_id": "AC-AUD-04-01",
+      "test_id": "TC-AUD-04-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "acceptance_id": "AC-AUD-04-02",
+      "test_id": "TC-AUD-04-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-04",
+      "acceptance_id": "AC-AUD-04-03",
+      "test_id": "TC-AUD-04-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "acceptance_id": "AC-AUD-05-01",
+      "test_id": "TC-AUD-05-01",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "acceptance_id": "AC-AUD-05-02",
+      "test_id": "TC-AUD-05-02",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    },
+    {
+      "requirement_id": "FR-AUD-05",
+      "acceptance_id": "AC-AUD-05-03",
+      "test_id": "TC-AUD-05-03",
+      "verification": "NOT_RUN",
+      "evidence": [],
+      "actual": null
+    }
+  ],
+  "quality_attributes": [
+    {
+      "id": "NFR-01",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-02",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-03",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-04",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-05",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-06",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-07",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-08",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-09",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-10",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-11",
+      "verification": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "NFR-12",
+      "verification": "NOT_RUN",
+      "evidence": []
+    }
+  ]
+}
