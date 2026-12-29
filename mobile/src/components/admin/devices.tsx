@@ -18,7 +18,7 @@ import { FilterOptions } from "../filter-options";
 import { ConfirmButton } from "../confirm-button";
 import { DeviceKey } from "../device-key";
 import { RecordActions } from "../record-actions";
-import { Icon } from "../eventhub-icons";
+import { Icon } from "../gate-keep-icons";
 import { BottomSheet } from "../bottom-sheet";
 import { FilterPanel } from "../filter-panel";
 

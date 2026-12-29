@@ -1,4 +1,4 @@
-# EventHub Mobile
+# Gate-Keep Mobile
 
 Giao diện 18 màn được chỉnh theo ảnh mẫu `EventHub_Mobile_18_Man_Hinh`. Xem [đối chiếu thiết kế và cách kiểm tra](./UI-REFERENCE.vi.md).
 

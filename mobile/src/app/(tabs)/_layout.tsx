@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { Icon } from "@/components/eventhub-icons";
+import { Icon } from "@/components/gate-keep-icons";
 import { colors, Loading } from "@/components/ui-kit";
 import { Fonts } from "@/constants/theme";
 import { useAuth } from "@/contexts/auth";
@@ -13,7 +13,7 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        headerTitle: "EventHub",
+        headerTitle: "Gate-Keep",
         headerTitleStyle: {
           color: colors.primary,
           fontFamily: Fonts?.display,

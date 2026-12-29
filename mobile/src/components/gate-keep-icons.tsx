@@ -58,7 +58,7 @@ export function Icon({
 }
 
 /**
- * EventHub "Giấy & Mực" logo mark — synchronized with frontend/src/components/layout/shell-parts.jsx.
+ * Gate-Keep "Giấy & Mực" logo mark — synchronized with frontend/src/components/layout/shell-parts.jsx.
  * Ticket stub with semicircular notches, turmeric dotted perforation, and checkmark.
  */
 export function BrandMark({

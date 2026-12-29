@@ -22,12 +22,12 @@ import { useAuth } from "@/contexts/auth";
 import { endpoints } from "@/lib/api";
 import { categoryLabel } from "@/lib/events";
 import { dateTime, type Event } from "@/lib/types";
-import { BrandMark, Icon, type IconName } from "./eventhub-icons";
+import { BrandMark, Icon, type IconName } from "./gate-keep-icons";
 
-export { Icon } from "./eventhub-icons";
+export { Icon } from "./gate-keep-icons";
 
 /**
- * EventHub "Giấy & Mực" (Paper & Ink) tokens — synchronized with frontend/src/index.css (DEC-M15).
+ * Gate-Keep "Giấy & Mực" (Paper & Ink) tokens — synchronized with frontend/src/index.css (DEC-M15).
  */
 export const colors = {
   // Brand ("xanh hồ" — deep lake teal)
@@ -432,7 +432,7 @@ export function Perforation({ dark = false }: { dark?: boolean }) {
 }
 
 /**
- * Perforated ticket stub ("Cuống vé" — signature motif of EventHub "Giấy & Mực").
+ * Perforated ticket stub ("Cuống vé" — signature motif of Gate-Keep "Giấy & Mực").
  * Use for tickets & QR passes only.
  */
 export function StubCard({
@@ -1194,7 +1194,7 @@ export function Gate({
   if (!user)
     return (
       <Screen>
-        <Title>Chào bạn đến EventHub</Title>
+        <Title>Chào bạn đến Gate-Keep</Title>
         <Body muted>Đăng nhập để quản lý vé và tài khoản của bạn.</Body>
         <Button title="Đăng nhập" onPress={() => router.push("/login")} />
         <Button
@@ -1278,7 +1278,7 @@ export function Banner({
             letterSpacing: 0.4,
           }}
         >
-          EventHub · Sự kiện
+          Gate-Keep · Sự kiện
         </Text>
       )}
     </View>

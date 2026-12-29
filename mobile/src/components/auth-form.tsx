@@ -70,8 +70,8 @@ export default function AuthForm({ register = false }: { register?: boolean }) {
         <Title>{register ? "Tạo tài khoản ngay" : "Chào mừng trở lại"}</Title>
         <Text style={[styles.muted, { textAlign: "center" }]}>
           {register
-            ? "Chỉ vài bước đơn giản để trở thành thành viên của EventHub và khám phá thế giới sự kiện!"
-            : "Đăng nhập để tiếp tục khám phá và tham gia những sự kiện hấp dẫn trên EventHub!"}
+            ? "Chỉ vài bước đơn giản để trở thành thành viên của Gate-Keep và khám phá thế giới sự kiện!"
+            : "Đăng nhập để tiếp tục khám phá và tham gia những sự kiện hấp dẫn trên Gate-Keep!"}
         </Text>
       </View>
       <AuthArtwork />

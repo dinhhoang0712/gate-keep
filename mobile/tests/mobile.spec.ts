@@ -1113,7 +1113,7 @@ test("anonymous and buyer accounts cannot access management routes", async ({
   page,
 }) => {
   await page.goto("/admin");
-  await expect(page.getByText("Chào bạn đến EventHub")).toBeVisible();
+  await expect(page.getByText("Chào bạn đến Gate-Keep")).toBeVisible();
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await page.getByLabel("Email", { exact: true }).fill(profile.email);
   await page.getByLabel("Mật khẩu", { exact: true }).fill("password123");

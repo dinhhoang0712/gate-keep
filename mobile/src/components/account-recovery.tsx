@@ -101,10 +101,10 @@ export function AccountRecovery({
         </Title>
         <Text style={[styles.muted, { textAlign: "center" }]}>
           {mode === "forgot"
-            ? "Nhập email đã đăng ký với EventHub, chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu cho bạn."
+            ? "Nhập email đã đăng ký với Gate-Keep, chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu cho bạn."
             : mode === "reset"
-              ? "Tạo mật khẩu mới để tiếp tục sử dụng tài khoản EventHub của bạn."
-              : "Xác minh email để khám phá và tham gia các sự kiện trên EventHub."}
+              ? "Tạo mật khẩu mới để tiếp tục sử dụng tài khoản Gate-Keep của bạn."
+              : "Xác minh email để khám phá và tham gia các sự kiện trên Gate-Keep."}
         </Text>
       </View>
       {mode === "reset" && <AuthArtwork kind="lock" />}

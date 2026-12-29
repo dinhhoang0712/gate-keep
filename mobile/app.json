@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "EventHub",
+    "name": "Gate-Keep",
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -45,7 +45,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Cho phép EventHub chọn ảnh bìa sự kiện từ thư viện ảnh.",
+          "photosPermission": "Cho phép Gate-Keep chọn ảnh bìa sự kiện từ thư viện ảnh.",
           "cameraPermission": false,
           "microphonePermission": false
         }

@@ -17,7 +17,7 @@ function AdminContent() {
       </Title>
       <Body muted>
         {tab === "users"
-          ? "Quản lý tài khoản người dùng trên EventHub"
+          ? "Quản lý tài khoản người dùng trên Gate-Keep"
           : tab === "devices"
             ? "Quản lý thiết bị check-in cho toàn hệ thống và theo từng sự kiện."
             : "Theo dõi, tra cứu và xử lý hoàn tiền các giao dịch đặt vé."}

@@ -1,5 +1,5 @@
 /**
- * EventHub "Giấy & Mực" (Paper & Ink) theme tokens — synchronized with frontend/src/index.css (DEC-M15).
+ * Gate-Keep "Giấy & Mực" (Paper & Ink) theme tokens — synchronized with frontend/src/index.css (DEC-M15).
  */
 
 import '@/global.css';

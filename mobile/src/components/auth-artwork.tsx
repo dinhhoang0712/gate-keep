@@ -29,7 +29,7 @@ export function AuthArtwork({
         }}
       >
         <Image
-          source={require("../../assets/eventhub/concert.jpg")}
+          source={require("../../assets/gate-keep/concert.jpg")}
           contentFit="cover"
           style={{ width: "100%", height: "100%" }}
         />

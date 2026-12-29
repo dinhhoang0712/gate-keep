@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Fonts } from "@/constants/theme";
-import { Icon } from "./eventhub-icons";
+import { Icon } from "./gate-keep-icons";
 import { colors } from "./ui-kit";
 
 export function BottomSheet({

@@ -37,7 +37,7 @@ const ticket = {
   holderEmail: profile.email,
   status: "ISSUED",
   priceCents: 25000000,
-  qrPayload: "eventhub-layout-review-qr",
+  qrPayload: "gate-keep-layout-review-qr",
   validFrom: event.startsAt,
   validUntil: event.endsAt,
 };
@@ -66,7 +66,7 @@ test("all 18 reference screens render at phone width without overflow or runtime
   );
   await page.route("**/design-concert.jpg", (route) =>
     route.fulfill({
-      path: resolve("assets/eventhub/concert.jpg"),
+      path: resolve("assets/gate-keep/concert.jpg"),
       contentType: "image/jpeg",
     }),
   );
@@ -227,12 +227,12 @@ test("all 18 reference screens render at phone width without overflow or runtime
       });
     return route.fulfill({ json: body, headers });
   });
-  await mkdir("test-results/eventhub", { recursive: true });
+  await mkdir("test-results/gate-keep", { recursive: true });
   async function capture(name: string) {
     await expect(
       page.getByText("Đang tải dữ liệu…", { exact: true }),
     ).toHaveCount(0);
-    await expect(page.getByText("EventHub", { exact: true })).toBeVisible();
+    await expect(page.getByText("Gate-Keep", { exact: true })).toBeVisible();
     await expect
       .poll(() =>
         page
@@ -255,7 +255,7 @@ test("all 18 reference screens render at phone width without overflow or runtime
     ).toBe(true);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.screenshot({
-      path: `test-results/eventhub/${name}.png`,
+      path: `test-results/gate-keep/${name}.png`,
       fullPage: false,
       animations: "disabled",
     });
