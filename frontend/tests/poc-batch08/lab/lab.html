@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>BATCH-08 PoC lab (scratch, not production)</title>
+<script type="module">
+import * as queue from '/src/offline/queue.js';
+import * as trust from '/src/offline/trustBundle.js';
+import * as clock from '/src/offline/clockPolicy.js';
+import * as sync from '/src/offline/syncCore.js';
+import * as tab from '/src/offline/tabGuard.js';
+window.lab = { queue, trust, clock, sync, tab };
+window.labReady = true;
+</script>
