@@ -1,0 +1,31 @@
+screen_id,screen,guest,user,organizer,admin,device
+MKT-01,Landing,Y,Y,Y,Y,-
+MKT-02,Event catalog,Y,Y,Y,Y,-
+MKT-03,Event detail + quote,Y,Y,Y,Y,-
+MKT-03a,Reserve / join waitlist (action),Login,Verified email,Verified email,Verified email,-
+MKT-04,Checkout (own reservation),-,Own,Own,Own,-
+MKT-05,Payment result (own),-,Own,Own,Own,-
+SHR-01..05,Login/Register/Forgot/Reset/Verify,Y,Y (redirect),Y (redirect),Y (redirect),-
+PC-01,My tickets,-,Own,Own,Own,-
+PC-02,Ticket detail + QR,-,Own,Own,Own; admin read per BA-12,-
+PC-03,Transfer ticket (dialog),-,Own eligible,Own eligible,Own eligible,-
+PC-04,My waitlist,-,Verified own,Verified own,Verified own,-
+PC-05,Profile & session,-,Own,Own,Own,-
+ORG-01,Manage events list,-,-,Own events,All events,-
+ORG-02,Event form (create/edit/publish/cancel),-,-,Own events,All events,-
+ORG-03,Event overview + readiness,-,-,Own events,All events,-
+ORG-04,Ticket types,-,-,Own events,All events,-
+ORG-05,Coupons,-,-,Own events,All events,-
+ORG-06,Guest invitations,-,-,Own events,All events,-
+ORG-07,Event devices (register/revoke),-,-,Own events,All events + global,-
+ORG-08,Event tickets (void/refund status),-,-,Own events; no QR list,All; no QR list,-
+ORG-09,Live check-in dashboard,-,-,Own events,All events,-
+ORG-10,Admission history (BATCH-07),-,-,Own events,All events,-
+ORG-11,"Reports, analytics, CSV",-,-,Own events,All events,-
+ADM-01,Admin overview (aggregate),-,-,-,Y,-
+ADM-02,Users (list/role/lock),-,-,-,Y (last-admin guard),-
+ADM-03,Devices (global),-,-,-,Y,-
+ADM-04,Payments lookup + refund,-,-,-,Y,-
+ADM-05,Financial cases + disposition,-,-,-,Y,-
+SCN-01,"Scanner portal (scan, history)",-,No (JWT alone insufficient),No (JWT alone insufficient),No (JWT alone insufficient),Active scoped/global device key
+SCN-02,Scanner device setup (key entry),-,-,-,-,Device key holder

@@ -1,0 +1,35 @@
+legacy_route,target_route,portal,action,guard,external_dependency,notes
+/,/,MKT,KEEP,public,,Landing; signed-in users MAY be offered a shortcut to /events (UI only)
+/home,/events,MKT,ALIAS-REDIRECT,public,"in-app links, docs",Catalog. Keep alias permanently (cheap)
+/events/:eventId,/events/:eventId,MKT,KEEP,public,shared links,Canonical event URL
+/event/:eventId,/events/:eventId,MKT,ALIAS-REDIRECT,public,"shared links, EventCard, login state.from",Redirect; replace internal links
+/checkout/:id,/checkout/:reservationId,MKT,KEEP (CONTRACT),auth,Backend email link: TicketNotificationApplicationService handleWaitlistOffered -> frontendBaseUrl + /checkout/{reservationId},MUST NOT change; accepts reservationId
+/payment-gateway,/payment-gateway,MKT,KEEP,auth,router state only,State-driven interstitial before external provider; verify purpose in UX-02
+/payment/result,/payment/result,MKT,KEEP (CONTRACT),public+server-verified,VNPay return-url configured via ticketing.payment.vnpay.return-url (env),Canonical; do not remove
+/payment-result,/payment/result,MKT,KEEP (CONTRACT),public+server-verified,Same return-url contract and docs,Keep as permanent alias; deployments may configure either
+/login,/login,SHARED,KEEP,public,identity email/redirect state.from,Add safe return path allow-list (internal paths only)
+/register,/register,SHARED,KEEP,public,,
+/forgot-password,/forgot-password,SHARED,KEEP,public,,
+/reset-password,/reset-password,SHARED,KEEP (CONTRACT),public,identity-service reset email link (verify template in UX-02),Token via query; manual token entry retained
+/verify-email,/verify-email,SHARED,KEEP (CONTRACT),public,identity-service verification email link (verify template in UX-02),Token via query
+/my-tickets,/account/tickets,PC,ALIAS-REDIRECT,auth (FIX: currently unguarded),"in-app links, docs, tests",Redirect; also add PrivateRoute
+(inline in /my-tickets),/account/tickets/:ticketId,PC,NEW,auth + owner,,Ticket detail with large QR (SCR-11); uses GET /api/ticket/{id}
+(tab in /my-tickets),/account/waitlist,PC,NEW (SPLIT),auth,,SCR-12; uses GET /api/my/waitlist
+/profile,/account/profile,PC,ALIAS-REDIRECT,auth,"in-app links, docs",SCR-05
+/manage,/manage,ORG,KEEP,ORGANIZER|ADMIN,"docs, tests","Keep prefix; Studio is brand/layout, not a new URL root"
+/manage/events/:eventId?tab=overview,/manage/events/:eventId/overview,ORG,MIGRATE,ORGANIZER|ADMIN,tests (screen15/16),Query tab -> path segment; keep ?tab= compat redirect
+/manage/events/:eventId?tab=types,/manage/events/:eventId/ticket-types,ORG,MIGRATE,ORGANIZER|ADMIN,,
+/manage/events/:eventId?tab=coupons,/manage/events/:eventId/coupons,ORG,MIGRATE,ORGANIZER|ADMIN,,
+/manage/events/:eventId?tab=guests,/manage/events/:eventId/guests,ORG,MIGRATE,ORGANIZER|ADMIN,,
+/manage/events/:eventId?tab=devices,/manage/events/:eventId/devices,ORG,MIGRATE,ORGANIZER|ADMIN,,Organizer device UI is BATCH-07 scope (F7-09)
+/manage/events/:eventId?tab=tickets,/manage/events/:eventId/tickets,ORG,MIGRATE,ORGANIZER|ADMIN,,
+/manage/events/:eventId?tab=live,/manage/events/:eventId/live,ORG,MIGRATE,ORGANIZER|ADMIN,,Live check-in dashboard
+(none),/manage/events/:eventId/admissions,ORG,NEW (BLOCKED BY BATCH-07),ORGANIZER|ADMIN,,Server-side admission history; path follows the route BATCH-07 is adding in the working tree (AppRoutes.jsx, AdmissionHistoryPage). Needs GET /api/checkin/events/{id}/records. Unaccepted: re-verify at UX-02
+/manage/events/:eventId?tab=reports,/manage/events/:eventId/reports,ORG,MIGRATE,ORGANIZER|ADMIN,,
+/admin,/admin/overview,ADM,CHANGE,ADMIN,,Today redirects to /admin/users; overview is UI-only aggregate of existing lists (see api-screen-mapping)
+/admin/users,/admin/users,ADM,KEEP,ADMIN,tests,
+/admin/devices,/admin/devices,ADM,KEEP,ADMIN,tests,BATCH-07 working tree already widens this route to ORGANIZER (unaccepted); coordinate
+/admin/payments,/admin/payments,ADM,KEEP,ADMIN,tests,Add /admin/payments/cases/:caseId deep link (NEW)
+/checkin,/checkin,SCN,KEEP (CONTRACT),device key (no account),PWA manifest and service worker scope; field staff bookmarks,"Own layout, no marketplace header. BATCH-07 working tree also adds an unaccepted /scanner alias for the same page"
+"/manage/preview*, /admin/*/preview",(DEV only),DEV,KEEP DEV-ONLY,DEV build,Playwright mock specs,Move registration to a dev-only module to keep AppRoutes readable
+*,*,SHARED,IMPROVE,public,,Branded 404 / 403 pages with role-aware recovery link

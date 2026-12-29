@@ -1,0 +1,37 @@
+state_id,domain,trigger,label_vi,tone,icon_key,audience,primary_action,must_not_show,refresh_behavior,related_ref
+S-RES-ACTIVE,Reservation,ticket.status=RESERVED and now < expiresAt (server clock),Đang giữ chỗ,info,clock,Owner,Thanh toán / Hủy giữ chỗ,"QR; ""đã mua""",Countdown from serverTime offset; refetch at expiry,"RES-01,SCR-08"
+S-RES-EXPIRED,Reservation,expiresAt passed or cancelled by expiry,Đã hết hạn giữ chỗ,neutral,clock-off,Owner,Chọn vé lại,New payment button,Refetch; confirm no PENDING/COMPLETED payment first,"RES-03,PD-12"
+S-RES-CANCELLED,Reservation,Owner cancel,Đã hủy giữ chỗ,neutral,x-circle,Owner,Về sự kiện,Pay button,-,RES-05
+S-PAY-PENDING,Payment,payment.status=PENDING (statusDetail AWAITING_PAYMENT),Đang chờ thanh toán,info,hourglass,Owner,Làm mới trạng thái,"""Thất bại""; a second payment action",Poll sync with backoff; after 30 s offer manual refresh; after 5 min show support path,"PAY-03,SCR-09"
+S-PAY-UNDERREVIEW,Payment,statusDetail UNDER_REVIEW,Giao dịch đang được xác minh,warning,search,Owner,Làm mới trạng thái,Success or failure wording,As above,PAY-05
+S-PAY-FAILED,Payment,payment.status=FAILED,Thanh toán không thành công,danger,x-circle,Owner,Thử thanh toán lại (nếu còn giữ chỗ),"""Đã trừ tiền""",-,PAY-03
+S-PAY-COMPLETED-AWAITING,Payment,status COMPLETED and tickets not all ISSUED,"Đã nhận thanh toán, đang phát hành vé",info,loader,Owner,Làm mới,Fake QR; error tone,Poll up to 10 x 1.5 s then manual refresh plus email notice,"TKT-01,TKT-08"
+S-PAY-UNRESOLVED,Payment,status REFUND_REQUIRED,Khoản thanh toán cần hoàn tiền,warning,alert,Owner; Admin,Liên hệ hỗ trợ / (Admin) mở hồ sơ,Re-buy with the same order,-,"PAY-10,SCR-23"
+S-PAY-REFUNDED,Payment,status REFUNDED,Đã hoàn tiền,success,check-circle,Owner; Admin,Xem vé,Valid QR,-,PAY-07
+S-PAY-MOCK,Payment,capabilities mock=true or provider MOCK,Thanh toán thử nghiệm - không phát sinh tiền thật,warning,flask,All,-,"Counting as real revenue; ""đã thu tiền""",Persistent banner,BA-09 simulated labels
+S-TKT-ISSUED,Ticket,status=ISSUED + qrPayload,Vé hợp lệ,success,ticket,Owner,Xem QR / Chuyển nhượng / Gửi lại,-,-,TKT-03
+S-TKT-ISSUED-NOQR,Ticket,status=ISSUED without qrPayload,Vé đang được chuẩn bị,info,loader,Owner,Làm mới,Empty QR frame that reads as an error,Refetch,TKT-08
+S-TKT-TRANSFERRED,Ticket,status=TRANSFERRED,Đã chuyển nhượng,neutral,arrow-right-left,Owner,-,QR,-,TKT-05
+S-TKT-CANCELLED,Ticket,status=CANCELLED,Đã hủy,neutral,x-circle,Owner,-,QR,-,TKT-02
+S-TKT-VOID,Ticket,status=VOID,Vé đã bị vô hiệu hóa,danger,ban,Owner; Organizer; Admin,Liên hệ nhà tổ chức,"QR; ""hợp lệ"" chip",-,TKT-06
+S-TKT-REFUNDED,Ticket,status=REFUNDED,Đã hoàn tiền,neutral,receipt,Owner,-,QR,-,PAY-07
+S-WL-WAITING,Waitlist,status=WAITING,Đang trong hàng đợi,info,clock,Owner,Rời hàng đợi,-,Slow poll (30 s promotion job),WLT-01
+S-WL-OFFERED,Waitlist,status=OFFERED with expiresAt,Bạn có suất giữ chỗ,success,gift,Owner,Thanh toán ngay (/checkout/{reservationId}) / Từ chối,Promise beyond expiry,Countdown (server time),WLT-03; email contract
+S-WL-CONVERTED,Waitlist,status=CONVERTED,Đã mua từ hàng đợi,neutral,check,Owner,Xem vé,Leave action,-,WLT-02
+S-WL-EXPIRED,Waitlist,status=EXPIRED,Đã lỡ suất,neutral,clock-off,Owner,Vào lại hàng đợi (nếu có),-,-,WLT-03
+S-DEV-ACTIVE,Device,status=ACTIVE,Đang hoạt động,success,radio,Organizer; Admin,Thu hồi,API key after the dialog closes,-,CHK-02
+S-DEV-REVOKED,Device,status=REVOKED,Đã thu hồi,danger,ban,Organizer; Admin,-,Any restore action (no API),-,CHK-03
+S-DEV-KEYONCE,Device,POST devices response,Sao chép khóa ngay - sẽ không hiển thị lại,warning,key,Organizer; Admin,Sao chép / Đã lưu,"Key in URL, log, analytics or history; persists after close",Clear on close,CHK-01
+S-SCAN-ACCEPTED,Scan,outcome=ACCEPTED (server-confirmed),CHO VÀO,success,check,Staff,Quét tiếp,Before a server response,Auto-return to ready state,CHK-04
+S-SCAN-DUPLICATE,Scan,outcome=DUPLICATE,VÉ ĐÃ DÙNG,warning,copy,Staff,Từ chối - quét tiếp,Green,-,CHK-05
+S-SCAN-REJECT,Scan,"INVALID_SIGNATURE, TICKET_VOIDED, EXPIRED_WINDOW, WRONG_EVENT, EVENT_CANCELLED, EVENT_NOT_ACTIVE",TỪ CHỐI + lý do,danger,x,Staff,Hướng dẫn theo outcome,Green,-,BA decision table; batch-07 admission-result-contract
+S-SCAN-DEVICE,Scan,"DEVICE_NOT_FOUND, DEVICE_REVOKED, 401",Thiết bị không được phép,danger,lock,Staff,Báo quản trị,Continued scanning,Block scanning until key replaced,CHK-03
+S-SCAN-UNKNOWN,Scan,"network failure, timeout, no response",CHƯA XÁC NHẬN - KHÔNG CHO VÀO,warning,wifi-off,Staff,Thử lại cùng idempotencyKey,Any success presentation,Retry with the same UUID,F7-07
+S-SCAN-OFFLINE,Scan,"(future) offline provisional, only with the BATCH-08 designation flag",Tạm thời - chờ đồng bộ,warning,cloud-off,Staff,-,Final-confirmation wording,Queue sync,CHK-06; BATCH-08 not built
+S-EVT-CANCELLED,Event,event.status=CANCELLED,Sự kiện đã hủy,danger,calendar-x,All,-,Reserve button; invented automatic refund promise,-,"EVT-10,NTF-02"
+S-EVT-SALESCLOSED,Event,now outside salesStartAt..salesEndAt,Chưa mở bán / Đã đóng bán,neutral,calendar,All,-,Reserve button,-,EVT-07
+S-FIN-CASE,Financial case,case unresolved / acknowledged / closed,Hồ sơ nghĩa vụ tài chính,warning,briefcase,Admin,Xác nhận đã xem / Ghi nhận xử lý,Amount override,Timeline events,"PAY-10,SCR-23"
+S-GEN-LOADING,Generic,request in flight,Đang tải...,neutral,loader,All,-,Layout jump,Skeleton,BA-09
+S-GEN-EMPTY,Generic,200 with empty list,Chưa có dữ liệu + bước tiếp theo,neutral,inbox,All,CTA theo ngữ cảnh,-,-,BA-09
+S-GEN-ERROR,Generic,network error or 5xx,Không tải được. Thử lại,danger,alert,All,Thử lại,Stack traces or secrets,Retry,BA-09
+S-GEN-FORBIDDEN,Generic,403 / 404 on protected resource,Không có quyền / Không tìm thấy,neutral,lock,All,Về nơi phù hợp theo vai trò,Whether another user owns the resource (404 stays 404),-,BA-12

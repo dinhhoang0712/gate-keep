@@ -1,0 +1,37 @@
+screen_id,portal,name_vi,route_current,route_target,status,actors,primary_fr,ba_scr,priority,source_file_current,notes
+MKT-01,MKT,Trang giới thiệu,/,/,EXISTS,Guest..All,-,-,P3,pages/LandingPage.jsx,375 lines; contains scan simulation with fake outcomes (marketing demo) - label as illustration
+MKT-02,MKT,Danh mục sự kiện,/home,/events,EXISTS,Guest..All,"EVT-04,EVT-08",SCR-06,P1,"pages/HomePage/Home.jsx, EventCard.jsx",
+MKT-03,MKT,Chi tiết sự kiện & chọn vé,/events/:id,/events/:eventId,EXISTS,Guest..All; reserve=verified buyer,"EVT-04,TYP-02,RES-01,CPN-03,WLT-01,RPT-04",SCR-07,P1,pages/EventDetailPage/EventDetail.jsx,"648 lines; split into hero, ticket picker, quote, waitlist CTA"
+MKT-04,MKT,Thanh toán đơn giữ chỗ,/checkout/:id,/checkout/:reservationId,EXISTS,Owner,"RES-01,RES-05,PAY-01..03",SCR-08,P1,pages/CheckoutPage/Checkout.jsx,Server-clock countdown already implemented; uses window.confirm
+MKT-05,MKT,Kết quả thanh toán,/payment-result,/payment/result,EXISTS,Owner,"PAY-03,PAY-05,PAY-10,TKT-08",SCR-09,P1,pages/PaymentPage/PaymentResult.jsx,Polls up to 10x1.5s
+MKT-06,MKT,Cổng thanh toán (trung gian),/payment-gateway,/payment-gateway,EXISTS,Owner,PAY-01,SCR-08,P2,pages/PaymentPage/PaymentGateway.jsx,Router-state dependent; direct open shows empty data
+MKT-07,MKT,Trang 404 / không có quyền,*,*,EXISTS (inline),All,-,-,P2,"routes/AppRoutes.jsx, PrivateRoute.jsx","Inline markup, no layout, no role-aware recovery"
+SHR-01,SHARED,Đăng nhập,/login,/login,EXISTS,Guest,IDN-02,SCR-02,P3,pages/LoginPage/Login.jsx,"332 lines, own decorative layout"
+SHR-02,SHARED,Đăng ký,/register,/register,EXISTS,Guest,IDN-01,SCR-01,P3,pages/RegisterPage/Register.jsx,
+SHR-03,SHARED,Quên mật khẩu,/forgot-password,/forgot-password,EXISTS,Guest,IDN-07,SCR-04,P3,pages/ForgotPasswordPage/ForgotPassword.jsx,
+SHR-04,SHARED,Đặt lại mật khẩu,/reset-password,/reset-password,EXISTS,Guest,IDN-08,SCR-04,P3,pages/ForgotPasswordPage/ResetPassword.jsx,
+SHR-05,SHARED,Xác minh email,/verify-email,/verify-email,EXISTS,Guest/User,"IDN-05,IDN-06",SCR-03,P3,pages/ForgotPasswordPage/VerifyEmail.jsx,
+PC-01,PC,Vé của tôi,/my-tickets,/account/tickets,EXISTS (SPLIT),Owner,TKT-03,SCR-10,P1,pages/MyTicketsPage/MyTickets.jsx,"740 lines; event name shown as ""Sự kiện #id"" in evidence screenshots"
+PC-02,PC,Chi tiết vé & QR,(inline),/account/tickets/:ticketId,NEW,Owner,"TKT-03,TKT-04",SCR-11,P1,-,QR only for ISSUED with qrPayload
+PC-03,PC,Chuyển nhượng vé (hộp thoại),(side panel),dialog on PC-02,EXISTS (RESTYLE),Owner,TKT-05,SCR-11,P1,pages/MyTicketsPage/MyTickets.jsx,Confirmation + eligibility reasons
+PC-04,PC,Hàng đợi của tôi,(tab),/account/waitlist,EXISTS (SPLIT),Verified owner,"WLT-01,WLT-02,WLT-03",SCR-12,P1,pages/MyTicketsPage/MyTickets.jsx,
+PC-05,PC,Hồ sơ & phiên,/profile,/account/profile,EXISTS,Owner,"IDN-09,IDN-04,IDN-06",SCR-05,P3,pages/ProfilePage/Profile.jsx,
+PC-06,PC,Lịch sử đơn hàng,-,/account/orders,DEFERRED (needs API),Owner,"RES-*,PAY-03",-,P4,-,No list-my-reservations API exists; do not build until Backend provides it
+ORG-01,ORG,Danh sách sự kiện quản lý,/manage,/manage,EXISTS,Organizer/Admin,EVT-05,SCR-13,P2,pages/ManageEventsPage/ManageEvents.jsx,
+ORG-02,ORG,Biểu mẫu sự kiện,(drawer),drawer/wizard on /manage,EXISTS (RESTYLE),Organizer/Admin,"EVT-01,02,03,06,07,09","SCR-14,SCR-24",P2,"ManageEvents.jsx, EventManagement.jsx",Add readiness checklist before publish; cancel flow confirmation
+ORG-03,ORG,Tổng quan sự kiện,/manage/events/:id,/manage/events/:eventId/overview,EXISTS,Organizer/Admin,"RPT-01,RPT-05","SCR-15,SCR-21",P2,pages/EventManagementPage/EventManagement.jsx,
+ORG-04,ORG,Loại vé,?tab=types,.../ticket-types,EXISTS,Organizer/Admin,TYP-01,SCR-15,P2,ManagementTabs.jsx,
+ORG-05,ORG,Mã giảm giá,?tab=coupons,.../coupons,EXISTS,Organizer/Admin,"CPN-01,CPN-02",SCR-16,P2,ManagementTabs.jsx,
+ORG-06,ORG,Khách mời,?tab=guests,.../guests,EXISTS,Organizer/Admin,GST-01,SCR-17,P2,ManagementTabs.jsx,
+ORG-07,ORG,Thiết bị soát vé của sự kiện,?tab=devices,.../devices,EXISTS (BATCH-07 TOUCHES),Organizer/Admin,CHK-01..03,SCR-18,P2,ManagementTabs.jsx,One-time key dialog is a safety-critical component
+ORG-08,ORG,Danh sách vé sự kiện,?tab=tickets,.../tickets,EXISTS,Organizer/Admin,"TKT-06,TKT-07",SCR-15,P2,ManagementTabs.jsx,No QR in list by policy
+ORG-09,ORG,Check-in trực tiếp,?tab=live,.../live,EXISTS,Organizer/Admin,RPT-03,SCR-20,P2,ManagementTabs.jsx,Auto refresh 5 s
+ORG-10,ORG,Lịch sử vào cổng,-,.../admissions,NEW (BLOCKED BY BATCH-07),Organizer/Admin,CHK-08,SCR-20,P4,-,"Needs records endpoint (in BATCH-07 working tree, unaccepted)"
+ORG-11,ORG,Báo cáo & xuất CSV,?tab=reports,.../reports,EXISTS,Organizer/Admin,"RPT-01,RPT-02,RPT-05",SCR-21,P2,"ManagementTabs.jsx, SalesChart.jsx",
+ADM-01,ADM,Tổng quan quản trị,-,/admin/overview,NEW (UI aggregate),Admin,"IDN-10,PAY-09,PAY-10",SCR-22..23,P3,-,Counts derived client-side from existing list endpoints only; no new API
+ADM-02,ADM,Người dùng,/admin/users,/admin/users,EXISTS,Admin,IDN-10..12,SCR-22,P3,pages/AdminUsersPage/AdminUsers.jsx,
+ADM-03,ADM,Thiết bị (toàn cục),/admin/devices,/admin/devices,EXISTS,Admin,CHK-01..03,SCR-18,P3,pages/AdminDevicesPage/AdminDevices.jsx,BATCH-07 scope
+ADM-04,ADM,Giao dịch & hoàn tiền,/admin/payments,/admin/payments,EXISTS,Admin,"PAY-07,PAY-09",SCR-23,P3,pages/AdminPaymentsPage/AdminPayments.jsx,221 lines
+ADM-05,ADM,Hồ sơ nghĩa vụ tài chính,(inside payments),/admin/payments/cases/:caseId,EXISTS (PROMOTE),Admin,PAY-10,SCR-23,P3,AdminPayments.jsx,financial-cases list/detail/acknowledge/dispositions already in service
+SCN-01,SCN,Soát vé,/checkin,/checkin,EXISTS (BATCH-07 TOUCHES),Device key,CHK-04..09,SCR-19,P2,pages/CheckinPage/*,Device key in localStorage today (F7-08)
+SCN-02,SCN,Thiết lập thiết bị soát vé,(inline form),/checkin (setup state),EXISTS (RESTYLE),Device key holder,CHK-04,SCR-19,P2,Checkin.jsx,

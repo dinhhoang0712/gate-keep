@@ -1,0 +1,286 @@
+{
+  "version": "0.1.0-proposal",
+  "phase": "UX-01",
+  "note": "MOCKED = Playwright with mocked API; LIVE = real Backend/Docker stack; STATIC = source or token inspection; USER-RESEARCH = requires real participants. MOCKED evidence must never be reported as Backend-integrated.",
+  "criteria": [
+    {
+      "id": "UX-AC-A11Y-01",
+      "area": "Accessibility",
+      "criterion": "No automated WCAG 2.2 A/AA violations on any shipped route",
+      "measure": "0 serious/critical axe-core violations per route at 360 and 1280 px (tooling: confirm availability; adding a dependency needs approval)",
+      "method": "Automated scan in Playwright against mocked API",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-A11Y-02",
+      "area": "Accessibility",
+      "criterion": "All interactive controls reachable and operable by keyboard; visible focus; no focus trap except dialogs",
+      "measure": "Manual script per portal: tab order matches visual order; focus indicator contrast >= 3:1; sticky header never fully obscures the focused element",
+      "method": "Manual keyboard walkthrough + Playwright tab-order assertions",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-A11Y-03",
+      "area": "Accessibility",
+      "criterion": "Forms announce errors and results",
+      "measure": "Every field error linked by aria-describedby; submit results in role=status or role=alert; verified with NVDA (Windows) and VoiceOver (iOS) on 5 critical flows",
+      "method": "Manual screen-reader test log",
+      "evidence_type": "LIVE",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-A11Y-04",
+      "area": "Accessibility",
+      "criterion": "Color contrast",
+      "measure": "All text >= 4.5:1, large text and UI boundaries >= 3:1; design-tokens.json contrast_checks all pass",
+      "method": "Token check + axe color-contrast",
+      "evidence_type": "STATIC+MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-A11Y-05",
+      "area": "Accessibility",
+      "criterion": "Reduced motion and zoom",
+      "measure": "No loss of content at 200% zoom and 320 px reflow (WCAG 1.4.4, 1.4.10); animations disabled under prefers-reduced-motion",
+      "method": "Playwright emulation + manual",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-A11Y-06",
+      "area": "Accessibility",
+      "criterion": "Language and titles",
+      "measure": "html lang=vi; unique document title per route",
+      "method": "Static assertion + Playwright",
+      "evidence_type": "MOCKED",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-AC-RESP-01",
+      "area": "Responsive",
+      "criterion": "No horizontal page scroll and no clipped primary action",
+      "measure": "At 320, 360, 390, 768, 1024, 1280, 1536 px for every screen in screen-inventory.csv with status EXISTS/NEW",
+      "method": "Playwright viewport sweep with screenshot review",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-RESP-02",
+      "area": "Responsive",
+      "criterion": "Touch targets",
+      "measure": "Interactive targets >= 44x44 CSS px (56 on scanner primary controls) except inline links in text",
+      "method": "Playwright bounding-box assertions",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-NAV-01",
+      "area": "Navigation",
+      "criterion": "Role-appropriate navigation",
+      "measure": "Guest/USER/ORGANIZER/ADMIN each see only authorized workspaces; unauthorized deep link shows Forbidden/NotFound page with a valid recovery action; matches role-screen-matrix.csv row by row",
+      "method": "Playwright with seeded accounts",
+      "evidence_type": "LIVE",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-NAV-02",
+      "area": "Navigation",
+      "criterion": "Route compatibility",
+      "measure": "Every legacy_route in route-mapping.csv resolves to its target with query string and state preserved; /checkout/:reservationId, /payment-result, /payment/result, /reset-password, /verify-email unchanged and functional",
+      "method": "Playwright route table test",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-NAV-03",
+      "area": "Navigation",
+      "criterion": "Header search works or is absent",
+      "measure": "No dead control in any shell",
+      "method": "Playwright click assertion",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-01",
+      "area": "Payment safety",
+      "criterion": "Unconfirmed or mock payments never read as successful revenue",
+      "measure": "For PENDING, UNDER_REVIEW, unknown statusDetail and MOCK provider: no success tone, MOCK banner visible, admin reports label simulated amounts",
+      "method": "Mocked API matrix over ui-state-matrix.csv S-PAY-*",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-02",
+      "area": "Payment safety",
+      "criterion": "Server decides time and amount",
+      "measure": "Countdown uses serverTime offset; payable amount displayed equals server value; no client price input",
+      "method": "Playwright with skewed client clock",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-03",
+      "area": "Payment safety",
+      "criterion": "Return-from-provider is server-verified",
+      "measure": "/payment/result ignores query-string status; a forged vnp_ResponseCode=00 with PENDING server state shows pending",
+      "method": "Playwright forged-query test",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-04",
+      "area": "Scanner safety",
+      "criterion": "Admission is never shown as success before server confirmation",
+      "measure": "Network failure, timeout, 5xx and offline all render S-SCAN-UNKNOWN (amber, \"KHÔNG cho vào\"), never green; same idempotencyKey reused on retry",
+      "method": "Playwright route-abort tests; live test against BATCH-07 build when accepted",
+      "evidence_type": "MOCKED then LIVE",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-05",
+      "area": "Scanner safety",
+      "criterion": "Device key handling",
+      "measure": "One-time key shown once, copy works, cleared from DOM and memory state on close, never in URL/log/history; masked on scanner setup; storage mechanism per BATCH-07 decision",
+      "method": "Playwright DOM assertions + code review",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-06",
+      "area": "Scanner safety",
+      "criterion": "Unknown outcome fails closed",
+      "measure": "An unknown outcome string renders as TỪ CHỐI with the raw code in small text",
+      "method": "Unit test over outcome map",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-07",
+      "area": "Ticket safety",
+      "criterion": "QR display rules",
+      "measure": "QR only for ISSUED with qrPayload; none for VOID, CANCELLED, TRANSFERRED, REFUNDED or RESERVED; QR generated locally",
+      "method": "Unit + Playwright state matrix",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-SAFE-08",
+      "area": "Destructive actions",
+      "criterion": "Confirmation for cancel hold, leave waitlist, decline offer, transfer, void, revoke device, cancel event, refund",
+      "measure": "Each uses ConfirmDialog naming the object and consequence; no window.confirm/alert remains (grep gate)",
+      "method": "Playwright + lint rule",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-STATE-01",
+      "area": "Domain states",
+      "criterion": "Every state in ui-state-matrix.csv has a rendered, tested representation",
+      "measure": "100 percent of rows covered by at least one component/state test with label, tone, icon and forbidden-display assertions",
+      "method": "Table-driven tests",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-STATE-02",
+      "area": "Domain states",
+      "criterion": "Loading, empty, error, forbidden exist for every data screen",
+      "measure": "Each screen in screen-inventory.csv demonstrates four states under mocked API",
+      "method": "Playwright",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-FORM-01",
+      "area": "Forms",
+      "criterion": "Validation mirrors BA field limits and preserves input",
+      "measure": "Password 8-128 code points counted exactly like the server, fullName 1-120, reason 1-500, coupon code 3-40; non-secret input preserved after server error",
+      "method": "Unit + Playwright",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-FORM-02",
+      "area": "Forms",
+      "criterion": "Duplicate submit protection",
+      "measure": "Submit controls disabled while request in flight; double-click produces one request",
+      "method": "Playwright request counter",
+      "evidence_type": "MOCKED",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-I18N-01",
+      "area": "Content",
+      "criterion": "Vietnamese terminology and no raw enums",
+      "measure": "No English enum token (ISSUED, RESERVED...) visible in rendered text; glossary applied",
+      "method": "Playwright text scan + glossary file",
+      "evidence_type": "MOCKED",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-AC-I18N-02",
+      "area": "Content",
+      "criterion": "Vietnamese font rendering",
+      "measure": "Stacked diacritics (e.g. \"Ệ\", \"Ặ\", \"Ỗ\") not clipped at line-height used in headings and chips on Windows, macOS, Android, iOS",
+      "method": "Manual visual check of a diacritic specimen page",
+      "evidence_type": "LIVE",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-AC-PERF-01",
+      "area": "Performance",
+      "criterion": "Initial route budget",
+      "measure": "Marketplace entry JS <= 200 KB gzip excluding lazy portals (baseline to be measured in UX-02); LCP <= 2.5 s on simulated 4G for /events; CLS <= 0.1",
+      "method": "Lighthouse CI or Playwright tracing (tooling decision)",
+      "evidence_type": "MOCKED",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-AC-PERF-02",
+      "area": "Performance",
+      "criterion": "Scanner responsiveness",
+      "measure": "Scan-to-result render <= 300 ms after server response; viewfinder frame rate usable on a mid-range Android phone",
+      "method": "Manual device test",
+      "evidence_type": "LIVE",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-AC-VIS-01",
+      "area": "Visual regression",
+      "criterion": "Stable screenshots for critical screens",
+      "measure": "Baseline screenshots for catalog, event detail, checkout, result states, my tickets, ticket QR, studio overview, admin payments, scanner result states at 390 and 1280; diff threshold 0.2 percent",
+      "method": "Playwright toHaveScreenshot against mocked data",
+      "evidence_type": "MOCKED",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-AC-INT-01",
+      "area": "Integration",
+      "criterion": "Critical journeys pass against the real backend",
+      "measure": "Register-verify, reserve-pay(MOCK)-receive ticket, transfer, waitlist offer, organizer create-publish, device register-revoke, admin lookup run against Docker stack with seeded dataset",
+      "method": "Playwright live specs (existing live harness)",
+      "evidence_type": "LIVE",
+      "priority": "Must"
+    },
+    {
+      "id": "UX-AC-BROW-01",
+      "area": "Compatibility",
+      "criterion": "Supported browsers",
+      "measure": "Latest two versions of Chrome, Edge, Firefox, Safari (iOS 16+), Samsung Internet; scanner PWA verified on Android Chrome and iOS Safari",
+      "method": "Manual matrix",
+      "evidence_type": "LIVE",
+      "priority": "Should"
+    },
+    {
+      "id": "UX-AC-USAB-01",
+      "area": "Usability",
+      "criterion": "Task success in moderated test (needs real participants)",
+      "measure": ">= 5 participants per persona group; buyer completes reserve+pay(MOCK)+find QR in <= 3 min with >= 90 percent success; organizer creates and publishes an event unaided; gate operator classifies 20 scripted scans with 100 percent correct admit/deny decisions",
+      "method": "Moderated usability sessions",
+      "evidence_type": "USER-RESEARCH",
+      "priority": "Should"
+    }
+  ]
+}

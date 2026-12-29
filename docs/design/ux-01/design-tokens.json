@@ -1,0 +1,457 @@
+{
+  "$description": "EventHub design tokens - PROPOSAL (UX-01). Brand blue kept from current UI (#4353ff) pending decision D-UX-02. Contrast ratios computed with the WCAG 2.x relative-luminance formula in the generator script; they are not a substitute for manual review.",
+  "$version": "0.1.0-proposal",
+  "color": {
+    "brand": {
+      "50": "#eef1ff",
+      "100": "#dfe4ff",
+      "200": "#c3cbff",
+      "300": "#9aa6ff",
+      "400": "#6d7cff",
+      "500": "#4353ff",
+      "600": "#3340e6",
+      "700": "#2a34bd",
+      "800": "#252d94",
+      "900": "#1f2670"
+    },
+    "neutral": {
+      "0": "#ffffff",
+      "25": "#f8fafc",
+      "50": "#f1f5f9",
+      "100": "#e2e8f0",
+      "200": "#cbd5e1",
+      "300": "#94a3b8",
+      "500": "#64748b",
+      "600": "#475569",
+      "700": "#334155",
+      "800": "#1e293b",
+      "900": "#0f172a"
+    },
+    "semantic": {
+      "success": {
+        "bg": "#ecfdf3",
+        "border": "#a6f4c5",
+        "fg": "#067647",
+        "solid": "#067647",
+        "onSolid": "#ffffff"
+      },
+      "warning": {
+        "bg": "#fffaeb",
+        "border": "#fedf89",
+        "fg": "#93370d",
+        "solid": "#b54708",
+        "onSolid": "#ffffff"
+      },
+      "danger": {
+        "bg": "#fef3f2",
+        "border": "#fecdca",
+        "fg": "#b42318",
+        "solid": "#d92d20",
+        "onSolid": "#ffffff"
+      },
+      "info": {
+        "bg": "#eef1ff",
+        "border": "#c3cbff",
+        "fg": "#2a34bd",
+        "solid": "#4353ff",
+        "onSolid": "#ffffff"
+      },
+      "neutral": {
+        "bg": "#f1f5f9",
+        "border": "#cbd5e1",
+        "fg": "#334155",
+        "solid": "#475569",
+        "onSolid": "#ffffff"
+      }
+    },
+    "role": {
+      "text": {
+        "default": "#0f172a",
+        "muted": "#475569",
+        "inverse": "#ffffff",
+        "link": "#3340e6"
+      },
+      "surface": {
+        "page": "#f8fafc",
+        "card": "#ffffff",
+        "sunken": "#f1f5f9",
+        "overlay": "rgba(15,23,42,0.5)"
+      },
+      "border": {
+        "default": "#cbd5e1",
+        "strong": "#94a3b8",
+        "input": "#64748b",
+        "focus": "#3340e6",
+        "_note": "default/strong are decorative dividers only (below 3:1 on white: 1.48 and 2.56). Any border that is the sole visual identification of a control (inputs, checkboxes, unselected radio) MUST use border.input."
+      },
+      "action": {
+        "primary": "#4353ff",
+        "primaryHover": "#3340e6",
+        "primaryActive": "#2a34bd",
+        "dangerSolid": "#d92d20"
+      }
+    },
+    "rules": [
+      "Never convey state by color alone: every status pairs color with a text label and an icon (ui-state-matrix.csv).",
+      "Muted text uses neutral.600 by default; neutral.500 passes 4.5:1 on white (4.76) but not on surface.sunken, so do not use it there.",
+      "Scanner result cards use the solid variants with white text."
+    ]
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": "system-ui stack by default: \"Segoe UI\", system-ui, -apple-system, Roboto, \"Helvetica Neue\", Arial, sans-serif; candidate self-hosted families to EVALUATE (Vietnamese subset required): Inter, Be Vietnam Pro, Plus Jakarta Sans",
+      "mono": "ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+    },
+    "scale": {
+      "xs": {
+        "size": 12,
+        "line": 16
+      },
+      "sm": {
+        "size": 14,
+        "line": 20
+      },
+      "base": {
+        "size": 16,
+        "line": 24
+      },
+      "lg": {
+        "size": 18,
+        "line": 28
+      },
+      "xl": {
+        "size": 20,
+        "line": 28
+      },
+      "2xl": {
+        "size": 24,
+        "line": 32
+      },
+      "3xl": {
+        "size": 30,
+        "line": 38
+      },
+      "4xl": {
+        "size": 36,
+        "line": 44
+      },
+      "display": {
+        "size": 48,
+        "line": 56
+      }
+    },
+    "scannerScale": {
+      "resultTitle": {
+        "size": 40,
+        "line": 44,
+        "weight": 800
+      },
+      "resultDetail": {
+        "size": 20,
+        "line": 28
+      },
+      "meta": {
+        "size": 14,
+        "line": 20
+      }
+    },
+    "weight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "rules": [
+      "Minimum rendered text size 12px; body 14-16px.",
+      "Line height at least 1.4 for body to keep Vietnamese stacked diacritics from clipping.",
+      "Tabular figures for money, countdowns and counters."
+    ]
+  },
+  "spacing": {
+    "unit": 4,
+    "scale": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      80
+    ]
+  },
+  "radius": {
+    "sm": 6,
+    "md": 10,
+    "lg": 14,
+    "xl": 20,
+    "full": 9999
+  },
+  "elevation": {
+    "0": "none",
+    "1": "0 1px 2px rgba(15,23,42,0.06)",
+    "2": "0 4px 12px rgba(15,23,42,0.08)",
+    "3": "0 12px 32px rgba(15,23,42,0.14)"
+  },
+  "breakpoints": {
+    "minSupportedWidth": 320,
+    "sm": 640,
+    "md": 768,
+    "lg": 1024,
+    "xl": 1280,
+    "2xl": 1536,
+    "note": "Matches Tailwind defaults so no config divergence. Mobile-first."
+  },
+  "layout": {
+    "contentMax": 1280,
+    "readingMax": 720,
+    "gutter": {
+      "base": 16,
+      "md": 24,
+      "lg": 32
+    },
+    "sidebar": {
+      "studio": 248,
+      "admin": 248,
+      "collapsed": 72
+    },
+    "headerHeight": {
+      "base": 56,
+      "md": 64
+    },
+    "touchTargetMin": 44,
+    "touchTargetScanner": 56
+  },
+  "motion": {
+    "duration": {
+      "instant": 80,
+      "fast": 140,
+      "base": 200,
+      "slow": 320
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "enter": "cubic-bezier(0, 0, 0, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "rules": [
+      "Honor prefers-reduced-motion: replace transforms with opacity or remove.",
+      "No auto-playing motion longer than 5 s without pause (WCAG 2.2.2); scanner scan-line animation must stop under reduced motion."
+    ]
+  },
+  "focus": {
+    "width": 2,
+    "offset": 2,
+    "color": "#3340e6",
+    "rule": ":focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }; never remove outline without an equal-or-stronger replacement; focus not obscured by sticky header (WCAG 2.2 2.4.11) - use scroll-padding-top equal to header height."
+  },
+  "zIndex": {
+    "base": 0,
+    "sticky": 20,
+    "drawer": 40,
+    "dialog": 50,
+    "toast": 60
+  },
+  "contrast_checks": [
+    {
+      "pair": "text on page (neutral.900 / neutral.25)",
+      "fg": "#0f172a",
+      "bg": "#f8fafc",
+      "ratio": 17.06,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "muted text (neutral.600 / white)",
+      "fg": "#475569",
+      "bg": "#ffffff",
+      "ratio": 7.58,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "muted text (neutral.500 / white)",
+      "fg": "#64748b",
+      "bg": "#ffffff",
+      "ratio": 4.76,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "placeholder (neutral.500 / white)",
+      "fg": "#64748b",
+      "bg": "#ffffff",
+      "ratio": 4.76,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "link / brand text (brand.600 / white)",
+      "fg": "#3340e6",
+      "bg": "#ffffff",
+      "ratio": 6.96,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "brand.500 text on white",
+      "fg": "#4353ff",
+      "bg": "#ffffff",
+      "ratio": 5.36,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "primary button (white / brand.500)",
+      "fg": "#ffffff",
+      "bg": "#4353ff",
+      "ratio": 5.36,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "primary button hover (white / brand.600)",
+      "fg": "#ffffff",
+      "bg": "#3340e6",
+      "ratio": 6.96,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "focus ring brand.600 vs white (non-text)",
+      "fg": "#3340e6",
+      "bg": "#ffffff",
+      "ratio": 6.96,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "pair": "focus ring brand.600 vs neutral.25 (non-text)",
+      "fg": "#3340e6",
+      "bg": "#f8fafc",
+      "ratio": 6.65,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "pair": "input border neutral.500 vs white (non-text; the proposed border.input token)",
+      "fg": "#64748b",
+      "bg": "#ffffff",
+      "ratio": 4.76,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "pair": "success chip text (fg / bg)",
+      "fg": "#067647",
+      "bg": "#ecfdf3",
+      "ratio": 5.4,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "success solid (white / solid)",
+      "fg": "#ffffff",
+      "bg": "#067647",
+      "ratio": 5.69,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "warning chip text (fg / bg)",
+      "fg": "#93370d",
+      "bg": "#fffaeb",
+      "ratio": 7.21,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "warning solid (white / solid)",
+      "fg": "#ffffff",
+      "bg": "#b54708",
+      "ratio": 5.43,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "danger chip text (fg / bg)",
+      "fg": "#b42318",
+      "bg": "#fef3f2",
+      "ratio": 6.05,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "danger solid (white / solid)",
+      "fg": "#ffffff",
+      "bg": "#d92d20",
+      "ratio": 4.83,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "info chip text (fg / bg)",
+      "fg": "#2a34bd",
+      "bg": "#eef1ff",
+      "ratio": 8.03,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "info solid (white / solid)",
+      "fg": "#ffffff",
+      "bg": "#4353ff",
+      "ratio": 5.36,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "neutral chip text (fg / bg)",
+      "fg": "#334155",
+      "bg": "#f1f5f9",
+      "ratio": 9.45,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "neutral solid (white / solid)",
+      "fg": "#ffffff",
+      "bg": "#475569",
+      "ratio": 7.58,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "scanner ACCEPTED (white / #067647)",
+      "fg": "#ffffff",
+      "bg": "#067647",
+      "ratio": 5.69,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "scanner REJECT (white / #b42318)",
+      "fg": "#ffffff",
+      "bg": "#b42318",
+      "ratio": 6.57,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "scanner UNCONFIRMED (white / #b54708)",
+      "fg": "#ffffff",
+      "bg": "#b54708",
+      "ratio": 5.43,
+      "required": 4.5,
+      "pass": true
+    }
+  ],
+  "contrast_summary": {
+    "total": 24,
+    "failed": []
+  }
+}
