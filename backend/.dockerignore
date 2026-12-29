@@ -1,0 +1,21 @@
+**/target
+**/.git
+**/.idea
+**/*.log
+**/.env
+**/.env.*
+**/keys/
+**/*.pem
+# QA / backup / credential artifacts (INFRA-CLEANUP)
+**/tmp
+**/output
+**/test-results
+**/*.p12
+**/*.jks
+**/*.key
+**/*.dump
+**/*.bak
+**/*.har
+**/*.trace
+**/*.zip
+**/*.tgz
