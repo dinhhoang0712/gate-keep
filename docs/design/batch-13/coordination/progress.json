@@ -1,0 +1,115 @@
+{
+  "batch": "BATCH-13",
+  "checkpoint": "CP-02",
+  "updatedAt": "2026-12-17",
+  "targetState": "FE_COORDINATION_READY",
+  "state": "FE_COORDINATION_READY_TL_CONFIRMED",
+  "notes": "TL confirmed CP-00. Gaps verified against BA/code. No backend/frontend source changed, no tests run, nothing committed or deployed.",
+  "baseline": {
+    "devTicketingImage": "ticketing-platform:b08",
+    "devTicketingFlywayMax": 26,
+    "devIdentityImage": "identity-service:dev-rev2",
+    "devIdentityFlywayMax": 8,
+    "devAuditImage": "audit-service:b08",
+    "devAuditFlywayMax": 4,
+    "workingTreeTicketingMigrationMax": 29,
+    "uncommittedEntries": 105,
+    "evidence": "docker ps; flyway_schema_history read-only query; anonymous probes via :5173 (VERIFIED 2026-12-17)"
+  },
+  "sessions": {
+    "COORDINATOR": "ACTIVE",
+    "DESIGN": "APPROVED_TO_START (Phase 02A docs only until IA+wireframe approved)",
+    "PUBLIC": "PLANNED",
+    "CHECKIN": "PLANNED",
+    "ORGANIZER": "PLANNED",
+    "ADMIN": "PLANNED",
+    "BE-SUPPORT": "NOT_OPENED"
+  },
+  "gaps": {
+    "total": 15,
+    "resolved": 0,
+    "byStatus": {
+      "VERIFIED_NOT_BACKEND_GAP": [
+        "GAP-01",
+        "GAP-08"
+      ],
+      "VERIFIED_MANDATORY_BACKEND_WP_READY": [
+        "GAP-03",
+        "GAP-11"
+      ],
+      "OPTIONAL_OR_NOT_REQUIRED": [
+        "GAP-02",
+        "GAP-06",
+        "GAP-07",
+        "GAP-10"
+      ],
+      "OUT_OF_SCOPE": [
+        "GAP-09"
+      ],
+      "DECIDED": [
+        "GAP-04"
+      ],
+      "OPEN_UNVERIFIED": [
+        "GAP-05",
+        "GAP-13"
+      ],
+      "OPEN_DOCS": [
+        "GAP-12",
+        "GAP-15"
+      ],
+      "OPEN_ENV_TL": [
+        "GAP-14"
+      ]
+    },
+    "runtimeVerifiedWithToken": "NOT_EXECUTED",
+    "newFromDesign": [
+      "GAP-20",
+      "GAP-21",
+      "GAP-22",
+      "GAP-23",
+      "GAP-24"
+    ],
+    "fixImplemented": [
+      "GAP-03",
+      "GAP-11",
+      "GAP-12"
+    ]
+  },
+  "decisionsAwaitingTL": [
+    "Confirm BA reading for GAP-08/GAP-01",
+    "Authorize start of WP-BE-01/02 while tree is dirty",
+    "Dev Upgrade V27-V29 schedule (deployment control)"
+  ],
+  "qualityGates": "NOT_EXECUTED",
+  "nextTicketingMigrationNumber": "V30 (not allocated; reconfirm in migration-register.md)",
+  "workPackages": {
+    "WP-BE-01": "FIX_IMPLEMENTED (focused tests pass on copy; not committed/deployed; FE not integrated)",
+    "WP-BE-02": "FIX_IMPLEMENTED (focused tests pass on copy; no PostgreSQL IT; not committed/deployed; FE not integrated)",
+    "WP-BE-03": "PLANNED (GAP-20 offline designation for Organizer; needs ownership check first)"
+  },
+  "decisionsRecorded": [
+    "DEC-C01",
+    "DEC-C02",
+    "DEC-C03",
+    "DEC-C04",
+    "DEC-C05",
+    "DEC-C06",
+    "DEC-C07"
+  ],
+  "coordinatorRole": "SESSION-FULLSTACK-COORDINATOR (expanded from FE-COORDINATOR; backend, frontend, infrastructure, integration)",
+  "readiness": {
+    "R1_dto_contract_review": "PARTIAL (docs/api README rewritten from controllers; DTO field-level review pending)",
+    "R2_authz_matrix": "NOT_EXECUTED",
+    "R3_kafka_outbox": "NOT_EXECUTED",
+    "R4_runtime_with_token": "BLOCKED (needs test accounts)",
+    "R5_dev_upgrade_inventory": "NOT_EXECUTED",
+    "R6_wp_be": "BLOCKED (awaiting TL authorization)"
+  },
+  "hub": "README.md",
+  "sessionsLive": {
+    "DESIGN (BATCH-13 UX [8dce2d])": "Phase 02 docs 10/10 written, awaiting INFORMATION_ARCHITECTURE_REVIEW; no source changes",
+    "BATCH-09 [dd4088]": "idle; READY_FOR_INTEGRATED_BACKEND_VERIFICATION; no file overlap with WP-BE-01/02",
+    "Local-first [838d0a]": "not owner of Dev Upgrade V27-V29",
+    "Dev Upgrade owner": "UNKNOWN - ask TL"
+  }
+}

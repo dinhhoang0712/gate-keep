@@ -1,0 +1,47 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="motion-tokens.css"><script src="demo.js"></script><title>Demo: kết quả check-in</title>
+<style>
+.res{border-radius:16px;padding:20px;background:#fff;min-height:220px;text-align:center;position:relative;overflow:hidden}
+.res .ic{font-size:3.5rem;line-height:1} .res h2{font-size:1.75rem;margin:8px 0}.res p{margin:4px 0;font-size:1.05rem}
+.res .chip{display:inline-block;margin-top:8px;font-size:.9rem;font-weight:700;border:2px solid currentColor;border-radius:999px;padding:2px 12px}
+.idle{border:2px dashed var(--ink-200);color:var(--ink-600);display:grid;place-items:center}
+/* ADMIT: solid frame, check, one settle-pop */
+.res[data-o=admit]{border:6px solid var(--ok);background:var(--ok-bg);color:#0b4f2c;animation:pop var(--dur-base) var(--ease-emphasis)}
+@keyframes pop{from{opacity:0;transform:scale(calc(1 - .06*var(--motion-scale)))}to{opacity:1;transform:none}}
+/* PROVISIONAL: dashed + diagonal stripes, clock, slow fade (no pop) */
+.res[data-o=prov]{border:5px dashed var(--info);color:#12307a;background:repeating-linear-gradient(135deg,var(--info-bg) 0 14px,#fff 14px 28px);animation:fadeslow var(--dur-deliberate) var(--ease-standard)}
+@keyframes fadeslow{from{opacity:0}to{opacity:1}}
+/* DENY: heavy solid frame + X, two-step horizontal nudge */
+.res[data-o=deny]{border:10px solid var(--err);background:var(--err-bg);color:#7a1511;animation:nudge var(--dur-slow) var(--ease-standard)}
+@keyframes nudge{0%{transform:translateX(0)}25%{transform:translateX(calc(-8px*var(--motion-scale)))}60%{transform:translateX(calc(6px*var(--motion-scale)))}100%{transform:none}}
+/* DUPLICATE: double frame + stacked-tickets icon, two border pulses */
+.res[data-o=dup]{border:8px double var(--warn);background:var(--warn-bg);color:#5e3800;animation:pulse2 900ms var(--ease-standard)}
+@keyframes pulse2{0%,50%,100%{box-shadow:0 0 0 0 rgb(138 83 0/0)}25%,75%{box-shadow:0 0 0 calc(10px*var(--motion-scale)) rgb(138 83 0/.35)}}
+@media (prefers-reduced-motion:reduce){.res{animation:none!important}}
+html[data-force-reduce=true] .res{animation:none!important}
+.opts label{display:flex;gap:6px;align-items:center;min-height:44px}
+#log{font-size:.85rem;color:var(--ink-600)}
+</style></head><body><main>
+<h1>Kết quả check-in: 4 trạng thái</h1><p class="lead">Mỗi trạng thái khác nhau về hình khung, biểu tượng, chữ và kiểu chuyển động; không chỉ màu. Rung và âm thanh là tùy chọn, mặc định tắt.</p>
+<div class="panel row opts"><label><input type="checkbox" id="hap"> Rung (navigator.vibrate)</label><label><input type="checkbox" id="aud"> Âm báo ngắn</label><span class="note" id="hs"></span></div>
+<div class="panel row"><button class="primary" data-o="admit">Cho vào (ACCEPTED)</button><button data-o="prov">Tạm cho vào (PROVISIONAL)</button><button data-o="deny">Không cho vào (INVALID)</button><button data-o="dup">Đã dùng (DUPLICATE)</button><button data-o="idle">Xóa</button></div>
+<div id="slotA" role="alert" class="sr-only"></div><div id="slotP" role="status" class="sr-only"></div>
+<section class="res idle" id="res" data-o="idle">Sẵn sàng quét</section>
+<p id="log">Nhật ký phản hồi: </p>
+<script>
+const O={
+ admit:{ic:'✓',h:'CHO VÀO',p:'Lượt vào số 3',chip:'Máy chủ đã xác nhận',vib:[80],tone:[[880,90]],live:'A',say:'Cho vào. Lượt vào số 3.'},
+ prov:{ic:'◔',h:'TẠM CHO VÀO',p:'TẠM THỜI. Chưa được máy chủ xác nhận',chip:'Sẽ đồng bộ khi có mạng',vib:[50,70,50],tone:[[520,70],[520,70]],live:'P',say:'Tạm cho vào. Chưa được máy chủ xác nhận.'},
+ deny:{ic:'✕',h:'KHÔNG CHO VÀO',p:'Mã không hợp lệ. Quét lại.',chip:'Máy chủ đã xác nhận',vib:[320],tone:[[180,320]],live:'A',say:'Không cho vào. Mã không hợp lệ.'},
+ dup:{ic:'⧉',h:'VÉ ĐÃ DÙNG',p:'Vé đã dùng hết lượt vào. Gọi ban tổ chức nếu khách phản đối.',chip:'Máy chủ đã xác nhận',vib:[90,60,90,60,90],tone:[[440,80],[440,80],[440,80]],live:'A',say:'Vé đã dùng hết lượt vào. Không cho vào.'}};
+const res=document.getElementById('res'),logEl=document.getElementById('log');let ac;
+function beep(seq){if(!document.getElementById('aud').checked)return'âm: tắt';ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;
+ seq.forEach(([f,ms])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.start(t);o.stop(t+ms/1000+.02);t+=ms/1000+.06});return'âm: '+seq.map(s=>s[0]+'Hz').join('+')}
+function vib(p){if(!document.getElementById('hap').checked)return'rung: tắt';if(!navigator.vibrate)return'rung: thiết bị không hỗ trợ (bỏ qua êm)';navigator.vibrate(p);return'rung: ['+p+']ms'}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;
+ res.classList.remove('idle');res.removeAttribute('class');void res.offsetWidth;
+ if(k==='idle'){res.className='res idle';res.dataset.o='idle';res.textContent='Sẵn sàng quét';return}
+ const d=O[k];res.className='res';res.dataset.o=k;res.setAttribute('data-authoritative',k==='prov'?'false':'true');
+ res.innerHTML='<div class="ic" aria-hidden="true">'+d.ic+'</div><h2>'+d.h+'</h2><p>'+d.p+'</p><span class="chip">'+d.chip+'</span>';
+ const slot=document.getElementById('slot'+d.live);slot.textContent='';setTimeout(()=>slot.textContent=d.say,30);
+ logEl.textContent='Nhật ký phản hồi: '+k+' · '+vib(d.vib)+' · '+beep(d.tone)});
+</script></main></body></html>

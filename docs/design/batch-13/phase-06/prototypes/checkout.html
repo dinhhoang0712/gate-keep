@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thanh toán — EventHub</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<style>
+.progress{display:flex;gap:.5rem;align-items:center;margin:1.5rem 0 .5rem;font-size:var(--text-sm);flex-wrap:wrap}
+.progress li{display:flex;align-items:center;gap:.5rem;color:var(--color-ink-600);font-weight:500;list-style:none}
+.progress .n{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;border:1.5px solid var(--color-ink-300);font-weight:700;font-size:.8rem;background:#fff}
+.progress .done .n{background:var(--color-brand-600);border-color:var(--color-brand-600);color:#fff}
+.progress .cur{color:var(--color-ink-950);font-weight:700}.progress .cur .n{background:var(--color-accent-400);border-color:var(--color-accent-500);color:var(--color-ink-950)}
+.progress .bar{width:2.5rem;height:2px;background:var(--color-ink-300);border-radius:2px}
+.co{display:grid;grid-template-columns:minmax(0,1fr) 25rem;gap:2rem;align-items:start;margin-top:1rem}
+.hold{display:flex;gap:1rem;align-items:center;padding:1rem 1.25rem;background:var(--color-accent-50);border:1px solid var(--color-accent-200);border-radius:var(--radius-xl)}
+.ring{position:relative;flex:none;width:4.25rem;height:4.25rem}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:var(--color-accent-200)}.ring .pg{stroke:var(--color-accent-700);stroke-linecap:round}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 .95rem var(--font-mono);color:var(--color-accent-700);font-variant-numeric:tabular-nums}
+.sec{padding:1.5rem;display:grid;gap:1.1rem}
+.sec h2{font:650 1.15rem var(--font-sans);letter-spacing:0;display:flex;gap:.6rem;align-items:center}
+.sec h2 .num{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--color-brand-50);color:var(--color-brand-700);font-size:.85rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.pay{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.1rem;border:2px solid var(--color-brand-500);background:var(--color-brand-50);border-radius:var(--radius-lg)}
+.pay .radio{flex:none;width:1.3rem;height:1.3rem;border-radius:50%;border:2px solid var(--color-brand-600);display:grid;place-items:center;margin-top:.15rem}
+.pay .radio::after{content:"";width:.65rem;height:.65rem;border-radius:50%;background:var(--color-brand-600)}
+.pay>div{flex:1 1 11rem;min-width:0}.pay .badge{order:3}
+.pay.off{border:1.5px dashed var(--color-ink-300);background:var(--color-ink-50);color:var(--color-ink-600)}
+.pay.off .radio{border-color:var(--color-ink-400)}.pay.off .radio::after{display:none}
+.summary{position:sticky;top:5.5rem;overflow:hidden}
+.mini{display:grid;grid-template-columns:5.5rem 1fr;gap:.9rem;padding:1.1rem 1.35rem;align-items:center}
+.mini .banner{border-radius:var(--radius-md);aspect-ratio:1}
+.lines{padding:0 1.35rem;display:grid;gap:.7rem;font-size:var(--text-sm)}
+.lines div{display:flex;justify-content:space-between;gap:1rem}
+.lines .tot{border-top:1px dashed var(--color-ink-300);padding-top:.9rem;margin-top:.2rem;font-size:var(--text-base);font-weight:700;align-items:baseline}
+.lines .tot b{font:650 1.6rem var(--font-display)}
+.summary .cta{padding:1.25rem 1.35rem;display:grid;gap:.75rem}
+@media (max-width:64rem){.co{grid-template-columns:1fr}.summary{position:static}}
+@media (max-width:40rem){.two{grid-template-columns:1fr}.progress .bar{width:1rem}.progress .lbl{display:none}.progress .cur .lbl{display:inline}}
+</style></head>
+<body class=""><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5A2 2 0 0 1 6 5.5h12a2 2 0 0 1 2 2V10a2 2 0 0 0 0 4v2.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V14a2 2 0 0 0 0-4z"/><path d="M14.5 6v2M14.5 11v2M14.5 16v2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 2.8 7.4 7 9 4.2-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16M4 12h16"/></symbol><symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 8.8A10 10 0 0 0 3 12M5.8 15.3a9 9 0 0 1 4.2-2.4M15 12.6a9 9 0 0 1 3.2 2.7M12 19.5v.1M16.5 9.2A13 13 0 0 1 21 12"/></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10.5h.1M11 10.5h.1M15 10.5h.1M7.5 14h9"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4 10 14M20 4l-6.5 16-3.5-6-6-3.5z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3.5 9h17M12 9c-2.5 0-4-1-4-2.5S9.5 4 12 9zm0 0c2.5 0 4-1 4-2.5S14.5 4 12 9z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V5M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.1M17.5 12h.1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.1M4.5 12h.1M4.5 17h.1"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol><symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="5" r="1.8"/><path d="m8 21 3-6-2-3 3-3 3 3 3 1M11 9l-4 1.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 6.5 17.5 3l3.5 3.5L17.5 10zM14 6.5 7 13.5c-1 1-1 2.4-1.6 4.2-.4 1.2-1.4 1.8-2.4 2.3 3.2.8 6.5-.1 8-1.9 1.4-1.7 1.4-2.6 2.5-3.7L17.5 10"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 4.5h10a2 2 0 0 1 2 2v1.5H10M8 4.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8M8 4.5V18"/></symbol></svg>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><b>Event<i>Hub</i></b></a><nav class="nav" aria-label="Chính">
+      <a href="index.html" >Khám phá</a>
+      <a href="tickets.html" >Vé của tôi</a>
+      <a href="#">Chính sách</a></nav><span style="flex:1"></span><div class="header-actions"><a class="icon-btn" href="#" aria-label="Thông báo"><svg class="ico " aria-hidden="true"><use href="#i-bell"/></svg></a><span class="avatar" aria-label="Tài khoản Nguyễn Minh Anh">MA</span></div></div></header>
+<main id="main" class="wrap">
+ <ol class="progress" aria-label="Các bước" style="padding:0">
+  <li class="done"><span class="n"><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="lbl">Chọn vé</span></li><span class="bar"></span>
+  <li class="cur" aria-current="step"><span class="n">2</span><span class="lbl">Thanh toán</span></li><span class="bar"></span>
+  <li><span class="n">3</span><span class="lbl">Nhận vé</span></li></ol>
+ <h1 style="margin-top:1rem">Hoàn tất đơn hàng</h1>
+ <div class="co">
+  <div class="stack" style="gap:1.25rem">
+   <div class="hold" role="status"><div class="ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="27"/><circle class="pg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="30"/></svg><b>09:42</b></div>
+    <div><b>Vé đang được giữ cho bạn</b><p style="font-size:var(--text-sm);color:var(--color-ink-700)">Còn <b>9 phút 42 giây</b> để thanh toán. Hết giờ, vé tự động được trả lại.</p></div></div>
+   <section class="card sec" aria-labelledby="s1"><h2 id="s1"><span class="num">1</span>Thông tin người nhận vé</h2>
+    <div class="two"><div class="field"><label for="n">Họ và tên</label><input id="n" class="input" value="Nguyễn Minh Anh" autocomplete="name"></div>
+    <div class="field"><label for="m">Email nhận vé</label><input id="m" class="input" type="email" value="minh.anh@example.com" autocomplete="email"><span class="hint">Vé và mã QR cũng nằm trong mục “Vé của tôi”.</span></div></div></section>
+   <section class="card sec" aria-labelledby="s2"><h2 id="s2"><span class="num">2</span>Mã giảm giá</h2>
+    <div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1"><label class="sr-only" for="c">Mã giảm giá</label><input id="c" class="input" placeholder="Nhập mã giảm giá"></div><button class="btn btn-secondary">Áp dụng</button></div></section>
+   <section class="card sec" aria-labelledby="s3"><h2 id="s3"><span class="num">3</span>Phương thức thanh toán</h2>
+    <div class="pay" role="radio" aria-checked="true"><span class="radio"></span><div><b>Thanh toán thử nghiệm</b><p style="font-size:var(--text-sm);color:var(--color-ink-700)">Mô phỏng thanh toán thành công. Chưa phát sinh giao dịch thật, không trừ tiền.</p></div><span class="badge b-info" style="margin-left:auto;white-space:nowrap"><svg class="ico " aria-hidden="true"><use href="#i-info"/></svg>Thử nghiệm</span></div>
+    <div class="pay off" role="radio" aria-checked="false" aria-disabled="true"><span class="radio"></span><div><b>Cổng thanh toán trực tuyến</b><p style="font-size:var(--text-sm)">Chưa mở ở phiên bản thử nghiệm.</p></div><span class="badge b-neutral" style="margin-left:auto"><svg class="ico " aria-hidden="true"><use href="#i-lock"/></svg>Chưa mở</span></div></section>
+  </div>
+  <aside class="card summary" aria-labelledby="os"><div class="mini"><div class="banner"><img src="assets/02b18aeb-67ab-479f-bd8f-21a9dcda758e.jpg" alt="" width="400" height="400"></div><div><h2 id="os" style="font:650 1rem/1.4rem var(--font-display)">Đêm nhạc Hà Nội Live 2027</h2><p class="meta" style="margin-top:.3rem"><svg class="ico sm" aria-hidden="true"><use href="#i-calendar"/></svg><span>16:09 · Chủ nhật, 10/01/2027</span></p></div></div>
+   <div class="lines"><div><span>Vé Tiêu chuẩn × 2</span><span>10.000 ₫</span></div><div><span>Giảm giá</span><span>0 ₫</span></div><div class="tot"><span>Tổng cộng</span><b>10.000 ₫</b></div></div>
+   <div class="cta"><button class="btn btn-primary btn-lg btn-block"><svg class="ico sm" aria-hidden="true"><use href="#i-lock"/></svg>Thanh toán thử nghiệm</button><a class="btn btn-ghost btn-block" href="event.html">Quay lại chọn vé</a>
+   <p class="hint">Bằng việc tiếp tục, bạn đồng ý với chính sách vé và hoàn tiền.</p></div></aside>
+ </div></main><footer class="site-footer"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo-mark-light.svg" alt=""><b>Event<i>Hub</i></b></a>
+  <p>Thanh toán thử nghiệm: chưa phát sinh giao dịch thật.</p>
+  <nav aria-label="Chân trang" class="row" style="gap:1.25rem"><a href="#">Chính sách vé và hoàn tiền</a><a href="#">Liên hệ</a></nav>
+</div></footer>
+</body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đêm nhạc Hà Nội Live 2027 — EventHub</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<style>
+.hero-img{border-radius:var(--radius-2xl);box-shadow:var(--shadow-raised)}
+.hero-img.banner::after{background:linear-gradient(180deg,transparent 70%,rgb(4 30 37/.35))}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:2.5rem;align-items:start;margin-top:1rem}
+.title-row{display:flex;gap:1.25rem;align-items:flex-start;margin-top:1.75rem}
+.title-row .date-tab{flex:none;min-width:4.25rem;box-shadow:var(--shadow-card);border:1px solid var(--color-ink-200);border-top:5px solid var(--color-accent-400);padding:.55rem .7rem}
+.title-row .date-tab b{font-size:2rem}
+.title-row h1{font-size:2.5rem;line-height:3rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.5rem}
+.fact{display:flex;gap:.9rem;padding:1rem 1.1rem;align-items:flex-start}
+.fact .ico-wrap{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:var(--radius-md);background:var(--color-brand-50);color:var(--color-brand-700)}
+.fact b{display:block;font-size:var(--text-sm)}
+.fact span{font-size:var(--text-sm);color:var(--color-ink-600)}
+.prose{max-width:42rem;display:grid;gap:1rem;color:var(--color-ink-800)}
+.prose ul{margin:0;padding-left:1.2rem;display:grid;gap:.35rem}
+.panel{position:sticky;top:5.5rem;overflow:hidden}
+.panel-head{padding:1.15rem 1.35rem;background:var(--color-brand-900);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.panel-head h2{font:650 1.125rem var(--font-display);color:#fff}
+.tt{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;padding:1.05rem 1.35rem;border-bottom:1px dashed var(--color-ink-300);align-items:center}
+.tt:last-of-type{border-bottom:0}
+.tt .name{font-weight:600}
+.tt .price{font:650 1.05rem var(--font-display);font-variant-numeric:lining-nums}
+.tt .sub{grid-column:1/2;font-size:var(--text-xs);color:var(--color-ink-500);display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.tt[data-soldout] .name,.tt[data-soldout] .price{color:var(--color-ink-500)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--color-ink-300);border-radius:var(--radius-md);background:#fff}
+.stepper button{width:2.5rem;height:2.5rem;border:0;background:transparent;color:var(--color-ink-800);cursor:pointer;display:grid;place-items:center;border-radius:var(--radius-md)}
+.stepper button:hover{background:var(--color-ink-100)}
+.stepper output{min-width:2rem;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.stepper button[disabled]{color:var(--color-ink-400);cursor:not-allowed}
+.tt.sel{background:var(--color-brand-50)}
+.sum{padding:1.15rem 1.35rem;border-top:1px solid var(--color-ink-200);background:var(--color-ink-50);display:grid;gap:.8rem}
+.sum .total{display:flex;justify-content:space-between;align-items:baseline}
+.sum .total b{font:650 1.6rem var(--font-display)}
+.mbar{display:none}
+@media (max-width:64rem){.layout{grid-template-columns:1fr}.panel{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:1rem;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:#fff;border-top:1px solid var(--color-ink-200);box-shadow:0 -8px 24px -12px rgb(27 24 20/.25)}.mbar b{font:650 1.25rem var(--font-display)}.mbar small{display:block;font-size:.75rem;color:var(--color-ink-600)}body{padding-bottom:5rem}.facts{grid-template-columns:1fr}}
+@media (max-width:48rem){.title-row h1{font-size:1.75rem;line-height:2.2rem}.title-row{gap:.8rem}.hero-img{border-radius:var(--radius-lg);aspect-ratio:16/9}}
+</style></head>
+<body class=""><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5A2 2 0 0 1 6 5.5h12a2 2 0 0 1 2 2V10a2 2 0 0 0 0 4v2.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V14a2 2 0 0 0 0-4z"/><path d="M14.5 6v2M14.5 11v2M14.5 16v2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 2.8 7.4 7 9 4.2-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16M4 12h16"/></symbol><symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 8.8A10 10 0 0 0 3 12M5.8 15.3a9 9 0 0 1 4.2-2.4M15 12.6a9 9 0 0 1 3.2 2.7M12 19.5v.1M16.5 9.2A13 13 0 0 1 21 12"/></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10.5h.1M11 10.5h.1M15 10.5h.1M7.5 14h9"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4 10 14M20 4l-6.5 16-3.5-6-6-3.5z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3.5 9h17M12 9c-2.5 0-4-1-4-2.5S9.5 4 12 9zm0 0c2.5 0 4-1 4-2.5S14.5 4 12 9z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V5M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.1M17.5 12h.1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.1M4.5 12h.1M4.5 17h.1"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol><symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="5" r="1.8"/><path d="m8 21 3-6-2-3 3-3 3 3 3 1M11 9l-4 1.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 6.5 17.5 3l3.5 3.5L17.5 10zM14 6.5 7 13.5c-1 1-1 2.4-1.6 4.2-.4 1.2-1.4 1.8-2.4 2.3 3.2.8 6.5-.1 8-1.9 1.4-1.7 1.4-2.6 2.5-3.7L17.5 10"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 4.5h10a2 2 0 0 1 2 2v1.5H10M8 4.5a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8M8 4.5V18"/></symbol></svg>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><b>Event<i>Hub</i></b></a><nav class="nav" aria-label="Chính">
+      <a href="index.html" aria-current="page">Khám phá</a>
+      <a href="tickets.html" >Vé của tôi</a>
+      <a href="#">Chính sách</a></nav><form class="header-search" role="search"><div class="input-icon"><svg class="ico " aria-hidden="true"><use href="#i-search"/></svg><input class="input" type="search" aria-label="Tìm sự kiện hoặc địa điểm" placeholder="Tìm sự kiện hoặc địa điểm"></div></form><a class="icon-btn search-sm" href="#" aria-label="Tìm kiếm"><svg class="ico " aria-hidden="true"><use href="#i-search"/></svg></a><div class="header-actions"><a class="btn btn-ghost btn-hide-sm" href="login.html">Đăng nhập</a><a class="btn btn-primary" href="login.html">Đăng ký</a></div></div></header>
+<main id="main" class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb" style="margin-top:1.5rem"><a href="index.html">Khám phá</a><svg class="ico sm" aria-hidden="true"><use href="#i-chev"/></svg><a href="#">Âm nhạc</a><svg class="ico sm" aria-hidden="true"><use href="#i-chev"/></svg><span aria-current="page">Đêm nhạc Hà Nội Live 2027</span></nav>
+ <div class="layout">
+  <div>
+   <div class="banner hero-img r-16x9"><img src="assets/02b18aeb-67ab-479f-bd8f-21a9dcda758e.jpg" alt="Sân khấu Đêm nhạc Hà Nội Live 2027" width="1600" height="900"></div>
+   <div class="title-row"><div class="date-tab"><span>THG 1</span><b>10</b></div>
+    <div><span class="badge b-brand" style="margin-bottom:.6rem"><svg class="ico sm" aria-hidden="true"><use href="#i-music"/></svg>Âm nhạc</span><h1>Đêm nhạc Hà Nội Live 2027</h1></div></div>
+   <div class="facts">
+    <div class="card fact"><span class="ico-wrap"><svg class="ico " aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>Chủ nhật, 10/01/2027</b><span>16:09 – 16:09 (11/01)</span></div></div>
+    <div class="card fact"><span class="ico-wrap"><svg class="ico " aria-hidden="true"><use href="#i-pin"/></svg></span><div><b>Nhà hát Hồ Gươm, Hà Nội</b><span>Địa điểm tổ chức</span></div></div>
+    <div class="card fact"><span class="ico-wrap"><svg class="ico " aria-hidden="true"><use href="#i-ticket"/></svg></span><div><b>Mở bán đến 11/01/2027 · 16:09</b><span>Từ 09/12/2026 · 16:09</span></div></div>
+    <div class="card fact"><span class="ico-wrap"><svg class="ico " aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Vé có mã QR riêng</b><span>Mỗi lượt vào được ghi nhận một lần</span></div></div>
+   </div>
+   <h2 style="margin:2.25rem 0 1rem;font-size:var(--text-xl)">Giới thiệu sự kiện</h2>
+   <div class="prose"><p>Đêm nhạc mở màn năm 2027 quy tụ ban nhạc pop-rock và dàn dây trong không gian âm thanh được dàn dựng riêng cho nhà hát, với bộ ca khúc Việt quen thuộc được phối lại.</p><p>Chương trình dự kiến:</p><ul><li>Đầu chương trình – Mở cửa, khu check-in và quầy lưu niệm</li><li>Giữa chương trình – Phần 1: tuyển chọn tình ca Việt phối khí mới</li><li>Cuối chương trình – Phần 2: giao lưu và khách mời bất ngờ</li></ul><p>Đối tượng tham dự: Khán giả yêu nhạc Việt, nhóm bạn và gia đình.</p><p>Vui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.</p><p>Đây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm.</p></div>
+  </div>
+  <aside class="card panel" aria-labelledby="pt">
+   <div class="panel-head"><h2 id="pt">Chọn vé</h2><span class="badge b-success" style="background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.35);color:#fff"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg>Đang mở bán</span></div>
+   <div class="tt sel" ><div class="name">Vé Tiêu chuẩn</div><div class="price">5.000 ₫</div>
+        <div class="sub">Còn 96 vé<span>· 1 lượt vào / vé</span></div><div class="stepper" role="group" aria-label="Số lượng Vé Tiêu chuẩn"><button aria-label="Giảm" ><svg class="ico sm" aria-hidden="true"><use href="#i-minus"/></svg></button><output>2</output><button aria-label="Tăng"><svg class="ico sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="tt" ><div class="name">Suất giới hạn SD4-191</div><div class="price">12.000 ₫</div>
+        <div class="sub"><span class="badge b-warning"><svg class="ico " aria-hidden="true"><use href="#i-alert"/></svg>Chỉ còn 1 vé</span><span>· 1 lượt vào / vé</span></div><div class="stepper" role="group" aria-label="Số lượng Suất giới hạn SD4-191"><button aria-label="Giảm" disabled><svg class="ico sm" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button aria-label="Tăng"><svg class="ico sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="tt" ><div class="name">Vé Early Bird</div><div class="price">350.000 ₫</div>
+        <div class="sub">Còn 198 vé<span>· 1 lượt vào / vé</span></div><div class="stepper" role="group" aria-label="Số lượng Vé Early Bird"><button aria-label="Giảm" disabled><svg class="ico sm" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button aria-label="Tăng"><svg class="ico sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="tt" ><div class="name">Vé VIP</div><div class="price">12.000 ₫</div>
+        <div class="sub">Còn 94 vé<span>· 1 lượt vào / vé</span></div><div class="stepper" role="group" aria-label="Số lượng Vé VIP"><button aria-label="Giảm" disabled><svg class="ico sm" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button aria-label="Tăng"><svg class="ico sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="tt" data-soldout><div class="name">Suất giới hạn SD4-200</div><div class="price">5.000 ₫</div>
+        <div class="sub"><span class="badge b-neutral"><svg class="ico " aria-hidden="true"><use href="#i-lock"/></svg>Hết vé</span><span>· 1 lượt vào / vé</span></div><span class="hint">Không thể chọn</span></div>
+   <div class="sum"><div class="total"><span class="muted">Tạm tính · 2 vé</span><b>10.000 ₫</b></div>
+    <a class="btn btn-primary btn-lg btn-block" href="checkout.html">Giữ vé <svg class="ico sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="hint" style="display:flex;gap:.4rem"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg><span>Thanh toán thử nghiệm: chưa phát sinh giao dịch thật. Vé được giữ trong thời gian có hạn sau khi bạn bấm Giữ vé.</span></p></div>
+  </aside>
+ </div>
+</main><footer class="site-footer"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo-mark-light.svg" alt=""><b>Event<i>Hub</i></b></a>
+  <p>Thanh toán thử nghiệm: chưa phát sinh giao dịch thật.</p>
+  <nav aria-label="Chân trang" class="row" style="gap:1.25rem"><a href="#">Chính sách vé và hoàn tiền</a><a href="#">Liên hệ</a></nav>
+</div></footer>
+<div class="mbar"><div><small>Tạm tính · 2 vé</small><b>10.000 ₫</b></div><a class="btn btn-primary btn-lg" href="checkout.html">Giữ vé</a></div>
+</body></html>

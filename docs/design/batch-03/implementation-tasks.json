@@ -1,0 +1,1088 @@
+{
+ "batch": "BATCH-03",
+ "baseline_revision": "e9d5445012d3259d92dfb43406e5997957799ad8",
+ "canonical_requirements_sha256": "19f3ad2a90a410e93a017c5a9b1d27df50119d44ac776da35e530f23b6a5e401",
+ "scope": "WEB_FIRST",
+ "execution_status": "WP03-00 only; WP03-01 and later NOT_STARTED pending Technical Lead authorization",
+ "work_package_dependencies": {
+  "WP03-00": [],
+  "WP03-01": [
+   "WP03-00"
+  ],
+  "WP03-02": [
+   "WP03-00"
+  ],
+  "WP03-03": [
+   "WP03-01",
+   "WP03-02"
+  ],
+  "WP03-04": [
+   "WP03-01",
+   "WP03-02"
+  ],
+  "WP03-05": [
+   "WP03-01",
+   "WP03-02"
+  ],
+  "WP03-06": [
+   "WP03-01",
+   "WP03-03"
+  ],
+  "WP03-07": [
+   "WP03-01"
+  ],
+  "WP03-08": [
+   "WP03-04",
+   "WP03-05",
+   "WP03-06",
+   "WP03-07"
+  ],
+  "WP03-09": [
+   "WP03-03",
+   "WP03-04",
+   "WP03-05",
+   "WP03-06",
+   "WP03-07",
+   "WP03-08"
+  ]
+ },
+ "tasks": [
+  {
+   "task_id": "B03-WP00-T01",
+   "work_package": "WP03-00",
+   "title": "Xác minh baseline Git, hash BA, migration, tag",
+   "status": "COMPLETED",
+   "depends_on": [],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [],
+   "planned_test_ids": [],
+   "source_targets": [
+    "(read-only)"
+   ],
+   "completion_criteria": "HEAD e9d5445, tag batch-02-v1.0, hash BA khớp, migration V1..V13",
+   "authorization": "WP03-00 (đã được ủy quyền)",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP00-T02",
+   "work_package": "WP03-00",
+   "title": "Rà delta 05222bc..e9d5445 và cập nhật finding",
+   "status": "COMPLETED",
+   "depends_on": [
+    "B03-WP00-T01"
+   ],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [
+    "F03-14",
+    "F03-19"
+   ],
+   "planned_test_ids": [],
+   "source_targets": [
+    "(read-only)"
+   ],
+   "completion_criteria": "Mỗi finding có baseline_disposition",
+   "authorization": "WP03-00 (đã được ủy quyền)",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP00-T03",
+   "work_package": "WP03-00",
+   "title": "Đóng U-10/U-12: đồ thị giao dịch và khóa",
+   "status": "COMPLETED",
+   "depends_on": [
+    "B03-WP00-T02"
+   ],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [
+    "F03-22",
+    "F03-27"
+   ],
+   "planned_test_ids": [
+    "TC-CONC-07",
+    "TC-CONC-12"
+   ],
+   "source_targets": [
+    "(read-only)"
+   ],
+   "completion_criteria": "Tài liệu 04; giả định PG chờ kiểm chứng TC-CONC-12",
+   "authorization": "WP03-00 (đã được ủy quyền)",
+   "notes": "Thiết kế đã đóng; kiểm chứng runtime thuộc WP03-03"
+  },
+  {
+   "task_id": "B03-WP00-T04",
+   "work_package": "WP03-00",
+   "title": "Hiện thực hóa tài liệu thiết kế và QA",
+   "status": "COMPLETED",
+   "depends_on": [
+    "B03-WP00-T03"
+   ],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [],
+   "planned_test_ids": [],
+   "source_targets": [
+    "docs/design/batch-03",
+    "docs/qa/batch-03"
+   ],
+   "completion_criteria": "Tài liệu tạo xong",
+   "authorization": "WP03-00 (đã được ủy quyền)",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP00-T05",
+   "work_package": "WP03-00",
+   "title": "Kiểm tra artifact máy đọc được",
+   "status": "COMPLETED",
+   "depends_on": [
+    "B03-WP00-T04"
+   ],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [],
+   "planned_test_ids": [],
+   "source_targets": [
+    "output/.../remediation/BATCH-03/tools/validate_batch03_artifacts.py"
+   ],
+   "completion_criteria": "Validator PASS, báo cáo ghi lại",
+   "authorization": "WP03-00 (đã được ủy quyền)",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP00-T06",
+   "work_package": "WP03-00",
+   "title": "Preflight migration trên bản sao cô lập",
+   "status": "COMPLETED",
+   "depends_on": [
+    "B03-WP00-T01"
+   ],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [
+    "F03-15",
+    "F03-30"
+   ],
+   "planned_test_ids": [
+    "TC-DB-12"
+   ],
+   "source_targets": [
+    "evidence/preflight"
+   ],
+   "completion_criteria": "Báo cáo preflight; DB chính không đổi",
+   "authorization": "WP03-00 (đã được ủy quyền)",
+   "notes": "Chạy lại trên bản dump mới ngay trước khi áp migration thật"
+  },
+  {
+   "task_id": "B03-WP00-T07",
+   "work_package": "WP03-00",
+   "title": "TL duyệt đóng băng thiết kế, RB-1, U-14",
+   "status": "PENDING_TL",
+   "depends_on": [
+    "B03-WP00-T05"
+   ],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [
+    "F03-27"
+   ],
+   "planned_test_ids": [],
+   "source_targets": [
+    "(decision)"
+   ],
+   "completion_criteria": "Quyết định của TL",
+   "authorization": "Technical Lead",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP01-T01",
+   "work_package": "WP03-01",
+   "title": "Thêm InvalidEventInputException (400) và ánh xạ ngoại lệ; giữ InvalidEventChangeException (409)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP00-T07"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-01-02",
+    "AC-EVT-06-02"
+   ],
+   "finding_ids": [
+    "F03-01",
+    "F03-24"
+   ],
+   "planned_test_ids": [
+    "TC-ERR-03",
+    "TC-REG-07"
+   ],
+   "source_targets": [
+    "catalog/domain/exception/*",
+    "shared/web/error/GlobalExceptionHandler.java"
+   ],
+   "completion_criteria": "Mọi điểm ném validate của event trả 400; coupon/guest vẫn 409",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP01-T02",
+   "work_package": "WP03-01",
+   "title": "Handler JSON hỏng, enum sai, sai kiểu tham số (page/size)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-08-02",
+    "AC-EVT-04-01"
+   ],
+   "finding_ids": [
+    "F03-01"
+   ],
+   "planned_test_ids": [
+    "TC-ERR-01",
+    "TC-ERR-02"
+   ],
+   "source_targets": [
+    "shared/web/error/GlobalExceptionHandler.java"
+   ],
+   "completion_criteria": "400 ErrorResponse; không 500",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP01-T03",
+   "work_package": "WP03-01",
+   "title": "Validator code point cho name/venue/description/reason (chỉ khi giá trị đổi)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-01-02"
+   ],
+   "finding_ids": [
+    "F03-13"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-01-S2",
+    "TC-EVT-06-S6",
+    "TC-TYP-01-S4"
+   ],
+   "source_targets": [
+    "catalog/web/dto/*",
+    "EventApplicationService.java"
+   ],
+   "completion_criteria": "160/200/4000/500 code point; dữ liệu cũ dài vẫn đọc được",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP01-T04",
+   "work_package": "WP03-01",
+   "title": "DTO loại vé: priceCents @NotNull, window, bundle<=quota, bỏ clamp",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-02",
+    "F03-26"
+   ],
+   "planned_test_ids": [
+    "TC-TYP-01-02",
+    "TC-TYP-01-S1",
+    "TC-TYP-01-S2",
+    "TC-TYP-01-S5"
+   ],
+   "source_targets": [
+    "CreateTicketTypeRequest.java",
+    "TicketTypeApplicationService.java"
+   ],
+   "completion_criteria": "Thiếu giá → 400; giá 0 hợp lệ; không clamp",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP01-T05",
+   "work_package": "WP03-01",
+   "title": "Cập nhật Contract-Delta và docs/api",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T04"
+   ],
+   "acceptance_criteria_ids": [],
+   "finding_ids": [
+    "F03-17"
+   ],
+   "planned_test_ids": [],
+   "source_targets": [
+    "docs/ba/27-Contract-Delta.md",
+    "docs/api/ticketing-platform.md"
+   ],
+   "completion_criteria": "Ghi additive delta (first/last, cancelledAt, cancelReason)",
+   "authorization": "TL approval required",
+   "notes": "Không đổi requirements.json"
+  },
+  {
+   "task_id": "B03-WP02-T01",
+   "work_package": "WP03-02",
+   "title": "Migration V14 sự kiện: cột hủy, guard-and-fail, category OTHER, CHECK events",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP00-T07"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-03-01",
+    "AC-EVT-08-02"
+   ],
+   "finding_ids": [
+    "F03-05",
+    "F03-10",
+    "F03-15"
+   ],
+   "planned_test_ids": [
+    "TC-DB-01",
+    "TC-DB-02",
+    "TC-DB-03",
+    "TC-DB-04",
+    "TC-DB-05"
+   ],
+   "source_targets": [
+    "db/migration/V14__*.sql"
+   ],
+   "completion_criteria": "Áp sạch trên bản sao; evidence artifact ghi ID và giá trị gốc",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP02-T02",
+   "work_package": "WP03-02",
+   "title": "Migration loại vé: guard-and-fail rồi CHECK validated (không NOT VALID), name 120, chỉ mục lower(organizer_id)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP02-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-15",
+    "F03-30"
+   ],
+   "planned_test_ids": [
+    "TC-DB-06",
+    "TC-DB-08",
+    "TC-DB-09"
+   ],
+   "source_targets": [
+    "db/migration/V15__*.sql hoặc gộp V14"
+   ],
+   "completion_criteria": "Mọi ràng buộc convalidated=true",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP02-T03",
+   "work_package": "WP03-02",
+   "title": "Test migration trên Postgres 16 và bản sao dữ liệu",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP02-T02"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-08-02"
+   ],
+   "finding_ids": [
+    "F03-15"
+   ],
+   "planned_test_ids": [
+    "TC-DB-07",
+    "TC-DB-10",
+    "TC-DB-11",
+    "TC-DB-12"
+   ],
+   "source_targets": [
+    "src/test/.../migration"
+   ],
+   "completion_criteria": "TC-DB-01..12 có kết quả thực",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP03-T01",
+   "work_package": "WP03-03",
+   "title": "Bean Clock dùng chung và quy tắc timeEligible",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T01",
+    "B03-WP02-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-02-03",
+    "AC-EVT-04-03"
+   ],
+   "finding_ids": [
+    "F03-04"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-02-S1",
+    "TC-EVT-04-03"
+   ],
+   "source_targets": [
+    "shared/config/*",
+    "EventApplicationService.java"
+   ],
+   "completion_criteria": "Mọi so sánh biên dùng Clock; truncatedTo(MICROS)",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP03-T02",
+   "work_package": "WP03-03",
+   "title": "API khóa event trong EventRepositoryPort/Adapter (NKU, SHARE)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP03-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-06",
+    "F03-07"
+   ],
+   "planned_test_ids": [
+    "TC-CONC-03",
+    "TC-CONC-12"
+   ],
+   "source_targets": [
+    "EventRepositoryPort",
+    "EventRepositoryAdapter",
+    "SpringDataEventJpaRepository"
+   ],
+   "completion_criteria": "Truy vấn khóa là lần đọc Event đầu tiên; có test cấu trúc",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP03-T03",
+   "work_package": "WP03-03",
+   "title": "Hủy có lý do, idempotent, ghi metadata; publish/sửa theo ma trận",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP03-T02"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-03-01",
+    "AC-EVT-03-03",
+    "AC-EVT-02-03"
+   ],
+   "finding_ids": [
+    "F03-05"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-03-01",
+    "TC-EVT-03-03",
+    "TC-EVT-03-S1",
+    "TC-EVT-03-S2",
+    "TC-CONC-10"
+   ],
+   "source_targets": [
+    "Event.java",
+    "EventApplicationService.java"
+   ],
+   "completion_criteria": "Hủy lặp 200 giữ metadata; không đổi tickets/payment",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP03-T04",
+   "work_package": "WP03-03",
+   "title": "Khóa ngày theo lịch sử tickets mọi trạng thái",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP03-T02"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-06"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-06-03",
+    "TC-EVT-06-S1",
+    "TC-EVT-06-S2",
+    "TC-CONC-01",
+    "TC-CONC-08"
+   ],
+   "source_targets": [
+    "TicketRepositoryPort",
+    "EventApplicationService.java"
+   ],
+   "completion_criteria": "Ngày không đổi không bị coi là đổi; 6 trạng thái lịch sử → 409",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP03-T05",
+   "work_package": "WP03-03",
+   "title": "Áp L1 SHARE cho reserve, guest, tạo loại vé (đọc eventId không khóa → L1 → L3 → kiểm tra lại)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP03-T02"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-TYP-01-02",
+    "AC-EVT-03-01"
+   ],
+   "finding_ids": [
+    "F03-03",
+    "F03-22"
+   ],
+   "planned_test_ids": [
+    "TC-CONC-02",
+    "TC-CONC-04",
+    "TC-CONC-05",
+    "TC-CONC-06",
+    "TC-CONC-07"
+   ],
+   "source_targets": [
+    "ReserveTicketApplicationService",
+    "InviteGuestsApplicationService",
+    "TicketTypeApplicationService"
+   ],
+   "completion_criteria": "Không 40P01; luồng tài chính không đổi",
+   "authorization": "TL approval required",
+   "notes": "Đổi thứ tự khóa ở reserve cần BATCH-04 đồng ý"
+  },
+  {
+   "task_id": "B03-WP03-T06",
+   "work_package": "WP03-03",
+   "title": "Bảo vệ tối thiểu F03-27: getPayableReservation/isPayable từ chối khi event CANCELLED; Confirm L1 SHARE trước L2, không phát hành, không ném lỗi",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP03-T05"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-03-03"
+   ],
+   "finding_ids": [
+    "F03-27"
+   ],
+   "planned_test_ids": [
+    "TC-FIN-01",
+    "TC-FIN-02",
+    "TC-FIN-03",
+    "TC-CONC-09"
+   ],
+   "source_targets": [
+    "GetReservationPaymentApplicationService",
+    "ConfirmReservationApplicationService",
+    "TicketRepositoryPort"
+   ],
+   "completion_criteria": "Không tạo trạng thái payment mới; PaymentRecoveryIT/VnpayPaymentFlowIT không đổi",
+   "authorization": "TL approval required",
+   "notes": "Khe hở RB-1 còn lại; chờ quyết định TL/BATCH-05"
+  },
+  {
+   "task_id": "B03-WP03-T07",
+   "work_package": "WP03-03",
+   "title": "Test cấu trúc: không DELETE tickets trong src/main; ADR retention",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP03-T04"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-06"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-06-S2"
+   ],
+   "source_targets": [
+    "src/test/.../ArchitectureTest"
+   ],
+   "completion_criteria": "Test xanh; ADR ghi lại",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP04-T01",
+   "work_package": "WP03-04",
+   "title": "Truy vấn trang công khai + count cùng predicate (spec dùng chung); chế độ legacy",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T02",
+    "B03-WP02-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-04-01",
+    "AC-EVT-08-01"
+   ],
+   "finding_ids": [
+    "F03-08"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-04-01",
+    "TC-EVT-04-S1",
+    "TC-EVT-04-S2",
+    "TC-EVT-04-S4",
+    "TC-EVT-08-01"
+   ],
+   "source_targets": [
+    "EventController",
+    "EventRepositoryPort/Adapter",
+    "DTO trang"
+   ],
+   "completion_criteria": "Trang 0 size 20 mặc định, tối đa 100; sắp xếp startsAt ASC, id ASC",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP04-T02",
+   "work_package": "WP03-04",
+   "title": "Tìm kiếm theo Locale.ROOT, escape wildcard; detail/list loại vé theo thời gian",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP04-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-04-02",
+    "AC-EVT-04-03"
+   ],
+   "finding_ids": [
+    "F03-21",
+    "F03-04"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-04-S3",
+    "TC-EVT-04-02",
+    "TC-EVT-04-03"
+   ],
+   "source_targets": [
+    "EventRepositoryAdapter",
+    "TicketTypeController"
+   ],
+   "completion_criteria": "Không lộ DRAFT/CANCELLED/hết giờ",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP05-T01",
+   "work_package": "WP03-05",
+   "title": "Manage list phân trang (startsAt DESC, id DESC), lọc status/q/category trước phân trang",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T02",
+    "B03-WP02-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-05-01"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-05-01",
+    "TC-EVT-05-S1",
+    "TC-EVT-05-S3"
+   ],
+   "source_targets": [
+    "ManageEventController",
+    "EventRepositoryPort/Adapter"
+   ],
+   "completion_criteria": "Chỉ event của chủ; ADMIN thấy tất cả",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP05-T02",
+   "work_package": "WP03-05",
+   "title": "So khớp owner không phân biệt hoa-thường (lower(organizer_id))",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP05-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-05-03"
+   ],
+   "finding_ids": [
+    "F03-09"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-05-S5",
+    "TC-OWN-01",
+    "TC-OWN-02",
+    "TC-OWN-03"
+   ],
+   "source_targets": [
+    "EventAccessApplicationService",
+    "ManagementAccess"
+   ],
+   "completion_criteria": "Không migrate UUID",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP05-T03",
+   "work_package": "WP03-05",
+   "title": "Xác minh authority hiện hành cho route BATCH-03 và kiểm tra drift route",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP05-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-05-02",
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [
+    "F03-14",
+    "F03-19"
+   ],
+   "planned_test_ids": [
+    "TC-AUTH-01",
+    "TC-AUTH-02",
+    "TC-AUTH-03",
+    "TC-AUTH-04",
+    "TC-AUTH-05",
+    "TC-AUTH-06",
+    "TC-AUTH-07"
+   ],
+   "source_targets": [
+    "CurrentAuthorityFilter",
+    "SecurityConfig"
+   ],
+   "completion_criteria": "TC-AUTH-05 xanh; mọi route đổi có trong filter",
+   "authorization": "TL approval required",
+   "notes": "Không sửa filter trừ khi phát hiện drift và có phê duyệt"
+  },
+  {
+   "task_id": "B03-WP06-T01",
+   "work_package": "WP03-06",
+   "title": "Guard vòng đời khi tạo loại vé (event hủy/hết giờ/DRAFT hết giờ → 409)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T04",
+    "B03-WP03-T05"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-03"
+   ],
+   "planned_test_ids": [
+    "TC-TYP-01-S6"
+   ],
+   "source_targets": [
+    "TicketTypeApplicationService"
+   ],
+   "completion_criteria": "409; không tạo dòng",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP06-T02",
+   "work_package": "WP03-06",
+   "title": "Kiểm tra tiền: Math.multiplyExact, giới hạn kỹ thuật L1",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T04"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-TYP-01-02"
+   ],
+   "finding_ids": [
+    "F03-16"
+   ],
+   "planned_test_ids": [
+    "TC-TYP-01-S3",
+    "TC-MON-02",
+    "TC-MON-03"
+   ],
+   "source_targets": [
+    "TicketTypeApplicationService"
+   ],
+   "completion_criteria": "Không làm tròn/tràn; priceCents=VND×100 giữ nguyên",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP07-T01",
+   "work_package": "WP03-07",
+   "title": "Validator banner: HTTPS, /api/event-images/{uuid}, loopback HTTP theo ticketing.catalog.banner.allow-local-http",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP01-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-09-03",
+    "AC-EVT-09-01"
+   ],
+   "finding_ids": [
+    "F03-11"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-09-03",
+    "TC-EVT-09-S1",
+    "TC-EVT-09-S2",
+    "TC-EVT-09-S4",
+    "TC-EVT-09-S5"
+   ],
+   "source_targets": [
+    "CreateEventRequest",
+    "EventApplicationService",
+    "application.properties"
+   ],
+   "completion_criteria": "Không tải URL phía server",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP07-T02",
+   "work_package": "WP03-07",
+   "title": "Làm sạch banner cũ trong response; test biên upload",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP07-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-09-02",
+    "AC-EVT-09-03"
+   ],
+   "finding_ids": [
+    "F03-11",
+    "F03-12"
+   ],
+   "planned_test_ids": [
+    "TC-EVT-09-02",
+    "TC-EVT-09-S3",
+    "TC-EVT-09-S6",
+    "TC-ERR-04"
+   ],
+   "source_targets": [
+    "EventResponse",
+    "EventImageController (chỉ test)"
+   ],
+   "completion_criteria": "Không làm yếu bảo vệ hiện có",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP08-T01",
+   "work_package": "WP03-08",
+   "title": "Catalog Home phân trang và trạng thái URL",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP04-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-04-01",
+    "AC-EVT-08-03"
+   ],
+   "finding_ids": [
+    "F03-08"
+   ],
+   "planned_test_ids": [
+    "TC-WEB-01",
+    "TC-WEB-02",
+    "TC-EVT-08-03"
+   ],
+   "source_targets": [
+    "Home.jsx",
+    "eventService.js"
+   ],
+   "completion_criteria": "Đổi bộ lọc về trang 0",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP08-T02",
+   "work_package": "WP03-08",
+   "title": "Manage list, hộp thoại hủy, form sửa chỉ gửi thay đổi (xử lý cắt giây)",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP05-T01",
+    "B03-WP03-T03"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-05-01",
+    "AC-EVT-03-01",
+    "AC-EVT-06-03"
+   ],
+   "finding_ids": [
+    "F03-09",
+    "F03-29",
+    "F03-05"
+   ],
+   "planned_test_ids": [
+    "TC-WEB-04",
+    "TC-WEB-05",
+    "TC-WEB-07",
+    "TC-WEB-08",
+    "TC-WEB-15"
+   ],
+   "source_targets": [
+    "ManageEvents.jsx",
+    "EventManagement.jsx",
+    "eventManagementUtils.js"
+   ],
+   "completion_criteria": "Không còn badge đếm sai",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP08-T03",
+   "work_package": "WP03-08",
+   "title": "Form loại vé (VND nguyên, parseMoney), banner, lịch bán, responsive",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP06-T02",
+    "B03-WP07-T02"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-TYP-01-02",
+    "AC-EVT-09-01",
+    "AC-EVT-07-02"
+   ],
+   "finding_ids": [
+    "F03-16",
+    "F03-11"
+   ],
+   "planned_test_ids": [
+    "TC-WEB-09",
+    "TC-WEB-10",
+    "TC-WEB-11",
+    "TC-WEB-12",
+    "TC-WEB-14",
+    "TC-MON-01",
+    "TC-MON-05"
+   ],
+   "source_targets": [
+    "eventManagementUtils.js",
+    "BannerUpload.jsx",
+    "eventFields.js"
+   ],
+   "completion_criteria": "npm ci, lint, test:unit, build; tương thích axiosClient mới của BATCH-02",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP09-T01",
+   "work_package": "WP03-09",
+   "title": "mvnw verify, Web checks, docker compose config; hồi quy bắt buộc",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP03-T07",
+    "B03-WP04-T02",
+    "B03-WP05-T03",
+    "B03-WP06-T02",
+    "B03-WP07-T02",
+    "B03-WP08-T03"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-02-01",
+    "AC-EVT-05-01",
+    "AC-TYP-01-02",
+    "AC-EVT-05-02",
+    "AC-EVT-08-02",
+    "AC-EVT-01-02",
+    "AC-EVT-05-03",
+    "AC-EVT-03-02",
+    "AC-EVT-06-01",
+    "AC-EVT-03-03",
+    "AC-EVT-07-01",
+    "AC-TYP-01-03",
+    "AC-EVT-02-03",
+    "AC-EVT-06-02",
+    "AC-EVT-09-01",
+    "AC-EVT-09-03",
+    "AC-TYP-01-01",
+    "AC-EVT-02-02",
+    "AC-EVT-01-01",
+    "AC-EVT-04-03",
+    "AC-EVT-08-01",
+    "AC-EVT-01-03",
+    "AC-EVT-06-03",
+    "AC-EVT-09-02",
+    "AC-EVT-07-03",
+    "AC-EVT-07-02",
+    "AC-EVT-04-01",
+    "AC-EVT-08-03",
+    "AC-EVT-03-01",
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [
+    "F03-18"
+   ],
+   "planned_test_ids": [
+    "TC-REG-01",
+    "TC-REG-02",
+    "TC-REG-03",
+    "TC-REG-04",
+    "TC-REG-05",
+    "TC-REG-06",
+    "TC-REG-07"
+   ],
+   "source_targets": [
+    "(không đổi nguồn)"
+   ],
+   "completion_criteria": "Kết quả thực của 148 TC; báo cáo hạn chế",
+   "authorization": "TL approval required",
+   "notes": ""
+  },
+  {
+   "task_id": "B03-WP09-T02",
+   "work_package": "WP03-09",
+   "title": "Delta review cuối, hồ sơ bằng chứng theo AC, báo cáo chéo batch",
+   "status": "NOT_STARTED",
+   "depends_on": [
+    "B03-WP09-T01"
+   ],
+   "acceptance_criteria_ids": [
+    "AC-EVT-02-01",
+    "AC-EVT-05-01",
+    "AC-TYP-01-02",
+    "AC-EVT-05-02",
+    "AC-EVT-08-02",
+    "AC-EVT-01-02",
+    "AC-EVT-05-03",
+    "AC-EVT-03-02",
+    "AC-EVT-06-01",
+    "AC-EVT-03-03",
+    "AC-EVT-07-01",
+    "AC-TYP-01-03",
+    "AC-EVT-02-03",
+    "AC-EVT-06-02",
+    "AC-EVT-09-01",
+    "AC-EVT-09-03",
+    "AC-TYP-01-01",
+    "AC-EVT-02-02",
+    "AC-EVT-01-01",
+    "AC-EVT-04-03",
+    "AC-EVT-08-01",
+    "AC-EVT-01-03",
+    "AC-EVT-06-03",
+    "AC-EVT-09-02",
+    "AC-EVT-07-03",
+    "AC-EVT-07-02",
+    "AC-EVT-04-01",
+    "AC-EVT-08-03",
+    "AC-EVT-03-01",
+    "AC-EVT-04-02"
+   ],
+   "finding_ids": [
+    "F03-17",
+    "F03-19"
+   ],
+   "planned_test_ids": [
+    "TC-AUTH-05"
+   ],
+   "source_targets": [
+    "docs/qa/batch-03/evidence"
+   ],
+   "completion_criteria": "Mỗi AC có bằng chứng hoặc lý do",
+   "authorization": "TL approval required",
+   "notes": "Không tuyên bố FR-EVT-10 hoàn tất"
+  }
+ ]
+}

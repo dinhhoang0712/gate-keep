@@ -1,0 +1,41 @@
+# 03 - Backend System Audit
+
+Paths relative to `backend/ticketing-platform/src/main/java/com/ticketing/`.
+
+## Ticket lifecycle components
+| Concern | Class / method | Notes |
+|---|---|---|
+| Entity | catalog/domain/model/Ticket.java | ids, ownerEmail, holderName/Email, status, statusReason, reservationId, qrPayload, source, transferredFrom, transferCount, maxEntries, priceCents. **No root id, no previous owner field, no transfer timestamp** (derivable from child issuedAt/createdAt) |
+| Status enum + transitions | catalog/domain/model/TicketStatus.java | 6 statuses; `canTransitionTo` |
+| Issuance | catalog/application/service/ConfirmReservationApplicationService.java | L1 FOR SHARE -> L2 -> type row lock; status filter gives idempotency; RB-1 branch for cancelled events |
+| Recovery | catalog/infrastructure/scheduling/ExpireReservationsJob.java `reconcileTicketState` | 60 s sweep: issue paid-unissued, revoke refunded |
+| Transfer | catalog/application/service/TransferTicketApplicationService.java | see 08 |
+| Void / manual status | catalog/application/service/VoidTicketApplicationService.java | F6-03/04 |
+| Refund application | catalog/application/service/RefundReservationApplicationService.java | cancels RESERVED first; per-ticket advisory lock in id order; no quota restore |
+| Queries | TicketQueryApplicationService.java; web/TicketController.java; web/dto/TicketResponse.java | F6-05 |
+| QR | catalog/infrastructure/security/TicketQrSigner.java | RS256 `kid.base64url(claims).base64url(sig)` |
+| Check-in lock | checkin/infrastructure/persistence/CheckinRecordRepositoryAdapter.java `tryAccept`; TicketUsageAdapter.java | advisory lock per ticket; authoritative tickets.status re-read |
+| Refund claim | payment/application/service/PaymentRefundApplicationService.java | claim tx (L2->L5->L6), SUBMITTING gate, provider call outside tx |
+| Event cancel obligation | payment/infrastructure/catalog/EventCancellationObligationAdapter.java | MOCK and VNPAY COMPLETED with ISSUED tickets -> CAPTURE_ON_CANCELLED_EVENT_ISSUED (FREE excluded) |
+
+## Issuance flow verification (static)
+Payment settlement -> payment-completed outbox -> Kafka listener -> `confirmReservation` (idempotent) ; plus 60 s recovery sweep (`findPaidReservationsAwaitingIssuance`). Duplicate delivery, redelivery and restart are safe by status filter and L2 lock. Partial issuance failure rolls the whole transaction back (single @Transactional). Missing: the 5-minute alert (OI-B06-05). Issuance under event cancellation is handled (RB-1). `reservedTickets.get(0).getTicketTypeId()` assumes one ticket type per reservation (true for current reserve use cases; not asserted by the schema).
+Bundle/monetary allocation belongs to BATCH-04 (closed XB-18) and is only regression-tested here.
+
+## Findings
+| ID | Sev | Requirement | Location | Current -> Expected |
+|---|---|---|---|---|
+| F6-01 | P1 | FR-TKT-05;AC-TKT-05-02;PD-06 | backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TransferTicketApplicationService.java:86 | Cutoff test is `Instant.now().isAfter(startsAt - 60min)`; at now == startsAt-60min the transfer is ALLOWED. -> BA PD-06 / AC-TKT-05-02: transfer allowed only while now < startsAt-60min; now == startsAt-60min must be 409. |
+| F6-02 | P1 | FR-TKT-05;PD-06;PD-03 | TransferTicketApplicationService.java:85-88 (no event status check) | Transfer never checks event.status; a CANCELLED event's ISSUED ticket can be transferred. Event row is read without L1 lock. -> PD-06: transfer only while the event is not cancelled; post-lock validation of event status. |
+| F6-03 | P0 | FR-TKT-06;AC-TKT-06-03;PD-12 | VoidTicketApplicationService.java:43-44; TicketController.java:121-131 | PATCH /api/ticket/{id}/status accepts status=REFUNDED for any ISSUED ticket from an event organizer or ADMIN with no check of payment provider, payment status, refund claim or provider confirmation. -> AC-TKT-06-03: REFUNDED only when money refund is confirmed (PAY-07 flow) or business that collected no money must not be labelled refunded; VNPay not confirmed -> 409. |
+| F6-04 | P2 | FR-TKT-06;PD-06;AC-TKT-05-03 | VoidTicketApplicationService.java:36-52 (no per-ticket scan lock, no used check, no refund-claim check) | Manual VOID takes L2 + ticket row lock but not the per-ticket advisory scan lock and does not call TicketUsagePort. A ticket already ACCEPTED at the gate can be voided; VOID is allowed while a refund claim is active. -> PD-06: concurrent check-in/transfer/void must produce one consistent result. Policy for voiding a used ticket is undecided. |
+| F6-05 | P1 | FR-TKT-03;AC-TKT-03-03;PD-15 | catalog/web/dto/TicketResponse.java:34-54; frontend/src/components/tickets/TicketQr.jsx:5 | TicketResponse.from() always returns qrPayload and statusReason for owner and ADMIN detail, for every status (TRANSFERRED, VOID, REFUNDED) and for ISSUED tickets whose order has an active refund claim. statusReason of a transferred ticket is 'transferred to <recipient email>' (recipient PII shown to former owner). Web hides the QR only by ticket.status. -> AC-TKT-03-03: no usable QR for RESERVED/VOID/REFUNDED/TRANSFERRED or refund-unresolved tickets; PD-15 minimal data. |
+| F6-06 | P2 | FR-TKT-05;PD-06;lineage | V8__ticket_lifecycle.sql:5-7; DB indexes on tickets (read-only query) | Lineage is only transferred_from (no FK, no index, no uniqueness) + transfer_count (no CHECK). No root ticket id. Single-replacement and max-2 rules are enforced only by application locks (L2 + ticket row lock). -> Defence in depth: at most one replacement per parent, no cycles, count within bounds, root traceable. |
+| F6-07 | P1 | FR-PAY-07;PD-12;D-15;XB-B06-01 | payment/application/service/PaymentRefundApplicationService.java:224-228 and checkin/infrastructure/persistence/TicketUsageAdapter.java:50-72 | Voluntary refund treats TRANSFERRED tickets as refundable (`ISSUED or TRANSFERRED`); usageEstablishable() does not look at lineage. The refund goes to the original payment and voids the current valid ticket held by the recipient. -> Technical Lead D-15 text: voluntary refund is blocked when 'lineage/transfer ... exists'. Refund recipient for transferred tickets is an open business decision. |
+| F6-08 | P1 | PD-03;FR-CHK-04 | backend/.../checkin (grep for CANCELLED/EventStatus finds no event-status test in SubmitCheckinApplicationService or CheckinRecordRepositoryAdapter.tryAccept) | Online admission appears not to reject an ISSUED ticket of a CANCELLED event (PD-03 requires refusal). Event cancellation intentionally leaves tickets ISSUED. -> PD-03: online gate refuses CANCELLED events. |
+| F6-09 | P2 | FR-TKT-06;non-financial disposition;PD-03 | PaymentRefundApplicationService.java:205-207; VoidTicketApplicationService; EventCancellationObligationAdapter.java:25-40 | MOCK/FREE tickets of a cancelled event have no first-class non-financial disposition path for the TICKET: refund flow rejects non-VNPAY; BATCH-05 closes the financial case NON_FINANCIAL_CLOSE separately; ticket stays ISSUED unless someone voids it, and the only available label for 'cancel without money' via PATCH is VOID (or the mislabelled REFUNDED, F6-03). -> PD-03/PD-12/FR-TKT-06: no fake monetary refund; clear, audited ticket disposition for MOCK/FREE/GUEST. |
+| F6-10 | P2 | FR-TKT-05;UI | frontend/src/pages/MyTicketsPage/MyTickets.jsx:195-222, 450-470 | Transfer UI makes holderName mandatory (API optional), never shows transfers remaining/cutoff/refund-in-progress, only disables the button for status!=ISSUED; no frontend test covers tickets/transfer. -> UI mirrors server rules and surfaces 409 reasons; AC observable. |
+| F6-11 | P3 | FR-TKT-04;AC-TKT-04-03 | catalog/application/service/ResendTicketApplicationService.java:21-37 | Resend is not refused while a refund claim is active or the event is cancelled, and the resend event carries the persisted qrPayload. -> AC-TKT-04: eligible ISSUED only. |
+
+## Items judged correct but lacking per-TC evidence
+Issuance idempotency; transfer owner/status/count/self checks; refund claim blocking transfer; admission authoritative re-read; refund 24 h boundary; MOCK/FREE refund refusal. They are listed as "already-correct behavior requiring evidence" in 17.

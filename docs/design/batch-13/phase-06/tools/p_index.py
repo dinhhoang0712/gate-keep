@@ -1,0 +1,6 @@
+from lib import *
+ITEMS = [("home.html","Khám phá / trang chủ","Hero, tìm kiếm, thẻ sự kiện thật"),("event.html","Chi tiết sự kiện + chọn vé","Loại vé thật, số lượng, giữ vé"),("checkout.html","Thanh toán + đếm ngược","Thanh toán thử nghiệm"),("tickets.html","Vé của tôi + thẻ QR","Thẻ vé dạng cuống vé"),("organizer.html","Ban tổ chức: tổng quan","Thẻ số liệu, biểu đồ SVG, bảng"),("audit.html","Quản trị: nhật ký audit","Bảng dày, bộ lọc, chi tiết"),("gate.html","Check-in cổng (360)","CHO VÀO / TẠM THỜI / KHÔNG CHO VÀO / ĐÃ DÙNG"),("login.html","Đăng nhập","Hai cột, ảnh sự kiện")]
+def build():
+    cards = "".join(f'<a class="card card-pad" href="{h}" style="text-decoration:none;color:inherit;display:block"><h3>{t}</h3><p class="muted" style="margin-top:.3rem">{d}</p></a>' for h,t,d in ITEMS)
+    body = f'''<main id="main" class="wrap" style="padding-block:3rem"><a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><b>Event<i>Hub</i></b></a><h1 style="margin-top:1.5rem">Prototype giao diện Phase 06</h1><p class="muted" style="margin:.5rem 0 2rem">Tĩnh, không cần build. Dùng chung tokens.css và app.css.</p><div class="grid-events">{cards}</div></main>'''
+    page("index.html","Prototype EventHub",body,"")

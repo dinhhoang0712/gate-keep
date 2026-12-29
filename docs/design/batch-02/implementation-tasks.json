@@ -1,0 +1,1134 @@
+{
+  "batch": "BATCH-02",
+  "baseline": {
+    "version": "2.1.1",
+    "canonical_requirements_sha256": "19f3ad2a90a410e93a017c5a9b1d27df50119d44ac776da35e530f23b6a5e401"
+  },
+  "scope": "GROUP-A through GROUP-C / WP-01 through WP-08; Web-first implementation scope; Mobile excluded; WP-08B deferred to BATCH-05",
+  "execution_status": "IN_PROGRESS",
+  "technical_verification_checkpoint": {
+    "captured_at": "2026-12-10T14:41:29+07:00",
+    "identity_migrations": {
+      "V4": "APPLIED_ON_WP01_DATABASE",
+      "V5": "APPLIED_ON_WP01_DATABASE",
+      "main_identity_service": "V4_AND_V5_APPLIED_SUCCESSFULLY",
+      "main_admin_preserved": true,
+      "existing_users_preserved": 10,
+      "flyway_validation": "PASS",
+      "source_liveness": "PASS"
+    },
+    "live_smoke": {
+      "registration": "PASS",
+      "argon2_hash_prefix": "PASS",
+      "unicode_max_rejection": "PASS",
+      "login": "PASS",
+      "refresh_replay_rejection": "PASS"
+    },
+    "live_authority": {
+      "valid_admin_manage_events": "200",
+      "admin_payment_missing_reservation": "404_EXPECTED_NO_FIXTURE",
+      "stale_role_jwt": "403",
+      "locked_old_jwt": "403",
+      "authority_unavailable_protected": "503",
+      "authority_unavailable_public": "200"
+    },
+    "postgresql_technical": {
+      "refresh_replay": "ONE_WINNER",
+      "email_verification_replay": "ONE_WINNER",
+      "password_reset_replay": "ONE_WINNER",
+      "failed_login_concurrent_attempts": "FINAL_COUNT_2",
+      "audit_role_mutation_rollback": "PASS_NO_AUDIT_NO_ROLE",
+      "last_active_admin_concurrency": "FINAL_ACTIVE_ADMIN_COUNT_1"
+    },
+    "live_lockout": {
+      "ordinary_fifth_attempt": "423",
+      "final_admin_fifth_attempt": "429",
+      "first_final_admin_retry_after": 900,
+      "repeated_final_admin_retry_after": [899, 899],
+      "throttle_no_extension": "PASS"
+    },
+    "remaining_verification": [
+      "Additional independent PostgreSQL Testcontainers/JUnit concurrency suites",
+      "Comprehensive Web logout and session E2E",
+      "WP-08A live valid reservation fixture",
+      "Comprehensive final Web acceptance"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "B02-WP01-T01",
+      "work_package": "WP-01",
+      "title": "Confirm current-authority operation scope and internal contract",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-10",
+        "FR-IDN-11",
+        "FR-IDN-12",
+        "FR-PAY-09"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-10-02",
+        "AC-IDN-11-04",
+        "AC-IDN-12-03",
+        "AC-PAY-09-02"
+      ],
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java",
+        "backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java",
+        "backend/ticketing-platform/src/main/java/com/ticketing/shared/web/AuthenticatedUser.java",
+        "docs/ba/requirements.json"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-10-02",
+        "TC-IDN-11-04",
+        "TC-IDN-12-03",
+        "TC-PAY-09-02"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [],
+      "definition_of_done": [
+        "Specify user JWT validation, protected service authentication, minimal current-authority response, route families, status mapping, outage behavior, and race semantics.",
+        "Resolve recovery-route exceptions and production transport/secret provisioning before enabling the caller."
+      ]
+    },
+    {
+      "task_id": "B02-WP01-T02",
+      "work_package": "WP-01",
+      "title": "Add Identity current-authority resolution for authenticated protected requests",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-10",
+        "FR-IDN-11",
+        "FR-IDN-12"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-10-02",
+        "AC-IDN-11-04",
+        "AC-IDN-12-03"
+      ],
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-11-04",
+        "TC-IDN-12-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP01-T01"
+      ],
+      "definition_of_done": [
+        "Identity protected authorization uses current user status and roles from its owned persistence.",
+        "Stale ADMIN token and locked-account token are rejected on protected operations."
+      ]
+    },
+    {
+      "task_id": "B02-WP01-T03",
+      "work_package": "WP-01",
+      "title": "Add protected Identity authority endpoint for Ticketing",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-11",
+        "FR-IDN-12",
+        "FR-PAY-09"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-11-04",
+        "AC-IDN-12-03",
+        "AC-PAY-09-02"
+      ],
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "source_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java"
+      ],
+      "planned_test_ids": [
+        "TC-PAY-09-02",
+        "TC-IDN-AUTH-01",
+        "TC-IDN-AUTH-02",
+        "TC-IDN-AUTH-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP01-T01"
+      ],
+      "definition_of_done": [
+        "Endpoint verifies the forwarded user JWT and a separate Ticketing service credential.",
+        "Only minimal current status, roles, and verification state are returned.",
+        "Invalid credentials return 401; inactive/insufficient authority returns 403; endpoint does not expose secrets."
+      ]
+    },
+    {
+      "task_id": "B02-WP01-T04",
+      "work_package": "WP-01",
+      "title": "Enforce live authority in Ticketing protected request authorization",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-12",
+        "FR-PAY-09"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-12-03",
+        "AC-PAY-09-02"
+      ],
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "source_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java",
+        "backend/ticketing-platform/src/main/java/com/ticketing/shared/web/AuthenticatedUser.java"
+      ],
+      "planned_test_ids": [
+        "TC-PAY-09-02",
+        "TC-IDN-AUTH-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP01-T03"
+      ],
+      "definition_of_done": [
+        "Current roles/status replace JWT authority snapshots for protected requests.",
+        "Identity timeout, outage, invalid response, or unresolved state returns 503 and does not invoke business logic.",
+        "Ownership and public routes preserve their existing behavior; no stale-claim fallback or authority cache exists."
+      ]
+    },
+    {
+      "task_id": "B02-WP01-T05",
+      "work_package": "WP-01",
+      "title": "Add PostgreSQL-backed cross-service stale-authority regression coverage",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-11",
+        "FR-IDN-12",
+        "FR-PAY-09"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-11-04",
+        "AC-IDN-12-03",
+        "AC-PAY-09-02"
+      ],
+      "finding_ids": [
+        "GAP-IDN-012"
+      ],
+      "source_evidence": [
+        "backend/ticketing-platform/src/test/java/com/ticketing/TestcontainersConfiguration.java",
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-11-04",
+        "TC-IDN-12-03",
+        "TC-PAY-09-02",
+        "TC-IDN-AUTH-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP01-T02",
+        "B02-WP01-T04"
+      ],
+      "definition_of_done": [
+        "An old JWT is denied by Identity and Ticketing after role revocation or account lock.",
+        "Assertions prove restricted response data and writes are absent.",
+        "Identity outage fails closed while public browsing stays available."
+      ]
+    },
+    {
+      "task_id": "B02-WP02-T01",
+      "work_package": "WP-02",
+      "title": "Add additive Identity administrative audit schema",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-11",
+        "FR-IDN-12"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-11-03",
+        "AC-IDN-12-01",
+        "AC-IDN-12-04"
+      ],
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/resources/db/migration/V1__init.sql",
+        "backend/identity-service/src/main/resources/db/migration/V4__batch02_identity_integrity.sql",
+        "backend/identity-service/src/main/resources/db/migration/V5__batch02_security_events.sql",
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-ADMIN-AUDIT-01",
+        "TC-IDN-ADMIN-AUDIT-02"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [],
+      "definition_of_done": [
+        "A new additive Flyway migration creates append-only admin_user_audit storage and target/actor time indexes.",
+        "Audit schema records actor, target, action, before/after role or status values, and server time without secrets."
+      ]
+    },
+    {
+      "task_id": "B02-WP02-T02",
+      "work_package": "WP-02",
+      "title": "Serialize role/status changes and enforce the last ACTIVE ADMIN invariant",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-11",
+        "FR-IDN-12"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-11-03",
+        "AC-IDN-11-05",
+        "AC-IDN-12-04",
+        "AC-IDN-12-05"
+      ],
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataUserJpaRepository.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-11-03",
+        "TC-IDN-11-05",
+        "TC-IDN-12-04",
+        "TC-IDN-12-05"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP02-T01",
+        "B02-WP02-T04"
+      ],
+      "definition_of_done": [
+        "All administrative role/status changes acquire the same transaction-level PostgreSQL advisory lock before reading state.",
+        "A mutation that would leave zero ACTIVE ADMIN users returns 409 and makes no user or audit change.",
+        "Concurrent role/status changes preserve at least one ACTIVE ADMIN."
+      ]
+    },
+    {
+      "task_id": "B02-WP02-T03",
+      "work_package": "WP-02",
+      "title": "Persist administrative audit atomically with role/status changes",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-11",
+        "FR-IDN-12"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-11-03",
+        "AC-IDN-12-01",
+        "AC-IDN-12-04"
+      ],
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/domain/model/User.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-ADMIN-AUDIT-01",
+        "TC-IDN-ADMIN-AUDIT-02"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP02-T01",
+        "B02-WP02-T02"
+      ],
+      "definition_of_done": [
+        "Audit actor is derived from the authenticated current ADMIN principal.",
+        "Audit records contain only the relevant status/role before and after values.",
+        "Mutation, lock-triggered refresh revocation, and audit append commit or roll back together."
+      ]
+    },
+    {
+      "task_id": "B02-WP02-T04",
+      "work_package": "WP-02",
+      "title": "Apply approved lockout policy under the shared last-ACTIVE-ADMIN invariant",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-02",
+        "FR-IDN-11",
+        "FR-IDN-12"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-02-03",
+        "AC-IDN-02-05",
+        "AC-IDN-02-06",
+        "AC-IDN-02-07",
+        "AC-IDN-02-08",
+        "AC-IDN-02-09",
+        "AC-IDN-02-10",
+        "AC-IDN-11-05",
+        "AC-IDN-12-05"
+      ],
+      "finding_ids": [
+        "GAP-IDN-002",
+        "GAP-IDN-011"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AccountLockoutRecorder.java",
+        "docs/ba/requirements.json"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-02-03",
+        "TC-IDN-02-05",
+        "TC-IDN-02-06",
+        "TC-IDN-02-07",
+        "TC-IDN-02-08",
+        "TC-IDN-02-09",
+        "TC-IDN-02-10",
+        "TC-IDN-LOCKOUT-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [],
+      "definition_of_done": [
+        "Implement CR-IDN-001: ordinary lockout, conditional ADMIN lockout, fixed final-ADMIN 15-minute throttle, 429 Retry-After, no extension, deterministic expiry, and reset clearing.",
+        "Automatic lockout and role/status mutations use the same PostgreSQL guard and lock order; all branches have executed PostgreSQL integration coverage."
+      ]
+    },
+    {
+      "task_id": "B02-WP02-T05",
+      "work_package": "WP-02",
+      "title": "Prove admin invariant, audit durability, and rollback on PostgreSQL",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-11",
+        "FR-IDN-12"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-11-03",
+        "AC-IDN-11-05",
+        "AC-IDN-12-01",
+        "AC-IDN-12-04",
+        "AC-IDN-12-05"
+      ],
+      "finding_ids": [
+        "GAP-IDN-011"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/TestcontainersConfiguration.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-11-03",
+        "TC-IDN-11-05",
+        "TC-IDN-12-04",
+        "TC-IDN-12-05",
+        "TC-IDN-ADMIN-AUDIT-01",
+        "TC-IDN-ADMIN-AUDIT-02"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP02-T01",
+        "B02-WP02-T02",
+        "B02-WP02-T03",
+        "B02-WP02-T04"
+      ],
+      "definition_of_done": [
+        "PostgreSQL 16 integration tests use independent transactions and controlled barriers for concurrent changes.",
+        "Assertions cover invariant preservation, deterministic 409 conflict, audit contents, and rollback after audit/revocation failure.",
+        "No Mockito-only concurrency test is treated as proof of the database invariant."
+      ]
+    },
+    {
+      "task_id": "B02-WP03-T01",
+      "work_package": "WP-03",
+      "title": "Add atomic token consume repository operations and common lock ordering",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-03",
+        "FR-IDN-05",
+        "FR-IDN-08"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-03-03",
+        "AC-IDN-05-03",
+        "AC-IDN-08-05"
+      ],
+      "finding_ids": [
+        "GAP-IDN-003",
+        "GAP-IDN-006",
+        "GAP-IDN-009"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataRefreshTokenJpaRepository.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataUserTokenJpaRepository.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/domain/model/RefreshToken.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/domain/model/UserToken.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-03-03",
+        "TC-IDN-05-03",
+        "TC-IDN-08-05",
+        "TC-IDN-TOKEN-02"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [],
+      "definition_of_done": [
+        "Conditional consume operations include hash/owner/type/expiry/unconsumed predicates and return affected-row count.",
+        "Shared account→token→refresh lock order is documented and applied to refresh, verification, reset, and related issuance/revocation."
+      ]
+    },
+    {
+      "task_id": "B02-WP03-T02",
+      "work_package": "WP-03",
+      "title": "Make refresh, verification, and reset state changes atomic",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-03",
+        "FR-IDN-05",
+        "FR-IDN-08"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-03-01",
+        "AC-IDN-03-02",
+        "AC-IDN-03-03",
+        "AC-IDN-05-01",
+        "AC-IDN-05-02",
+        "AC-IDN-05-03",
+        "AC-IDN-08-01",
+        "AC-IDN-08-02",
+        "AC-IDN-08-03",
+        "AC-IDN-08-04",
+        "AC-IDN-08-05",
+        "AC-IDN-08-06",
+        "AC-IDN-08-07"
+      ],
+      "finding_ids": [
+        "GAP-IDN-003",
+        "GAP-IDN-004",
+        "GAP-IDN-006",
+        "GAP-IDN-008",
+        "GAP-IDN-009"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/web/error/GlobalExceptionHandler.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-03-01",
+        "TC-IDN-03-02",
+        "TC-IDN-03-03",
+        "TC-IDN-05-01",
+        "TC-IDN-05-02",
+        "TC-IDN-05-03",
+        "TC-IDN-08-01",
+        "TC-IDN-08-02",
+        "TC-IDN-08-03",
+        "TC-IDN-08-04",
+        "TC-IDN-08-05",
+        "TC-IDN-08-06",
+        "TC-IDN-08-07",
+        "TC-IDN-TOKEN-01",
+        "TC-IDN-TOKEN-02"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP03-T01"
+      ],
+      "definition_of_done": [
+        "Only a winning conditional token consume mutates user/password/session state.",
+        "Invalid refresh maps to 401 while invalid verify/reset maps to 400.",
+        "Password reset replay cannot revoke sessions created after the winning reset."
+      ]
+    },
+    {
+      "task_id": "B02-WP03-T03",
+      "work_package": "WP-03",
+      "title": "Add PostgreSQL token race, rollback, and client single-flight coverage",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-03",
+        "FR-IDN-05",
+        "FR-IDN-08"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-03-03",
+        "AC-IDN-05-03",
+        "AC-IDN-08-03",
+        "AC-IDN-08-05"
+      ],
+      "finding_ids": [
+        "GAP-IDN-003",
+        "GAP-IDN-006",
+        "GAP-IDN-009"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
+        "frontend/src/services/axiosClient.js",
+        "mobile/src/lib/api.ts"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-03-03",
+        "TC-IDN-05-03",
+        "TC-IDN-08-03",
+        "TC-IDN-08-05",
+        "TC-IDN-TOKEN-01",
+        "TC-IDN-TOKEN-02",
+        "TC-IDN-CLIENT-01"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP03-T02"
+      ],
+      "definition_of_done": [
+        "PostgreSQL 16 barrier tests cover one-winner races and rollback after partial work.",
+        "Web/Mobile coalesce simultaneous refresh attempts and do not replay the old token after failure."
+      ]
+    },
+    {
+      "task_id": "B02-WP04-T01",
+      "work_package": "WP-04",
+      "title": "Implement approved final-ACTIVE-ADMIN throttle policy",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-02",
+        "FR-IDN-11",
+        "FR-IDN-12"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-02-03",
+        "AC-IDN-02-05",
+        "AC-IDN-02-06",
+        "AC-IDN-02-07",
+        "AC-IDN-02-08",
+        "AC-IDN-02-09",
+        "AC-IDN-02-10",
+        "AC-IDN-11-05",
+        "AC-IDN-12-05"
+      ],
+      "finding_ids": [
+        "GAP-IDN-002",
+        "GAP-IDN-011"
+      ],
+      "source_evidence": [
+        "docs/ba/requirements.json",
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AccountLockoutRecorder.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-02-03",
+        "TC-IDN-02-05",
+        "TC-IDN-02-06",
+        "TC-IDN-02-07",
+        "TC-IDN-02-08",
+        "TC-IDN-02-09",
+        "TC-IDN-02-10",
+        "TC-IDN-LOCKOUT-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP02-T04"
+      ],
+      "definition_of_done": [
+        "Implement the approved fixed 15-minute final-admin throttle and preserve ACTIVE status and existing sessions under attacker-triggered failures.",
+        "PostgreSQL tests prove Retry-After stability, no extension, expiry/reset behavior, and shared-guard concurrency."
+      ]
+    },
+    {
+      "task_id": "B02-WP04-T02",
+      "work_package": "WP-04",
+      "title": "Serialize failed attempts, successful reset, threshold status, and required session revocation",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-02"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-02-01",
+        "AC-IDN-02-02",
+        "AC-IDN-02-03",
+        "AC-IDN-02-04",
+        "AC-IDN-02-05",
+        "AC-IDN-02-06",
+        "AC-IDN-02-07",
+        "AC-IDN-02-08",
+        "AC-IDN-02-09",
+        "AC-IDN-02-10"
+      ],
+      "finding_ids": [
+        "GAP-IDN-002"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AccountLockoutRecorder.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/UserEntity.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-02-01",
+        "TC-IDN-02-02",
+        "TC-IDN-02-03",
+        "TC-IDN-02-04",
+        "TC-IDN-02-05",
+        "TC-IDN-02-06",
+        "TC-IDN-02-07",
+        "TC-IDN-02-08",
+        "TC-IDN-02-09",
+        "TC-IDN-02-10",
+        "TC-IDN-LOCKOUT-01",
+        "TC-IDN-LOCKOUT-02",
+        "TC-IDN-LOCKOUT-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP04-T01"
+      ],
+      "definition_of_done": [
+        "Failed and successful login transitions serialize on the user row.",
+        "Five concurrent failed attempts cannot lose increments; ordinary locked accounts return 423 and receive no tokens.",
+        "Final ACTIVE ADMIN receives fixed 15-minute 429 throttle, with no extension or attacker-triggered session revocation.",
+        "Any required refresh revocation is atomic with the lock transition."
+      ]
+    },
+    {
+      "task_id": "B02-WP04-T03",
+      "work_package": "WP-04",
+      "title": "Prove login attempt concurrency on PostgreSQL",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-02"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-02-02",
+        "AC-IDN-02-03"
+      ],
+      "finding_ids": [
+        "GAP-IDN-002"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AccountLockoutRecorderTest.java",
+        "backend/ticketing-platform/src/test/java/com/ticketing/TestcontainersConfiguration.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-LOCKOUT-01",
+        "TC-IDN-LOCKOUT-02",
+        "TC-IDN-LOCKOUT-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP04-T02"
+      ],
+      "definition_of_done": [
+        "Independent transactions with controlled synchronization verify counter, lock transition, token behavior, and successful/failed serialization.",
+        "Final-admin fixed throttle and shared invariant guard are verified."
+      ]
+    },
+    {
+      "task_id": "B02-WP05-T01",
+      "work_package": "WP-05",
+      "title": "Enforce normalized registration, forgot-password, and reset validation contracts",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-01",
+        "FR-IDN-07",
+        "FR-IDN-08"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-01-03",
+        "AC-IDN-07-02",
+        "AC-IDN-07-03",
+        "AC-IDN-08-02",
+        "AC-IDN-08-04",
+        "AC-IDN-08-06"
+      ],
+      "finding_ids": [
+        "GAP-IDN-001",
+        "GAP-IDN-007",
+        "GAP-IDN-008"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/RegisterRequest.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/ForgotPasswordRequest.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/ResetPasswordRequest.java",
+        "docs/ba/requirements.json"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-01-03",
+        "TC-IDN-07-02",
+        "TC-IDN-07-03",
+        "TC-IDN-08-06"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP03-T02"
+      ],
+      "definition_of_done": [
+        "Server enforces PD-18 normalized values before any prohibited state mutation.",
+        "Registration and reset reject out-of-range values; forgot-password keeps known/unknown 204 equivalence.",
+        "Invalid refresh remains 401; invalid verify/reset remains 400."
+      ]
+    },
+    {
+      "task_id": "B02-WP05-T02",
+      "work_package": "WP-05",
+      "title": "Implement versioned password encoding with legacy BCrypt verification",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-01",
+        "FR-IDN-02",
+        "FR-IDN-08"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-01-01",
+        "AC-IDN-02-01",
+        "AC-IDN-08-01",
+        "AC-IDN-08-06"
+      ],
+      "finding_ids": [
+        "GAP-IDN-001",
+        "GAP-IDN-008"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+        "backend/identity-service/pom.xml"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-PASSWORD-01",
+        "TC-IDN-PASSWORD-02",
+        "TC-IDN-PASSWORD-03"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [],
+      "definition_of_done": [
+        "Exact versioned byte encoding is fixed and verified for ASCII, multibyte Unicode, 8/128 code points, and long UTF-8 inputs.",
+        "Existing BCrypt rows continue to verify; successful legacy login upgrades safely.",
+        "No password trimming or Unicode normalization occurs; rollback retains new-format verification."
+      ]
+    },
+    {
+      "task_id": "B02-WP05-T03",
+      "work_package": "WP-05",
+      "title": "Align Web and Mobile field constraints with PD-18",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-01",
+        "FR-IDN-07",
+        "FR-IDN-08"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-01-03",
+        "AC-IDN-07-03",
+        "AC-IDN-08-06"
+      ],
+      "finding_ids": [
+        "GAP-IDN-001",
+        "GAP-IDN-007",
+        "GAP-IDN-008"
+      ],
+      "source_evidence": [
+        "frontend/src/pages/RegisterPage/Register.jsx",
+        "frontend/src/pages/ForgotPasswordPage/ResetPassword.jsx",
+        "mobile/src/components/auth-form.tsx",
+        "mobile/src/components/account-recovery.tsx"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-01-03",
+        "TC-IDN-08-06"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP05-T01",
+        "B02-WP05-T02"
+      ],
+      "definition_of_done": [
+        "Both clients provide matching early validation while preserving exact password text.",
+        "Server remains authoritative and clients display server validation errors accurately."
+      ]
+    },
+    {
+      "task_id": "B02-WP06-T01",
+      "work_package": "WP-06",
+      "title": "Add exact self-profile projection and deterministic ADMIN pagination",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-09",
+        "FR-IDN-10"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-09-01",
+        "AC-IDN-09-02",
+        "AC-IDN-09-03",
+        "AC-IDN-10-01"
+      ],
+      "finding_ids": [
+        "GAP-IDN-010",
+        "GAP-IDN-013"
+      ],
+      "source_evidence": [
+        "backend/identity-service/src/main/java/com/ticketing/identity/web/UserController.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/UserResponse.java",
+        "backend/identity-service/src/main/java/com/ticketing/identity/web/AdminUserController.java"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-09-01",
+        "TC-IDN-09-02",
+        "TC-IDN-09-03",
+        "TC-IDN-10-01"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [
+        "B02-WP01-T02"
+      ],
+      "definition_of_done": [
+        "Self profile contains exactly the six allowed fields and is always resolved by the authenticated subject.",
+        "Admin list defaults to page 0/size 20, clamps sizes above 100 to 100, rejects invalid page/size, and has deterministic ordering."
+      ]
+    },
+    {
+      "task_id": "B02-WP07-T01",
+      "work_package": "WP-07",
+      "title": "Implement accurate Web and Mobile logout result and cleanup behavior",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-IDN-04"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-IDN-04-01",
+        "AC-IDN-04-03",
+        "AC-IDN-04-04",
+        "AC-IDN-04-05"
+      ],
+      "finding_ids": [
+        "GAP-IDN-005"
+      ],
+      "source_evidence": [
+        "frontend/src/components/layout/Header.jsx",
+        "frontend/src/services/userService.js",
+        "mobile/src/contexts/auth.tsx",
+        "mobile/src/lib/storage.ts",
+        "docs/ba/functional/IDN.md"
+      ],
+      "planned_test_ids": [
+        "TC-IDN-04-01",
+        "TC-IDN-04-03",
+        "TC-IDN-04-04",
+        "TC-IDN-04-05",
+        "TC-IDN-LOGOUT-01",
+        "TC-IDN-LOGOUT-02"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [],
+      "definition_of_done": [
+        "Both clients await local cleanup and navigate to guest state on confirmed and failed server requests.",
+        "Only observed HTTP 204 is reported as confirmed server revocation.",
+        "Network, server, malformed credential, and pending refresh cases do not restore stale local credentials."
+      ]
+    },
+    {
+      "task_id": "B02-WP08A-T01",
+      "work_package": "WP-08",
+      "title": "Verify current ADMIN authority and existing read-only payment lookup",
+      "status": "COMPLETED",
+      "requirement_ids": [
+        "FR-PAY-09"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-PAY-09-01",
+        "AC-PAY-09-02",
+        "AC-PAY-09-03"
+      ],
+      "finding_ids": [
+        "GAP-PAY-001",
+        "GAP-IDN-012"
+      ],
+      "source_evidence": [
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationService.java",
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/web/dto/PaymentRequestResponse.java",
+        "backend/ticketing-platform/src/main/java/com/ticketing/payment/domain/model/PaymentRequest.java",
+        "docs/api/ticketing-platform.md"
+      ],
+      "planned_test_ids": [
+        "TC-PAY-09-01",
+        "TC-PAY-09-02",
+        "TC-PAY-09-03",
+        "TC-PAY-ADMIN-01"
+      ],
+      "test_status": "NOT_RUN",
+      "depends_on": [],
+      "definition_of_done": [
+        "Current ADMIN authority is checked on each lookup; stale JWT is denied.",
+        "Existing payment/reservation lookup remains read-only and invokes no provider.",
+        "Existing contract and ownership/security behavior are verified without fabricated history.",
+        "Only the history portion of AC-PAY-09-01 remains deferred to WP-08B/BATCH-05."
+      ]
+    }
+  ],
+  "implementation_sequence": [
+    {
+      "group_id": "IMPLEMENTATION-00",
+      "title": "Baseline verification, safe commit strategy, dependency and test-environment preparation",
+      "depends_on": [],
+      "work": [
+        "verify v2.1.1 hash and manifest",
+        "preserve working-tree changes and establish safe commit strategy",
+        "review exact Maven tree and stage Boot/Security compatibility migration",
+        "prepare PostgreSQL 16 and client test environments"
+      ],
+      "definition_of_done": [],
+      "status": "COMPLETED"
+    },
+    {
+      "group_id": "IMPLEMENTATION-01",
+      "title": "Current Authority and cross-service security",
+      "depends_on": [
+        "IMPLEMENTATION-00"
+      ],
+      "work": [
+        "implement private POST /internal/v1/authority/check",
+        "validate user JWT independently in Identity and Ticketing",
+        "enforce service credential, TLS/route isolation, bounded timeouts and measured latency",
+        "fail closed without stale cache/fallback"
+      ],
+      "definition_of_done": [
+        "automated API/security/fault-injection tests executed"
+      ],
+      "status": "IN_PROGRESS"
+    },
+    {
+      "group_id": "IMPLEMENTATION-02",
+      "title": "ADMIN invariant and administrative audit",
+      "depends_on": [
+        "IMPLEMENTATION-00"
+      ],
+      "work": [
+        "use one shared PostgreSQL serialization guard for all ADMIN-count reductions including automatic lockout",
+        "recheck actor/current authority and invariant in transaction",
+        "consistent lock order and deadlock/rollback rules",
+        "atomically append successful admin audit; separate security failures"
+      ],
+      "definition_of_done": [
+        "PostgreSQL concurrency and rollback tests executed"
+      ],
+      "status": "IN_PROGRESS"
+    },
+    {
+      "group_id": "IMPLEMENTATION-03",
+      "title": "Atomic token lifecycle and account lockout",
+      "depends_on": [
+        "IMPLEMENTATION-02"
+      ],
+      "work": [
+        "conditional single-use token consume and transaction boundaries",
+        "implement CR-IDN-001 fixed final-admin throttle and failure-window expiry",
+        "preserve request-source limiting and document targeted DoS risk",
+        "flow-specific invalid-token responses"
+      ],
+      "definition_of_done": [
+        "API, controlled-clock and PostgreSQL concurrency tests executed"
+      ],
+      "status": "IN_PROGRESS"
+    },
+    {
+      "group_id": "IMPLEMENTATION-04",
+      "title": "Password encoder, validation and API contracts",
+      "depends_on": [
+        "IMPLEMENTATION-00"
+      ],
+      "work": [
+        "new/reset passwords use Argon2id (19 MiB, t=2, p=1) after target-environment evaluation",
+        "verify legacy BCrypt and safely upgrade after successful login using scheme marker",
+        "reject ambiguous legacy inputs beyond safe BCrypt boundary with reset recovery",
+        "Unicode code-point validation; server authoritative"
+      ],
+      "definition_of_done": [
+        "encoder, migration, Unicode, API and client validation tests executed"
+      ],
+      "status": "COMPLETED"
+    },
+    {
+      "group_id": "IMPLEMENTATION-05",
+      "title": "Profile, pagination and Web/Mobile session behavior",
+      "depends_on": [
+        "IMPLEMENTATION-01",
+        "IMPLEMENTATION-03",
+        "IMPLEMENTATION-04"
+      ],
+      "work": [
+        "six-field self profile; page=0,size=20,max=100 with clamp and stable ordering",
+        "clear local session for every logout outcome; only observed 204 confirms server revoke",
+        "discard pending refresh/session restoration after logout"
+      ],
+      "definition_of_done": [
+        "Web/Mobile and API tests executed"
+      ],
+      "status": "IN_PROGRESS"
+    },
+    {
+      "group_id": "IMPLEMENTATION-06",
+      "title": "WP-08A payment administration security and lookup verification",
+      "depends_on": [
+        "IMPLEMENTATION-01"
+      ],
+      "work": [
+        "require current ADMIN; reject stale JWT",
+        "keep existing read-only payment/reservation lookup; no provider call",
+        "verify existing ownership/security contract; do not fabricate operational history"
+      ],
+      "definition_of_done": [
+        "cross-service API and no-provider-call tests executed"
+      ],
+      "status": "IN_PROGRESS"
+    },
+    {
+      "group_id": "IMPLEMENTATION-07",
+      "title": "Full scoped verification, regression and acceptance",
+      "depends_on": [
+        "IMPLEMENTATION-01",
+        "IMPLEMENTATION-02",
+        "IMPLEMENTATION-03",
+        "IMPLEMENTATION-04",
+        "IMPLEMENTATION-05",
+        "IMPLEMENTATION-06"
+      ],
+      "work": [
+        "run all affected service, frontend, mobile, Compose and PostgreSQL checks in supported environments",
+        "execute all planned scoped test cases and UAT; record build SHA/evidence",
+        "close only verified AC; retain WP-08B as BATCH-05 dependency"
+      ],
+      "definition_of_done": [
+        "all required automated and acceptance tests actually executed"
+      ],
+      "status": "NOT_STARTED"
+    }
+  ],
+  "deferred_dependencies": [
+    {
+      "dependency_id": "WP-08B",
+      "owning_batch": "BATCH-05",
+      "affected_requirement_ids": [
+        "FR-PAY-09"
+      ],
+      "affected_acceptance_criteria_ids": [
+        "AC-PAY-09-01"
+      ],
+      "source_contract": [
+        "durable payment alert/risk source with lifecycle and timestamps",
+        "durable ADMIN disposition/evidence source with actor/action/reason/evidence/time",
+        "module ownership, query association, retention and closure semantics"
+      ],
+      "required_verification": [
+        "seed actual persisted alert and disposition records",
+        "show lookup by payment and reservation returns same history",
+        "prove zero provider calls and zero payment/history writes",
+        "prove absence is reported only after authoritative source confirms absence"
+      ],
+      "closure_conditions": [
+        "BATCH-05 source contract and owner approved",
+        "authoritative records exist and are queryable",
+        "WP-08A current ADMIN and stale-JWT checks pass",
+        "all AC-PAY-09-01 history clauses pass without fabricated data"
+      ],
+      "status": "DEFERRED",
+      "dependency_task_id": "B05-WP08B",
+      "implementation_task_id": "B02-WP08A-T01"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="motion-tokens.css"><script src="demo.js"></script><title>Demo: banner offline/online</title>
+<style>
+.bw{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-base) var(--ease-standard)}
+.bw.show{grid-template-rows:1fr}.bw>div{overflow:hidden}
+.bn{display:flex;gap:10px;align-items:center;padding:12px 16px;font-weight:600;border-bottom:3px solid}
+.bn.off{background:var(--warn-bg);color:#5e3800;border-color:var(--warn);border-bottom-style:dashed}
+.bn.sync{background:var(--info-bg);color:#12307a;border-color:var(--info)}
+.bn.on{background:var(--ok-bg);color:#0b4f2c;border-color:var(--ok)}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.page{background:#fff;border:1px solid var(--ink-200);border-radius:12px;overflow:hidden}.page .body{padding:16px}
+@media (prefers-reduced-motion:reduce){.bw{transition:none}.spin{animation:none}}
+html[data-force-reduce=true] .bw{transition:none}html[data-force-reduce=true] .spin{animation:none}
+</style></head><body><main>
+<h1>Banner mất mạng / có mạng</h1><p class="lead">Mất mạng: hiện sau 1.5s chống chập chờn, bền (không tự tắt), role=status. Có lại mạng: "Đang đồng bộ" rồi "Đã đồng bộ" tự ẩn sau 4s. Banner đẩy nội dung (không che), dùng grid-rows nên không giật layout lớn. Tránh nhấp nháy khi mạng chập chờn: chờ 1.5s mới báo mất mạng.</p>
+<div class="panel row"><button id="off">Mô phỏng mất mạng</button><button class="primary" id="on">Mô phỏng có lại mạng</button></div>
+<div class="page"><div class="bw" id="bw"><div><div class="bn" id="bn" role="status" aria-live="polite"></div></div></div><div class="body"><h2 style="margin-top:0">Màn hình quét</h2><p>Nội dung trang vẫn thao tác được.</p></div></div>
+<script>
+const bw=document.getElementById('bw'),bn=document.getElementById('bn');let t1,t2,debounce;
+const set=(c,ic,tx)=>{bn.className='bn '+c;bn.innerHTML='<span aria-hidden="true" class="'+(c==='sync'?'spin':'')+'">'+ic+'</span><span>'+tx+'</span>';bw.classList.add('show')};
+document.getElementById('off').onclick=()=>{clearTimeout(t1);clearTimeout(t2);debounce=setTimeout(()=>set('off','⚠','Không có mạng. Vé vẫn quét được; kết quả là TẠM THỜI và sẽ đồng bộ sau.'),1500)};
+document.getElementById('on').onclick=()=>{clearTimeout(debounce);if(!bw.classList.contains('show'))return;set('sync','⟳','Đã có mạng. Đang đồng bộ 12 lượt quét…');
+ t1=setTimeout(()=>{set('on','✓','Đã đồng bộ 12 lượt quét.');t2=setTimeout(()=>bw.classList.remove('show'),4000)},1800)};
+</script></main></body></html>

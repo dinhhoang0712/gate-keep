@@ -1,0 +1,25 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="motion-tokens.css"><script src="demo.js"></script><title>Demo: count-up số liệu</title>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--ink-200);border-radius:12px;padding:16px}.tile .v{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:8px}
+.bars i{flex:1;background:var(--brand-600);border-radius:4px 4px 0 0;height:var(--h);transform-origin:bottom;animation:grow var(--dur-deliberate) var(--ease-enter) backwards;animation-delay:calc(var(--i)*30ms)}
+@keyframes grow{from{transform:scaleY(calc(1 - var(--motion-scale)))}}
+@media (prefers-reduced-motion:reduce){.bars i{animation:none}}html[data-force-reduce=true] .bars i{animation:none}
+</style></head><body><main>
+<h1>Count-up số liệu</h1><p class="lead">Chỉ chạy lần đầu một thẻ vào khung nhìn, 600ms, ease-out, tabular-nums. Giá trị cập nhật sau đó đổi tức thì. Tiền tệ/doanh thu không đếm lên (tránh gây hiểu nhầm). Giảm chuyển động: hiện giá trị cuối ngay. Trình đọc màn hình chỉ nhận giá trị cuối.</p>
+<div class="panel row"><button class="primary" id="re">Phát lại</button><button id="upd">Cập nhật dữ liệu (đổi tức thì)</button></div>
+<div class="tiles" id="tiles"></div>
+<div class="panel"><b>Vé bán theo ngày</b><div class="bars" id="bars" aria-hidden="true"></div><span class="sr-only">Biểu đồ vé bán theo ngày; xem bảng dữ liệu</span></div>
+<script>
+const items=[['Vé đã bán',1284,n=>n.toLocaleString('vi-VN')],['Tỷ lệ lấp đầy',72,n=>n+'%'],['Doanh thu (không đếm lên)',48250000,n=>n.toLocaleString('vi-VN')+' ₫',true]];
+const tiles=document.getElementById('tiles');
+function el(i){const d=document.createElement('div');d.className='tile';d.innerHTML='<div class="note">'+items[i][0]+'</div><div class="v" id="v'+i+'" aria-label=""></div>';return d}
+function countUp(node,to,fmt,skip){const reduce=RM.reduced;if(reduce||skip){node.textContent=fmt(to);return}
+ const t0=performance.now(),D=600;const f=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);node.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function play(){tiles.innerHTML='';items.forEach((_,i)=>tiles.append(el(i)));items.forEach((it,i)=>{const n=document.getElementById('v'+i);n.setAttribute('aria-label',it[0]+': '+it[2](it[1]));countUp(n,it[1],it[2],it[3])});
+ const b=document.getElementById('bars');b.innerHTML='';[40,55,35,70,90,60,80,100].forEach((h,i)=>{const x=document.createElement('i');x.style.cssText='--h:'+h+'%;--i:'+i;b.append(x)})}
+document.getElementById('re').onclick=play;
+document.getElementById('upd').onclick=()=>{items[0][1]+=17;const n=document.getElementById('v0');n.textContent=items[0][2](items[0][1]);n.setAttribute('aria-label',items[0][0]+': '+items[0][2](items[0][1]))};
+document.addEventListener('DOMContentLoaded',play);
+</script></main></body></html>

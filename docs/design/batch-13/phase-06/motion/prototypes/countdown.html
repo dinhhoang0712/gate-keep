@@ -1,0 +1,54 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="motion-tokens.css"><script src="demo.js"></script><title>Demo: đếm ngược giữ chỗ</title>
+<style>
+.cd{border:2px solid var(--ink-200);border-radius:12px;padding:16px;background:#fff;transition:border-color var(--dur-slow) var(--ease-standard),background-color var(--dur-slow) var(--ease-standard)}
+.cd .t{font-variant-numeric:tabular-nums;font-size:2.25rem;font-weight:700;letter-spacing:.02em}
+.cd .msg{display:flex;gap:8px;align-items:center;font-weight:600}
+.cd .bar{height:6px;background:var(--ink-200);border-radius:3px;overflow:hidden;margin-top:12px}
+.cd .bar i{display:block;height:100%;width:100%;background:var(--brand-600);transform-origin:left;transform:scaleX(var(--p,1));transition:transform 1s linear}
+.cd[data-stage=notice]{border-color:var(--info);background:var(--info-bg)} .cd[data-stage=notice] .bar i{background:var(--info)}
+.cd[data-stage=attention]{border-color:var(--warn);background:var(--warn-bg);border-style:solid} .cd[data-stage=attention] .bar i{background:var(--warn)}
+.cd[data-stage=final]{border-color:var(--err);background:var(--err-bg);border-style:dashed} .cd[data-stage=final] .bar i{background:var(--err)}
+.cd[data-stage=expired]{border-color:var(--ink-600);background:var(--ink-200);border-style:double;border-width:4px}
+.cd[data-stage=final] .t{animation:nudge 1s var(--ease-standard) infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-2px*var(--motion-scale)))}}
+.cd .ic{font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){.cd .bar i{transition:none}.cd[data-stage=final] .t{animation:none}}
+html[data-force-reduce=true] .cd .bar i{transition:none} html[data-force-reduce=true] .cd[data-stage=final] .t{animation:none}
+</style></head><body><main>
+<h1>Đếm ngược giữ chỗ</h1><p class="lead">Giai đoạn đổi bằng biểu tượng + chữ + viền, không chỉ màu. Số giây KHÔNG được đọc bởi trình đọc màn hình; chỉ các mốc.</p>
+<section class="cd" id="cd" data-stage="calm" aria-labelledby="cdl">
+ <div id="cdl" class="note">Giữ chỗ còn lại</div>
+ <div class="t" id="t" aria-hidden="true">10:00</div>
+ <span class="sr-only" id="tsr">Còn khoảng 10 phút để thanh toán</span>
+ <div class="msg"><span class="ic" id="ic" aria-hidden="true">◷</span><span id="msg">Bạn có thời gian để hoàn tất thanh toán.</span></div>
+ <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</section>
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+<div class="panel" style="margin-top:16px"><div class="row">
+ <button class="primary" id="run">Chạy từ 10:00 (tốc độ x1)</button><button id="x10">Tốc độ x10</button>
+ <button data-jump="300">Nhảy tới 5:00</button><button data-jump="120">Nhảy tới 2:00</button><button data-jump="30">Nhảy tới 0:30</button><button data-jump="3">Nhảy tới 0:03</button>
+</div><p class="note">Nhật ký thông báo (chỉ các mốc, mỗi mốc 1 lần): <span id="log"></span></p></div>
+<script>
+const TOTAL=600; let remain=TOTAL, speed=1, timer=null, announced=new Set();
+const cd=document.getElementById('cd'),t=document.getElementById('t'),tsr=document.getElementById('tsr'),msg=document.getElementById('msg'),ic=document.getElementById('ic'),bar=document.getElementById('bar'),live=document.getElementById('live'),log=document.getElementById('log');
+const S=[
+ {k:'calm',min:300,ic:'◷',m:'Bạn có thời gian để hoàn tất thanh toán.'},
+ {k:'notice',min:120,ic:'ⓘ',m:'Còn dưới 5 phút. Hãy chuẩn bị thanh toán.',say:'Còn 5 phút để thanh toán.'},
+ {k:'attention',min:30,ic:'⚠',m:'Sắp hết giờ giữ chỗ.',say:'Còn 2 phút. Giữ chỗ sắp hết.'},
+ {k:'final',min:0.001,ic:'⏱',m:'Dưới 30 giây. Hoàn tất ngay hoặc chỗ sẽ được nhả.',say:'Còn 30 giây.'}];
+function stage(r){ if(r<=0)return {k:'expired',ic:'⊘',m:'Đã hết thời gian giữ chỗ. Chỗ đã được nhả; bạn có thể chọn lại.',say:'Đã hết thời gian giữ chỗ.'};
+  return r>300?S[0]:r>120?S[1]:r>30?S[2]:S[3]; }
+const fmt=r=>{r=Math.max(0,Math.ceil(r));return String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0')};
+function render(){
+  const s=stage(remain); cd.dataset.stage=s.k; t.textContent=fmt(remain); ic.textContent=s.ic; msg.textContent=s.m;
+  bar.style.setProperty('--p',Math.max(0,remain/TOTAL));
+  tsr.textContent=remain<=0?'Đã hết giờ':'Còn khoảng '+Math.ceil(remain/60)+' phút để thanh toán';
+  if(s.say&&!announced.has(s.k)){announced.add(s.k);live.textContent='';setTimeout(()=>live.textContent=s.say,50);log.textContent+=' ['+s.k+']';}
+}
+function tick(){remain=Math.max(0,remain-1);render();if(remain<=0)clearInterval(timer)}
+function start(sp){clearInterval(timer);speed=sp;timer=setInterval(tick,1000/speed)}
+document.getElementById('run').onclick=()=>{remain=TOTAL;announced.clear();log.textContent='';render();start(1)};
+document.getElementById('x10').onclick=()=>start(10);
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{remain=+b.dataset.jump;render();if(!timer||remain>0)start(speed)});
+render();
+</script></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="motion-tokens.css"><script src="demo.js"></script><title>Demo: toast, modal, drawer</title>
+<style>
+.toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:50;max-width:min(360px,calc(100vw - 32px))}
+.toast{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ink-200);border-left-width:6px;border-radius:8px;padding:12px;box-shadow:0 8px 24px rgb(20 23 37/.18);animation:t-in var(--dur-base) var(--ease-enter)}
+.toast.ok{border-left-color:var(--ok)} .toast.err{border-left-color:var(--err)}
+.toast.leaving{animation:t-out var(--dur-fast) var(--ease-exit) forwards}
+@keyframes t-in{from{opacity:0;transform:translateY(calc(var(--travel-md)*var(--motion-scale)))}to{opacity:1;transform:none}}
+@keyframes t-out{to{opacity:0;transform:translateY(calc(var(--travel-sm)*var(--motion-scale)))}}
+.scrim{position:fixed;inset:0;background:rgb(20 23 37/.5);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-standard);z-index:40}
+.scrim.open{opacity:1;pointer-events:auto}
+.modal{position:fixed;left:50%;top:50%;width:min(440px,calc(100vw - 32px));background:#fff;border-radius:16px;padding:20px;z-index:41;opacity:0;visibility:hidden;transform:translate(-50%,calc(-50% + var(--travel-sm)*var(--motion-scale))) scale(calc(1 - .03*var(--motion-scale)));transition:opacity var(--dur-base) var(--ease-standard),transform var(--dur-base) var(--ease-standard),visibility 0s linear var(--dur-base)}
+.modal.open{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100vw);background:#fff;z-index:41;padding:20px;transform:translateX(calc(100% * var(--motion-scale)));opacity:calc(1 - var(--motion-scale));visibility:hidden;transition:transform var(--dur-slow) var(--ease-standard),opacity var(--dur-slow) var(--ease-standard),visibility 0s linear var(--dur-slow)}
+.drawer.open{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.toast,.toast.leaving{animation:none}}
+html[data-force-reduce=true] .toast,html[data-force-reduce=true] .toast.leaving{animation:none}
+</style></head><body><main>
+<h1>Toast, modal, drawer</h1><p class="lead">Chỉ opacity + transform. Thoát nhanh hơn vào. Esc đóng, focus trả về nút mở. Giảm chuyển động: chỉ còn mờ dần.</p>
+<div class="panel row"><button id="ok">Toast thành công</button><button id="er">Toast lỗi</button><button class="primary" id="om">Mở modal</button><button id="od">Mở drawer lọc</button></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt" style="margin-top:0">Hủy giữ chỗ?</h2><p>Chỗ của bạn sẽ được nhả ngay.</p><div class="row"><button data-close class="primary">Giữ lại</button><button data-close>Hủy giữ chỗ</button></div></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt" style="margin-top:0">Bộ lọc</h2><p>Nội dung lọc…</p><button data-close class="primary">Áp dụng</button></aside>
+<script>
+const $=id=>document.getElementById(id);let opener=null,cur=null;
+function open(el,from){opener=from;cur=el;$('scrim').classList.add('open');el.classList.add('open');document.querySelector('main').inert=true;setTimeout(()=>el.querySelector('button').focus(),0)}
+function close(){if(!cur)return;cur.classList.remove('open');$('scrim').classList.remove('open');document.querySelector('main').inert=false;opener&&opener.focus();cur=null}
+$('om').onclick=e=>open($('modal'),e.target);$('od').onclick=e=>open($('drawer'),e.target);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);$('scrim').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function toast(txt,k){const d=document.createElement('div');d.className='toast '+k;d.innerHTML='<b aria-hidden="true">'+(k==='ok'?'✓':'✕')+'</b><span>'+txt+'</span>';$('toasts').append(d);
+ const kill=()=>{d.classList.add('leaving');setTimeout(()=>d.remove(),RM.reduced?1:160)};setTimeout(kill,6000);d.addEventListener('click',kill)}
+$('ok').onclick=()=>toast('Đã sao chép liên kết.','ok');$('er').onclick=()=>toast('Không thể gửi. Vui lòng thử lại.','err');
+</script></main></body></html>

@@ -1,0 +1,4 @@
+# 13 - Offline Boundary and Cross-Batch Dependencies
+BATCH-07 neither implements nor weakens offline: `TicketUsageAdapter.usageEstablishable` (D-15) is unchanged; revoked/expired devices are still treated as having unsynchronised unknowns.
+**Handoff to BATCH-08 (exact):** (1) persisted single-designation per event with online designation endpoint (AC-CHK-01-06/07); (2) per-device synchronisation watermark (XB-B08-01); (3) revocation = 'unknown until sync' model (XB-B08-02); (4) PROVISIONAL result type and UI; (5) per-item protocol-error envelope in batch (XB-B08-04); (6) replacement-device authority rule; (7) replacing the current automatic web offline path (F7-07 / XB-B08-03); (8) sync evidence before relaxing D-15.
+Obligation register with acceptance conditions: `cross-batch-obligations.csv` (19 rows). No obligation is closed by transfer.

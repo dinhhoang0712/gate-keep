@@ -1,0 +1,31 @@
+/* EventHub motion tokens + demo chrome. Tokens are the paste-ready set from motion-spec.md section 2. */
+:root{
+  --dur-instant:80ms; --dur-fast:140ms; --dur-base:200ms; --dur-slow:300ms; --dur-deliberate:450ms;
+  --ease-standard:cubic-bezier(0.2,0,0,1);        /* default: things moving within view */
+  --ease-enter:cubic-bezier(0,0,0,1);             /* decelerate: entering */
+  --ease-exit:cubic-bezier(0.3,0,1,1);            /* accelerate: leaving */
+  --ease-emphasis:cubic-bezier(0.3,1.25,0.5,1);   /* tiny overshoot, only for success pop */
+  --ease-linear:linear;
+  --motion-scale:1;                               /* 0 under reduced motion for decorative travel */
+  --travel-sm:8px; --travel-md:16px;
+
+  --brand-600:#3340e0; --brand-50:#eef0ff; --ink-900:#141725; --ink-600:#4a5068; --ink-200:#dfe2ec; --ink-50:#f6f7fb;
+  --ok:#0f7a43; --ok-bg:#e5f6ec; --warn:#8a5300; --warn-bg:#fff2d6; --err:#b3261e; --err-bg:#fdebea; --info:#1d4ed8; --info-bg:#e6efff;
+}
+@media (prefers-reduced-motion:reduce){:root{--motion-scale:0;--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-deliberate:1ms}}
+html[data-force-reduce="true"]{--motion-scale:0;--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-deliberate:1ms}
+
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",sans-serif;color:var(--ink-900);background:var(--ink-50)}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem;margin:0 0 4px} h2{font-size:1.1rem;margin:24px 0 8px} p.lead{color:var(--ink-600);margin:0 0 16px}
+.panel{background:#fff;border:1px solid var(--ink-200);border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink-200);background:#fff;color:var(--ink-900);cursor:pointer}
+button.primary{background:var(--brand-600);border-color:var(--brand-600);color:#fff}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+button:active{transform:scale(.98)}
+button{transition:transform var(--dur-instant) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rm-toggle{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ink-200);padding:8px 16px;display:flex;gap:12px;align-items:center;font-size:.9rem}
+.note{font-size:.85rem;color:var(--ink-600)}

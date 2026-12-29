@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="motion-tokens.css"><script src="demo.js"></script><title>Demo: skeleton sang nội dung</title>
+<style>
+.sk{background:linear-gradient(90deg,var(--ink-200) 0%,#eceef5 50%,var(--ink-200) 100%);background-size:200% 100%;border-radius:6px;animation:sh 1.4s linear infinite}
+@keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
+.card{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px;background:#fff;border:1px solid var(--ink-200);border-radius:12px;margin-bottom:8px;min-height:96px}
+.img{width:96px;height:72px;border-radius:8px;background:var(--brand-50);display:grid;place-items:center;font-size:1.6rem}
+.card .l{height:14px;margin:6px 0} .card .l.w{width:70%} .card .l.n{width:40%}
+.real{animation:rin var(--dur-base) var(--ease-enter) backwards;animation-delay:calc(var(--i)*40ms)}
+@keyframes rin{from{opacity:0;transform:translateY(calc(var(--travel-sm)*var(--motion-scale)))}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}.real{animation:none}}
+html[data-force-reduce=true] .sk,html[data-force-reduce=true] .real{animation:none}
+</style></head><body><main>
+<h1>Skeleton sang nội dung</h1><p class="lead">Skeleton giữ đúng kích thước (không nhảy bố cục). Chỉ hiện nếu chờ lâu hơn 200ms; đã hiện thì giữ tối thiểu 400ms để không nhấp nháy. Nội dung vào theo bậc thang tối đa 6 mục.</p>
+<div class="row panel"><button class="primary" id="load">Tải lại (chậm 1.2s)</button><button id="fast">Tải nhanh (80ms: không skeleton)</button><span class="note" id="st"></span></div>
+<div id="list" aria-busy="false"></div>
+<script>
+const list=document.getElementById('list'),st=document.getElementById('st');
+const data=[...Array(5)].map((_,i)=>({n:'Sự kiện số '+(i+1),v:'Nhà hát Lớn · 19:00, 0'+(i+1)+'/12/2030',p:(250+i*50)+'.000 ₫'}));
+const skel=()=>'<div class="card" aria-hidden="true"><div class="sk" style="height:72px;width:96px"></div><div><div class="sk l w"></div><div class="sk l"></div><div class="sk l n"></div></div></div>'.repeat(5);
+const real=()=>data.map((d,i)=>'<div class="card real" style="--i:'+Math.min(i,5)+'"><div class="img" aria-hidden="true">🎫</div><div><b>'+d.n+'</b><div class="note">'+d.v+'</div><div>'+d.p+'</div></div></div>').join('');
+function go(ms){let shown=null;list.setAttribute('aria-busy','true');st.textContent='Đang tải…';
+ const tS=setTimeout(()=>{list.innerHTML=skel();shown=performance.now();st.textContent='Skeleton hiện (sau 200ms)'},200);
+ setTimeout(()=>{clearTimeout(tS);const wait=shown?Math.max(0,400-(performance.now()-shown)):0;
+  setTimeout(()=>{list.innerHTML=real();list.setAttribute('aria-busy','false');st.textContent='Đã tải '+data.length+' sự kiện'},wait)},ms)}
+document.getElementById('load').onclick=()=>go(1200);document.getElementById('fast').onclick=()=>go(80);go(1200);
+</script></main></body></html>

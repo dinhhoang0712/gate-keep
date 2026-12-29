@@ -1,0 +1,193 @@
+{
+ "dataset": "BATCH-03-Standard-Ticketing-v2.0",
+ "contentRevision": "2.1",
+ "note": "Detailed Vietnamese content for the fictional Standard Dataset v2.0 events. Roster fields (dates, ticket types, lifecycle) stay in ticketing-roster.json.",
+ "events": {
+  "SD2-EVT-001": {
+   "description": "Bốn nghệ sĩ guitar và violin thể hiện các bản tình ca Việt trong không gian acoustic gần gũi, ánh sáng ấm và âm thanh không điện tử hóa.\n\nChương trình dự kiến:\n- 19:00 – Mở cửa và quầy nước\n- 20:00 – Set 1: tình ca thập niên 90 phối acoustic\n- 21:10 – Set 2: sáng tác mới và hát cùng khán giả\n\nĐối tượng tham dự: Khán giả yêu nhạc nhẹ, cặp đôi và nhóm bạn.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-002": {
+   "description": "Đêm jazz ngoài trời bên bờ sông với quartet jazz, một ban nhạc big band nhỏ và phần ứng tác cùng các nghệ sĩ trẻ của thành phố.\n\nChương trình dự kiến:\n- 19:00 – Mở cổng, khu bàn ghế và đồ uống\n- 19:45 – Quartet: standards và bossa nova\n- 21:00 – Jam session mở cho nghệ sĩ khách mời\n\nĐối tượng tham dự: Người yêu jazz, khách trẻ và người làm sáng tạo.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-003": {
+   "description": "Lễ hội âm nhạc ven biển kéo dài ba ngày với sân khấu chính và sân khấu chill, kết hợp khu ẩm thực địa phương và hoạt động thể thao biển buổi sáng.\n\nChương trình dự kiến:\n- 19:00 – Cổng mở và phát vòng tay\n- 20:00 – Sân khấu chính: ban nhạc indie và pop\n- 22:00 – Đêm DJ trên bãi biển\n\nĐối tượng tham dự: Khán giả trẻ, nhóm bạn đi du lịch và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-004": {
+   "description": "Chương trình hoài niệm các ca khúc rock Việt và quốc tế những năm 90, trình diễn bởi ban nhạc cover chuyên nghiệp cùng khách mời là nghệ sĩ guitar solo.\n\nChương trình dự kiến:\n- 19:00 – Mở cửa và triển lãm áp phích nhạc\n- 20:00 – Phần 1: rock ballad kinh điển\n- 21:10 – Phần 2: guitar solo và đồng ca\n\nĐối tượng tham dự: Khán giả trung niên và người hâm mộ rock.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-005": {
+   "description": "Concert làm mới dân ca các vùng miền bằng nhạc cụ truyền thống kết hợp hòa âm đương đại, mở đầu bằng phần giới thiệu ngắn về từng làn điệu.\n\nChương trình dự kiến:\n- 19:00 – Đón khách và giới thiệu làn điệu\n- 20:00 – Dân ca Bắc Bộ và quan họ phối mới\n- 21:00 – Dân ca Nam Bộ và đồng diễn kết thúc\n\nĐối tượng tham dự: Học sinh, sinh viên và người yêu văn hóa truyền thống.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-006": {
+   "description": "Đêm nhạc điện tử với bốn DJ và hệ thống ánh sáng laser, âm lượng được kiểm soát theo quy định và có khu nghỉ yên tĩnh cho người tham dự.\n\nChương trình dự kiến:\n- 19:00 – Mở cửa và kiểm tra an ninh\n- 20:00 – Warm-up: deep house và melodic techno\n- 21:00 – Headline set và hiệu ứng laser\n\nĐối tượng tham dự: Người trên 18 tuổi yêu nhạc điện tử.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-007": {
+   "description": "Buổi hòa nhạc giao hưởng mừng xuân với dàn nhạc đầy đủ, tuyển chọn các tác phẩm của Strauss và nhạc phẩm Tết quen thuộc.\n\nChương trình dự kiến:\n- 19:00 – Đón khách và phát chương trình\n- 20:00 – Nửa đầu: valse và polka\n- 21:00 – Nửa sau: nhạc xuân Việt Nam phối giao hưởng\n\nĐối tượng tham dự: Gia đình, người yêu nhạc cổ điển và du khách.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-008": {
+   "description": "Liveshow dành cho các ca khúc về mùa mưa Huế, kết hợp ca Huế, đàn tranh và guitar trong không gian cổ kính có mái che.\n\nChương trình dự kiến:\n- 19:00 – Mở cửa và trà gừng chào khách\n- 20:00 – Phần 1: ca Huế và nhạc cung đình rút gọn\n- 21:10 – Phần 2: tình khúc mưa phố phối hiện đại\n\nĐối tượng tham dự: Khán giả yêu nhạc trữ tình và du khách.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-009": {
+   "description": "Đại nhạc hội ba ngày ngoài trời với nhiều sân khấu, từ các ban nhạc mới nổi đến nghệ sĩ có tên tuổi, cùng khu food court và khu gửi đồ.\n\nChương trình dự kiến:\n- 19:00 – Mở cổng và phát vòng tay\n- 20:30 – Sân khấu A: nhóm nhạc và ban nhạc trẻ\n- 22:30 – Sân khấu chính: đêm headline và pháo hoa\n\nĐối tượng tham dự: Khán giả trẻ và nhóm bạn từ 16 tuổi.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-010": {
+   "description": "Đêm nhạc indie nhỏ trên gác xép với sức chứa hạn chế, nơi các nhạc sĩ tự sáng tác chia sẻ ca khúc và trò chuyện trực tiếp với khán giả.\n\nChương trình dự kiến:\n- 19:00 – Mở cửa và quầy cà phê\n- 19:45 – Ba nghệ sĩ solo biểu diễn ca khúc gốc\n- 21:00 – Talk ngắn về quá trình sáng tác\n\nĐối tượng tham dự: Người nghe nhạc độc lập và sinh viên nghệ thuật.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-011": {
+   "description": "Lễ hội âm nhạc mùa thu trong công viên với ba ngày chương trình ban nhạc, khu chợ thủ công và sân khấu dành cho nghệ sĩ nghiệp dư.\n\nChương trình dự kiến:\n- 19:00 – Mở cổng và chợ thủ công\n- 20:00 – Sân khấu cộng đồng\n- 22:00 – Đêm chính với ban nhạc khách mời\n\nĐối tượng tham dự: Gia đình, sinh viên và người yêu nhạc ngoài trời.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-012": {
+   "description": "Đêm nhạc tưởng nhớ nhạc sĩ với những ca khúc về biển, nhớ và tình yêu, được thể hiện bởi các giọng ca trẻ cùng dàn nhạc nhỏ.\n\nChương trình dự kiến:\n- 19:00 – Đón khách và trưng bày ảnh tư liệu\n- 20:00 – Chùm ca khúc về biển\n- 21:10 – Chùm ca khúc tình yêu và đồng ca\n\nĐối tượng tham dự: Người yêu nhạc Việt mọi lứa tuổi.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-013": {
+   "description": "Vòng cypher rap với mười hai MC từ ba thành phố, có phần beatbox mở màn và giao lưu cùng nhà sản xuất âm nhạc.\n\nChương trình dự kiến:\n- 19:00 – Mở cửa và đăng ký MC\n- 19:45 – Vòng cypher tuyển chọn\n- 21:00 – Chung kết và trao giải sáng tạo\n\nĐối tượng tham dự: Thanh niên yêu hip-hop và người sáng tác.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-014": {
+   "description": "Đại hội âm nhạc trên đồi thông với nhiều ban nhạc địa phương, hoạt động cắm trại nhẹ và hội chợ nông sản cuối tuần.\n\nChương trình dự kiến:\n- 19:00 – Mở cổng và dựng khu nghỉ\n- 20:30 – Sân khấu đồi thông: ban nhạc địa phương\n- 22:30 – Đêm lửa trại âm nhạc\n\nĐối tượng tham dự: Gia đình, nhóm bạn và du khách cuối tuần.\n\nSự kiện đã bị hủy; lý do được ban tổ chức ghi trong thông báo hủy.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-015": {
+   "description": "Giải chạy quanh hồ với cự ly 5 km, 10 km và 21 km, có mốc thời gian chính thức, trạm nước, hỗ trợ y tế và khu check-in cho gia đình.\n\nChương trình dự kiến:\n- 06:00 – Tập trung, nhận bib và khởi động\n- 06:30 – Xuất phát 21 km, sau đó 10 km và 5 km\n- 09:00 – Về đích và trao giải nhóm tuổi\n\nĐối tượng tham dự: Runner mọi trình độ và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-016": {
+   "description": "Giải bóng rổ 3x3 dành cho các đội sinh viên, thi đấu vòng bảng rồi loại trực tiếp trong một ngày, có trọng tài và bảng điểm chính thức.\n\nChương trình dự kiến:\n- 06:00 – Check-in đội và bốc thăm\n- 06:45 – Vòng bảng trên ba sân\n- 10:00 – Bán kết, chung kết và trao giải\n\nĐối tượng tham dự: Sinh viên, câu lạc bộ thể thao và cổ động viên.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-017": {
+   "description": "Giải cầu lông phong trào mở rộng với các nội dung đơn và đôi theo trình độ, chia nhóm để người mới cũng có trận đấu phù hợp.\n\nChương trình dự kiến:\n- 06:00 – Check-in và kiểm tra vợt\n- 06:30 – Vòng loại theo nhóm trình độ\n- 10:00 – Chung kết và trao giải\n\nĐối tượng tham dự: Người chơi phong trào từ 15 tuổi.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-018": {
+   "description": "Hành trình đạp xe ven vịnh theo lộ trình an toàn, có xe hỗ trợ, điểm dừng ngắm cảnh và gói gia đình cho trẻ em đi cùng.\n\nChương trình dự kiến:\n- 06:00 – Tập trung và kiểm tra xe\n- 06:30 – Xuất phát đoàn chính\n- 09:30 – Về bến, nhận quà và chụp ảnh lưu niệm\n\nĐối tượng tham dự: Người đạp xe phong trào và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-019": {
+   "description": "Giải bóng chuyền bãi biển hai người một đội với sân cát tiêu chuẩn, các nhóm tuổi và khu cổ vũ có bóng mát.\n\nChương trình dự kiến:\n- 06:00 – Check-in và bốc thăm\n- 06:40 – Vòng bảng trên bốn sân cát\n- 10:00 – Chung kết và tiệc kết thúc\n\nĐối tượng tham dự: Người chơi phong trào và du khách.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-020": {
+   "description": "Ngày hội pickleball dành cho người mới bắt đầu, có buổi hướng dẫn cơ bản, giao lưu theo nhóm và giải nhỏ cuối ngày.\n\nChương trình dự kiến:\n- 06:00 – Đón khách và phát dụng cụ\n- 06:30 – Lớp hướng dẫn cơ bản\n- 08:30 – Giải giao lưu nhóm đôi\n\nĐối tượng tham dự: Người mới chơi và nhóm bạn.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-021": {
+   "description": "Giải chạy đêm trong khu đô thị với cung đường có chiếu sáng, cự ly 5 km và 10 km, kết thúc bằng khu ẩm thực nhẹ.\n\nChương trình dự kiến:\n- 06:00 – Tập trung và nhận bib\n- 06:30 – Xuất phát cự ly 10 km\n- 08:00 – Trao giải và giao lưu\n\nĐối tượng tham dự: Runner đi làm ban ngày và nhóm bạn.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-022": {
+   "description": "Giải cờ vua dành cho lứa tuổi trẻ, thi đấu theo hệ Thụy Sĩ nhiều vòng và có hoạt động hướng dẫn phụ huynh theo dõi bảng điểm.\n\nChương trình dự kiến:\n- 06:00 – Đăng ký và xếp bảng\n- 06:30 – Các vòng đấu buổi sáng\n- 11:00 – Vòng cuối và trao cúp\n\nĐối tượng tham dự: Kỳ thủ nhí, phụ huynh và huấn luyện viên.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-023": {
+   "description": "Thử thách leo núi đường dài với các chặng được chia trạm nghỉ, có hướng dẫn viên và đội cứu hộ đi cùng đoàn.\n\nChương trình dự kiến:\n- 06:00 – Tập trung và kiểm tra trang bị\n- 06:30 – Xuất phát chặng thứ nhất\n- 12:00 – Về điểm tập kết và đánh giá chuyến đi\n\nĐối tượng tham dự: Người leo núi có kinh nghiệm cơ bản.\n\nSự kiện đã bị hủy; lý do được ban tổ chức ghi trong thông báo hủy.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-024": {
+   "description": "Hội thảo một ngày về chuyển đổi số cho doanh nghiệp vừa và nhỏ: chọn công cụ, quản trị dữ liệu và đo hiệu quả đầu tư công nghệ.\n\nChương trình dự kiến:\n- 08:00 – Đón khách và nhận tài liệu\n- 09:00 – Báo cáo toàn thể: lộ trình chuyển đổi số\n- 12:00 – Thảo luận bàn tròn và giải đáp\n\nĐối tượng tham dự: Chủ doanh nghiệp, quản lý vận hành và sinh viên kinh tế.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-025": {
+   "description": "Workshop thực hành thiết kế trải nghiệm người dùng cho người mới, từ phỏng vấn người dùng đến dựng nguyên mẫu giấy trong một buổi.\n\nChương trình dự kiến:\n- 08:00 – Giới thiệu quy trình thiết kế\n- 09:00 – Thực hành phỏng vấn và vẽ hành trình\n- 11:00 – Dựng nguyên mẫu và phản hồi\n\nĐối tượng tham dự: Sinh viên thiết kế, lập trình viên và người chuyển ngành.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-026": {
+   "description": "Diễn đàn bàn về ứng dụng trí tuệ nhân tạo trong lớp học: trợ giảng thông minh, đánh giá năng lực và quy tắc dùng AI có trách nhiệm.\n\nChương trình dự kiến:\n- 08:00 – Đón đại biểu\n- 09:00 – Báo cáo: AI trong lớp học thực tế\n- 11:20 – Thảo luận về đạo đức và dữ liệu học sinh\n\nĐối tượng tham dự: Giảng viên, giáo viên và nhà quản lý giáo dục.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-027": {
+   "description": "Hội nghị dành cho sinh viên về an toàn thông tin, gồm phần trình bày về lỗ hổng phổ biến và cuộc thi capture-the-flag cơ bản.\n\nChương trình dự kiến:\n- 08:00 – Đón khách và kiểm tra thiết bị\n- 09:00 – Báo cáo: lỗ hổng web thường gặp\n- 11:00 – CTF cơ bản theo nhóm\n\nĐối tượng tham dự: Sinh viên công nghệ thông tin và người mới vào ngành.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-028": {
+   "description": "Workshop khởi nghiệp tinh gọn với mentor, giúp nhóm sáng lập kiểm chứng giả thuyết khách hàng và xây dựng sản phẩm tối thiểu.\n\nChương trình dự kiến:\n- 08:00 – Giới thiệu mô hình lean canvas\n- 09:00 – Làm việc nhóm với mentor\n- 11:20 – Trình bày 3 phút và nhận xét\n\nĐối tượng tham dự: Nhóm khởi nghiệp giai đoạn đầu và sinh viên.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-029": {
+   "description": "Tọa đàm về kinh tế tuần hoàn: mô hình tái sử dụng, trách nhiệm mở rộng của nhà sản xuất và cơ hội cho doanh nghiệp Việt Nam.\n\nChương trình dự kiến:\n- 08:00 – Đón khách\n- 09:00 – Báo cáo mở đầu\n- 10:30 – Tọa đàm và hỏi đáp\n\nĐối tượng tham dự: Doanh nghiệp, tổ chức môi trường và sinh viên.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-030": {
+   "description": "Hội thảo bàn về dữ liệu lớn trong y tế: quản trị hồ sơ, bảo mật thông tin bệnh nhân và các ca ứng dụng phân tích dự báo.\n\nChương trình dự kiến:\n- 08:00 – Đón đại biểu\n- 09:00 – Báo cáo: dữ liệu và chăm sóc bệnh nhân\n- 11:30 – Thảo luận về quyền riêng tư dữ liệu\n\nĐối tượng tham dự: Bác sĩ, cán bộ công nghệ thông tin y tế và nghiên cứu sinh.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-031": {
+   "description": "Workshop rèn kỹ năng thuyết trình: cấu trúc bài nói, ngôn ngữ cơ thể và xử lý câu hỏi khó, có quay video để nhận phản hồi.\n\nChương trình dự kiến:\n- 08:00 – Nguyên tắc cấu trúc bài nói\n- 09:00 – Thực hành nhóm nhỏ\n- 11:00 – Trình bày cá nhân và phản hồi\n\nĐối tượng tham dự: Người đi làm và sinh viên năm cuối.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-032": {
+   "description": "Hội thảo về công nghệ tài chính tại Việt Nam: thanh toán số, bảo mật giao dịch và xu hướng sản phẩm tài chính mới.\n\nChương trình dự kiến:\n- 08:00 – Đón đại biểu\n- 09:00 – Báo cáo: thanh toán số và bảo mật\n- 11:30 – Bàn tròn: hợp tác ngân hàng và fintech\n\nĐối tượng tham dự: Chuyên viên tài chính, kỹ sư thanh toán và sinh viên.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-033": {
+   "description": "Workshop nhiếp ảnh đường phố cho người mới, đi bộ cùng hướng dẫn viên qua các con phố cổ, học bố cục, ánh sáng và tôn trọng người được chụp.\n\nChương trình dự kiến:\n- 08:00 – Giới thiệu bố cục và ánh sáng\n- 09:00 – Thực hành đi phố có hướng dẫn\n- 11:00 – Chọn ảnh và nhận xét\n\nĐối tượng tham dự: Người mới chụp ảnh và du khách yêu nhiếp ảnh.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-034": {
+   "description": "Hội thảo về logistics thông minh cho khu vực miền Trung: quản lý kho, theo dõi vận đơn theo thời gian thực và tối ưu chi phí vận chuyển.\n\nChương trình dự kiến:\n- 08:00 – Đón đại biểu\n- 09:00 – Báo cáo: kho thông minh\n- 11:20 – Bàn tròn: vận tải và cảng\n\nĐối tượng tham dự: Doanh nghiệp vận tải, kho bãi và sinh viên logistics.\n\nSự kiện đã bị hủy; lý do được ban tổ chức ghi trong thông báo hủy.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-035": {
+   "description": "Triển lãm tranh sơn mài đương đại với hơn bốn mươi tác phẩm của các họa sĩ trẻ, kèm buổi trò chuyện về kỹ thuật mài và tạo màu.\n\nChương trình dự kiến:\n- 18:00 – Mở cửa triển lãm\n- 19:00 – Tham quan có hướng dẫn\n- 20:00 – Talk với họa sĩ về kỹ thuật sơn mài\n\nĐối tượng tham dự: Người yêu mỹ thuật, sinh viên và du khách.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-036": {
+   "description": "Đêm kịch nói dựng lại không khí Hà Nội xưa qua những lát cắt đời thường, kèm phần giao lưu với đạo diễn sau buổi diễn.\n\nChương trình dự kiến:\n- 18:00 – Đón khán giả\n- 18:30 – Màn một và màn hai\n- 20:00 – Giao lưu cùng đạo diễn và diễn viên\n\nĐối tượng tham dự: Khán giả yêu sân khấu và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-037": {
+   "description": "Festival múa rối nước nhiều đêm giới thiệu các tích trò cổ và vở mới, có không gian trải nghiệm điều khiển con rối dành cho trẻ em.\n\nChương trình dự kiến:\n- 18:00 – Mở cửa và trải nghiệm con rối\n- 18:45 – Suất diễn các tích trò cổ\n- 19:40 – Vở mới và giao lưu nghệ nhân\n\nĐối tượng tham dự: Gia đình có trẻ nhỏ, du khách và học sinh.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-038": {
+   "description": "Triển lãm ảnh về di sản miền Trung, từ phố cổ đến làng nghề, kèm lối đi kể chuyện và buổi nói chuyện cùng nhiếp ảnh gia.\n\nChương trình dự kiến:\n- 18:00 – Mở cửa triển lãm\n- 19:00 – Tham quan có hướng dẫn\n- 20:00 – Nói chuyện cùng nhiếp ảnh gia\n\nĐối tượng tham dự: Người yêu ảnh, sinh viên và du khách.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-039": {
+   "description": "Liên hoan phim ngắn sinh viên với các tác phẩm được tuyển chọn theo chủ đề, mỗi suất chiếu kèm phần trao đổi với nhóm làm phim.\n\nChương trình dự kiến:\n- 18:00 – Đón khách\n- 18:30 – Suất chiếu tuyển chọn\n- 20:30 – Trao đổi cùng đoàn làm phim và trao giải\n\nĐối tượng tham dự: Sinh viên điện ảnh và khán giả yêu phim độc lập.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-040": {
+   "description": "Triển lãm gốm sáng tạo tại làng nghề với các thiết kế mới, kèm gian trải nghiệm nặn gốm và tham quan xưởng.\n\nChương trình dự kiến:\n- 18:00 – Mở cửa triển lãm\n- 19:00 – Tham quan xưởng có hướng dẫn\n- 20:00 – Trải nghiệm nặn gốm\n\nĐối tượng tham dự: Gia đình, du khách và người yêu thủ công.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-041": {
+   "description": "Triển lãm điêu khắc ánh sáng với các tác phẩm tương tác phản ứng theo chuyển động và âm thanh của người xem.\n\nChương trình dự kiến:\n- 18:00 – Mở cửa triển lãm\n- 18:45 – Tham quan các tác phẩm tương tác\n- 20:00 – Talk về kỹ thuật ánh sáng\n\nĐối tượng tham dự: Người yêu nghệ thuật và sinh viên thiết kế.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-042": {
+   "description": "Đêm cải lương truyền thống với các trích đoạn kinh điển, được biểu diễn bởi nghệ sĩ nhiều thế hệ cùng dàn nhạc sống.\n\nChương trình dự kiến:\n- 18:00 – Đón khán giả\n- 18:30 – Trích đoạn kinh điển\n- 19:50 – Giao lưu nghệ sĩ\n\nĐối tượng tham dự: Khán giả yêu nghệ thuật truyền thống.\n\nSự kiện đã bị hủy; lý do được ban tổ chức ghi trong thông báo hủy.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-043": {
+   "description": "Ngày hội tình nguyện chuẩn bị quà và chăn ấm cho các điểm khó khăn, mỗi nhóm nhận phần việc phù hợp với độ tuổi.\n\nChương trình dự kiến:\n- 08:00 – Đăng ký và phân nhóm\n- 08:45 – Đóng gói quà và may bổ sung\n- 11:00 – Tổng kết và chụp ảnh lưu niệm\n\nĐối tượng tham dự: Sinh viên, người đi làm và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-044": {
+   "description": "Chợ phiên xanh quy tụ các thương hiệu địa phương thân thiện với môi trường, có khu đổi túi vải, workshop làm sản phẩm tái chế và ẩm thực chay.\n\nChương trình dự kiến:\n- 08:00 – Mở chợ\n- 09:00 – Workshop tái chế\n- 11:00 – Biểu diễn âm nhạc cộng đồng\n\nĐối tượng tham dự: Gia đình, người trẻ và người quan tâm lối sống xanh.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-045": {
+   "description": "Ngày hội hiến máu nhân đạo với quy trình khám sàng lọc, nơi nghỉ sau hiến và quà cảm ơn cho người tham gia.\n\nChương trình dự kiến:\n- 08:00 – Đăng ký và khám sàng lọc\n- 08:30 – Hiến máu theo đợt\n- 11:30 – Nghỉ ngơi và nhận quà cảm ơn\n\nĐối tượng tham dự: Người từ 18 đến 60 tuổi đủ điều kiện sức khỏe.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-046": {
+   "description": "Hoạt động dọn dẹp bờ sông cùng cộng đồng, có phân loại rác tại chỗ và buổi nói chuyện ngắn về bảo vệ nguồn nước.\n\nChương trình dự kiến:\n- 08:00 – Tập trung và phát dụng cụ\n- 08:30 – Dọn dẹp theo khu vực\n- 10:30 – Phân loại rác và tổng kết\n\nĐối tượng tham dự: Tình nguyện viên, học sinh và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-047": {
+   "description": "Lễ hội ẩm thực đường phố trong khuôn viên trường với hơn bốn mươi gian hàng của sinh viên và đầu bếp địa phương.\n\nChương trình dự kiến:\n- 08:00 – Mở cổng\n- 09:00 – Hội thi nấu ăn nhanh\n- 11:00 – Biểu diễn văn nghệ\n\nĐối tượng tham dự: Sinh viên, người trẻ và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-048": {
+   "description": "Ngày hội gia đình sống xanh với góc trồng cây, trò chơi tái chế cho trẻ em và lớp học phân loại rác tại nhà.\n\nChương trình dự kiến:\n- 08:00 – Mở cổng\n- 08:45 – Hoạt động trồng cây\n- 10:30 – Trò chơi tái chế\n\nĐối tượng tham dự: Gia đình có trẻ nhỏ.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-049": {
+   "description": "Buổi chuẩn bị cho chiến dịch Mùa Hè Xanh: phân đội, tập huấn kỹ năng an toàn và giới thiệu các địa bàn tình nguyện.\n\nChương trình dự kiến:\n- 08:00 – Đăng ký và chia đội\n- 09:00 – Tập huấn an toàn và sơ cứu\n- 11:00 – Giới thiệu địa bàn và nhiệm vụ\n\nĐối tượng tham dự: Sinh viên tình nguyện.\n\nNội dung chương trình đang được hoàn thiện; sự kiện chưa mở bán.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-050": {
+   "description": "Ngày hội chào tân sinh viên với các gian hàng câu lạc bộ, hướng dẫn thủ tục nhập học và chương trình văn nghệ chào đón.\n\nChương trình dự kiến:\n- 08:00 – Mở cổng\n- 09:00 – Gian hàng câu lạc bộ\n- 11:00 – Chương trình văn nghệ\n\nĐối tượng tham dự: Tân sinh viên và phụ huynh.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-051": {
+   "description": "Phiên chợ quê cuối tuần với nông sản theo mùa, đồ thủ công và trò chơi dân gian cho trẻ em.\n\nChương trình dự kiến:\n- 08:00 – Mở chợ\n- 09:00 – Trò chơi dân gian\n- 11:00 – Biểu diễn văn nghệ làng\n\nĐối tượng tham dự: Gia đình, du khách và người yêu nông sản.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-052": {
+   "description": "Hội chợ sách cũ cộng đồng với gian trao đổi sách, buổi nói chuyện về thói quen đọc và quyên góp sách cho thư viện làng.\n\nChương trình dự kiến:\n- 08:00 – Mở hội chợ\n- 09:00 – Trao đổi sách\n- 11:00 – Nói chuyện về thói quen đọc\n\nĐối tượng tham dự: Người đọc sách, sinh viên và gia đình.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-053": {
+   "description": "Hội chợ triển lãm thương hiệu địa phương với các gian hàng sản phẩm Việt, khu thử mẫu và buổi kết nối nhà sản xuất với nhà bán lẻ.\n\nChương trình dự kiến:\n- 09:00 – Mở cửa hội chợ\n- 10:00 – Giới thiệu thương hiệu\n- 12:00 – Kết nối nhà sản xuất và nhà bán lẻ\n\nĐối tượng tham dự: Doanh nghiệp nhỏ, nhà bán lẻ và khách tham quan.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-054": {
+   "description": "Cuộc thi đố vui kiến thức tổng hợp theo đội, nhiều vòng thi từ nhanh tay đến phản xạ nhóm và phần thưởng từ nhà tài trợ.\n\nChương trình dự kiến:\n- 09:00 – Đăng ký đội\n- 09:30 – Vòng loại\n- 11:30 – Chung kết và trao thưởng\n\nĐối tượng tham dự: Nhóm bạn, đồng nghiệp và sinh viên.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-055": {
+   "description": "Ngày hội thú cưng với khu trình diễn, tư vấn dinh dưỡng, kiểm tra sức khỏe cơ bản và khu nhận nuôi có thủ tục rõ ràng.\n\nChương trình dự kiến:\n- 09:00 – Mở cổng\n- 10:00 – Trình diễn thú cưng\n- 12:00 – Tư vấn nhận nuôi\n\nĐối tượng tham dự: Người nuôi thú cưng và gia đình.\n\nSự kiện đã kết thúc; thông tin được lưu lại để tra cứu.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-056": {
+   "description": "Buổi lễ kỷ niệm thành lập câu lạc bộ sưu tầm với khu trưng bày các bộ sưu tập, trò chuyện cùng nhà sưu tầm và trao đổi hiện vật.\n\nChương trình dự kiến:\n- 09:00 – Đón khách\n- 10:00 – Trưng bày bộ sưu tập\n- 11:30 – Giao lưu và trao đổi hiện vật\n\nĐối tượng tham dự: Hội viên và người yêu sưu tầm.\n\nSự kiện đã bị hủy; lý do được ban tổ chức ghi trong thông báo hủy.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "SD2-EVT-057": {
+   "description": "Đêm gala gây quỹ với bữa tối, tiết mục nghệ thuật và phiên đấu giá vật phẩm, toàn bộ khoản thu sau chi phí dành cho quỹ học bổng.\n\nChương trình dự kiến:\n- 09:00 – Đón khách và chụp ảnh\n- 10:00 – Tiệc tối và tiết mục nghệ thuật\n- 11:30 – Phiên đấu giá gây quỹ\n\nĐối tượng tham dự: Khách mời, nhà tài trợ và cộng đồng.\n\nSự kiện đã bị hủy; lý do được ban tổ chức ghi trong thông báo hủy.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm."
+  },
+  "PRE-EVT-001": {
+   "description": "Đêm nhạc mở màn năm 2027 quy tụ ban nhạc pop-rock và dàn dây trong không gian âm thanh được dàn dựng riêng cho nhà hát, với bộ ca khúc Việt quen thuộc được phối lại.\n\nChương trình dự kiến:\n- Đầu chương trình – Mở cửa, khu check-in và quầy lưu niệm\n- Giữa chương trình – Phần 1: tuyển chọn tình ca Việt phối khí mới\n- Cuối chương trình – Phần 2: giao lưu và khách mời bất ngờ\n\nĐối tượng tham dự: Khán giả yêu nhạc Việt, nhóm bạn và gia đình.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm.",
+   "venue": "Nhà hát Hồ Gươm, Hà Nội",
+   "eventId": "c543a2f4-7e2b-46b9-aacb-e365156449f2"
+  },
+  "PRE-EVT-002": {
+   "description": "Hội nghị công nghệ một ngày dành cho kỹ sư, nhà sáng lập và sinh viên, tập trung vào kiến trúc hệ thống, trí tuệ nhân tạo ứng dụng và văn hóa kỹ thuật trong doanh nghiệp vừa và nhỏ.\n\nChương trình dự kiến:\n- Đầu chương trình – Đón khách và nhận tài liệu\n- Giữa chương trình – Phiên toàn thể: hạ tầng và dữ liệu thời gian thực\n- Cuối chương trình – Phiên song song: AI ứng dụng và trải nghiệm sản phẩm\n\nĐối tượng tham dự: Kỹ sư phần mềm, nhà quản lý sản phẩm, sinh viên công nghệ.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm.",
+   "venue": "Trung tâm Hội nghị Sông Hồng, Hà Nội",
+   "eventId": "46d897b4-d6c6-4023-a8dc-56817e1a4733"
+  },
+  "PRE-EVT-003": {
+   "description": "Giải chạy cộng đồng với cự ly 5 km và 10 km quanh khu đô thị ven sông, có khu vực khởi động, trạm nước dọc đường và gói tham gia theo gia đình.\n\nChương trình dự kiến:\n- Đầu chương trình – Tập trung, nhận bib và khởi động tập thể\n- Giữa chương trình – Xuất phát cự ly 10 km, 5 km sau 15 phút\n- Cuối chương trình – Về đích, trao huy chương và trao giải theo nhóm tuổi\n\nĐối tượng tham dự: Người chạy phong trào, nhóm bạn và gia đình có trẻ em trên 8 tuổi.\n\nVui lòng đến sớm để kiểm vé và mang theo vé điện tử (mã QR) khi vào cổng.\nĐây là sự kiện hư cấu phục vụ môi trường phát triển và thử nghiệm.",
+   "venue": "Công viên Hòa Bình, Hà Nội",
+   "eventId": "63633edd-03dd-45d8-8246-3cc1af6f5426"
+  }
+ }
+}

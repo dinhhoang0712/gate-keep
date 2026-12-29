@@ -1,0 +1,24 @@
+# 12 - Cross-Batch Dependencies
+
+Source registers: `docs/qa/batch-05/cross-batch-obligations.json` (19 items: 12 OPEN, 5 HANDOFF, 2 CLOSED_VERIFIED), `docs/design/batch-03/cross-batch-obligations.json` (XB-17 = TC-CONC-11 owned by BATCH-06). The only identifier of form XB-B06-* in the registers is **XB-B06-01**; XB-B06-02 below is new from this audit.
+
+| ID | Origin | Requirement | Description | Current evidence | Owner | Target | Acceptance | Blocking |
+|---|---|---|---|---|---|---|---|---|
+| D-10 | BATCH-05 decision register | AC-PAY-10-*;AC-EVT-10-* | Issued-ticket event-cancellation obligations: B05 detects/records; B06 owns ticket lifecycle | EventCancellationObligationAdapter; EventLifecyclePostgresIT (not mapped per TC) | BATCH-06 | BATCH-06 | Per-ticket ADMIN disposition path; no bulk update; case preserved | BLOCKING for FR-TKT-06 acceptance |
+| D-15 | BATCH-05 decision register | AC-PAY-07-02 | Offline admission uncertainty: guard stays conservative; refinement before G5-C | TicketUsageAdapter.usageEstablishable; PaymentRecoveryIT 3 offline-authority tests (PARTIAL) | Technical Lead / BATCH-06 guard, BATCH-08 evidence | BATCH-06 (guard) + BATCH-08 (sync evidence) | Guard unchanged or stricter; lineage clause resolved (DEC-B06-05); BATCH-08 supplies sync watermark | BLOCKING for refund/transfer acceptance; NOT blocking implementation start |
+| F-09 | BATCH-05 findings | AC-PAY-07-03 | Ambiguous refund outcome never allows 2nd refund | PaymentRefundApplicationService (tx1 claim, SUBMITTING gate, no provider call in tx); VnpayGatewayTest; PaymentRecoveryIT (Simulator) | BATCH-05 code / BATCH-06 regression | BATCH-06 regression | SUP-RF-11/13/15/16/17 executed with per-TC evidence | OPEN until evidence mapped |
+| XB-17 (TC-CONC-11) | BATCH-03 register | AC-EVT-10-01 | Comprehensive transfer coverage under shared lock protocol (M4/M5 only partial) | CanonicalConcurrencyMatrixIT#M4,#M5 (BATCH-03) | BATCH-06 | BATCH-06 | TC-CONC-TR-* matrix executed incl. transfer AFTER cancel commit | BLOCKING for AC-TKT-05-03 |
+| XB-B06-01 | BATCH-05 register | AC-PAY-07-02 | Refund eligibility needs lineage/usage semantics beyond minimum guard | F6-07 | BATCH-06 | BATCH-06 | DEC-B06-05 implemented + TC-RF-TR-01..03 | BLOCKING |
+| XB-B06-02 (new) | This audit | FR-TKT-06 | Manual REFUNDED must not exist without confirmed money (F6-03) | F6-03 | BATCH-06 | BATCH-06 | TC-TKT-06-03 PASS with evidence | BLOCKING |
+| XB-B07-01 | BATCH-05 register | AC-CHK-04/05 | Gate refuses scans while a refund claim is active | voided_tickets hold written at claim (TicketUsageAdapter); PaymentRecoveryIT | BATCH-07 | BATCH-07 | Scan test per claim state | HANDOFF |
+| XB-B07-02 (new) | This audit | PD-03 | Gate must refuse tickets of CANCELLED events (F6-08) | grep: no event-status check in checkin | BATCH-07 | BATCH-07 | TC-XB-CHK-EC-01 | HANDOFF; verify at runtime in B07 |
+| XB-B08-01 (new) | This audit | D-15;PD-04 | Per-device synchronisation watermark / outstanding offline scan evidence; device replacement; admission-window closure | none (no sync-evidence table) | BATCH-08 | BATCH-08 | Evidence that all offline scans of a device are synchronised before a refund guard may relax | BLOCKING before relaxing D-15 |
+| XB-B08-02 (new) | This audit | PD-04 | Revocation does not instantly invalidate an offline device: model as 'unknown' until sync | TicketUsageAdapter comment | BATCH-08 | BATCH-08 | documented in design of B08 | HANDOFF |
+| XB-B11-01 | BATCH-05 register | RPT-01 | Revenue reporting uses VNPAY_PRODUCTION only; MOCK never revenue | reporting module not re-audited | BATCH-11 | BATCH-11 | TC-ND-05 regression | HANDOFF |
+| XB-B12-01 | BATCH-05 register | OSIV | New paths audited for pre-lock entity loads | TransferTicketApplicationService reads event unlocked after L2/L6 | BATCH-12 | BATCH-12 |  | HANDOFF |
+| XB-B14-01 | BATCH-05 register | routes | Admin route lists + matrix; BATCH-06 adds none unless approved |  | BATCH-14 | BATCH-14 |  | HANDOFF |
+| B05-PREREQ | BATCH-05 QA | see 09 | BATCH-06-critical BATCH-05 assertions with no per-TC evidence (SUP-RF-04/05/06/08/12/14/16/17, SUP-EC-01/02, TC-PAY-07-01..03, TC-PAY-10-*) | tc-disposition-mock-scope.csv | BATCH-06 QA | BATCH-06 | Evidence mapped and executed before accepting dependent AC | BLOCKING (not inherited as PASS) |
+| DWP-EXT-PAY | BATCH-05 deferred WP | - | Actual VNPay/other provider interoperability | 14-Deferred-External-Payment-Integration-WP.md | Technical Lead | pre-release | Simulator evidence never claimed as VNPay evidence | DEFERRED |
+| BATCH-15/16 | BATCH-05 gates | - | Isolated live regression (10 TC deferred) | tc-disposition-mock-scope.csv | BATCH-15/16 | BATCH-15/16 |  | DEFERRED |
+
+No obligation is closed by documentation. "Blocking" means blocks acceptance of dependent BATCH-06 functionality, not the start of implementation.

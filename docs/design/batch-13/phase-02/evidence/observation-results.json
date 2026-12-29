@@ -1,0 +1,581 @@
+{
+ "observedAt": "2026-12-17T08:12:05.528Z",
+ "frontend": "http://localhost:5173",
+ "backend": "http://localhost:8091 (read-only GET)",
+ "note": "Anonymous, read-only. Non-GET requests to backends were aborted by the harness. No login performed.",
+ "eventIdUsed": "aac47fc2-73f5-424c-8ffc-de199def5855",
+ "results": [
+  {
+   "viewport": "mobile",
+   "name": "landing",
+   "requested": "/",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/",
+   "h1": [
+    "Kết nối bạn với những sự kiện đáng nhớ"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 10,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 4,
+   "landmarks": {
+    "main": 1,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "home",
+   "requested": "/home",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/home",
+   "h1": [
+    "Những sự kiện tuyệt vờiđang chờ bạn!"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 15,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "event-detail",
+   "requested": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
+   "h1": [
+    "LIVE-B08-1797449633131 main"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 1,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 2,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "login",
+   "requested": "/login",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/login",
+   "h1": [
+    "Những sự kiện tuyệt vời đang chờ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 3,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "register",
+   "requested": "/register",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/register",
+   "h1": [
+    "Tham gia ngay cùng EventPass hôm nay!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 2,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 1,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "forgot",
+   "requested": "/forgot-password",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/forgot-password",
+   "h1": [
+    "Đừng lo lắng, EventPass luôn hỗ trợ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 2,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 1,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "checkin",
+   "requested": "/checkin",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/checkin",
+   "h1": [
+    "Soát vé tại cổng"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 4,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 1,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "my-tickets-anon",
+   "requested": "/my-tickets",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/my-tickets",
+   "h1": [
+    "Vé của tôi & Hàng đợi"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 4,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Lỗi khi tải dữ liệu vé: Error: A valid JWT bearer token is required\n    at Ko (http://localhost:5173/assets/index-pX1Uij_-.js:20:6571)\n    at http://localhost:5",
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  {
+   "viewport": "mobile",
+   "name": "manage-anon",
+   "requested": "/manage",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/login",
+   "h1": [
+    "Những sự kiện tuyệt vời đang chờ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 3,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "admin-anon",
+   "requested": "/admin/users",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/login",
+   "h1": [
+    "Những sự kiện tuyệt vời đang chờ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 3,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "not-found",
+   "requested": "/khong-ton-tai",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/khong-ton-tai",
+   "h1": [
+    "Không tìm thấy trang"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 0,
+   "landmarks": {
+    "main": 1,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "mobile",
+   "name": "payment-result-empty",
+   "requested": "/payment-result",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/payment-result",
+   "h1": [
+    "Chưa có giao dịch để tra cứu"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "landing",
+   "requested": "/",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/",
+   "h1": [
+    "Kết nối bạn với những sự kiện đáng nhớ"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 14,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 4,
+   "landmarks": {
+    "main": 1,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "home",
+   "requested": "/home",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/home",
+   "h1": [
+    "Những sự kiện tuyệt vờiđang chờ bạn!"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 6,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "event-detail",
+   "requested": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
+   "h1": [
+    "LIVE-B08-1797449633131 main"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 1,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 2,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "login",
+   "requested": "/login",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/login",
+   "h1": [
+    "Những sự kiện tuyệt vời đang chờ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 3,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "register",
+   "requested": "/register",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/register",
+   "h1": [
+    "Tham gia ngay cùng EventPass hôm nay!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 2,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 1,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "forgot",
+   "requested": "/forgot-password",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/forgot-password",
+   "h1": [
+    "Đừng lo lắng, EventPass luôn hỗ trợ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 2,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 1,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "checkin",
+   "requested": "/checkin",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/checkin",
+   "h1": [
+    "Soát vé tại cổng"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 3,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 2,
+   "landmarks": {
+    "main": 1,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "my-tickets-anon",
+   "requested": "/my-tickets",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/my-tickets",
+   "h1": [
+    "Vé của tôi & Hàng đợi"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 4,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Lỗi khi tải dữ liệu vé: Error: A valid JWT bearer token is required\n    at Ko (http://localhost:5173/assets/index-pX1Uij_-.js:20:6571)\n    at http://localhost:5",
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  {
+   "viewport": "desktop",
+   "name": "manage-anon",
+   "requested": "/manage",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/login",
+   "h1": [
+    "Những sự kiện tuyệt vời đang chờ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 3,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "admin-anon",
+   "requested": "/admin/users",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/login",
+   "h1": [
+    "Những sự kiện tuyệt vời đang chờ bạn!"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 3,
+   "controlsWithoutName": 1,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "not-found",
+   "requested": "/khong-ton-tai",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/khong-ton-tai",
+   "h1": [
+    "Không tìm thấy trang"
+   ],
+   "nav": [],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 0,
+   "landmarks": {
+    "main": 1,
+    "h1": 1
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": "desktop",
+   "name": "payment-result-empty",
+   "requested": "/payment-result",
+   "title": "ret-fe",
+   "lang": "en",
+   "path": "/payment-result",
+   "h1": [
+    "Chưa có giao dịch để tra cứu"
+   ],
+   "nav": [
+    "Trang chủ",
+    "Soát vé",
+    "Trang chủ",
+    "Soát vé"
+   ],
+   "overflowX": false,
+   "smallTextEls": 0,
+   "controlsWithoutName": 0,
+   "targetsUnder24px": 3,
+   "landmarks": {
+    "main": 2,
+    "h1": 1
+   },
+   "consoleErrors": []
+  }
+ ]
+}

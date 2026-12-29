@@ -1,0 +1,36 @@
+# 19 - BATCH-07 Dependency Register and Post-B07 Delta Audit Plan
+
+BATCH-07 production files are changing right now (see 00). **No row below is an accepted dependency unless marked ACCEPTED_B06.** Machine-readable copy: `docs/qa/batch-08/dependency-register.csv`.
+
+| Id | Dependency | Expected contract | Current source observation | Acceptance status | Risk of change | Required post-B07 delta audit |
+|---|---|---|---|---|---|---|
+| DEP-01 | Device authentication | X-Device-Key resolved by SHA-256 hash; unknown/revoked => structured audited outcome, never 401 on /api/checkin; 401 DEVICE_NOT_AUTHORIZED on session/records | SubmitCheckinApplicationService.java:61-76, CheckinHistoryController.java (WIP); HEAD CheckinController comment | WIP_B07_NOT_ACCEPTED | MED | Re-read resolveDevice and controllers; confirm 401 vs 200 semantics for provisioning/sync |
+| DEP-02 | Device lifecycle | register once/list/revoke permanent; revoke idempotent without moving revoked_at; created_by | RevokeDeviceApplicationService.java + CheckinDeviceRepositoryAdapter.revoke (WIP: UPDATE ... WHERE status='ACTIVE') | WIP_B07_NOT_ACCEPTED | HIGH | Re-hash; confirm revoke hook point where designation moves to TERMINATING |
+| DEP-03 | L7 synchronization | device row FOR SHARE inside tryAccept after L6; revoke exclusive | CheckinRecordRepositoryAdapter.java:77 (WIP) | WIP_B07_NOT_ACCEPTED | HIGH | Confirm final lock order and probe evidence; then position L8 |
+| DEP-04 | V19 migration | request_fingerprint column + partial unique idempotency index; number of next migration | V19__checkin_idempotency_scoping.sql (untracked) | WIP_B07_NOT_ACCEPTED | HIGH | Check whether applied/renumbered; re-derive M8 numbering and constraints |
+| DEP-05 | Request fingerprint | SHA-256(v1, deviceId, qr, clientAt micros); client must resend the identical clientCheckinAt string | SubmitCheckinApplicationService.java:163-170 (WIP) | WIP_B07_NOT_ACCEPTED | HIGH | Diff fingerprint function; keep queue record format compatible |
+| DEP-06 | Authorization before replay | auth first, replay only same device + fingerprint; else 409/per-item conflict | SubmitCheckinApplicationService.java:61-80 (WIP) | WIP_B07_NOT_ACCEPTED | MED | Re-read ordering |
+| DEP-07 | Online duplicate prevention | (ticket_id, entry_no) unique for ACCEPTED, count under L6 | CheckinRecordRepositoryAdapter.java:117-126; V8:21 | ACCEPTED_B06 (index) / WIP (flow) | LOW | Confirm V8 index still present |
+| DEP-08 | Admission result contract | outcomes incl. EVENT_CANCELLED/EVENT_NOT_ACTIVE; per-item error {idempotencyKey,error}; response fields (eventName, holderName, firstCheckinAt) | CheckinResultResponse.java, CheckinOutcome.java (WIP) | WIP_B07_NOT_ACCEPTED | HIGH | Freeze list for sync client; re-verify JSON shape |
+| DEP-09 | Event cancellation semantics | scan serialised with cancel through G/L1 (WIP) ; D-B07-05 ruling | CheckinRecordRepositoryAdapter.java:67-90; EventRepositoryAdapter.acquireGate | WIP_B07_NOT_ACCEPTED | MED | Read TL ruling on D-B07-05 |
+| DEP-10 | Financial protection | voluntary refund/transfer/void guarded by usageEstablishable; refund claim holds; D-15 | TicketUsageAdapter.java:57-80 (HEAD-identical) | ACCEPTED_B06 | MED (B08 refines) | Confirm file unchanged by B07 and D-15 still as TL ruled |
+| DEP-11 | Scanner Portal | online-only scanner, memory-only key, unresolved/conflict UX, purge of legacy key | Checkin.jsx, checkinService.js (WIP) | WIP_B07_NOT_ACCEPTED | HIGH | Decide extension vs replacement of Checkin.jsx; UX-01 ScannerShell alignment |
+| DEP-12 | Network uncertainty behaviour | only fully validated 2xx admits; else unresolved + same-request retry | checkinService.js interpretScanResponse (WIP); tests/checkinScanner.test.mjs | WIP_B07_NOT_ACCEPTED | MED | Reuse rules for sync ACK |
+| DEP-13 | Existing local storage | legacy IndexedDB eventhub-checkin v1 and localStorage key; not deleted automatically | checkinStore.js; purgeLegacyStoredKey | ACCEPTED_B06 (store) / WIP (purge) | MED | Decide migration-by-inspection of legacy scans |
+| DEP-14 | Test environment isolation | isolated Testcontainers PG+Kafka, TestInfrastructureIsolationGuard, no shared dev endpoints | docs/design/batch-06/20-*.md; AdmissionITSupport (WIP) | ACCEPTED_B06 (policy) | LOW | Reuse harness |
+| DEP-15 | Rate limiting | per device-hash and per IP on /api/checkin and /batch | RateLimitFilter.java:114-125 (WIP) | WIP_B07_NOT_ACCEPTED | MED | Add rules for new paths |
+| DEP-16 | Admission history | GET /api/checkin/events/{id}/records and device records; no QR payload | CheckinHistoryController.java (untracked WIP) | WIP_B07_NOT_ACCEPTED | MED | Additive source/seq fields |
+| DEP-17 | Standard Dataset v6.0 | future BATCH-07 deliverable | none yet | NOT_STARTED | HIGH | v7.0 plan re-baselined on delivered v6.0 |
+| DEP-18 | Transfer/void/refund guards | TicketUsagePort contract (voidIfUnused, hasAcceptedAdmission, usageEstablishable, releaseRefundHold) | shared/application/port/TicketUsagePort.java | ACCEPTED_B06 | LOW | Confirm port unchanged |
+| DEP-19 | QR signing key and JWKS | single RS256 key, kid ticket-service-key-1, public JWKS | RsaKeyProvider.java:48; JwksController.java:27 | ACCEPTED_B06 | LOW | Confirm no rotation change |
+| DEP-21 | LAN HTTPS phone-demo scripts | opt-in dev-only TLS for a phone on the LAN; local CA kept outside the repository | scripts/scanner-lan-cert.ps1, scripts/scanner-lan-start.ps1 (untracked WIP; proxy allow-list = POST /api/checkin, GET device/session, GET device/records; Vite dev server) | WIP_B07_NOT_ACCEPTED | MED | Extend allow-list and use a production build (SW) for B08 phone tests; decide with D-B08-11 |
+| DEP-20 | UX-01 scanner specifications | ScannerShell, ScanResultCard, ConnectionStatus, amber 'Tạm thời - chờ đồng bộ' state | docs/design/ux-01/08-*.md, 09-*.md (untracked) | UX_DESIGN_NOT_APPROVED | MED | Align component names and tokens |
+
+## Post-BATCH-07 delta audit plan (gate before any B08 implementation)
+1. **Trigger**: Technical Lead records BATCH-07 acceptance (tag/commit). Capture the accepted commit and `git status`.
+2. **Re-fingerprint**: recompute SHA-256 for every row in `implementation-evidence.csv`; produce a diff table (unchanged / changed / new / deleted). Any `B07_IN_PROGRESS_NOT_ACCEPTED` row that changed again is re-read in full.
+3. **Contract re-read** (in this order): DEP-04/05 (V19, fingerprint) -> DEP-03/09 (L7, G/L1/L6, D-B07-05 ruling) -> DEP-02 (revoke) -> DEP-08/12 (outcomes, per-item envelope, response fields) -> DEP-10/18 (guards unchanged) -> DEP-11/16 (scanner, history) -> DEP-15 (rate limit) -> DEP-17 (dataset v6.0).
+4. **Re-derive**: next migration number and M8 constraints; L8 position (IC-1..6, doc 13); sync envelope vs final `/batch` shape (D-B08-04); client module boundaries vs the accepted `Checkin.jsx`.
+5. **Update artifacts**: findings.csv (close/re-open F8-xx), dependency-register.csv statuses, concurrency matrix, test-cases mapping (existing candidates), manifest hashes.
+6. **Exit**: written delta report; Technical Lead approves the design with decisions D-B08-01..21; implementation work packages unblocked.
+Rules for the audit: read-only; no test or service is started unless D-B08-19 authorises it; changes found are recorded, not fixed.

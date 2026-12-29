@@ -1,0 +1,189 @@
+{
+  "batch": "BATCH-03",
+  "obligations": [
+    {
+      "id": "XB-01",
+      "ref": "FU-1",
+      "description": "Nhả hold chưa được bảo vệ ngay lúc hủy event (hiện chờ TTL)",
+      "owner": "BATCH-04",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-02",
+      "ref": "FU-2",
+      "description": "Payment PENDING được đối soát; nếu đã thu tiền thì REFUND_REQUIRED, nghĩa vụ bền",
+      "owner": "BATCH-05",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-03",
+      "ref": "RB-1",
+      "description": "Payment COMPLETED rồi event bị hủy trước Confirm: cần chuyển COMPLETED→REFUND_REQUIRED hoặc quy trình vận hành được TL duyệt (F03-27)",
+      "owner": "BATCH-05",
+      "ac_ref": "AC-EVT-10-03",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-04",
+      "ref": "FU-4",
+      "description": "Cổng check-in từ chối event hủy (F03-28)",
+      "owner": "BATCH-07",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-05",
+      "ref": "FU-5",
+      "description": "Thông báo người bị ảnh hưởng khi hủy (FR-NTF-02)",
+      "owner": "Notification batch",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-06",
+      "ref": "FU-6",
+      "description": "Admin tra cứu nghĩa vụ theo reservation/payment",
+      "owner": "Admin/Reporting batch",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-07",
+      "ref": "FU-7",
+      "description": "Idempotency job hủy giữa chừng (AC-EVT-10-02)",
+      "owner": "BATCH-05/BATCH-04",
+      "ac_ref": "AC-EVT-10-02",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-08",
+      "ref": "F03-20",
+      "description": "Hold giữ TTL khi đổi lịch bán (AC-EVT-07-03)",
+      "owner": "BATCH-04",
+      "ac_ref": "AC-EVT-07-03",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-09",
+      "ref": "F03-23",
+      "description": "PriceCalculator phân bổ theo toàn reservation (PD-16)",
+      "owner": "BATCH-04",
+      "ac_ref": "AC-TYP-02-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-10",
+      "ref": "F03-24",
+      "description": "InvalidEventChangeException dùng sai ở coupon và guest",
+      "owner": "BATCH-09 / Guest batch",
+      "ac_ref": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-11",
+      "ref": "U-03",
+      "description": "Giới hạn số tiền riêng của VNPay",
+      "owner": "BATCH-05",
+      "ac_ref": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-12",
+      "ref": "FR-TYP-02",
+      "description": "Xem loại vé và báo giá",
+      "owner": "BATCH-04/BATCH-09",
+      "ac_ref": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-13",
+      "ref": "FR-EVT-10",
+      "description": "Nghĩa vụ hủy xuyên batch (không tuyên bố hoàn tất trong BATCH-03)",
+      "owner": "BATCH-04/05/07",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-14",
+      "ref": "F03-19",
+      "description": "Drift route-policy của CurrentAuthorityFilter cho route mới/đổi",
+      "owner": "BATCH-03 và các batch sau",
+      "ac_ref": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-15",
+      "ref": "U-07",
+      "description": "ADR bắt buộc khi thêm retention/archive vé (bất biến cam kết lịch sử)",
+      "owner": "Batch bất kỳ thêm retention",
+      "ac_ref": "",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-16",
+      "ref": "TC-EVT-07-03",
+      "description": "Transaction-level reserve boundary at 09:59 / 10:00 (exclusive sale end) / 12:00 and paying an old hold within its TTL after the sale window changed (BATCH-03 part executed: catalog sales state, exclusive end boundary, window changes, existing holds untouched)",
+      "owner": "BATCH-04",
+      "ac_ref": "AC-EVT-07-03",
+      "status": "OPEN (approved partial cross-batch disposition)"
+    },
+    {
+      "id": "XB-17",
+      "ref": "TC-CONC-11",
+      "description": "Comprehensive ticket-transfer coverage under the shared lock protocol. Condition met in BATCH-03: lock path inspected (no events lock, no inversion with the Event Admission Gate) and focused PostgreSQL regression executed (CanonicalConcurrencyMatrixIT M4/M5)",
+      "owner": "BATCH-06",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN (DEFERRED_APPROVED)"
+    },
+    {
+      "id": "XB-18",
+      "ref": "TC-MON-06",
+      "description": "PD-16 reservation and bundle allocation [5001,5001,5000,5000]",
+      "owner": "BATCH-04",
+      "ac_ref": "AC-MON-06",
+      "status": "OPEN (DEFERRED_APPROVED)"
+    },
+    {
+      "id": "XB-19",
+      "ref": "F03-27",
+      "description": "Automated provider refund execution and full payment reconciliation for REFUND_REQUIRED obligations created by cancellation / late IPN (BATCH-03 persists the obligation and never fakes REFUNDED)",
+      "owner": "BATCH-05",
+      "ac_ref": "AC-EVT-10-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-20",
+      "ref": "RustFS",
+      "description": "Storage load testing and relevant security evaluation of the RustFS object storage",
+      "owner": "BATCH-14",
+      "ac_ref": "AC-EVT-09-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-21",
+      "ref": "RustFS",
+      "description": "Container image vulnerability scanning (absence of a scan is not evidence the image is secure)",
+      "owner": "BATCH-14/15",
+      "ac_ref": "AC-EVT-09-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-22",
+      "ref": "RustFS",
+      "description": "Object-storage volume backup and restore, and coordinated PostgreSQL + RustFS recovery",
+      "owner": "BATCH-15",
+      "ac_ref": "AC-EVT-09-01",
+      "status": "OPEN"
+    },
+    {
+      "id": "XB-23",
+      "ref": "RustFS",
+      "description": "End-to-end recovery verification across PostgreSQL and object storage",
+      "owner": "BATCH-16",
+      "ac_ref": "AC-EVT-09-01",
+      "status": "OPEN"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+/*
+ * EventHub visual tokens — "Giấy & Mực" (paper & ink), Phase 06.
+ * Drop-in candidate for the @theme block of frontend/src/index.css: every custom-property name below
+ * is the same name the current theme uses (--color-brand-*, --color-ink-*, --color-success-* ...),
+ * so Tailwind utilities (bg-brand-600, text-ink-700, rounded-lg, shadow-card) keep working.
+ * Static prototypes load this file with :root; in the app, paste the declarations inside @theme { }.
+ * Fonts are self-hosted (SIL OFL 1.1), no CDN. Contrast ratios: see tools/contrast-results.md.
+ */
+
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/BeVietnamPro-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/BeVietnamPro-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/BeVietnamPro-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/BeVietnamPro-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/Fraunces-VF.ttf") format("truetype"); }
+
+:root {
+  /* Brand "xanh hồ" — deep lake teal. Primary actions, links, focus. */
+  --color-brand-50: #e8f5f8;
+  --color-brand-100: #c9e8ee;
+  --color-brand-200: #99d3de;
+  --color-brand-300: #5fb6c6;
+  --color-brand-400: #2e96ab;
+  --color-brand-500: #12788e;
+  --color-brand-600: #0c6277;
+  --color-brand-700: #0a4f60;
+  --color-brand-800: #093e4b;
+  --color-brand-900: #072f39;
+  --color-brand-950: #041e25;
+
+  /* Accent "vàng nghệ" — turmeric. Ticket stubs, highlights, gate chrome. Never a status colour. */
+  --color-accent-50: #fff7e3;
+  --color-accent-100: #fdebb8;
+  --color-accent-200: #fad97a;
+  --color-accent-400: #f2b93b;
+  --color-accent-500: #e5a019;
+  --color-accent-600: #b97a08;
+  --color-accent-700: #8a5906;
+
+  /* Neutrals "giấy / mực" — warm paper to warm ink. Same names as the old cool ink scale. */
+  --color-ink-0: #ffffff;
+  --color-ink-50: #f8f5ef;
+  --color-ink-100: #f0ece3;
+  --color-ink-200: #e3ddd0;
+  --color-ink-300: #cfc7b6;
+  --color-ink-400: #8f8674;
+  --color-ink-500: #6a6253;
+  --color-ink-600: #554e41;
+  --color-ink-700: #3e382e;
+  --color-ink-800: #2a2620;
+  --color-ink-900: #1b1814;
+  --color-ink-950: #110f0c;
+
+  /* Semantic: *-50 surface, *-200 border, *-600 solid/icon, *-800 text on surface. */
+  --color-success-50: #edf7ee;
+  --color-success-200: #b4dcb8;
+  --color-success-600: #2b7a34;
+  --color-success-800: #1c5223;
+  --color-warning-50: #fff4dc;
+  --color-warning-200: #f6d58e;
+  --color-warning-600: #a85d00;
+  --color-warning-800: #6d3b00;
+  --color-danger-50: #fdeeec;
+  --color-danger-200: #f4bcb5;
+  --color-danger-600: #b42318;
+  --color-danger-800: #7a1710;
+  --color-info-50: #ecf2fb;
+  --color-info-200: #bcd0ee;
+  --color-info-600: #2559a7;
+  --color-info-800: #183b73;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f5ef;   /* page background: paper */
+  --color-surface-sunken: #f0ece3;
+  --color-overlay: rgb(17 15 12 / 0.6);
+
+  /* Dark surface for the check-in gate (cool-dark so warm result colours pop). */
+  --color-gate-bg: #0d1518;
+  --color-gate-raised: #16222a;
+  --color-gate-line: #2a3b46;
+  --color-gate-text: #f3f1ec;
+  --color-gate-muted: #a9b8c0;
+  --color-gate-admit: #1f7a3a;
+  --color-gate-deny: #b42318;
+  --color-gate-duplicate: #6b2a8c;
+  --color-gate-provisional-bg: #fdebb8;
+  --color-gate-provisional-text: #5c3a00;
+
+  /* Type. Display = Fraunces (serif, ticket-stub warmth); UI/body = Be Vietnam Pro (drawn for Vietnamese). */
+  --font-display: "Fraunces", "Be Vietnam Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, "Roboto", "Noto Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Consolas, "Liberation Mono", monospace;
+  --text-xs: 0.75rem;   --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;    --text-base--line-height: 1.65rem;
+  --text-lg: 1.125rem;  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.375rem;  --text-xl--line-height: 1.95rem;
+  --text-2xl: 1.75rem;  --text-2xl--line-height: 2.3rem;
+  --text-3xl: 2.25rem;  --text-3xl--line-height: 2.8rem;
+  --text-4xl: 3rem;     --text-4xl--line-height: 3.55rem;
+
+  /* Radius: slightly softer than before; "ticket" radius is used on stub cards. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* Elevation: warm-tinted, low and wide. Cards rest on a hairline border + tiny shadow. */
+  --shadow-card: 0 1px 0 rgb(27 24 20 / 0.04), 0 1px 3px rgb(27 24 20 / 0.07);
+  --shadow-raised: 0 8px 24px -8px rgb(27 24 20 / 0.18), 0 2px 6px rgb(27 24 20 / 0.06);
+  --shadow-overlay: 0 28px 56px -16px rgb(17 15 12 / 0.42);
+  --shadow-ticket: 0 14px 30px -14px rgb(12 98 119 / 0.35), 0 2px 6px rgb(27 24 20 / 0.08);
+
+  --breakpoint-sm: 40rem; --breakpoint-md: 48rem; --breakpoint-lg: 64rem; --breakpoint-xl: 80rem;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+
+  /* Spacing scale (4px base) used by prototypes; Tailwind's own 0.25rem step already matches. */
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem;
+  --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+}

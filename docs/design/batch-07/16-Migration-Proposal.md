@@ -1,0 +1,16 @@
+# 16 - Migration Proposal (CONDITIONAL; V19 is NOT created, NOT applied)
+Verified inventory: V1..V18, next free version **V19**. Needed only if D-B07-04 option B (and optionally revoked_by) is approved. Everything else in this batch works without schema change.
+Proposed `V19__checkin_idempotency_scoping.sql` (forward-only):
+1. `ALTER TABLE checkin_records ADD COLUMN request_fingerprint VARCHAR(64);` (nullable; historical rows NULL).
+2. Replace global uniqueness: `ALTER TABLE checkin_records DROP CONSTRAINT checkin_records_idempotency_key_key;` then `CREATE UNIQUE INDEX idx_checkin_records_key_authenticated ON checkin_records (idempotency_key) WHERE outcome NOT IN ('DEVICE_NOT_FOUND','DEVICE_REVOKED');` and `CREATE INDEX ... ON checkin_records (idempotency_key)` for lookups.
+3. Optional: `ALTER TABLE checkin_devices ADD COLUMN revoked_by VARCHAR(255);`
+4. Optional CHECKs added `NOT VALID` then validated: `status IN ('ACTIVE','REVOKED')`; outcome list incl. new codes.
+**Business justification:** AC-CHK-08-03 / FR-CHK-09 (separate audit, no key squatting, 409 detection for rejected-signature rows). **Existing data:** all historical rows satisfy the new partial index (a superset of old uniqueness); fingerprints NULL.
+**Preflight (read-only):** `SELECT outcome,count(*) FROM checkin_records GROUP BY 1;` (must be only known codes); `SELECT count(*) FROM checkin_records GROUP BY idempotency_key HAVING count(*)>1;` (expect 0); `SELECT status,count(*) FROM checkin_devices GROUP BY 1;`.
+**Anomaly implications:** the 8 orphan checkin_records and 326 voided rows are untouched (no FK added). **Transaction:** single Flyway tx; index builds on a small table (10 rows retained) - negligible lock time. **Backup/restore:** pg_dump before; restore in an isolated container per `docs/postgres-migration.md` and re-run the fingerprint SQL. **Tests:** migration IT on a V18-populated container; rollback is restore-only (forward-only policy).
+
+---
+## Phase 02 - V19 applied (D-B07-04, conditionally approved)
+`V19__checkin_idempotency_scoping.sql`: `ADD request_fingerprint VARCHAR(64)`; drop the single-column idempotency unique constraint; `CREATE UNIQUE INDEX idx_checkin_records_key_authenticated (idempotency_key) WHERE outcome NOT IN ('DEVICE_NOT_FOUND','DEVICE_REVOKED')`; non-unique lookup index. Historical rows keep `request_fingerprint = NULL` (never reconstructed).
+Gates, in order: preflight (no duplicate keys; constraint name confirmed) -> external backup (`D:\Dev\backups\batch07\ticketing_platform-pre-v19.dump`, sha256 in `SHA256.txt`) -> restore into an isolated container, fingerprint identical -> V19 on the restore -> `MigrationV19CheckinIdempotencyIT` (V18->V19 on Testcontainers: history md5 unchanged, fingerprints NULL, authenticated uniqueness kept, pre-auth rows coexist, one-ACCEPTED-per-ticket index untouched) -> applied to the Development DB by restarting only the ticketing service (Flyway: "Migrating schema public to version 19"). After V19: all baseline fingerprints identical (`docs/qa/batch-07/evidence/baseline-after-v19.txt`), protected VNPay payment unchanged. V1-V18 untouched; nothing beyond V19.
+Rollback note: V19 is additive except the dropped constraint; reverting needs the restore dump or a manual re-add of `UNIQUE(idempotency_key)` (only possible while no duplicate pre-auth keys exist).
