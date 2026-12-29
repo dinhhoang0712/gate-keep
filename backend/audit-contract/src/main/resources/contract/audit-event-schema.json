@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://reliable-event-ticketing.local/schemas/audit-event/1.0.json",
+  "$id": "https://gate-keep.local/schemas/audit-event/1.0.json",
   "title": "AuditEvent envelope v1.0 (PROPOSED - pending Technical Lead approval)",
   "type": "object",
   "additionalProperties": false,

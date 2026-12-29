@@ -124,7 +124,7 @@ if ($Mode -eq "init-credentials") {
     $cpFile = Join-Path $identityDir "target\seed-classpath.txt"
     Push-Location $identityDir
     try {
-        if (-not (Test-Path (Join-Path $identityDir "target\classes\com\ticketing\identity\config\SecurityConfig.class"))) { & .\mvnw.cmd -B -ntp -q compile | Out-Null }
+        if (-not (Test-Path (Join-Path $identityDir "target\classes\com\gatekeep\identity\config\SecurityConfig.class"))) { & .\mvnw.cmd -B -ntp -q compile | Out-Null }
         & .\mvnw.cmd -B -ntp -q dependency:build-classpath "-Dmdep.outputFile=$cpFile" | Out-Null
         $cp = "target\classes;" + (Get-Content -Raw $cpFile).Trim()
         $input = ($accounts | ForEach-Object { "$($_.email)`t$(Get-CredentialGroup $_.roles)" }) -join "`n"
