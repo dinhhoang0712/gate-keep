@@ -11,7 +11,7 @@ Evidence sources: `docker ps`/`docker images` (read-only), `git status`/`git dif
 | ticketing-platform | `ticketing-platform:b08`, Flyway V26 | migrations to V29; BATCH-09..12 code (coupon/bundle/waitlist, notification worker, reporting, guest idempotency) | YES |
 | identity-service | `identity-service:dev-rev2`, V8 | no new migration (still V8); sealing of verification/reset tokens (`TokenSealerPort`, `AesGcmTokenSealer`), changed `EmailVerificationRequestedEvent` / `PasswordResetRequestedEvent`, `UserApplicationService`; new properties `notification.token-encryption.key` / `key-id` | YES (fails to start without a valid 32-byte key) |
 | audit-service | `audit-service:b08`, V4 | no source change; consumes `audit-contract` whose `payload-allowlist.json` gained `coupon_id` (two entries) | YES (rebuild; old image would not know `coupon_id`) |
-| frontend | `reliable-event-ticketing-frontend:b08` | only `MyTickets.jsx` modified (3+/2-) | optional; decide with TL (WP-BE-02 `TicketResponse.event` is consumed by FE) |
+| frontend | `gate-keep-frontend:b08` | only `MyTickets.jsx` modified (3+/2-) | optional; decide with TL (WP-BE-02 `TicketResponse.event` is consumed by FE) |
 | docker-compose.yml | base | +13 lines: `NOTIFICATION_TOKEN_KEY`(+`_ID`) on identity and ticketing; ticketing `MAIL_MODE`, `MAIL_REPLY_TO`, `MAIL_RECIPIENT_ALLOWLIST`, `MAIL_ALLOW_ANY_RECIPIENT`, `MAIL_STARTTLS_REQUIRED`, `NOTIFICATION_WORKER_ENABLED`, `NOTIFICATION_DAILY_LIMIT`, `NOTIFICATION_MONTHLY_LIMIT` | shared contract change |
 
 New migrations (ticketing only, all additive, none edits an applied file):
@@ -48,7 +48,7 @@ Git state: ~120 dirty entries, mixed B09-B12 + WP-BE work, nothing committed, `C
 - [ ] Acceptance snapshot of the exact tree to deploy (copy outside the live tree; manifest/hash recorded, like `ACCEPTANCE-SNAPSHOT-B08.txt`). Working-tree changes after snapshot are NOT deployed.
 - [ ] `docker compose --env-file .env.example config --quiet` (static) and `scripts/audit-cutover/dev-compose.sh config --quiet` (real env, prints nothing secret).
 - [ ] `.env`: confirm `NOTIFICATION_TOKEN_KEY` is a real 32-byte base64 value (not the `GENERATE_WITH_...` placeholder): `node backend/ticketing-platform/scripts/check-mail-env.mjs <file>` style check or a length test that prints only OK/FAIL. Decide `MAIL_MODE` (R3) and set `NOTIFICATION_WORKER_ENABLED=false` for first start if SMTP is kept.
-- [ ] Record rollback targets (images already exist; do not delete): `ticketing-platform:b08` (7993c35bb7d1), `identity-service:dev-rev2` (b4730bd055f6), `audit-service:b08` (d8606e7de841), `reliable-event-ticketing-frontend:b08` (efcb683311b3). Add explicit tags that cannot be overwritten, e.g. `docker tag ticketing-platform:b08 ticketing-platform:rollback-pre-v27`, same for the other three. Back up `docker/dev/compose.local.yml` to `compose.local.yml.before-v27`.
+- [ ] Record rollback targets (images already exist; do not delete): `ticketing-platform:b08` (7993c35bb7d1), `identity-service:dev-rev2` (b4730bd055f6), `audit-service:b08` (d8606e7de841), `gate-keep-frontend:b08` (efcb683311b3). Add explicit tags that cannot be overwritten, e.g. `docker tag ticketing-platform:b08 ticketing-platform:rollback-pre-v27`, same for the other three. Back up `docker/dev/compose.local.yml` to `compose.local.yml.before-v27`.
 - [ ] Backup (fresh, immediately before deploy; an earlier set exists in `D:/Dev/project-backups/b09-b10-b11-pre-deploy/` dated 2026-12-17 14:45 and must be treated as stale once any write happens). Preferred: `scripts/audit-cutover/backup-and-verify.sh` (3 DBs + globals, restore test, row counts, SHA-256). Manual template without credentials (password is read from the container's own environment, never typed or echoed):
   `docker exec postgres sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -U postgres -Fc ticketing_platform' > D:/Dev/project-backups/<set>/ticketing_platform-<UTC-ts>.dump` (repeat for `identity_service`, `audit_service`; `pg_dumpall --globals-only` for roles). Then `sha256sum` each file and record `SELECT count(*)` per table before/after.
 - [ ] Record baseline: `flyway_schema_history` max version per DB (read-only SELECT), `docker ps` health, Kafka consumer lag, outbox/source-ledger pending counts.
@@ -118,7 +118,7 @@ Not done in WP-D1: no build, no compose up/down/restart, no DB access, no edits 
 | G7 frontend | N/A — frontend KHÔNG nằm trong đợt này (R8: giữ `frontend:b08`; WP-DS1 đang sửa dở cây FE) | |
 | G8 review bảo mật | MASTER review mức mã: key 32 byte hợp lệ trong `.env` (không in giá trị) | |
 
-Quyết định phạm vi: backend 3 image (audit, ticketing, identity), tag `b13u`, build từ snapshot `D:/Dev/project/reliable-event-ticketing-acceptance-b13u` (853 file, manifest `MANIFEST-B13U.txt`, sha tóm tắt 265DC58B80442608). Snapshot lấy sau G1–G3; không có thay đổi backend nào giữa chừng (WP-DS1 chỉ sửa frontend).
+Quyết định phạm vi: backend 3 image (audit, ticketing, identity), tag `b13u`, build từ snapshot `D:/Dev/project/gate-keep-acceptance-b13u` (853 file, manifest `MANIFEST-B13U.txt`, sha tóm tắt 265DC58B80442608). Snapshot lấy sau G1–G3; không có thay đổi backend nào giữa chừng (WP-DS1 chỉ sửa frontend).
 Mail trên Dev: override trong `docker/dev/compose.local.yml` (git-ignored): `MAIL_MODE=CAPTURE`, `SPRING_MAIL_HOST=localhost`, `MAIL_ALLOW_ANY_RECIPIENT=false`, `NOTIFICATION_WORKER_ENABLED=false` (hàng đợi ghi nhưng không gửi). Hệ quả: người dùng mới trên Dev chưa nhận được email xác minh cho đến khi có hộp thư capture.
 
 ### 7.1 Deploy thực tế (2026-12-17 ~17:25–17:32 ICT, DEC-M10)
@@ -135,7 +135,7 @@ Mail trên Dev: override trong `docker/dev/compose.local.yml` (git-ignored): `MA
 
 ### 7.2 Deploy b13v (2026-12-17, WP-D2, DEC-M10)
 - Phạm vi: ticketing-platform + identity-service `b13v`; audit-service giữ `b13u`; frontend giữ `b08`. Không có migration mới (ticketing V29, identity V8).
-- Snapshot nguồn: `D:/Dev/project/reliable-event-ticketing-acceptance-b13v` (backend, không `target/`, `keys/`, `*.pem`, `.env*`; `MANIFEST-B13V.txt`, 855 file). Image build bằng `docker build` từ snapshot (test bỏ qua; đã PASS trên cùng mã nguồn).
+- Snapshot nguồn: `D:/Dev/project/gate-keep-acceptance-b13v` (backend, không `target/`, `keys/`, `*.pem`, `.env*`; `MANIFEST-B13V.txt`, 855 file). Image build bằng `docker build` từ snapshot (test bỏ qua; đã PASS trên cùng mã nguồn).
 - Backup: `D:/Dev/project-backups/b13v-pre-deploy/` (3 dump `-Fc` + globals + SHA256; `pg_restore -l` đọc được: 101/97/301 mục).
 - Rollback: tag `ticketing-platform:rollback-pre-b13v`, `identity-service:rollback-pre-b13v` (= b13u); `rollback-pre-v27` giữ nguyên; file `docker/dev/compose.local.yml.before-b13v`.
 - Deploy: `up -d --no-deps` ticketing rồi identity; cả hai healthy, 0 ERROR; Flyway "up to date, no migration necessary" (29 / 8).

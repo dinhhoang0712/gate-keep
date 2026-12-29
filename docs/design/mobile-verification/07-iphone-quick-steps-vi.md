@@ -6,9 +6,9 @@
 3. Mở `.local\runtime\mobile\mobile-sheet.private.html` trên **màn hình PC** (khóa + QR, không chụp/chia sẻ). Sheet chia theo môi trường (`iphone-safari`, `iphone-safari-pwa`, `iphone-chrome`, `desktop`) và theo từng bài MV; mỗi môi trường có block vé riêng để không gây DUPLICATE chéo; 2 vé SHARED dành cho MV-14. iPhone và PC cùng Wi-Fi *Private*, tắt "Private Wi-Fi Address"/VPN nếu không vào được.
 
 ## A. Cài chứng chỉ (một lần cho cả Safari và Chrome iOS)
-1. Gửi file `eventhub-dev-ca.crt` (thư mục `%USERPROFILE%\.eventhub-dev-tls`) bằng AirDrop/cáp. Chạm file → **Cho phép** tải hồ sơ.
+1. Gửi file `gate-keep-dev-ca.crt` (thư mục `%USERPROFILE%\.gate-keep-dev-tls`) bằng AirDrop/cáp. Chạm file → **Cho phép** tải hồ sơ.
 2. Cài đặt → **Đã tải về hồ sơ** → Cài đặt (nhập mã). Đối chiếu vân tay SHA-256 với dòng "CA SHA-256 fingerprint" do `mobile-cert.ps1` in ra.
-3. Cài đặt → Cài đặt chung → Giới thiệu → **Cài đặt tin cậy chứng chỉ** → bật cho "EventHub local development CA". (Không thấy mục này = lỗi đã biết ở một số bản iOS 18 → ghi số phiên bản iOS, dừng, báo lại.)
+3. Cài đặt → Cài đặt chung → Giới thiệu → **Cài đặt tin cậy chứng chỉ** → bật cho "Gate-Keep local development CA". (Không thấy mục này = lỗi đã biết ở một số bản iOS 18 → ghi số phiên bản iOS, dừng, báo lại.)
 
 ## B. Safari (tab) — môi trường E1
 1. Mở `https://<IP-PC>/mv-probe/` → ổ khóa, không cảnh báo. Bấm **1** (tự động), **2** (camera sau → cho phép), **3** (ghi dấu), **4** (SW thử). Cuộn xuống, **Chọn tất cả → Sao chép → gửi lại JSON** (không chứa khóa/QR).

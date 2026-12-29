@@ -168,7 +168,7 @@ def footer():
 def page(name, title, body, extra_css="", body_cls="", lang="vi"):
     doc = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{h(title)} — EventHub</title>
+<title>{h(title)} — Gate-Keep</title>
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
 <style>{extra_css}</style></head>
 <body class="{body_cls}">{sprite()}

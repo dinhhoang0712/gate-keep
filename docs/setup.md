@@ -1,4 +1,4 @@
-# Reliable Event Ticketing - Chạy local và vận hành
+# Gate-Keep - Chạy local và vận hành
 
 > **Triển khai Development chính thức (đa dịch vụ, Kafka SASL/SCRAM, 3 database):** xem `docs/operations/dev-deployment.md` — dùng `scripts/audit-cutover/dev-compose.sh`. Tài liệu này là hướng dẫn chạy nhanh trên máy cá nhân; đừng dùng `docker compose down -v` trên môi trường đã có dữ liệu.
 

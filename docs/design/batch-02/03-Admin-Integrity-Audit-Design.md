@@ -13,9 +13,9 @@ AC-IDN-12-05
 user without checking the count of ACTIVE ADMIN accounts, taking a
 cross-account lock, or writing durable audit history:
 
-- `backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java`
   (`updateStatus`, `updateRoles`).
-- `backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataUserJpaRepository.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/SpringDataUserJpaRepository.java`
   has ordinary find/save operations and no invariant query or serialization
   lock.
 - `backend/identity-service/src/main/resources/db/migration/V1__init.sql`

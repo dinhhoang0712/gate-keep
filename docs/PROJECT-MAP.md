@@ -4,7 +4,7 @@ Trang này là điểm bắt đầu cho người đánh giá và thành viên m�
 
 ## 1. Dự án giải quyết gì
 
-**EventHub / Reliable Event Ticketing** (đề tài APP-07): bán vé sự kiện mô phỏng và soát vé bằng QR trong điều kiện mạng chập chờn, chống dùng lại vé, có nhật ký kiểm toán.
+**Gate-Keep / Gate-Keep** (đề tài APP-07): bán vé sự kiện mô phỏng và soát vé bằng QR trong điều kiện mạng chập chờn, chống dùng lại vé, có nhật ký kiểm toán.
 
 Bốn điều hệ thống phải giữ đúng kể cả khi nhiều người thao tác cùng lúc hoặc mạng đứt: không bán vượt số vé; không mất tiền hay quyền lợi khi thanh toán chưa rõ; một lượt vào chỉ được dùng một lần; truy được ai đã làm gì.
 
@@ -25,14 +25,14 @@ Sơ đồ và lý do thiết kế: [system/overview.md](system/overview.md), [sy
 
 ### 3.1 Bán vé mô phỏng, không bán vượt
 - **Cách làm:** khóa dòng loại vé trong transaction, khóa tư vấn theo tài khoản, giữ chỗ 10 phút, giá chốt ở server, trần 10 vé đang giữ.
-- **Mã:** [ReserveTicketApplicationService](../backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java), [ReservationLockAdapter](../backend/ticketing-platform/src/main/java/com/ticketing/catalog/infrastructure/persistence/ReservationLockAdapter.java), [ExpireReservationsJob](../backend/ticketing-platform/src/main/java/com/ticketing/catalog/infrastructure/scheduling/ExpireReservationsJob.java)
-- **Test:** [CanonicalConcurrencyIT](../backend/ticketing-platform/src/test/java/com/ticketing/CanonicalConcurrencyIT.java), [Batch04ReservationConcurrencyIT](../backend/ticketing-platform/src/test/java/com/ticketing/Batch04ReservationConcurrencyIT.java)
+- **Mã:** [ReserveTicketApplicationService](../backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java), [ReservationLockAdapter](../backend/ticketing-platform/src/main/java/com/gatekeep/catalog/infrastructure/persistence/ReservationLockAdapter.java), [ExpireReservationsJob](../backend/ticketing-platform/src/main/java/com/gatekeep/catalog/infrastructure/scheduling/ExpireReservationsJob.java)
+- **Test:** [CanonicalConcurrencyIT](../backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalConcurrencyIT.java), [Batch04ReservationConcurrencyIT](../backend/ticketing-platform/src/test/java/com/gatekeep/Batch04ReservationConcurrencyIT.java)
 - **Yêu cầu:** FR-RES-01..05 trong [đặc tả RES](ba/functional/RES.md)
 
 ### 3.2 Thanh toán không mất tiền, không cấp trùng
 - **Cách làm:** một yêu cầu thanh toán cho mỗi đặt chỗ; kết quả chưa rõ thì giữ hold và đối soát; vé phát qua sự kiện Kafka, có job bù khi sự kiện chậm hoặc mất; `MOCK` và `FREE`, VNPay tắt mặc định.
-- **Mã:** [module payment](../backend/ticketing-platform/src/main/java/com/ticketing/payment), [PaymentReconciliationJob](../backend/ticketing-platform/src/main/java/com/ticketing/payment/infrastructure/scheduling/PaymentReconciliationJob.java)
-- **Test:** [ReservationPaymentFlowIT](../backend/ticketing-platform/src/test/java/com/ticketing/ReservationPaymentFlowIT.java), [PaymentRecoveryIT](../backend/ticketing-platform/src/test/java/com/ticketing/PaymentRecoveryIT.java), [CanonicalLateIpnIT](../backend/ticketing-platform/src/test/java/com/ticketing/CanonicalLateIpnIT.java)
+- **Mã:** [module payment](../backend/ticketing-platform/src/main/java/com/gatekeep/payment), [PaymentReconciliationJob](../backend/ticketing-platform/src/main/java/com/gatekeep/payment/infrastructure/scheduling/PaymentReconciliationJob.java)
+- **Test:** [ReservationPaymentFlowIT](../backend/ticketing-platform/src/test/java/com/gatekeep/ReservationPaymentFlowIT.java), [PaymentRecoveryIT](../backend/ticketing-platform/src/test/java/com/gatekeep/PaymentRecoveryIT.java), [CanonicalLateIpnIT](../backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalLateIpnIT.java)
 - **Sơ đồ:** [luồng nghiệp vụ](system/business-flows.md)
 
 ### 3.3 Soát vé QR và chống dùng lại
@@ -40,25 +40,25 @@ Nhiều lớp độc lập:
 
 | Lớp | Chặn điều gì | Nơi cài đặt |
 | --- | --- | --- |
-| QR ký RS256, không chứa thông tin cá nhân | vé giả, sửa nội dung | [TicketQrSigner](../backend/ticketing-platform/src/main/java/com/ticketing/catalog/infrastructure/security/TicketQrSigner.java) |
-| Khóa theo vé, đếm lượt trong transaction | hai cổng quét cùng lúc | [CheckinRecordRepositoryAdapter](../backend/ticketing-platform/src/main/java/com/ticketing/checkin/infrastructure/persistence/CheckinRecordRepositoryAdapter.java) |
+| QR ký RS256, không chứa thông tin cá nhân | vé giả, sửa nội dung | [TicketQrSigner](../backend/ticketing-platform/src/main/java/com/gatekeep/catalog/infrastructure/security/TicketQrSigner.java) |
+| Khóa theo vé, đếm lượt trong transaction | hai cổng quét cùng lúc | [CheckinRecordRepositoryAdapter](../backend/ticketing-platform/src/main/java/com/gatekeep/checkin/infrastructure/persistence/CheckinRecordRepositoryAdapter.java) |
 | Unique `(ticket_id, entry_no)` khi `ACCEPTED` | chốt chặn ở database | [V8](../backend/ticketing-platform/src/main/resources/db/migration/V8__ticket_lifecycle.sql) |
 | `idempotencyKey` gắn với thiết bị và nội dung | gửi lại bị đếm hai lần, đọc trộm kết quả | [V19](../backend/ticketing-platform/src/main/resources/db/migration/V19__checkin_idempotency_scoping.sql) |
 | Chuyển nhượng hủy vé cũ, phát QR mới | dùng ảnh chụp QR cũ | [V18](../backend/ticketing-platform/src/main/resources/db/migration/V18__ticket_lineage_integrity.sql) |
 
-- **Test:** [CheckinRecordConcurrencyIT](../backend/ticketing-platform/src/test/java/com/ticketing/checkin/infrastructure/persistence/CheckinRecordConcurrencyIT.java), [Batch07ClosureConcurrencyIT](../backend/ticketing-platform/src/test/java/com/ticketing/Batch07ClosureConcurrencyIT.java)
+- **Test:** [CheckinRecordConcurrencyIT](../backend/ticketing-platform/src/test/java/com/gatekeep/checkin/infrastructure/persistence/CheckinRecordConcurrencyIT.java), [Batch07ClosureConcurrencyIT](../backend/ticketing-platform/src/test/java/com/gatekeep/Batch07ClosureConcurrencyIT.java)
 
 ### 3.4 Mạng chập chờn
 - **Nguyên tắc:** thiết bị chỉ đoán (`PROVISIONAL`), server quyết định lại từ đầu bằng giờ server.
 - **Cách làm:** mỗi sự kiện chỉ một thiết bị được quyền offline; gói tin cậy ký riêng, có hạn; hàng đợi bền trên thiết bị; đồng bộ theo lô, từng mục được xác nhận; mất phản hồi thì gửi lại an toàn.
-- **Mã:** [OfflineSyncService](../backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/OfflineSyncService.java), [offlineSession.js](../frontend/src/offline/offlineSession.js), [useOfflineScanner.js](../frontend/src/pages/CheckinPage/useOfflineScanner.js)
-- **Test:** [Batch08OfflineAuthorityIT](../backend/ticketing-platform/src/test/java/com/ticketing/Batch08OfflineAuthorityIT.java), [Batch08OfflineSyncIT](../backend/ticketing-platform/src/test/java/com/ticketing/Batch08OfflineSyncIT.java), [offlineSession.test.mjs](../frontend/tests/offlineSession.test.mjs)
+- **Mã:** [OfflineSyncService](../backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/OfflineSyncService.java), [offlineSession.js](../frontend/src/offline/offlineSession.js), [useOfflineScanner.js](../frontend/src/pages/CheckinPage/useOfflineScanner.js)
+- **Test:** [Batch08OfflineAuthorityIT](../backend/ticketing-platform/src/test/java/com/gatekeep/Batch08OfflineAuthorityIT.java), [Batch08OfflineSyncIT](../backend/ticketing-platform/src/test/java/com/gatekeep/Batch08OfflineSyncIT.java), [offlineSession.test.mjs](../frontend/tests/offlineSession.test.mjs)
 - **Giới hạn cố hữu:** thiết bị offline không biết vé vừa bị hủy cho tới khi đồng bộ.
 
 ### 3.5 Nhật ký kiểm toán
 - **Cách làm:** bản ghi nguồn được viết cùng transaction với hành động, relay qua Kafka, kiểm fingerprint khi nhận, bảng chỉ cho ghi thêm (trigger chặn sửa, xóa), đối soát định kỳ, ADMIN tra cứu và xuất.
-- **Mã:** [JdbcAuditRecorder](../backend/ticketing-platform/src/main/java/com/ticketing/shared/infrastructure/audit/JdbcAuditRecorder.java), [schema kho kiểm toán](../backend/audit-service/src/main/resources/db/migration/V1__audit_schema.sql), [API](api/audit-service.md)
-- **Test:** [IngestionKafkaIT](../backend/audit-service/src/test/java/com/ticketing/audit/ingest/IngestionKafkaIT.java), [ReconciliationIT](../backend/audit-service/src/test/java/com/ticketing/audit/reconcile/ReconciliationIT.java), [AuditQueryApiIT](../backend/audit-service/src/test/java/com/ticketing/audit/query/AuditQueryApiIT.java)
+- **Mã:** [JdbcAuditRecorder](../backend/ticketing-platform/src/main/java/com/gatekeep/shared/infrastructure/audit/JdbcAuditRecorder.java), [schema kho kiểm toán](../backend/audit-service/src/main/resources/db/migration/V1__audit_schema.sql), [API](api/audit-service.md)
+- **Test:** [IngestionKafkaIT](../backend/audit-service/src/test/java/com/gatekeep/audit/ingest/IngestionKafkaIT.java), [ReconciliationIT](../backend/audit-service/src/test/java/com/gatekeep/audit/reconcile/ReconciliationIT.java), [AuditQueryApiIT](../backend/audit-service/src/test/java/com/gatekeep/audit/query/AuditQueryApiIT.java)
 
 ### 3.6 Bảo mật và phân quyền
 JWT RS256 kiểm lại quyền hiện hành, mật khẩu Argon2id, khóa thiết bị chỉ lưu băm, giới hạn tần suất, tài nguyên của người khác trả `404`. Chi tiết: [system/security.md](system/security.md), [system/roles-permissions.md](system/roles-permissions.md).

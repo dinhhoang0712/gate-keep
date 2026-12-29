@@ -87,7 +87,7 @@ Tải ảnh PNG/JPEG ≤ 8 MB, giải mã bằng jsQR; test Playwright `screen13
 Ô nhập thủ công và đầu đọc kiểu bàn phím được test trong `screen13.spec`. [SIM]
 
 ## 27. Cấu hình LAN/HTTPS cho điện thoại
-`scripts/scanner-lan-cert.ps1` (CA local + chứng chỉ SAN, lưu ở `%USERPROFILE%\.eventhub-dev-tls`, ngoài repo), `scripts/scanner-lan-start.ps1`, `vite.config.js` (`SCANNER_LAN=1`, chỉ proxy `/api/checkin…`). Kiểm tra **từ chính máy tính**: trang 200, khoá sai → 401/DEVICE_NOT_FOUND; các route khác (`/actuator`, `/api/payment`, JWKS…) **không** được proxy. Server LAN đã dừng (không còn listener 5174). Hướng dẫn: `scanner-lan-https-demo-vi.md`. [RT từ PC]
+`scripts/scanner-lan-cert.ps1` (CA local + chứng chỉ SAN, lưu ở `%USERPROFILE%\.gate-keep-dev-tls`, ngoài repo), `scripts/scanner-lan-start.ps1`, `vite.config.js` (`SCANNER_LAN=1`, chỉ proxy `/api/checkin…`). Kiểm tra **từ chính máy tính**: trang 200, khoá sai → 401/DEVICE_NOT_FOUND; các route khác (`/actuator`, `/api/payment`, JWKS…) **không** được proxy. Server LAN đã dừng (không còn listener 5174). Hướng dẫn: `scanner-lan-https-demo-vi.md`. [RT từ PC]
 
 ## 28. Trạng thái xác minh điện thoại vật lý
 **Chưa thực hiện — không có điện thoại thật.** Không khẳng định kết quả [PHONE]. Cần Project Owner chạy Demo A.
@@ -135,7 +135,7 @@ Baseline → cuối: events 80→**150**, ticket_types 220→**342**, tickets 80
 
 ## 38. Kiểm toán bí mật
 Log `ticketing.log`: 0 JWT/khoá riêng/PGPASSWORD/qrPayload/khoá thiết bị; test `noDeviceKeyQrPayloadOrKeyHashIsWrittenToTheLogs` bắt log thật qua các kết quả accepted/replay/unknown/tampered/conflict/revoked và không thấy khoá, hash hay QR. Rà soát cuối trên tập tệp thay đổi: 0 mật khẩu `.env`, khối khoá riêng, JWT.
-**Sự cố thông tin xác thực (CLOSURE-11):** khi `psql` của seeder lỗi một lần, dòng lệnh docker kèm một chuỗi mật khẩu đã in ra đầu ra công cụ. Đã xác minh (không in giá trị) rằng chuỗi đó **trùng với `TICKETING_DB_PASSWORD` đang dùng trong `.env` cục bộ và cũng là mặc định công khai trong `.env.example`** — tức là mật khẩu mặc định đang được dùng, không phải mật khẩu mới bị lộ khỏi Git. Cổng Postgres chỉ bind `127.0.0.1`, nên phạm vi ảnh hưởng là máy cục bộ và bản ghi phiên này. Seeder đã sửa (chỉ truyền qua biến môi trường, chỉ in dòng lỗi đầu tiên); tôi đã xoá chuỗi khỏi mọi tài liệu `docs/`. **Khuyến nghị Project Owner đổi mật khẩu** theo quy trình ở `26-Closure…` §CLOSURE-11 (không do tôi thực hiện). Chứng chỉ LAN: không có mục EventHub trong kho tin cậy của hệ điều hành; các bước dọn dẹp ở `scanner-lan-https-demo-vi.md`; xoá thư mục `%USERPROFILE%\.eventhub-dev-tls` sau demo.
+**Sự cố thông tin xác thực (CLOSURE-11):** khi `psql` của seeder lỗi một lần, dòng lệnh docker kèm một chuỗi mật khẩu đã in ra đầu ra công cụ. Đã xác minh (không in giá trị) rằng chuỗi đó **trùng với `TICKETING_DB_PASSWORD` đang dùng trong `.env` cục bộ và cũng là mặc định công khai trong `.env.example`** — tức là mật khẩu mặc định đang được dùng, không phải mật khẩu mới bị lộ khỏi Git. Cổng Postgres chỉ bind `127.0.0.1`, nên phạm vi ảnh hưởng là máy cục bộ và bản ghi phiên này. Seeder đã sửa (chỉ truyền qua biến môi trường, chỉ in dòng lỗi đầu tiên); tôi đã xoá chuỗi khỏi mọi tài liệu `docs/`. **Khuyến nghị Project Owner đổi mật khẩu** theo quy trình ở `26-Closure…` §CLOSURE-11 (không do tôi thực hiện). Chứng chỉ LAN: không có mục Gate-Keep trong kho tin cậy của hệ điều hành; các bước dọn dẹp ở `scanner-lan-https-demo-vi.md`; xoá thư mục `%USERPROFILE%\.gate-keep-dev-tls` sau demo.
 
 ## 39. Đề xuất commit (chỉ là văn bản — chưa thực hiện)
 Không có trailer Co-Authored-By.
@@ -208,7 +208,7 @@ Chi tiết: `26-Closure-Technical-Lead-Review.md` §27; handoff: `25-BATCH-08-Ha
 * **F7-12 / OI-B07-C09 đã ĐÓNG** nhờ V20/V21/V22 của SESSION-AUDIT: giữ nguyên người và thời điểm thu hồi gốc, thu hồi lặp không sinh sự kiện audit thứ hai, hàng cũ giữ NULL (không suy diễn). Chưa áp V20–V23 lên DB Development.
 * Tương thích audit: đã kiểm chứng (đăng ký, thu hồi, kết quả vào cổng, xung đột idempotency, SUCCESS nguyên tử, DENIED tách riêng); không sửa audit-contract/audit-service/relay/Kafka.
 * Số liệu 848 test cũ (2026-12-13) **không** còn bao phủ cây hiện tại; full regression thuộc WP12-10.
-* **Việc còn lại cho Owner/TL:** nghiệm thu phần cứng 2 assertion; xoay mật khẩu DB cục bộ; cho phép áp migration lên Dev; xoá `%USERPROFILE%\.eventhub-dev-tls`; cổng tích hợp + phê duyệt TL.
+* **Việc còn lại cho Owner/TL:** nghiệm thu phần cứng 2 assertion; xoay mật khẩu DB cục bộ; cho phép áp migration lên Dev; xoá `%USERPROFILE%\.gate-keep-dev-tls`; cổng tích hợp + phê duyệt TL.
 * **Khuyến nghị: READY_FOR_FINAL_INTEGRATION_VERIFICATION** (đề xuất; BATCH-07 **chưa** được nghiệm thu). Không stage/commit/tag/push.
 
 ## Phán quyết cuối của Technical Lead — ĐÓNG BATCH-07

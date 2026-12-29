@@ -6,7 +6,7 @@ Quyền: ORGANIZER chỉ sự kiện **của mình** (khớp email không phân 
 
 Khung chung (desktop)
 ```
-┌ EventHub · Tổ chức sự kiện ─────── [Không gian ▾]  ‹email› ▾ ┐
+┌ Gate-Keep · Tổ chức sự kiện ─────── [Không gian ▾]  ‹email› ▾ ┐
 │ Sự kiện › ‹name› › Bán hàng › Mã giảm giá                     │
 ├───────────────┬──────────────────────────────────────────────┤
 │ ‹name›        │                                              │

@@ -8,7 +8,7 @@ Mã route dưới đây là **đề xuất IA** (chưa phải quyết định tr
 ## 1. Sitemap tổng thể
 
 ```
-EventHub
+Gate-Keep
 ├── A. PUBLIC WEBSITE ........................ shell: PublicShell (mở)
 │   ├── /                      Trang chủ (giới thiệu + sự kiện sắp tới thật)
 │   ├── /events                Khám phá & tìm kiếm

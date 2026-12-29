@@ -15,7 +15,7 @@ Nhãn: `VERIFIED` = đã đối chiếu trực tiếp trong phiên này · `PHAS
 | ticketing-platform | Flyway tới **V29** (`V27__notification_deliveries`, `V28__guest_invite_requests`, `V29__event_view_log` chưa commit) | image `ticketing-platform:b08`; `flyway_schema_history` tối đa **V26** | **B09, B10, B11 chưa triển khai** |
 | identity-service | Flyway tới V8; có sửa chưa commit (`UserApplicationService`, event DTO, `TokenSealerPort`, `AesGcmTokenSealer`) | image `identity-service:dev-rev2`; Flyway tối đa **V8** | Thay đổi B10 trong cây chưa tới Dev |
 | audit-service | Flyway tới V4 | image `audit-service:b08`; Flyway tối đa **V4** | Khớp về schema |
-| frontend | HEAD + sửa nhẹ `MyTickets.jsx` | image `reliable-event-ticketing-frontend:b08` cổng 5173 | — |
+| frontend | HEAD + sửa nhẹ `MyTickets.jsx` | image `gate-keep-frontend:b08` cổng 5173 | — |
 | Hạ tầng Dev | — | postgres, broker, zookeeper, object-storage, kafka-ui: healthy | Ngoài ra có nhiều container `qa-b10-*`, `qa-b11-rehearsal-pg`, Testcontainers của phiên khác — **không đụng** |
 
 Bằng chứng thăm dò ẩn danh qua `http://localhost:5173` (chỉ GET/POST không mang dữ liệu thật):

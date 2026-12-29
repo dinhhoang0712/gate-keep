@@ -1,6 +1,6 @@
 # 05 — Check-in App (GateShell, `/checkin`) — mobile-first
 
-Actor = **thiết bị** (header `X-Device-Key`), nhân viên cổng không có tài khoản. Một route `/checkin`; các chế độ là state nội bộ (không đổi URL). Tối ưu: điện thoại dọc 360px một tay; tablet ngang; máy quét HID. Không breadcrumb/footer. Quy ước/S-xx: `00-README-conventions.md` (S-401/S-403 không áp dụng — thay bằng trạng thái thiết bị GATE-06). Giữ nguyên key IndexedDB `eventhub-checkin`, `eventhub-device-key`.
+Actor = **thiết bị** (header `X-Device-Key`), nhân viên cổng không có tài khoản. Một route `/checkin`; các chế độ là state nội bộ (không đổi URL). Tối ưu: điện thoại dọc 360px một tay; tablet ngang; máy quét HID. Không breadcrumb/footer. Quy ước/S-xx: `00-README-conventions.md` (S-401/S-403 không áp dụng — thay bằng trạng thái thiết bị GATE-06). Giữ nguyên key IndexedDB `gate-keep-checkin`, `eventhub-device-key`.
 
 ## 0. Hai lớp kết quả — bất biến thiết kế
 
@@ -31,7 +31,7 @@ Nhãn outcome (VI) — hành động cho nhân viên:
 ```
 Mobile 360px                              Tablet ngang
 ┌─────────────────────────┐              (cùng nội dung, căn giữa thẻ 480px)
-│ EventHub Gate           │
+│ Gate-Keep Gate           │
 │ Kết nối thiết bị        │
 │ Dán khóa thiết bị       │
 │ [••••••••••••••••••]    │  ← ô mật khẩu; nút "Hiện" có nhãn; KHÔNG hiển thị lại sau khi lưu

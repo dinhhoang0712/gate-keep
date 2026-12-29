@@ -7,7 +7,7 @@ Scope: research only. Evidence = current working tree (HEAD `2dcaea9` plus uncom
 | Capability | Where (verified in code) | Notes |
 |---|---|---|
 | Camera scan | `frontend/src/pages/CheckinPage/CameraScanner.jsx` | `getUserMedia` + `jsQR` on a 200 ms canvas loop; `facingMode: ideal environment`; camera picker, torch, image upload, manual/wedge fallback; maps `NotAllowed/NotFound/NotReadable/Overconstrained`; stops tracks on stop/unmount; `isSecureContext` guard disables the button with a message. |
-| Offline engine | `frontend/src/offline/*` (queue, syncCore, trustBundle, authority, clockPolicy, tabGuard, offlineSession) | IndexedDB `eventhub-offline`; Web Locks single-scanner role with DEGRADED fallback. |
+| Offline engine | `frontend/src/offline/*` (queue, syncCore, trustBundle, authority, clockPolicy, tabGuard, offlineSession) | IndexedDB `gate-keep-offline`; Web Locks single-scanner role with DEGRADED fallback. |
 | PWA | `frontend/checkinPwa.js`, `public/checkin.webmanifest` | SW `checkin-sw.js` generated at build; precaches shell + assets; `/checkin` navigation falls back to cache. Registered **only when `import.meta.env.PROD`** (`Checkin.jsx:30`). |
 | NGINX + headers | `frontend/nginx.conf`, `security-headers.inc` | `Permissions-Policy: camera=(self)`, CSP `default-src 'self'`, `/internal/` → 404, `/checkin-sw.js` no-cache + `Service-Worker-Allowed: /`. |
 | LAN HTTPS demo (B07) | `scripts/scanner-lan-cert.ps1`, `scanner-lan-start.ps1`, `vite.config.js` (`SCANNER_LAN=1`), `docs/design/batch-07/scanner-lan-https-demo-vi.md` | openssl private CA (14 days, SAN = LAN IP), keys outside repo, Vite dev server over HTTPS. |

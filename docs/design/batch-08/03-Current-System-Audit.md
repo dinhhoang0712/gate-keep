@@ -1,6 +1,6 @@
 # 03 - Current System Audit (SOURCE; no runtime reproduction claimed)
 
-Legend: **HEAD** = accepted BATCH-06 file; **WIP** = BATCH-07 in-progress working tree (not accepted). Paths are relative to `backend/ticketing-platform/src/main/java/com/ticketing/` (BE) or `frontend/` (FE). Status: IMPL = implemented, PART = partial, MISSING, UNSAFE.
+Legend: **HEAD** = accepted BATCH-06 file; **WIP** = BATCH-07 in-progress working tree (not accepted). Paths are relative to `backend/ticketing-platform/src/main/java/com/gatekeep/` (BE) or `frontend/` (FE). Status: IMPL = implemented, PART = partial, MISSING, UNSAFE.
 
 | Area | Status | Observation (exact location) |
 |---|---|---|
@@ -18,10 +18,10 @@ Legend: **HEAD** = accepted BATCH-06 file; **WIP** = BATCH-07 in-progress workin
 | Synchronization endpoints | PART | Only the batch endpoint above; no sync/closure/watermark endpoint |
 | Request idempotency | IMPL (WIP) | `request_fingerprint = SHA-256("v1\n"+deviceId+"\n"+qr+"\n"+clientAt(micros))`; replay only for same device+fingerprint else 409/per-item `CHECKIN_REQUEST_CONFLICT` (`SubmitCheckinApplicationService.java:136-160,163-170`). HEAD: global `UNIQUE(idempotency_key)` (V4) |
 | Duplicate admission | IMPL | Count of ACCEPTED rows vs `me` under L6 (`CheckinRecordRepositoryAdapter.java:117-122`); unique partial index backstop `idx_checkin_records_accepted_entry` (V8:21) |
-| Offline storage (FE) | PART/legacy | `src/services/checkinStore.js`: DB `eventhub-checkin` v1, stores `scans` (keyPath `idempotencyKey`) and `settings`; no indexes, no retention, `getAll()` reads. **Unused by the WIP scanner** (online-only) but still shipped. HEAD stored raw `qrPayload` per scan |
-| IndexedDB / Web Locks | PART | HEAD `checkinService.js` serialised scan+flush with `navigator.locks.request('eventhub-checkin')`; WIP removed locks together with offline |
+| Offline storage (FE) | PART/legacy | `src/services/checkinStore.js`: DB `gate-keep-checkin` v1, stores `scans` (keyPath `idempotencyKey`) and `settings`; no indexes, no retention, `getAll()` reads. **Unused by the WIP scanner** (online-only) but still shipped. HEAD stored raw `qrPayload` per scan |
+| IndexedDB / Web Locks | PART | HEAD `checkinService.js` serialised scan+flush with `navigator.locks.request('gate-keep-checkin')`; WIP removed locks together with offline |
 | Scanner components | IMPL (WIP) | `Checkin.jsx` memory-only device key, `purgeLegacyStoredKey`, unresolved/retry UX, `CameraScanner.jsx` (jsQR, secure-context check, image upload) |
-| Service Worker / PWA | PART | `frontend/checkinPwa.js` emits `/checkin-sw.js`: precaches `/checkin`, icon, manifest and **every built js/css of the whole SPA**; network-first navigation with cache fallback; cache name = hash of asset list; deletes old `eventhub-gate-*`; registered PROD-only with **no scope option** (default scope = `/`); no `skipWaiting`/update UX; no fetch timeout (F8-09). Manifest `public/checkin.webmanifest` scope `/checkin` |
+| Service Worker / PWA | PART | `frontend/checkinPwa.js` emits `/checkin-sw.js`: precaches `/checkin`, icon, manifest and **every built js/css of the whole SPA**; network-first navigation with cache fallback; cache name = hash of asset list; deletes old `gate-keep-gate-*`; registered PROD-only with **no scope option** (default scope = `/`); no `skipWaiting`/update UX; no fetch timeout (F8-09). Manifest `public/checkin.webmanifest` scope `/checkin` |
 | Secure context | RISK | `frontend/nginx.conf` serves HTTP :8080; SW, `crypto.subtle`, `getUserMedia` need a secure context except `localhost` (F8-10) |
 | Event cancellation | PART | `tryAccept` reads `events.status` FOR SHARE (WIP :73); `EVENT_CANCELLED/EVENT_NOT_ACTIVE` (WIP). Cancel opens obligations (`EventApplicationService.java:194`). Offline device cannot know a cancellation after disconnect |
 | Ticket transfer / VOID / refund | IMPL | Each takes L6 advisory via `TicketUsagePort.voidIfUnused` and calls `usageEstablishable` (`TransferTicketApplicationService.java:105-113`, `VoidTicketApplicationService.java:67-74`, `PaymentRefundApplicationService.java:164`) |

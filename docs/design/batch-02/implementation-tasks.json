@@ -76,9 +76,9 @@
         "GAP-IDN-012"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java",
-        "backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java",
-        "backend/ticketing-platform/src/main/java/com/ticketing/shared/web/AuthenticatedUser.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/config/SecurityConfig.java",
+        "backend/ticketing-platform/src/main/java/com/gatekeep/shared/config/SecurityConfig.java",
+        "backend/ticketing-platform/src/main/java/com/gatekeep/shared/web/AuthenticatedUser.java",
         "docs/ba/requirements.json"
       ],
       "planned_test_ids": [
@@ -113,8 +113,8 @@
         "GAP-IDN-012"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/config/SecurityConfig.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java"
       ],
       "planned_test_ids": [
         "TC-IDN-11-04",
@@ -148,8 +148,8 @@
         "GAP-IDN-012"
       ],
       "source_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/shared/config/SecurityConfig.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/config/SecurityConfig.java"
       ],
       "planned_test_ids": [
         "TC-PAY-09-02",
@@ -184,8 +184,8 @@
         "GAP-IDN-012"
       ],
       "source_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java",
-        "backend/ticketing-platform/src/main/java/com/ticketing/shared/web/AuthenticatedUser.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/shared/config/SecurityConfig.java",
+        "backend/ticketing-platform/src/main/java/com/gatekeep/shared/web/AuthenticatedUser.java"
       ],
       "planned_test_ids": [
         "TC-PAY-09-02",
@@ -220,8 +220,8 @@
         "GAP-IDN-012"
       ],
       "source_evidence": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/TestcontainersConfiguration.java",
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/TestcontainersConfiguration.java",
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java"
       ],
       "planned_test_ids": [
         "TC-IDN-11-04",
@@ -261,7 +261,7 @@
         "backend/identity-service/src/main/resources/db/migration/V1__init.sql",
         "backend/identity-service/src/main/resources/db/migration/V4__batch02_identity_integrity.sql",
         "backend/identity-service/src/main/resources/db/migration/V5__batch02_security_events.sql",
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java"
       ],
       "planned_test_ids": [
         "TC-IDN-ADMIN-AUDIT-01",
@@ -293,8 +293,8 @@
         "GAP-IDN-011"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataUserJpaRepository.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/SpringDataUserJpaRepository.java"
       ],
       "planned_test_ids": [
         "TC-IDN-11-03",
@@ -331,8 +331,8 @@
         "GAP-IDN-011"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/domain/model/User.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/domain/model/User.java"
       ],
       "planned_test_ids": [
         "TC-IDN-ADMIN-AUDIT-01",
@@ -375,7 +375,7 @@
         "GAP-IDN-011"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AccountLockoutRecorder.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AccountLockoutRecorder.java",
         "docs/ba/requirements.json"
       ],
       "planned_test_ids": [
@@ -415,8 +415,8 @@
         "GAP-IDN-011"
       ],
       "source_evidence": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/TestcontainersConfiguration.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/TestcontainersConfiguration.java"
       ],
       "planned_test_ids": [
         "TC-IDN-11-03",
@@ -460,10 +460,10 @@
         "GAP-IDN-009"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataRefreshTokenJpaRepository.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataUserTokenJpaRepository.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/domain/model/RefreshToken.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/domain/model/UserToken.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/SpringDataRefreshTokenJpaRepository.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/SpringDataUserTokenJpaRepository.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/domain/model/RefreshToken.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/domain/model/UserToken.java"
       ],
       "planned_test_ids": [
         "TC-IDN-03-03",
@@ -511,8 +511,8 @@
         "GAP-IDN-009"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/web/error/GlobalExceptionHandler.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/web/error/GlobalExceptionHandler.java"
       ],
       "planned_test_ids": [
         "TC-IDN-03-01",
@@ -563,7 +563,7 @@
         "GAP-IDN-009"
       ],
       "source_evidence": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java",
         "frontend/src/services/axiosClient.js",
         "mobile/src/lib/api.ts"
       ],
@@ -612,7 +612,7 @@
       ],
       "source_evidence": [
         "docs/ba/requirements.json",
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AccountLockoutRecorder.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AccountLockoutRecorder.java"
       ],
       "planned_test_ids": [
         "TC-IDN-02-03",
@@ -657,9 +657,9 @@
         "GAP-IDN-002"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AccountLockoutRecorder.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/UserEntity.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AccountLockoutRecorder.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/UserEntity.java"
       ],
       "planned_test_ids": [
         "TC-IDN-02-01",
@@ -703,8 +703,8 @@
         "GAP-IDN-002"
       ],
       "source_evidence": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AccountLockoutRecorderTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/TestcontainersConfiguration.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/AccountLockoutRecorderTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/TestcontainersConfiguration.java"
       ],
       "planned_test_ids": [
         "TC-IDN-LOCKOUT-01",
@@ -744,9 +744,9 @@
         "GAP-IDN-008"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/RegisterRequest.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/ForgotPasswordRequest.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/ResetPasswordRequest.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/web/dto/RegisterRequest.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/web/dto/ForgotPasswordRequest.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/web/dto/ResetPasswordRequest.java",
         "docs/ba/requirements.json"
       ],
       "planned_test_ids": [
@@ -786,8 +786,8 @@
         "GAP-IDN-008"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/config/SecurityConfig.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
         "backend/identity-service/pom.xml"
       ],
       "planned_test_ids": [
@@ -863,9 +863,9 @@
         "GAP-IDN-013"
       ],
       "source_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/web/UserController.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/web/dto/UserResponse.java",
-        "backend/identity-service/src/main/java/com/ticketing/identity/web/AdminUserController.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/web/UserController.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/web/dto/UserResponse.java",
+        "backend/identity-service/src/main/java/com/gatekeep/identity/web/AdminUserController.java"
       ],
       "planned_test_ids": [
         "TC-IDN-09-01",
@@ -940,9 +940,9 @@
         "GAP-IDN-012"
       ],
       "source_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationService.java",
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/web/dto/PaymentRequestResponse.java",
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/domain/model/PaymentRequest.java",
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/GetAdminPaymentApplicationService.java",
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/web/dto/PaymentRequestResponse.java",
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/domain/model/PaymentRequest.java",
         "docs/api/ticketing-platform.md"
       ],
       "planned_test_ids": [

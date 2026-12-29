@@ -1,4 +1,4 @@
-# Wave Brief — EventHub frontend rebuild (MASTER, 2026-12-17)
+# Wave Brief — Gate-Keep frontend rebuild (MASTER, 2026-12-17)
 
 Owner's directive: the current UI is not good enough. **Rebuild the whole frontend**: beautiful, professional, consistent, complete — every capability the backend already has must be reachable and usable from the UI. Quality over speed; each wave is reviewed several times.
 

@@ -10,13 +10,13 @@ Existing assets (SOURCE): React 19 + Vite 8 SPA (`frontend/package.json`), jsQR,
 | Request | Strategy |
 |---|---|
 | Navigation `/checkin` | network-first with **3 s timeout** then cached shell (today: no timeout, so a captive/slow network blocks cold start) |
-| Hashed build assets (js/css/fonts) needed by the scanner route | cache-first from a versioned cache `eventhub-gate-<buildhash>` |
+| Hashed build assets (js/css/fonts) needed by the scanner route | cache-first from a versioned cache `gate-keep-gate-<buildhash>` |
 | `/checkin-icon.svg`, `/checkin.webmanifest` | cache-first |
 | **Any `/api/*`, JWKS, other-origin, non-GET** | **never cached by the SW** (no private API response caching). JWKS/certificate/snapshot are fetched by application code and stored in IndexedDB under explicit rules (doc 08) |
 Precache scope: today the plugin precaches *every* js/css in the bundle (the whole SPA). Proposal: precache the entry + chunks reachable from the `/checkin` route only (needs a Rollup manifest filter in the plugin; if not feasible, keep full precache and state the size). Decision D-B08-10.
 
 ## Versioning and update behaviour
-- Cache name = hash of the precache list (existing approach, keep). Old `eventhub-gate-*` caches are deleted on `activate` (existing).
+- Cache name = hash of the precache list (existing approach, keep). Old `gate-keep-gate-*` caches are deleted on `activate` (existing).
 - **No automatic `skipWaiting`/reload**: a gate tablet keeps one tab open for hours; an update must never replace code under a live queue. New SW waits; the page shows "Có bản cập nhật" and applies it only when (a) no scan is in progress and (b) the queue is persisted (updating never touches IndexedDB). Applying = message `SKIP_WAITING` then reload.
 - IndexedDB schema upgrades run in `onupgradeneeded`, additive/idempotent; a newer schema opened by an older tab is blocked (`onversionchange` closes the connection and asks the tab to reload).
 - Manifest `start_url` `/checkin` stays; icon is SVG only (`purpose any`); installable PNG icons for Android/iOS are a P3 polish item.

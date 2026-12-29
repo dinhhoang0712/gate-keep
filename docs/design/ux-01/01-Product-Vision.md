@@ -2,7 +2,7 @@
 
 ## 1. Định vị
 
-EventHub là hệ thống bán vé và soát vé sự kiện **đáng tin cậy**: người mua biết chắc mình đã có vé hay chưa, nhà tổ chức biết chắc tiền và lượt vào khớp nhau, nhân viên cổng không bao giờ cho vào nhầm. "Reliable" là điểm khác biệt; UI phải làm cho sự đáng tin cậy **nhìn thấy được**: trạng thái rõ, không hứa điều máy chủ chưa xác nhận, thao tác nguy hiểm có xác nhận.
+Gate-Keep là hệ thống bán vé và soát vé sự kiện **đáng tin cậy**: người mua biết chắc mình đã có vé hay chưa, nhà tổ chức biết chắc tiền và lượt vào khớp nhau, nhân viên cổng không bao giờ cho vào nhầm. "Reliable" là điểm khác biệt; UI phải làm cho sự đáng tin cậy **nhìn thấy được**: trạng thái rõ, không hứa điều máy chủ chưa xác nhận, thao tác nguy hiểm có xác nhận.
 
 ## 2. Nguyên tắc thiết kế
 

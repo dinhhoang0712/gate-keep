@@ -9,7 +9,7 @@ Shell: PublicShell (header công khai + footer) và AuthShell. Mobile-first cho 
 Desktop
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ EventHub   Khám phá   Chính sách        [🔍 Tìm sự kiện hoặc địa điểm___] │
+│ Gate-Keep   Khám phá   Chính sách        [🔍 Tìm sự kiện hoặc địa điểm___] │
 │                                      ( Đăng nhập ) [ Đăng ký ]           │
 ├──────────────────────────────────────────────────────────────────────────┤
 │  Tìm sự kiện và giữ vé của bạn                      (h1)                 │
@@ -31,7 +31,7 @@ Desktop
 Mobile 360px
 ```
 ┌─────────────────────────┐
-│ ☰  EventHub     🔍  👤  │
+│ ☰  Gate-Keep     🔍  👤  │
 ├─────────────────────────┤
 │ Tìm sự kiện và giữ vé   │
 │ [Tìm tên/địa điểm___][→]│
@@ -71,7 +71,7 @@ A11y: một `h1`; ô tìm có `<label>` (ẩn thị giác nếu cần) + `role="
 
 Desktop
 ```
-EventHub ▸ Khám phá
+Gate-Keep ▸ Khám phá
 ┌ Bộ lọc ────────┐ ┌ Kết quả: ‹totalElements› sự kiện cho "‹q›" ────────────┐
 │ Tìm: [‹q›____] │ │ [thẻ][thẻ][thẻ]                                        │
 │ Danh mục       │ │ [thẻ][thẻ][thẻ]                                        │
@@ -177,11 +177,11 @@ Trạng thái: tĩnh (không S-LOAD/ERR); chưa duyệt → khối "Nội dung c
 
 ## AUTH-01 Đăng nhập `/login` ✅ · AUTH-02 Đăng ký `/register` ✅ · AUTH-03 Quên mật khẩu ✅ · AUTH-04 Đặt lại mật khẩu ✅ 🔒 · AUTH-05 Xác minh email ✅ 🔒
 
-AuthShell: logo EventHub (về `/`), thẻ biểu mẫu, liên kết chéo. `h1` là hành động.
+AuthShell: logo Gate-Keep (về `/`), thẻ biểu mẫu, liên kết chéo. `h1` là hành động.
 
 ```
 Desktop / Mobile (cùng một cột, thẻ rộng tối đa 420px)
-        EventHub
+        Gate-Keep
  ┌──────────────────────────────┐
  │ Đăng nhập                    │
  │ Email      [______________]  │
@@ -227,7 +227,7 @@ Chỉ cam kết "giữ dữ liệu" cho form thực sự được lưu cục b�
 ## SYS-01 — 404 theo shell `*` · SYS-02/03/04
 
 ```
-EventHub (header theo shell hiện tại)
+Gate-Keep (header theo shell hiện tại)
  Không tìm thấy trang này
  Địa chỉ có thể sai hoặc nội dung đã được gỡ.
  [ Về trang chủ ]   ( Khám phá sự kiện )

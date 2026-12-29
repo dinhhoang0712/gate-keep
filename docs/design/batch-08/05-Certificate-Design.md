@@ -9,7 +9,7 @@ Persistent offline credentials need Technical Lead approval (instruction 9): **D
 Certificate claims (all required):
 | Claim | Meaning |
 |---|---|
-| `typ` | `eventhub-offline-cert` (prevents confusion with other tokens) |
+| `typ` | `gate-keep-offline-cert` (prevents confusion with other tokens) |
 | `ver` | certificate format version (1) |
 | `cid` | certificate UUID (unique, audit key) |
 | `did`, `eid`, `dsg` | device UUID, event UUID, designation UUID |

@@ -1,6 +1,6 @@
 # 02 - APP-07 Assignment Traceability
 
-Instructor assignment APP-07: *Reliable Event Ticketing with signed QR check-in, simulated ticket purchasing, intermittent-network tolerance, duplicate detection, offline queue, dashboard, audit trail, concurrency testing, clock-skew testing and load testing.* Full matrix: `docs/qa/consolidation-b01-b06/assignment-traceability.csv` (14 rows). Original instructor requirements are separated from expanded product functionality (row 14).
+Instructor assignment APP-07: *Gate-Keep with signed QR check-in, simulated ticket purchasing, intermittent-network tolerance, duplicate detection, offline queue, dashboard, audit trail, concurrency testing, clock-skew testing and load testing.* Full matrix: `docs/qa/consolidation-b01-b06/assignment-traceability.csv` (14 rows). Original instructor requirements are separated from expanded product functionality (row 14).
 
 ## 1. Matrix (13 original items)
 

@@ -8,7 +8,7 @@ Nhãn bằng chứng dùng lại từ Phase 01: `[BA] [CODE-FE] [CODE-BE] [DOC] 
 
 | # | Quyết định TL (duyệt Phase 01) | Cách áp dụng trong IA |
 |---|---|---|
-| TL-1 | Thương hiệu **EventHub** cho toàn bộ giao diện; không đổi tên repo/backend | Mọi shell, tiêu đề, PWA, email-landing dùng "EventHub". `EventPass` (Register, Forgot, Landing mockup) bị loại khỏi IA `[BROWSER: /register, /forgot-password hiện vẫn ghi EventPass]` |
+| TL-1 | Thương hiệu **Gate-Keep** cho toàn bộ giao diện; không đổi tên repo/backend | Mọi shell, tiêu đề, PWA, email-landing dùng "Gate-Keep". `EventPass` (Register, Forgot, Landing mockup) bị loại khỏi IA `[BROWSER: /register, /forgot-password hiện vẫn ghi EventPass]` |
 | TL-2 | Mobile-first = **Responsive Web/PWA**; native DEFERRED | Customer và Check-in thiết kế khởi đầu 360–390px; chỉ Check-in là PWA (đã có manifest + Service Worker) |
 | TL-3 | Checkout chỉ hiện phương thức do backend + runtime hỗ trợ; MOCK/FREE là baseline; **không** hiện VNPay như đang hoạt động khi chưa bật | Danh sách phương thức luôn lấy từ `GET /api/payment/capabilities`; không có phương thức mặc định cứng; rỗng ⇒ trạng thái "chưa thể thanh toán" |
 | TL-4 | Chính sách hoàn tiền đối chiếu **BRule-024**; bỏ điều khoản cứng; **không** tạo buyer self-refund | Mục "Chính sách vé & hoàn tiền" là khối nội dung có điều kiện (xem §6.2); không có nút hoàn tiền cho người mua |
@@ -122,7 +122,7 @@ Nếu BA chưa xác nhận câu chữ: hiển thị "Chính sách hoàn tiền �
 | OB-1 | `<html lang="en">` ở **24/24** lượt | tất cả | JSON `lang` |
 | OB-2 | `/my-tickets` khi **chưa đăng nhập** *không chuyển hướng*; hiện tiêu đề "Vé của tôi & Hàng đợi", banner lỗi **"A valid JWT bearer token is required"** (chuỗi tiếng Anh từ backend) cùng "Thử lại" và nội dung **"Bạn chưa có vé nào"** + "Danh sách vé (0 vé)" — *trạng thái trống gây hiểu nhầm* cho người chưa đăng nhập; 3 lỗi console 401 | `my-tickets-anon-*` | PNG + JSON |
 | OB-3 | `/manage`, `/admin/users` ẩn danh → chuyển `/login` đúng | `manage-anon`, `admin-anon` | JSON `path` |
-| OB-4 | **Hai thương hiệu**: Header ghi "EventHub"; `/login`, `/register`, `/forgot-password` ghi **"EventPass"** | login/register/forgot | PNG, h1 |
+| OB-4 | **Hai thương hiệu**: Header ghi "Gate-Keep"; `/login`, `/register`, `/forgot-password` ghi **"EventPass"** | login/register/forgot | PNG, h1 |
 | OB-5 | `/login` có `h1` = "Những sự kiện tuyệt vời đang chờ bạn!" (tiêu đề tiếp thị), **không có h1 "Đăng nhập"**; trên 390px, biểu mẫu đăng nhập bị đẩy xuống dưới ảnh/nội dung quảng bá, phải cuộn mới thấy trường nhập | `login-mobile` | PNG |
 | OB-6 | Trang sự kiện trên 390px: tiêu đề + meta chiếm ~1 màn hình **trước** khi thấy banner; chưa thấy khối chọn vé ở màn đầu; 4 tab điều hướng nội dung (Tổng quan / Nội dung chương trình / Địa điểm / Điều khoản) bị xuống dòng chữ | `event-detail-mobile` | PNG |
 | OB-7 | Danh mục `OTHER` hiển thị nhãn "Khác"; sự kiện không banner hiển thị khung gradient (không phải ảnh hotlink) | event-detail | PNG |

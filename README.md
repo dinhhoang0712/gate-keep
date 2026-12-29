@@ -1,11 +1,11 @@
 <div align="center">
 
-# 🎟️ EventHub — Reliable Event Ticketing
+# 🎟️ Gate-Keep — Gate-Keep
 
 **Bán vé sự kiện và soát vé bằng QR, vẫn hoạt động khi mạng chập chờn.**
 
-[![CI](https://github.com/SE2026-30-2/reliable-event-ticketing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SE2026-30-2/reliable-event-ticketing/actions/workflows/ci.yml)
-[![Mobile CI](https://github.com/SE2026-30-2/reliable-event-ticketing/actions/workflows/mobile-ci.yml/badge.svg?branch=main)](https://github.com/SE2026-30-2/reliable-event-ticketing/actions/workflows/mobile-ci.yml)
+[![CI](https://github.com/dinhhoang0712/gate-keep/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/dinhhoang0712/gate-keep/actions/workflows/ci.yml)
+[![Mobile CI](https://github.com/dinhhoang0712/gate-keep/actions/workflows/mobile-ci.yml/badge.svg?branch=master)](https://github.com/dinhhoang0712/gate-keep/actions/workflows/mobile-ci.yml)
 
 Java 21 · Spring Boot 3.3 · React 19 · Expo · PostgreSQL 16 · Kafka · Docker
 
@@ -19,7 +19,7 @@ Java 21 · Spring Boot 3.3 · React 19 · Expo · PostgreSQL 16 · Kafka · Dock
 
 Ở cổng sự kiện, mạng thường yếu đúng lúc đông người nhất. Nếu soát vé phụ thuộc hoàn toàn vào mạng, hàng người sẽ đứng lại; nếu cho vào mà không kiểm tra, một ảnh chụp QR có thể dùng nhiều lần.
 
-EventHub xử lý trọn vòng đời của một tấm vé, **tạo sự kiện → bán vé → phát QR → soát vé → đối soát và báo cáo**, với bốn yêu cầu:
+Gate-Keep xử lý trọn vòng đời của một tấm vé, **tạo sự kiện → bán vé → phát QR → soát vé → đối soát và báo cáo**, với bốn yêu cầu:
 
 | Bài toán | Cách hệ thống giải quyết |
 |---|---|
@@ -223,8 +223,8 @@ Ai được làm gì: [ma trận phân quyền](docs/system/roles-permissions.md
 **1. Lấy code và tạo file cấu hình**
 
 ```bash
-git clone https://github.com/SE2026-30-2/reliable-event-ticketing.git
-cd reliable-event-ticketing
+git clone https://github.com/dinhhoang0712/gate-keep.git
+cd gate-keep
 bash scripts/init-env.sh        # Windows PowerShell: .\scripts\init-env.ps1
 ```
 
@@ -348,7 +348,7 @@ Chạy backend từ mã nguồn (Windows): `scripts/local-hybrid/start.ps1`. Xem
 ### Cấu trúc thư mục
 
 ```text
-reliable-event-ticketing/
+gate-keep/
 ├── backend/      identity-service, ticketing-platform, audit-service, audit-contract
 ├── frontend/     web React (Vite, Tailwind)
 ├── mobile/       ứng dụng Expo cho Android và iOS
@@ -411,4 +411,4 @@ Nhiều hơn: [docs/setup.md](docs/setup.md#troubleshooting).
 2. Commit theo [Conventional Commits](https://www.conventionalcommits.org/).
 3. Chạy kiểm tra của phần đã sửa, rồi mở pull request vào `main`.
 
-Đọc [CONTRIBUTING.md](CONTRIBUTING.md) và [AGENTS.md](AGENTS.md) trước khi bắt đầu. Không commit `.env`, khóa hay mật khẩu thật.
+Đọc [AGENTS.md](AGENTS.md) trước khi bắt đầu. Không commit `.env`, khóa hay mật khẩu thật.

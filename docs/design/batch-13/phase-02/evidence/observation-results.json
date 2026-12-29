@@ -9,7 +9,7 @@
    "viewport": "mobile",
    "name": "landing",
    "requested": "/",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/",
    "h1": [
@@ -35,7 +35,7 @@
    "viewport": "mobile",
    "name": "home",
    "requested": "/home",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/home",
    "h1": [
@@ -61,7 +61,7 @@
    "viewport": "mobile",
    "name": "event-detail",
    "requested": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
    "h1": [
@@ -87,7 +87,7 @@
    "viewport": "mobile",
    "name": "login",
    "requested": "/login",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/login",
    "h1": [
@@ -108,7 +108,7 @@
    "viewport": "mobile",
    "name": "register",
    "requested": "/register",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/register",
    "h1": [
@@ -129,7 +129,7 @@
    "viewport": "mobile",
    "name": "forgot",
    "requested": "/forgot-password",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/forgot-password",
    "h1": [
@@ -150,7 +150,7 @@
    "viewport": "mobile",
    "name": "checkin",
    "requested": "/checkin",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/checkin",
    "h1": [
@@ -176,7 +176,7 @@
    "viewport": "mobile",
    "name": "my-tickets-anon",
    "requested": "/my-tickets",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/my-tickets",
    "h1": [
@@ -206,7 +206,7 @@
    "viewport": "mobile",
    "name": "manage-anon",
    "requested": "/manage",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/login",
    "h1": [
@@ -227,7 +227,7 @@
    "viewport": "mobile",
    "name": "admin-anon",
    "requested": "/admin/users",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/login",
    "h1": [
@@ -248,7 +248,7 @@
    "viewport": "mobile",
    "name": "not-found",
    "requested": "/khong-ton-tai",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/khong-ton-tai",
    "h1": [
@@ -269,7 +269,7 @@
    "viewport": "mobile",
    "name": "payment-result-empty",
    "requested": "/payment-result",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/payment-result",
    "h1": [
@@ -295,7 +295,7 @@
    "viewport": "desktop",
    "name": "landing",
    "requested": "/",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/",
    "h1": [
@@ -321,7 +321,7 @@
    "viewport": "desktop",
    "name": "home",
    "requested": "/home",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/home",
    "h1": [
@@ -347,7 +347,7 @@
    "viewport": "desktop",
    "name": "event-detail",
    "requested": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/event/aac47fc2-73f5-424c-8ffc-de199def5855",
    "h1": [
@@ -373,7 +373,7 @@
    "viewport": "desktop",
    "name": "login",
    "requested": "/login",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/login",
    "h1": [
@@ -394,7 +394,7 @@
    "viewport": "desktop",
    "name": "register",
    "requested": "/register",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/register",
    "h1": [
@@ -415,7 +415,7 @@
    "viewport": "desktop",
    "name": "forgot",
    "requested": "/forgot-password",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/forgot-password",
    "h1": [
@@ -436,7 +436,7 @@
    "viewport": "desktop",
    "name": "checkin",
    "requested": "/checkin",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/checkin",
    "h1": [
@@ -462,7 +462,7 @@
    "viewport": "desktop",
    "name": "my-tickets-anon",
    "requested": "/my-tickets",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/my-tickets",
    "h1": [
@@ -492,7 +492,7 @@
    "viewport": "desktop",
    "name": "manage-anon",
    "requested": "/manage",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/login",
    "h1": [
@@ -513,7 +513,7 @@
    "viewport": "desktop",
    "name": "admin-anon",
    "requested": "/admin/users",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/login",
    "h1": [
@@ -534,7 +534,7 @@
    "viewport": "desktop",
    "name": "not-found",
    "requested": "/khong-ton-tai",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/khong-ton-tai",
    "h1": [
@@ -555,7 +555,7 @@
    "viewport": "desktop",
    "name": "payment-result-empty",
    "requested": "/payment-result",
-   "title": "ret-fe",
+   "title": "gate-keep-fe",
    "lang": "en",
    "path": "/payment-result",
    "h1": [

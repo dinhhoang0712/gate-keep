@@ -5,7 +5,7 @@ Shell: thanh trên + sidebar Admin (mật độ cao, tối ưu desktop). Mobile 
 Quyền: toàn bộ `/admin/*` yêu cầu `ROLE_ADMIN`; người khác → S-403 (không nêu endpoint tồn tại). **Audit (ADM-09..12) chỉ ADMIN**: không liên kết từ Organizer/Customer; Organizer **không** thấy "Xem nhật ký" (chỉ ADMIN thấy liên kết ngữ cảnh). Vai trò đổi hiệu lực ở token kế tiếp.
 
 ```
-┌ EventHub · Quản trị ───────────── [Không gian ▾]  ‹email› ▾ ┐
+┌ Gate-Keep · Quản trị ───────────── [Không gian ▾]  ‹email› ▾ ┐
 │ Quản trị › Thanh toán › ‹paymentRequestId›                    │
 ├────────────────┬─────────────────────────────────────────────┤
 │ Tài khoản      │                                             │

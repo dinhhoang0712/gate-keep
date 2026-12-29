@@ -1,4 +1,4 @@
-# EventHub Motion Spec (Batch 13 / Phase 06)
+# Gate-Keep Motion Spec (Batch 13 / Phase 06)
 
 Scope: design doc only. Does not change `frontend/src`. Existing tokens in `frontend/src/index.css`: `--ease-standard`, `--animate-fade-in|slide-in-*|pop|shimmer`, global reduced-motion clamp (0.01ms). This spec extends them; nothing here requires a library (CSS + vanilla/React hooks, see `hooks-sketch.md`). Demos: `prototypes/index.html`.
 

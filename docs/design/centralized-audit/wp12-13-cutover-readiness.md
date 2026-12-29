@@ -10,7 +10,7 @@ Status: architecture verified by executable rules; cutover package prepared and 
 | Ticketing owns ticketing business data | same; business modules reach the ledger only through `AuditPort` / `AuditFact` / `AuditActor` / `AuditIds` / `AuditRefusals` | rule 3 of the test (no `shared.infrastructure.audit` import from catalog/payment/checkin/notification/reporting) |
 | Audit Service owns the central store | `audit_events`, `audit_ingestion_failures`, `audit_reconciliation_*`, `audit_leases`, `audit_discrepancy_reviews` are referenced by audit-service only | rule 4 of the test; DB roles `audit_migrator`/`audit_app`/`audit_readonly` |
 | Audit Contract is a library, not a service | no Spring/JDBC/Kafka; only Jackson | rule 1 of the test |
-| Services share only `com.ticketing.audit.contract` | no service imports another's code | rule 2 of the test |
+| Services share only `com.gatekeep.audit.contract` | no service imports another's code | rule 2 of the test |
 | Kafka is the asynchronous transport | SASL/SCRAM + ACL (WP12-09) | WP12-09 evidence |
 | Source ledger = durable local capture | append-only; SUCCESS events in the business transaction | WP12-05/06 ITs, `Wp1205AuditIT` |
 | Reconciliation + replay = recovery | eventId-ordered manifest, never time-windowed, so backdated imports are reconciled like any event | rehearsal C7 |

@@ -16,7 +16,7 @@ Cập nhật: 2026-12-17 · CP-01 (đã ghi quyết định của TL). Quyết �
 | DEC-C07 | Ưu tiên luồng resume hiện có nếu đúng BA; chỉ thêm endpoint danh sách khi có yêu cầu hợp lệ đã xác minh | **Kết quả:** luồng resume qua Vé của tôi tồn tại (mức mã), không tạo endpoint (GAP-01) |
 | — | Migration kế tiếp dự kiến V30, phải xác nhận lại Migration Register trước khi cấp | `migration-register.md` |
 | — | Không mở đồng thời session implementation khi chưa chốt quyền sở hữu file, shared component, API contract | Chỉ DESIGN mở; xem `session-work-register.md` |
-| — | Thống nhất tên thương hiệu **EventHub** | Xem §B (DEC-K07) |
+| — | Thống nhất tên thương hiệu **Gate-Keep** | Xem §B (DEC-K07) |
 
 ## A. Câu hỏi đã gửi TL ở CP-00 (trạng thái xem §A0)
 
@@ -40,5 +40,5 @@ Cập nhật: 2026-12-17 · CP-01 (đã ghi quyết định của TL). Quyết �
 | DEC-K04 | Không chạy test hồi quy đầy đủ; chỉ kiểm thử mục tiêu khi có thay đổi | Quy tắc đã lưu của dự án; prompt §X |
 | DEC-K05 | FE không dùng dữ liệu giả để lấp gap; gap không có API → ẩn hoặc ghi "chưa hỗ trợ" | Prompt §XII |
 | DEC-K06 | `AppRoutes.jsx` có một chủ (DESIGN); session khác gửi yêu cầu thêm route | Tránh xung đột sửa cùng file |
-| DEC-K07 | Thương hiệu **EventHub** (TL chỉ đạo). Hiện trạng (VERIFIED, grep): `EventPass` xuất hiện trong Login, Register, ForgotPassword/Reset/Verify, Landing; `EventHub` chỉ ở Profile; `<title>` là `ret-fe`. **Không đổi** định danh lưu trữ `eventhub-checkin` (IndexedDB) và `eventhub-device-key`: đổi sẽ làm mất hàng đợi offline/khóa cũ. DESIGN quyết định logo/tên hiển thị; thay chữ ở PUBLIC/ORGANIZER/ADMIN/CHECKIN sau khi IA duyệt | TL chỉ đạo |
+| DEC-K07 | Thương hiệu **Gate-Keep** (TL chỉ đạo). Hiện trạng (VERIFIED, grep): `EventPass` xuất hiện trong Login, Register, ForgotPassword/Reset/Verify, Landing; `Gate-Keep` chỉ ở Profile; `<title>` là `gate-keep-fe`. **Không đổi** định danh lưu trữ `gate-keep-checkin` (IndexedDB) và `eventhub-device-key`: đổi sẽ làm mất hàng đợi offline/khóa cũ. DESIGN quyết định logo/tên hiển thị; thay chữ ở PUBLIC/ORGANIZER/ADMIN/CHECKIN sau khi IA duyệt | TL chỉ đạo |
 | DEC-K08 | Không tạo endpoint `my/reservations` (GAP-01) và không có nút hoàn tiền cho người mua (GAP-08) — dựa trên BA đã đọc | Đọc BA: SCR-08/10, FR-PAY-07, AC-PAY-07-02 |

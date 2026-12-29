@@ -15,21 +15,21 @@ Canonical baseline: BA v2.1.1, SHA-256
 
 - Identity Service issues RS256 JWTs and validates its own JWTs from its local
   public key. Its converter maps the `roles` claim to Spring authorities.
-  Evidence: `backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java`.
+  Evidence: `backend/identity-service/src/main/java/com/gatekeep/identity/config/SecurityConfig.java`.
 - Ticketing Platform validates user JWTs using Identity's JWKS URL and also
   derives `ROLE_*` authorities from the JWT `roles` claim.
-  Evidence: `backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java`.
+  Evidence: `backend/ticketing-platform/src/main/java/com/gatekeep/shared/config/SecurityConfig.java`.
 - The JWT subject is the normalized email. Ticketing ownership checks and
   `AuthenticatedUser` use that subject; `email_verified` is also read from the
   signed claim. Evidence:
-  `backend/ticketing-platform/src/main/java/com/ticketing/shared/web/AuthenticatedUser.java`.
+  `backend/ticketing-platform/src/main/java/com/gatekeep/shared/web/AuthenticatedUser.java`.
 - The Identity database owns `users`, `user_roles`, and refresh tokens. Its
   current schema has no administrative audit table. Evidence:
   `backend/identity-service/src/main/resources/db/migration/V1__init.sql`.
 - `AdminUserApplicationService.updateStatus` and `updateRoles` save independent
   target-user changes without a global invariant guard or durable audit row.
   Evidence:
-  `backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java`.
+  `backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java`.
 - Ticketing authorization and resource ownership are separate: current global
   authority should come from Identity, while event ownership and resource rules
   remain in Ticketing's existing domain/application services.

@@ -49,6 +49,6 @@ Chưa thực hiện: **full reactor regression** (hoãn theo quyết định; b�
 
 ## 5. Truy vết nhanh
 
-Doc 17 (ghi chú trạng thái triển khai ở cuối file) · mã: `backend/audit-service/src/main/java/com/ticketing/audit/{query,security,reconcile}` · test: `AuditQueryApiIT`, `AuditSchemaIT` · bằng chứng: `docs/qa/centralized-audit/phase08/e2e/`.
+Doc 17 (ghi chú trạng thái triển khai ở cuối file) · mã: `backend/audit-service/src/main/java/com/gatekeep/audit/{query,security,reconcile}` · test: `AuditQueryApiIT`, `AuditSchemaIT` · bằng chứng: `docs/qa/centralized-audit/phase08/e2e/`.
 
 **Dừng tại checkpoint WP12-08, chờ quyết định của Technical Lead.**

@@ -19,7 +19,7 @@ Trang xác thực (đăng nhập, đăng ký...) dùng `AuthShell` đơn giản 
 ## 2. Sơ đồ site tổng
 
 ```text
-EventHub
+Gate-Keep
 |- Marketplace (public)
 |  |- /                       Giới thiệu
 |  |- /events                 Danh mục + tìm kiếm + lọc        (alias cũ: /home)

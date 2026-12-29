@@ -70,7 +70,7 @@ Không WP nào được bắt đầu cho tới khi (a) gap đạt VERIFIED_REPRO
 (Trống — chưa có yêu cầu.)
 
 ## Cổng của Wave 1 (CP-01, theo TL)
-1. **Phase 02A** — Screen Inventory, Sitemap, Route Hierarchy, Navigation, API Mapping, EventHub brand. *Chỉ tài liệu* trong `docs/design/batch-13/phase-02/`. → Review.
+1. **Phase 02A** — Screen Inventory, Sitemap, Route Hierarchy, Navigation, API Mapping, Gate-Keep brand. *Chỉ tài liệu* trong `docs/design/batch-13/phase-02/`. → Review.
 2. **Phase 02B** — Wireframe (low/mid-fi) cho 5 không gian. → Review.
 3. **Phase 02C** — Design System (token, component spec) → **sau đó** mới triển khai `components/ui`, shell, `AppRoutes`.
 Không mở PUBLIC/CHECKIN/ORGANIZER/ADMIN cho tới khi cổng 02C và quyền sở hữu file/shared component/API contract được chốt.

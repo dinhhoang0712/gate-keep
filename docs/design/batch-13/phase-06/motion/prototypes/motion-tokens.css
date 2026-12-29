@@ -1,4 +1,4 @@
-/* EventHub motion tokens + demo chrome. Tokens are the paste-ready set from motion-spec.md section 2. */
+/* Gate-Keep motion tokens + demo chrome. Tokens are the paste-ready set from motion-spec.md section 2. */
 :root{
   --dur-instant:80ms; --dur-fast:140ms; --dur-base:200ms; --dur-slow:300ms; --dur-deliberate:450ms;
   --ease-standard:cubic-bezier(0.2,0,0,1);        /* default: things moving within view */

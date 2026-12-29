@@ -1,8 +1,8 @@
-# Reliable Event Ticketing — Business Analysis v2.2.0
+# Gate-Keep — Business Analysis v2.2.0
 
 **BA Baseline v2.2.0 — DECIDED_FOR_COURSE_SCOPE** · 18/12/2026. Quyết định BA được ủy quyền, không phải xác nhận của khách hàng/giảng viên. Trạng thái triển khai theo dõi ở sổ BA-29.
 
-Đây là bộ yêu cầu nghiệp vụ của đồ án EventHub. Nó mô tả hệ thống **phải** làm gì; việc đã xây và đã kiểm đến đâu nằm ở [sổ trạng thái](29-Implementation-Status.md). Người dùng ủy quyền cho vai BA quyết định chính sách; 18 quyết định đã chốt cho phạm vi môn học. Không có phê duyệt của khách hàng hay giảng viên, không có kết quả test được tuyên bố, không dùng thanh toán thật.
+Đây là bộ yêu cầu nghiệp vụ của đồ án Gate-Keep. Nó mô tả hệ thống **phải** làm gì; việc đã xây và đã kiểm đến đâu nằm ở [sổ trạng thái](29-Implementation-Status.md). Người dùng ủy quyền cho vai BA quyết định chính sách; 18 quyết định đã chốt cho phạm vi môn học. Không có phê duyệt của khách hàng hay giảng viên, không có kết quả test được tuyên bố, không dùng thanh toán thật.
 
 **Quy mô:** 77 yêu cầu chức năng (FR), 333 tiêu chí chấp nhận (AC), 17 miền, 12 yêu cầu phi chức năng, 33 quy tắc nghiệp vụ, 13 use case. Chưa phỏng vấn người dùng; chưa AC nào được nghiệm thu cho bản này.
 

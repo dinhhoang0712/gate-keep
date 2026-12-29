@@ -8,11 +8,11 @@
       "title": "Đăng ký tài khoản USER",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
-        "backend/identity-service/src/test/java/com/ticketing/identity/migration/IdentityPersistenceIT.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java",
+        "backend/identity-service/src/test/java/com/gatekeep/identity/migration/IdentityPersistenceIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -23,12 +23,12 @@
       "title": "Đăng nhập",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AccountLockoutRecorderTest.java",
-        "backend/identity-service/src/test/java/com/ticketing/identity/config/PasswordEncoderTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java",
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/AccountLockoutRecorderTest.java",
+        "backend/identity-service/src/test/java/com/gatekeep/identity/config/PasswordEncoderTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -39,10 +39,10 @@
       "title": "Làm mới phiên",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -53,10 +53,10 @@
       "title": "Đăng xuất",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -67,10 +67,10 @@
       "title": "Xác minh email",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -81,10 +81,10 @@
       "title": "Gửi lại email xác minh",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -95,10 +95,10 @@
       "title": "Yêu cầu đặt lại mật khẩu",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -109,11 +109,11 @@
       "title": "Đặt lại mật khẩu",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/UserApplicationServiceTest.java",
-        "backend/identity-service/src/test/java/com/ticketing/identity/config/PasswordEncoderTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/UserApplicationServiceTest.java",
+        "backend/identity-service/src/test/java/com/gatekeep/identity/config/PasswordEncoderTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -124,10 +124,10 @@
       "title": "Xem hồ sơ của mình",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/web/dto/UserResponseProjectionTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/web/dto/UserResponseProjectionTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -138,10 +138,10 @@
       "title": "Tra cứu người dùng",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/web/AdminUserControllerListTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/web/AdminUserControllerListTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -152,10 +152,10 @@
       "title": "Thay đổi role",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AdminUserApplicationServiceTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/AdminUserApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -166,10 +166,10 @@
       "title": "Khóa hoặc mở khóa tài khoản",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java"
+        "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java"
       ],
       "automated_tests": [
-        "backend/identity-service/src/test/java/com/ticketing/identity/application/service/AdminUserApplicationServiceTest.java"
+        "backend/identity-service/src/test/java/com/gatekeep/identity/application/service/AdminUserApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -180,11 +180,11 @@
       "title": "Tra cứu payment",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/GetAdminPaymentApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/web/AdminPaymentControllerTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/web/AdminPaymentControllerTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/application/service/GetAdminPaymentApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -195,11 +195,11 @@
       "title": "Tạo sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventApiIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalEventApiIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/EventApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -210,11 +210,11 @@
       "title": "Xuất bản sự kiện nháp",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/EventLifecyclePostgresIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/EventApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/EventLifecyclePostgresIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -225,10 +225,10 @@
       "title": "Hủy sự kiện nháp hoặc đã công bố",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/EventLifecyclePostgresIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/EventLifecyclePostgresIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -239,11 +239,11 @@
       "title": "Tìm và xem sự kiện công khai",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventApiIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/web/EventApiContractTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalEventApiIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/web/EventApiContractTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -254,10 +254,10 @@
       "title": "Xem danh sách sự kiện quản lý",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventAccessApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventAccessApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventAccessApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/EventAccessApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -268,10 +268,10 @@
       "title": "Chỉnh sửa sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/EventApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/EventApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -282,10 +282,10 @@
       "title": "Lịch mở bán",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalReservationApiIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalReservationApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -296,10 +296,10 @@
       "title": "Danh mục và lọc sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/web/EventController.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/web/EventController.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventApiIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalEventApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -310,11 +310,11 @@
       "title": "Ảnh bìa sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/web/EventImageController.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/web/EventImageController.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalEventImageIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalUploadLimitIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalEventImageIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalUploadLimitIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -325,10 +325,10 @@
       "title": "Xử lý nghĩa vụ sau hủy sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch06LifecycleIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch06LifecycleIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -339,10 +339,10 @@
       "title": "Tạo loại vé",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketTypeApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketTypeApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/domain/model/TicketTypeQuotaTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/domain/model/TicketTypeQuotaTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -353,11 +353,11 @@
       "title": "Xem loại vé và báo giá",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketTypeApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketTypeApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/domain/model/PriceCalculatorTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/domain/model/PriceCalculatorQaTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/domain/model/PriceCalculatorTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/domain/model/PriceCalculatorQaTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -368,11 +368,11 @@
       "title": "Đặt chỗ vé",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ReserveTicketApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalReservationApiIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalReservationApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -383,11 +383,11 @@
       "title": "Bảo vệ quota khi đặt đồng thời",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalConcurrencyIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch04ReservationConcurrencyIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalConcurrencyIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch04ReservationConcurrencyIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -398,11 +398,11 @@
       "title": "Hủy giữ chỗ hết hạn",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/infrastructure/scheduling/ExpireReservationsJob.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/infrastructure/scheduling/ExpireReservationsJob.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/infrastructure/scheduling/ExpireReservationsJobTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ReservationExpiryServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/infrastructure/scheduling/ExpireReservationsJobTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/ReservationExpiryServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -413,11 +413,11 @@
       "title": "Giới hạn giữ chỗ",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch04RateLimitIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch04ConcurrencyMatrixIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch04RateLimitIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch04ConcurrencyMatrixIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -428,10 +428,10 @@
       "title": "Người mua hủy giữ chỗ",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CancelReservationApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CancelReservationApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/CancelReservationApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/CancelReservationApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -442,11 +442,11 @@
       "title": "Tạo payment request",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/CreatePaymentRequestApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/web/PaymentControllerTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/application/service/CreatePaymentRequestApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/web/PaymentControllerTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -457,10 +457,10 @@
       "title": "Lặp yêu cầu thanh toán",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/CreatePaymentRequestApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/ReservationPaymentFlowIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/ReservationPaymentFlowIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -471,10 +471,10 @@
       "title": "Xem trạng thái payment",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/GetReservationPaymentApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/GetReservationPaymentApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/GetReservationPaymentApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/GetReservationPaymentApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -485,11 +485,11 @@
       "title": "Xác nhận IPN",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/OnlinePaymentApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/VnpayPaymentFlowIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/infrastructure/vnpay/VnpaySignerTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/VnpayPaymentFlowIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/infrastructure/vnpay/VnpaySignerTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -500,11 +500,11 @@
       "title": "Đồng bộ kết quả từ VNPay",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/OnlinePaymentApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/infrastructure/vnpay/VnpayQueryRetryPropertyTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/infrastructure/persistence/PaymentSyncTransactionIntegrationTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/infrastructure/vnpay/VnpayQueryRetryPropertyTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/infrastructure/persistence/PaymentSyncTransactionIntegrationTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -515,10 +515,10 @@
       "title": "Đối soát payment pending",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/infrastructure/scheduling/PaymentReconciliationJob.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/infrastructure/scheduling/PaymentReconciliationJob.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/PaymentRecoveryIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/PaymentRecoveryIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -529,10 +529,10 @@
       "title": "Xử lý đơn miễn phí",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/CreatePaymentRequestApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/ReservationPaymentFlowIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/ReservationPaymentFlowIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -543,10 +543,10 @@
       "title": "Thu tiền đến muộn và nghĩa vụ hoàn tiền",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/OnlinePaymentApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/CanonicalLateIpnIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/CanonicalLateIpnIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -557,11 +557,11 @@
       "title": "Hoàn tiền VNPay",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/PaymentRefundApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/PaymentRefundApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/RefundReservationApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/payment/application/service/PaymentRefundBoundaryTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/RefundReservationApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/payment/application/service/PaymentRefundBoundaryTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -572,11 +572,11 @@
       "title": "Phát hành vé mua",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ConfirmReservationApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/LifecycleIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/ConfirmReservationApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/LifecycleIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -587,10 +587,10 @@
       "title": "Hủy vé khi thanh toán thất bại",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CancelReservationApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CancelReservationApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/LifecycleIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/LifecycleIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -601,10 +601,10 @@
       "title": "Xem vé của mình",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketQueryApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketQueryApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/TicketQueryApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/TicketQueryApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -615,10 +615,10 @@
       "title": "Gửi lại vé",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ResendTicketApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ResendTicketApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/ResendTicketApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/ResendTicketApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -629,10 +629,10 @@
       "title": "Chuyển nhượng vé",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TransferTicketApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TransferTicketApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/TransferTicketApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/TransferTicketApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -643,10 +643,10 @@
       "title": "Vô hiệu hóa vé",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/VoidTicketApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/VoidTicketApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/VoidTicketApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/VoidTicketApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -657,10 +657,10 @@
       "title": "Xem vé sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketQueryApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketQueryApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/TicketQueryApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/TicketQueryApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -671,10 +671,10 @@
       "title": "Phục hồi phát hành vé bị gián đoạn",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ConfirmReservationApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch06MessagingIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch06MessagingIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -685,10 +685,10 @@
       "title": "Đăng ký thiết bị",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/RegisterDeviceApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/RegisterDeviceApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/DeviceApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/checkin/application/service/DeviceApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -699,10 +699,10 @@
       "title": "Xem thiết bị",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/ListDevicesApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/ListDevicesApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/DeviceApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/checkin/application/service/DeviceApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -713,10 +713,10 @@
       "title": "Thu hồi thiết bị",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/RevokeDeviceApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/RevokeDeviceApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/DeviceApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/checkin/application/service/DeviceApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -727,11 +727,11 @@
       "title": "Xác thực vé online",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07AdmissionIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch07AdmissionIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -742,11 +742,11 @@
       "title": "Chống vượt lượt vào",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/checkin/infrastructure/persistence/CheckinRecordConcurrencyIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07ClosureConcurrencyIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/checkin/infrastructure/persistence/CheckinRecordConcurrencyIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch07ClosureConcurrencyIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -757,10 +757,10 @@
       "title": "Lưu audit check-in",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07AdmissionIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch07AdmissionIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -771,11 +771,11 @@
       "title": "Replay check-in có ràng buộc thiết bị",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07HttpIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/MigrationV19CheckinIdempotencyIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch07HttpIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/MigrationV19CheckinIdempotencyIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -786,10 +786,10 @@
       "title": "Xem lịch sử lượt quét",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/web/CheckinHistoryController.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/web/CheckinHistoryController.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch07HttpIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch07HttpIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -804,7 +804,7 @@
         "frontend/src/pages/CheckinPage/useOfflineScanner.js"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch08OfflineAuthorityIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch08OfflineAuthorityIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -815,10 +815,10 @@
       "title": "Đồng bộ hàng đợi",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch08OfflineSyncIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch08OfflineSyncIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -829,10 +829,10 @@
       "title": "Tạo và xem coupon",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CouponApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CouponApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/CouponApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/CouponApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -843,10 +843,10 @@
       "title": "Bật/tắt coupon",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CouponApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CouponApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/CouponApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/CouponApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -857,10 +857,10 @@
       "title": "Áp dụng coupon và bundle",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch09CouponBundleWaitlistIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch09CouponBundleWaitlistIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -871,11 +871,11 @@
       "title": "Tham gia waitlist",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/WaitlistApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/WaitlistApplicationServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch09WaitlistApiIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/WaitlistApplicationServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch09WaitlistApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -886,10 +886,10 @@
       "title": "Xem và rời waitlist",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/WaitlistApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch09WaitlistApiIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch09WaitlistApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -900,11 +900,11 @@
       "title": "Cấp offer khi có quota",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistPromotionService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/WaitlistPromotionService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/WaitlistPromotionServiceTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/infrastructure/scheduling/WaitlistPromotionJobTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/WaitlistPromotionServiceTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/infrastructure/scheduling/WaitlistPromotionJobTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -915,10 +915,10 @@
       "title": "Phát hành vé khách mời",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/InviteGuestsApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/InviteGuestsApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/catalog/application/service/InviteGuestsApplicationServiceTest.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/catalog/application/service/InviteGuestsApplicationServiceTest.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -929,11 +929,11 @@
       "title": "Gửi email vé và thông báo",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/notification/application/service/TicketNotificationApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/notification/application/service/TicketNotificationApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch10NotificationIT.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/notification/TicketEmailKafkaIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch10NotificationIT.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/notification/TicketEmailKafkaIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -944,10 +944,10 @@
       "title": "Thông báo hủy sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/notification/application/service/TicketNotificationApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/notification/application/service/TicketNotificationApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch10NotificationIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch10NotificationIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -958,10 +958,10 @@
       "title": "Theo dõi trạng thái gửi thông báo",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/notification/web/NotificationStatusController.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/notification/web/NotificationStatusController.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch10NotificationIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch10NotificationIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -972,10 +972,10 @@
       "title": "Xem báo cáo sự kiện",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventReportService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/application/EventReportService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch11ReportingIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -986,11 +986,11 @@
       "title": "Xuất CSV",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventReportService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/application/EventReportService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/reporting/application/CsvWriterTest.java",
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/reporting/application/CsvWriterTest.java",
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch11ReportingIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -1001,10 +1001,10 @@
       "title": "Theo dõi check-in",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/GetCheckinStatsApplicationService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/GetCheckinStatsApplicationService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch11ReportingIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -1015,10 +1015,10 @@
       "title": "Ghi nhận lượt xem",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/web/EventAnalyticsController.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/web/EventAnalyticsController.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch11ReportingIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -1029,10 +1029,10 @@
       "title": "Phân tích theo khoảng ngày",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventAnalyticsService.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/application/EventAnalyticsService.java"
       ],
       "automated_tests": [
-        "backend/ticketing-platform/src/test/java/com/ticketing/Batch11ReportingIT.java"
+        "backend/ticketing-platform/src/test/java/com/gatekeep/Batch11ReportingIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "DEFERRED",
@@ -1043,11 +1043,11 @@
       "title": "Tra cứu nhật ký kiểm toán tập trung",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/EventFilter.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditQueryController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/EventFilter.java"
       ],
       "automated_tests": [
-        "backend/audit-service/src/test/java/com/ticketing/audit/query/AuditQueryApiIT.java"
+        "backend/audit-service/src/test/java/com/gatekeep/audit/query/AuditQueryApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -1058,11 +1058,11 @@
       "title": "Xem chi tiết và dòng thời gian kiểm toán",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/security/SelfAuditRecorder.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditQueryController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/security/SelfAuditRecorder.java"
       ],
       "automated_tests": [
-        "backend/audit-service/src/test/java/com/ticketing/audit/query/AuditQueryApiIT.java"
+        "backend/audit-service/src/test/java/com/gatekeep/audit/query/AuditQueryApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -1073,11 +1073,11 @@
       "title": "Xuất nhật ký kiểm toán",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditExportController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/CsvSafety.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditExportController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/CsvSafety.java"
       ],
       "automated_tests": [
-        "backend/audit-service/src/test/java/com/ticketing/audit/query/AuditQueryApiIT.java"
+        "backend/audit-service/src/test/java/com/gatekeep/audit/query/AuditQueryApiIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -1088,11 +1088,11 @@
       "title": "Theo dõi đối soát và ghi nhận xem xét sai lệch",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReviewController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/reconcile/Reconciler.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditReviewController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/reconcile/Reconciler.java"
       ],
       "automated_tests": [
-        "backend/audit-service/src/test/java/com/ticketing/audit/reconcile/ReconciliationIT.java"
+        "backend/audit-service/src/test/java/com/gatekeep/audit/reconcile/ReconciliationIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",
@@ -1103,11 +1103,11 @@
       "title": "Phát lại bản ghi kiểm toán bị thiếu",
       "code": "PRESENT",
       "code_evidence": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReplayController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/reconcile/ReplayService.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditReplayController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/reconcile/ReplayService.java"
       ],
       "automated_tests": [
-        "backend/audit-service/src/test/java/com/ticketing/audit/reconcile/ReconciliationIT.java"
+        "backend/audit-service/src/test/java/com/gatekeep/audit/reconcile/ReconciliationIT.java"
       ],
       "verification": "NOT_RUN_FOR_THIS_BASELINE",
       "mobile": "NOT_APPLICABLE",

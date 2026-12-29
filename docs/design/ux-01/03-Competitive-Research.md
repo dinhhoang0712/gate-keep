@@ -56,7 +56,7 @@ Phương pháp: 5 truy vấn web công khai (tài liệu trợ giúp, tài liệ
 
 ## 6. Mẫu cần rút ra (tổng hợp)
 
-| # | Mẫu | Nguồn gợi ý | Áp dụng cho EventHub |
+| # | Mẫu | Nguồn gợi ý | Áp dụng cho Gate-Keep |
 |---|---|---|---|
 | P1 | Đồng hồ giữ chỗ hiện bền vững qua các bước | Eventbrite, Ticketmaster | Checkout + Result; màu theo ngưỡng (`UX-F24`) |
 | P2 | Thu thập tối thiểu trước thanh toán | Eventbrite | Giữ ô bắt buộc theo BA; không thêm câu hỏi |

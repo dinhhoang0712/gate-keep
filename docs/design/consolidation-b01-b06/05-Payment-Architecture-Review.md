@@ -1,6 +1,6 @@
 # 05 - Payment Architecture Review (BATCH-05 deep review)
 
-Source: `backend/ticketing-platform/src/main/java/com/ticketing/payment/**`, `catalog/**` payment adapters, `application.properties`, `.env.example`, `docker-compose.yml`, frontend and mobile checkout, B05 design/QA artifacts. Static review only. Per-component classification: `docs/qa/consolidation-b01-b06/payment-component-classification.csv` (33 components). **No source is deleted or changed.**
+Source: `backend/ticketing-platform/src/main/java/com/gatekeep/payment/**`, `catalog/**` payment adapters, `application.properties`, `.env.example`, `docker-compose.yml`, frontend and mobile checkout, B05 design/QA artifacts. Static review only. Per-component classification: `docs/qa/consolidation-b01-b06/payment-component-classification.csv` (33 components). **No source is deleted or changed.**
 
 Classes: RR = RETAIN_REQUIRED, RQ = RETAIN_QA_ONLY, RH = RETAIN_HISTORICAL_COMPATIBILITY, EX = EXCLUDE_CURRENT_RELEASE, TR = REQUIRES_TECHNICAL_REVIEW.
 

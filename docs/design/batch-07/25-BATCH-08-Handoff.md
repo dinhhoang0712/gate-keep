@@ -1,6 +1,6 @@
 # 25 - BATCH-08 handoff (nothing of BATCH-08 was started)
 
-Kept for BATCH-08 and deliberately inert in the web scanner: `src/services/checkinStore.js` (IndexedDB `eventhub-checkin`), `checkinCrypto.verifyOffline`, `refreshCertificate`/JWKS usage patterns, `checkinPwa.js`, `public/checkin-sw.js`/`checkin.webmanifest`. Old pending scans stored by the pre-BATCH-07 portal are not read or submitted any more.
+Kept for BATCH-08 and deliberately inert in the web scanner: `src/services/checkinStore.js` (IndexedDB `gate-keep-checkin`), `checkinCrypto.verifyOffline`, `refreshCertificate`/JWKS usage patterns, `checkinPwa.js`, `public/checkin-sw.js`/`checkin.webmanifest`. Old pending scans stored by the pre-BATCH-07 portal are not read or submitted any more.
 
 Contract points BATCH-08 must honour:
 * `POST /api/checkin/batch` is position-preserving with per-item `error` (`CHECKIN_REQUEST_CONFLICT`, `TEMPORARY_FAILURE`); an offline client must treat both as "not confirmed".

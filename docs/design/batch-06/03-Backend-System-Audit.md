@@ -1,6 +1,6 @@
 # 03 - Backend System Audit
 
-Paths relative to `backend/ticketing-platform/src/main/java/com/ticketing/`.
+Paths relative to `backend/ticketing-platform/src/main/java/com/gatekeep/`.
 
 ## Ticket lifecycle components
 | Concern | Class / method | Notes |
@@ -25,7 +25,7 @@ Bundle/monetary allocation belongs to BATCH-04 (closed XB-18) and is only regres
 ## Findings
 | ID | Sev | Requirement | Location | Current -> Expected |
 |---|---|---|---|---|
-| F6-01 | P1 | FR-TKT-05;AC-TKT-05-02;PD-06 | backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TransferTicketApplicationService.java:86 | Cutoff test is `Instant.now().isAfter(startsAt - 60min)`; at now == startsAt-60min the transfer is ALLOWED. -> BA PD-06 / AC-TKT-05-02: transfer allowed only while now < startsAt-60min; now == startsAt-60min must be 409. |
+| F6-01 | P1 | FR-TKT-05;AC-TKT-05-02;PD-06 | backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TransferTicketApplicationService.java:86 | Cutoff test is `Instant.now().isAfter(startsAt - 60min)`; at now == startsAt-60min the transfer is ALLOWED. -> BA PD-06 / AC-TKT-05-02: transfer allowed only while now < startsAt-60min; now == startsAt-60min must be 409. |
 | F6-02 | P1 | FR-TKT-05;PD-06;PD-03 | TransferTicketApplicationService.java:85-88 (no event status check) | Transfer never checks event.status; a CANCELLED event's ISSUED ticket can be transferred. Event row is read without L1 lock. -> PD-06: transfer only while the event is not cancelled; post-lock validation of event status. |
 | F6-03 | P0 | FR-TKT-06;AC-TKT-06-03;PD-12 | VoidTicketApplicationService.java:43-44; TicketController.java:121-131 | PATCH /api/ticket/{id}/status accepts status=REFUNDED for any ISSUED ticket from an event organizer or ADMIN with no check of payment provider, payment status, refund claim or provider confirmation. -> AC-TKT-06-03: REFUNDED only when money refund is confirmed (PAY-07 flow) or business that collected no money must not be labelled refunded; VNPay not confirmed -> 409. |
 | F6-04 | P2 | FR-TKT-06;PD-06;AC-TKT-05-03 | VoidTicketApplicationService.java:36-52 (no per-ticket scan lock, no used check, no refund-claim check) | Manual VOID takes L2 + ticket row lock but not the per-ticket advisory scan lock and does not call TicketUsagePort. A ticket already ACCEPTED at the gate can be voided; VOID is allowed while a refund claim is active. -> PD-06: concurrent check-in/transfer/void must produce one consistent result. Policy for voiding a used ticket is undecided. |

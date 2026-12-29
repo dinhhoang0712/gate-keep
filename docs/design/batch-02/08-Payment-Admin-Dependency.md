@@ -16,10 +16,10 @@ unresolved alert, reconciliation risk, disposition, or evidence-history model.
 
 Evidence:
 
-- `backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationService.java`
-- `backend/ticketing-platform/src/main/java/com/ticketing/payment/web/AdminPaymentController.java`
-- `backend/ticketing-platform/src/main/java/com/ticketing/payment/web/dto/PaymentRequestResponse.java`
-- `backend/ticketing-platform/src/main/java/com/ticketing/payment/domain/model/PaymentRequest.java`
+- `backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/GetAdminPaymentApplicationService.java`
+- `backend/ticketing-platform/src/main/java/com/gatekeep/payment/web/AdminPaymentController.java`
+- `backend/ticketing-platform/src/main/java/com/gatekeep/payment/web/dto/PaymentRequestResponse.java`
+- `backend/ticketing-platform/src/main/java/com/gatekeep/payment/domain/model/PaymentRequest.java`
 - `docs/api/ticketing-platform.md`
 - BATCH-05 reconciliation and operational-alert design is an external
   sequencing dependency.

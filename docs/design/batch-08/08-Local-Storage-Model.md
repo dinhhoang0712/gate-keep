@@ -1,6 +1,6 @@
 # 08 - Local Data Model (IndexedDB) (PROPOSAL)
 
-New database name `eventhub-gate-v2` (the legacy `eventhub-checkin` v1 is **read once for migration/inspection and never deleted automatically**: it may hold unsynchronised HEAD-era scans, DR-08). All stores are scoped by `(deviceId, eventId)`; the key hash used in HEAD (`fingerprint(key)`) is not reused as an identity.
+New database name `gate-keep-gate-v2` (the legacy `gate-keep-checkin` v1 is **read once for migration/inspection and never deleted automatically**: it may hold unsynchronised HEAD-era scans, DR-08). All stores are scoped by `(deviceId, eventId)`; the key hash used in HEAD (`fingerprint(key)`) is not reused as an identity.
 
 | Store | Key | Indexes | Content |
 |---|---|---|---|
@@ -45,4 +45,4 @@ Sync states: `PENDING` -> `SENDING` -> (`ACKED_ACCEPTED` | `ACKED_DUPLICATE` | `
 Storage is origin-scoped plain IndexedDB (not encrypted by the browser at the application level). Mitigations: store the minimum (ids, hashes, QR only while pending), no buyer PII (holder name/event name shown from the *server* response in memory, not persisted), optional wrapping of `qrPayload` with a non-extractable AES-GCM `CryptoKey` kept in IndexedDB (protects casual DB-file copy, not same-origin code) - D-B08-12. A pending QR is a bearer admission token for an unspent ticket: device theft with unsynced records is a residual risk, which is why `maxOfflineWindow` and the sync cadence matter.
 
 ## Operations that must be atomic (single IndexedDB transaction)
-enqueue scan (`scans` put + `meta.nextSeq` update); apply server results (scans put + `meta.lastSync*`); provisioning replace (`authority` + `snapshot` + `jwks`). Sequence assignment and the write happen inside `navigator.locks.request('eventhub-gate:<deviceId>:queue', {mode:'exclusive'})`.
+enqueue scan (`scans` put + `meta.nextSeq` update); apply server results (scans put + `meta.lastSync*`); provisioning replace (`authority` + `snapshot` + `jwks`). Sequence assignment and the write happen inside `navigator.locks.request('gate-keep-gate:<deviceId>:queue', {mode:'exclusive'})`.

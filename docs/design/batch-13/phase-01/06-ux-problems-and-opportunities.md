@@ -105,7 +105,7 @@ Không dùng chỉ màu: kèm biểu tượng và chữ lớn; phản hồi rung
 | ID | Vấn đề | Bằng chứng | Mức | Cơ hội | Phụ thuộc |
 |---|---|---|---|---|---|
 | P-41 | `lang="en"` cho nội dung tiếng Việt | F-18 | **P1** | Sửa ở Phase thực thi; kiểm thử trình đọc màn hình | Không |
-| P-42 | Không có token thiết kế; ba hệ style; thương hiệu 3 tên | `03` §1 (ba hệ style, ba tên: EventHub / EventPass / ret-fe) | **P1** | Một hệ token (màu ngữ nghĩa, kích thước, bo góc, bóng, động); một tên thương hiệu — **quyết định của Owner** | Owner (tên) |
+| P-42 | Không có token thiết kế; ba hệ style; thương hiệu 3 tên | `03` §1 (ba hệ style, ba tên: Gate-Keep / EventPass / gate-keep-fe) | **P1** | Một hệ token (màu ngữ nghĩa, kích thước, bo góc, bóng, động); một tên thương hiệu — **quyết định của Owner** | Owner (tên) |
 | P-43 | Chữ 9–11px (49 chỗ), `outline-none` (18 chỗ), emoji làm icon | F-19, F-20, F-23 | P1 | Tối thiểu 12px (14px cho nội dung chính); focus ring nhìn thấy; bộ icon thống nhất | Không |
 | P-44 | Cấu trúc ARIA không đồng đều: Admin Payments tốt, Auth/Landing/Gateway gần như không | F-21 | P1 | Quy tắc: form có `label`/`aria-describedby`, `role=alert/status` cho kết quả, điều hướng có tên | Không |
 | P-45 | Responsive chưa đo; tab ngang + thanh cuộn ngang trên mobile | F-24, F-25 | P1 | Bố cục mobile-first cho Customer & Check-in; Organizer/Admin tối ưu desktop nhưng không vỡ trên tablet | Không |

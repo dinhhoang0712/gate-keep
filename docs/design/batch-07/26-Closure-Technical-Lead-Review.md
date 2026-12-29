@@ -140,9 +140,9 @@ Statement: the Standard Dataset v6.0 does **not** claim paid issuance; it uses c
 - Facts (no value reproduced): the string that appeared in tool output **is the effective local ticketing DB password** (it equals `TICKETING_DB_PASSWORD` in the git-ignored `.env`) **and** is the documented default in the committed `.env.example`. So it was a published default in use, not a secret that was newly leaked from Git.
 - Exposure surface: the Postgres port is bound to `127.0.0.1` only (`docker ps`: `127.0.0.1:5437->5432`, `127.0.0.1:5436->5432`); no LAN/public mapping. Impact therefore limited to local processes/users and this session transcript.
 - Fix verified: the seeder passes the password only through the child's environment and prints only the first line of stderr (`seed-standard-checkin-dataset-v6.mjs` lines 41–46); no command line carries it. I removed the literal from `docs/design/batch-07/*` (0 occurrences left under `docs/`).
-- Final secret audit over the changed/untracked set (excluding the other agents' directories and `output/`): no `.env` password, private-key block, JWT, device key or reusable QR; TLS/CA keys live only in `%USERPROFILE%\.eventhub-dev-tls` (outside Git).
+- Final secret audit over the changed/untracked set (excluding the other agents' directories and `output/`): no `.env` password, private-key block, JWT, device key or reusable QR; TLS/CA keys live only in `%USERPROFILE%\.gate-keep-dev-tls` (outside Git).
 - Rotation procedure for the Project Owner (not executed): (1) choose a new random value; (2) `docker exec -it postgres-ticketing-platform psql -U ticketing_app -d ticketing_platform -c "ALTER ROLE ticketing_app PASSWORD '<new>'"` typed interactively (not in shell history or scripts); (3) update `TICKETING_DB_PASSWORD` in `.env` only; (4) restart the ticketing service with `scripts\start-local.ps1 -Services ticketing`; (5) change the `.env.example` default only if the project decides to publish a non-working placeholder. No Docker volume is touched.
-- LAN trust: `Cert:\CurrentUser\Root` contains no EventHub certificate (checked); cleanup steps are in `scanner-lan-https-demo-vi.md` ("Dọn dẹp sau buổi demo"). OS trust stores were not modified.
+- LAN trust: `Cert:\CurrentUser\Root` contains no Gate-Keep certificate (checked); cleanup steps are in `scanner-lan-https-demo-vi.md` ("Dọn dẹp sau buổi demo"). OS trust stores were not modified.
 Disposition: **CLOSED with Owner action recommended (rotation).**
 
 ## CLOSURE-12 — Connection-pool starvation
@@ -177,7 +177,7 @@ Scope: B07 docs/QA/tests only; **no production file edited by SESSION-B07 in thi
 ### Hardware acceptance procedure (A7-0090, A7-0094)
 1. A7-0090: on a physical phone (HTTPS demo per `scanner-lan-https-demo-vi.md`) open the scanner; deny camera permission → UI shows the camera-denied state and manual entry remains usable; revoke permission mid-session → same; device without camera → same. Record device model/browser/OS, screenshots with no QR/key visible.
 2. A7-0094: second physical device on the LAN reaches only the three exposed routes through the proxy; every other path refused; no admin API reachable; record proxy log excerpt without tokens.
-3. Owner/TL signs the result; until then both stay PASS_WITH_LIMITATION. Remove `%USERPROFILE%\.eventhub-dev-tls` afterwards.
+3. Owner/TL signs the result; until then both stay PASS_WITH_LIMITATION. Remove `%USERPROFILE%\.gate-keep-dev-tls` afterwards.
 
 ### Recommendation
 **READY_FOR_FINAL_INTEGRATION_VERIFICATION** (proposed, not accepted). Conditions: integrated gate (WP12-10 full regression) on the merged tree incl. V20–V23; TL acceptance; Owner hardware sign-off for 2 assertions; Dev DB migration/credential actions authorised by Owner.

@@ -1,4 +1,4 @@
-# Phase 03 — Wireframe EventHub (WP-W1) — Quy ước chung
+# Phase 03 — Wireframe Gate-Keep (WP-W1) — Quy ước chung
 
 Trạng thái: **APPROVED nội bộ (MASTER, mức tài liệu, 2026-12-17) — chưa duyệt bằng trình duyệt/Owner** · Phạm vi: **chỉ tài liệu** (không sửa `frontend/`, `backend/`, sổ điều phối). Dựa trên Phase 02 (`../phase-02/01..10`), `coordination/api-contract-register.md`, `docs/api/ticketing-platform.md`, `docs/api/identily-service.md` và đối chiếu DTO trong mã (`NotificationStatusController.Item`, `ListCheckinRecordsUseCase.Row`, `AuditQueryRepository`).
 
@@ -30,14 +30,14 @@ Hai cỡ: **Desktop** (~1280px) và **Mobile 360px** (một cột, không cuộn
 
 ## 3. Ràng buộc nội dung và sản phẩm (áp dụng mọi tệp)
 
-1. Tên thương hiệu **EventHub** (bỏ "EventPass"); `lang="vi"`.
+1. Tên thương hiệu **Gate-Keep** (bỏ "EventPass"); `lang="vi"`.
 2. **Không** số liệu/đánh giá/lời chứng thực/khách hàng/logo đối tác bịa; không ảnh stock gắn tên sự kiện thật. Ảnh sự kiện chỉ là `bannerUrl`; thiếu → khung placeholder trung tính có chữ "Chưa có ảnh bìa".
 3. Thanh toán chỉ **MOCK/FREE**. Nhãn "Thanh toán thử nghiệm" khi `environment = MOCK_SIMULATED` hoặc `provider ∈ {MOCK, FREE}`. VNPay **không** xuất hiện ở UI (phương thức lấy từ `GET /api/payment/capabilities`; nếu API trả `VNPAY` thì quyết định riêng — xem Câu hỏi Q-W1).
 4. **Audit chỉ ADMIN.** Không có liên kết, mục menu hay số liệu audit ở Public/Customer/Organizer/Check-in.
 5. **Kết quả offline luôn TẠM THỜI** (`PROVISIONAL_ADMIT`/`PROVISIONAL_DENY`); không bao giờ dùng chữ/biểu tượng của `ACCEPTED`/"Đã vào" cho quyết định cục bộ.
 6. Số tiền: `priceCents`/`*Cents` là **1/100 đồng** (DEC-M11, PD-16): hiển thị = giá trị ÷ 100, luôn định dạng `1.250.000 ₫` bằng một hàm dùng chung; 0 đồng hiển thị "Miễn phí" nếu là vé miễn phí.
 7. Không suy luận trường: trường không có trong DTO → ghi **{GAP-xx}** và hiển thị trạng thái "không khả dụng" trung thực, không giá trị mặc định.
-8. Giữ key IndexedDB `eventhub-checkin`, `eventhub-device-key` (không đổi ở Wireframe).
+8. Giữ key IndexedDB `gate-keep-checkin`, `eventhub-device-key` (không đổi ở Wireframe).
 
 ## 4. Trạng thái dùng chung (tham chiếu ở từng màn bằng mã S-xx)
 

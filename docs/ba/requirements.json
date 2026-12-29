@@ -109,7 +109,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -247,7 +247,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -315,7 +315,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -403,7 +403,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -471,7 +471,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -539,7 +539,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "RateLimitFilterTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -608,7 +608,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -717,7 +717,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -785,7 +785,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java",
       "existing_test_candidate": "UserApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -863,7 +863,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -961,7 +961,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -1049,7 +1049,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/identity-service/src/main/java/com/ticketing/identity/application/service/AdminUserApplicationService.java",
+      "source_path_candidate": "backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AdminUserApplicationService.java",
       "existing_test_candidate": "AccountLockoutRecorderTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/api/identily-service.md"
     },
@@ -1127,7 +1127,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/GetAdminPaymentApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/GetAdminPaymentApplicationService.java",
       "existing_test_candidate": "GetAdminPaymentApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -1207,7 +1207,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java",
       "existing_test_candidate": "EventApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -1276,7 +1276,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java",
       "existing_test_candidate": "EventApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -1355,7 +1355,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java",
       "existing_test_candidate": "EventApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -1423,7 +1423,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java",
       "existing_test_candidate": "EventApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -1491,7 +1491,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventAccessApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventAccessApplicationService.java",
       "existing_test_candidate": "EventAccessApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -1571,7 +1571,7 @@
         "AC-EVT-06-03",
         "AC-EVT-06-04"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/mobile/FEATURE-PARITY.vi.md"
     },
@@ -1669,7 +1669,7 @@
         "AC-EVT-07-05",
         "AC-EVT-07-06"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/mobile/FEATURE-PARITY.vi.md"
     },
@@ -1737,7 +1737,7 @@
         "AC-EVT-08-02",
         "AC-EVT-08-03"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/web/EventController.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/web/EventController.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/mobile/FEATURE-PARITY.vi.md"
     },
@@ -1836,7 +1836,7 @@
         "AC-EVT-09-05",
         "AC-EVT-09-06"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/web/EventImageController.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/web/EventImageController.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/mobile/FEATURE-PARITY.vi.md"
     },
@@ -1906,7 +1906,7 @@
         "AC-EVT-10-02",
         "AC-EVT-10-03"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/EventApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/EventApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -1976,7 +1976,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketTypeApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketTypeApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2053,7 +2053,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketTypeApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketTypeApplicationService.java",
       "existing_test_candidate": "PriceCalculatorTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2216,7 +2216,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java",
       "existing_test_candidate": "ReserveTicketApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2283,7 +2283,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java",
       "existing_test_candidate": "ReserveTicketApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2360,7 +2360,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/infrastructure/scheduling/ExpireReservationsJob.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/infrastructure/scheduling/ExpireReservationsJob.java",
       "existing_test_candidate": "ExpireReservationsJobTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2429,7 +2429,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java",
       "existing_test_candidate": "ReserveTicketApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2519,7 +2519,7 @@
         "AC-RES-05-04",
         "AC-RES-05-05"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CancelReservationApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CancelReservationApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2621,7 +2621,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/CreatePaymentRequestApplicationService.java",
       "existing_test_candidate": "CreatePaymentRequestApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2697,7 +2697,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/CreatePaymentRequestApplicationService.java",
       "existing_test_candidate": "CreatePaymentRequestApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2775,7 +2775,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/GetReservationPaymentApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/GetReservationPaymentApplicationService.java",
       "existing_test_candidate": "GetReservationPaymentApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2852,7 +2852,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/OnlinePaymentApplicationService.java",
       "existing_test_candidate": "OnlinePaymentApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -2921,7 +2921,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/OnlinePaymentApplicationService.java",
       "existing_test_candidate": "VnpayQueryRetryPropertyTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3029,7 +3029,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/infrastructure/scheduling/PaymentReconciliationJob.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/infrastructure/scheduling/PaymentReconciliationJob.java",
       "existing_test_candidate": "OnlinePaymentApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3098,7 +3098,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/CreatePaymentRequestApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/CreatePaymentRequestApplicationService.java",
       "existing_test_candidate": "CreatePaymentRequestApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3218,7 +3218,7 @@
         "AC-PAY-10-07",
         "AC-PAY-10-08"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/OnlinePaymentApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/OnlinePaymentApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3307,7 +3307,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/payment/application/service/PaymentRefundApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/payment/application/service/PaymentRefundApplicationService.java",
       "existing_test_candidate": "OnlinePaymentApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3374,7 +3374,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ConfirmReservationApplicationService.java",
       "existing_test_candidate": "ConfirmReservationApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3440,7 +3440,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CancelReservationApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CancelReservationApplicationService.java",
       "existing_test_candidate": "CancelReservationApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3508,7 +3508,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketQueryApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketQueryApplicationService.java",
       "existing_test_candidate": "TicketQueryApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3597,7 +3597,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ResendTicketApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ResendTicketApplicationService.java",
       "existing_test_candidate": "ResendTicketApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3667,7 +3667,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TransferTicketApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TransferTicketApplicationService.java",
       "existing_test_candidate": "TransferTicketApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3746,7 +3746,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/VoidTicketApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/VoidTicketApplicationService.java",
       "existing_test_candidate": "VoidTicketApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3814,7 +3814,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/TicketQueryApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/TicketQueryApplicationService.java",
       "existing_test_candidate": "ManagementEndpointsSecurityTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3882,7 +3882,7 @@
         "AC-TKT-08-02",
         "AC-TKT-08-03"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ConfirmReservationApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ConfirmReservationApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -3991,7 +3991,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/RegisterDeviceApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/RegisterDeviceApplicationService.java",
       "existing_test_candidate": "DeviceApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4069,7 +4069,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/ListDevicesApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/ListDevicesApplicationService.java",
       "existing_test_candidate": "DeviceApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4137,7 +4137,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/RevokeDeviceApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/RevokeDeviceApplicationService.java",
       "existing_test_candidate": "DeviceApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4268,7 +4268,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java",
       "existing_test_candidate": "SubmitCheckinApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4336,7 +4336,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java",
       "existing_test_candidate": "SubmitCheckinApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4402,7 +4402,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java",
       "existing_test_candidate": "SubmitCheckinApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4470,7 +4470,7 @@
         "AC-CHK-09-02",
         "AC-CHK-09-03"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4539,7 +4539,7 @@
         }
       ],
       "source_path_candidate": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/checkin/web/CheckinHistoryController.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/web/CheckinHistoryController.java"
       ],
       "existing_test_candidate": "Batch07",
       "source_reference": "docs/ba/11-Change-Review.md#cr-ba-001"
@@ -4736,7 +4736,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/SubmitCheckinApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/SubmitCheckinApplicationService.java",
       "existing_test_candidate": "SubmitCheckinApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4825,7 +4825,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CouponApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CouponApplicationService.java",
       "existing_test_candidate": "CouponApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4893,7 +4893,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/CouponApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/CouponApplicationService.java",
       "existing_test_candidate": "CouponApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -4992,7 +4992,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/ReserveTicketApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/ReserveTicketApplicationService.java",
       "existing_test_candidate": "PriceCalculatorTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5082,7 +5082,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/WaitlistApplicationService.java",
       "existing_test_candidate": "WaitlistApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5181,7 +5181,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/WaitlistApplicationService.java",
       "existing_test_candidate": "WaitlistApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5249,7 +5249,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/WaitlistPromotionService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/WaitlistPromotionService.java",
       "existing_test_candidate": "WaitlistPromotionServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5349,7 +5349,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/catalog/application/service/InviteGuestsApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/catalog/application/service/InviteGuestsApplicationService.java",
       "existing_test_candidate": "InviteGuestsApplicationServiceTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5415,7 +5415,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/notification/application/service/TicketNotificationApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/notification/application/service/TicketNotificationApplicationService.java",
       "existing_test_candidate": "TicketEmailDeliveryIntegrationTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5483,7 +5483,7 @@
         "AC-NTF-02-02",
         "AC-NTF-02-03"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/notification/application/service/TicketNotificationApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/notification/application/service/TicketNotificationApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5552,7 +5552,7 @@
         }
       ],
       "source_path_candidate": [
-        "backend/ticketing-platform/src/main/java/com/ticketing/notification/web/NotificationStatusController.java"
+        "backend/ticketing-platform/src/main/java/com/gatekeep/notification/web/NotificationStatusController.java"
       ],
       "existing_test_candidate": "Batch10NotificationIT",
       "source_reference": "docs/ba/11-Change-Review.md#cr-ba-001"
@@ -5632,7 +5632,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventReportService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/application/EventReportService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5699,7 +5699,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventReportService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/application/EventReportService.java",
       "existing_test_candidate": "CsvWriterTest",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5777,7 +5777,7 @@
           "result": "NOT_RUN"
         }
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/checkin/application/service/GetCheckinStatsApplicationService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/checkin/application/service/GetCheckinStatsApplicationService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/docs/business-flows.md"
     },
@@ -5856,7 +5856,7 @@
         "AC-RPT-04-03",
         "AC-RPT-04-04"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/reporting/web/EventAnalyticsController.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/web/EventAnalyticsController.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/mobile/FEATURE-PARITY.vi.md"
     },
@@ -5934,7 +5934,7 @@
         "AC-RPT-05-03",
         "AC-RPT-05-04"
       ],
-      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/ticketing/reporting/application/EventAnalyticsService.java",
+      "source_path_candidate": "backend/ticketing-platform/src/main/java/com/gatekeep/reporting/application/EventAnalyticsService.java",
       "existing_test_candidate": "UNMAPPED",
       "source_reference": "https://github.com/SE2026-30-2/reliable-event-ticketing/blob/cbb099ed650dd603fee5e03a798c63ebaff5377a/mobile/FEATURE-PARITY.vi.md"
     },
@@ -6013,8 +6013,8 @@
         }
       ],
       "source_path_candidate": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/EventFilter.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditQueryController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/EventFilter.java"
       ],
       "existing_test_candidate": "AuditQuery",
       "source_reference": "docs/ba/11-Change-Review.md#cr-ba-001"
@@ -6084,8 +6084,8 @@
         }
       ],
       "source_path_candidate": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/security/SelfAuditRecorder.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditQueryController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/security/SelfAuditRecorder.java"
       ],
       "existing_test_candidate": "AuditQuery",
       "source_reference": "docs/ba/11-Change-Review.md#cr-ba-001"
@@ -6165,8 +6165,8 @@
         }
       ],
       "source_path_candidate": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditExportController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/CsvSafety.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditExportController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/CsvSafety.java"
       ],
       "existing_test_candidate": "AuditExport",
       "source_reference": "docs/ba/11-Change-Review.md#cr-ba-001"
@@ -6236,8 +6236,8 @@
         }
       ],
       "source_path_candidate": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReviewController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/reconcile/Reconciler.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditReviewController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/reconcile/Reconciler.java"
       ],
       "existing_test_candidate": "Reconcil",
       "source_reference": "docs/ba/11-Change-Review.md#cr-ba-001"
@@ -6307,8 +6307,8 @@
         }
       ],
       "source_path_candidate": [
-        "backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReplayController.java",
-        "backend/audit-service/src/main/java/com/ticketing/audit/reconcile/ReplayService.java"
+        "backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditReplayController.java",
+        "backend/audit-service/src/main/java/com/gatekeep/audit/reconcile/ReplayService.java"
       ],
       "existing_test_candidate": "Replay",
       "source_reference": "docs/ba/11-Change-Review.md#cr-ba-001"

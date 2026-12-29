@@ -1,11 +1,11 @@
-# 06 - Hệ thiết kế EventHub (đề xuất)
+# 06 - Hệ thiết kế Gate-Keep (đề xuất)
 
 Token máy đọc được: [`design-tokens.json`](design-tokens.json) (24 phép kiểm tương phản, 0 lỗi sau khi sửa viền ô nhập). **Không thêm dependency**: token đặt trong Tailwind 4 `@theme` (CSS), icon là một registry SVG nội bộ.
 
 ## 1. Định hướng thương hiệu
 
 - **Cá tính:** đáng tin, rõ ràng, nhanh; sôi động ở khu khám phá, điềm tĩnh ở khu vận hành.
-- **Giữ:** tên EventHub, biểu tượng vé xoay nhẹ, màu xanh chủ đạo `#4353ff` (đang dùng 52 lần; đạt 5,36:1 với chữ trắng). *Quyết định D-UX-02 chờ xác nhận.*
+- **Giữ:** tên Gate-Keep, biểu tượng vé xoay nhẹ, màu xanh chủ đạo `#4353ff` (đang dùng 52 lần; đạt 5,36:1 với chữ trắng). *Quyết định D-UX-02 chờ xác nhận.*
 - **Hai "giọng" trên cùng một hệ token:**
   - *Marketplace/Personal:* ảnh sự kiện lớn, nhiều khoảng trắng, bo góc lớn, nhấn thương hiệu.
   - *Studio/Admin/Scanner:* trung tính, mật độ cao hơn, ít trang trí, nhấn thương hiệu chỉ ở hành động chính. (Tham chiếu Linear/Stripe ở `03`.)

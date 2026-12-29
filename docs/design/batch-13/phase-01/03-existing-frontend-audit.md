@@ -15,10 +15,10 @@ Phạm vi: `frontend/src` tại HEAD `00d9bd7` (+ sửa nhẹ `MyTickets.jsx`). 
 | Tái sử dụng | `components/` chỉ có `common/Loading*`, `events/{BannerUpload,EventImage}`, `layout/{Header,Footer,AdminLayout}`, `tickets/TicketQr`. Bộ `Dialog/Field/Table/Badge/Icon` nằm trong `pages/EventManagementPage/managementUi.jsx` và bị `AdminLayout`, `AdminDevices`, `AdminUsers` nhập chéo từ `pages/` | import |
 | State | `AuthContext` (user + token); mỗi trang tự quản state bằng `useState/useEffect`; `useResource` chỉ dùng trong Event Management. Không có thư viện cache/query | `contexts/`, pages |
 | Phiên | `access_token`, `refresh_token`, `user` trong `localStorage`; refresh một lần qua `refreshPromise`, có epoch chống ghi đè phiên mới; thông báo đăng xuất qua `sessionStorage('logout_notice')` | `axiosClient.js` |
-| Khóa thiết bị | Khóa legacy trong `localStorage` bị **xóa** (`purgeLegacyStoredKey`); `checkinStore.js` dùng IndexedDB `eventhub-checkin`. Nơi giữ khóa thô hiện tại `[CHƯA XÁC MINH]` | `checkinService.js`, `checkinStore.js` |
+| Khóa thiết bị | Khóa legacy trong `localStorage` bị **xóa** (`purgeLegacyStoredKey`); `checkinStore.js` dùng IndexedDB `gate-keep-checkin`. Nơi giữ khóa thô hiện tại `[CHƯA XÁC MINH]` | `checkinService.js`, `checkinStore.js` |
 | Offline | `src/offline/` (authority, queue, syncCore, trustBundle, clockPolicy, tabGuard, pinning…) + `checkinPwa.js`, `checkin.webmanifest` | `src/offline/` |
 | Test | 54 file trong `tests/`, **21 file `playwright.*.mjs`** theo từng batch; `test:unit` chạy 12 file node:test | `package.json` |
-| Thương hiệu | Tên **EventHub** (Header, Footer) · **EventPass App** (mockup Landing) · gói `ret-fe` · dự án "Reliable Event Ticketing" · `index.html` có `lang="en"` cho nội dung tiếng Việt | `Header.jsx`, `LandingPage.jsx`, `index.html` |
+| Thương hiệu | Tên **Gate-Keep** (Header, Footer) · **EventPass App** (mockup Landing) · gói `gate-keep-fe` · dự án "Gate-Keep" · `index.html` có `lang="en"` cho nội dung tiếng Việt | `Header.jsx`, `LandingPage.jsx`, `index.html` |
 
 ## 2. Kiểm kê route
 
@@ -48,7 +48,7 @@ Tổng: không có route cho: audit, trạng thái email/thông báo, chỉ đ�
 | Component | Vị trí | Dùng bởi | Đánh giá |
 |---|---|---|---|
 | Header | `components/layout/Header.jsx` | Hầu hết trang | **REDESIGN** — một thanh điều hướng cho mọi role/không gian; "Soát vé" luôn hiện kể cả khách; "Quản lý sự kiện" cho ADMIN lẫn ORGANIZER; nút tìm kiếm chỉ hoạt động ở `/manage` (các nơi khác `onSearch` không truyền → nút vô hiệu); đăng nhập/đăng ký là liên kết nhỏ |
-| Footer | `components/layout/Footer.jsx` | Hầu hết trang | **IMPROVE** — chỉ một dòng bản quyền "© 2026 EventHub… All rights reserved" |
+| Footer | `components/layout/Footer.jsx` | Hầu hết trang | **IMPROVE** — chỉ một dòng bản quyền "© 2026 Gate-Keep… All rights reserved" |
 | AdminLayout | `components/layout/AdminLayout.jsx` | 3 trang admin | **REDESIGN** — thiếu mục audit; liên kết "Về chúng tôi" trỏ `/#features` (trang Landing) |
 | managementUi (`Dialog`, `Field`, `Table`, `Badge`, `Icon`, `Panel`, `Stat`, `Message`, `ResourceState`, `ActionForm`) | `pages/EventManagementPage/managementUi.jsx` | Event mgmt, Admin | **KEEP ý tưởng, di chuyển** — là bản UI kit "thực tế" đã có; nhập chéo từ `pages/` là mùi kiến trúc |
 | EventImage / BannerUpload / TicketQr | `components/` | Catalog, Detail, Tickets | **KEEP** — có xử lý lỗi ảnh, kích thước |

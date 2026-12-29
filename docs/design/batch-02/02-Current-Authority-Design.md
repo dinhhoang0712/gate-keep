@@ -13,13 +13,13 @@ signed JWT `roles` claim. Identity's configuration uses a local RS256 public
 key; Ticketing uses Identity's JWKS. Neither protected request path performs
 a current account status/role lookup.
 
-- `backend/identity-service/src/main/java/com/ticketing/identity/config/SecurityConfig.java`:
+- `backend/identity-service/src/main/java/com/gatekeep/identity/config/SecurityConfig.java`:
   `JwtAuthenticationConverter` maps the `roles` claim; `/api/user/admin/**`
   requires that snapshot role.
-- `backend/ticketing-platform/src/main/java/com/ticketing/shared/config/SecurityConfig.java`:
+- `backend/ticketing-platform/src/main/java/com/gatekeep/shared/config/SecurityConfig.java`:
   the JWT converter does the same; `/api/admin/payments/**` is gated by the
   snapshot `ROLE_ADMIN`.
-- `backend/ticketing-platform/src/main/java/com/ticketing/shared/web/AuthenticatedUser.java`:
+- `backend/ticketing-platform/src/main/java/com/gatekeep/shared/web/AuthenticatedUser.java`:
   `Actor` role flags and `email_verified` are read from JWT-derived state.
 - `AdminUserApplicationService.updateRoles/updateStatus` does not invalidate
   already issued access JWTs. Locking revokes refresh tokens, but existing

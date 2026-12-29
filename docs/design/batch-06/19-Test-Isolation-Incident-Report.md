@@ -32,7 +32,7 @@ Bằng chứng kiểm thử về **DB/Kafka nội bộ test** vẫn hợp lệ: 
 
 ## 5. Khắc phục và xác minh
 - `src/test/resources/application.properties`: `spring.kafka.bootstrap-servers=localhost:1` (trơ, không phải dev), `max.block.ms=2000`. IT cần Kafka vẫn dùng Testcontainers `@ServiceConnection`/`DynamicPropertySource` (ghi đè).
-- Chốt chặn hồi quy: `com.ticketing.support.TestInfrastructureIsolationGuard` (`@Component` trong test classpath) kiểm tra **endpoint hiệu lực** (`KafkaConnectionDetails`, `JdbcConnectionDetails`) khi context khởi động và **làm hỏng context** nếu trỏ về cổng dev (9092, 29092, 5432, 5436, 5437, 8086, 8087, 8091, 9000, 9001). Quy tắc thuần được kiểm bằng `InfrastructureIsolationTest` (2 test).
+- Chốt chặn hồi quy: `com.gatekeep.support.TestInfrastructureIsolationGuard` (`@Component` trong test classpath) kiểm tra **endpoint hiệu lực** (`KafkaConnectionDetails`, `JdbcConnectionDetails`) khi context khởi động và **làm hỏng context** nếu trỏ về cổng dev (9092, 29092, 5432, 5436, 5437, 8086, 8087, 8091, 9000, 9001). Quy tắc thuần được kiểm bằng `InfrastructureIsolationTest` (2 test).
 - Xác minh chạy thật (`evidence/isolation-snapshot.sh`, trước/sau): chạy lại đúng các IT từng gây nhiễm (`CanonicalConcurrencyMatrixIT` 6 test, `CanonicalReservationApiIT` 33 test, `InfrastructureIsolationTest`, smoke) → `isolation-before.txt` và `isolation-after.txt` **giống hệt**: các bảng, md5 và end-offset Kafka (`ticket-reserved` 11595, `ticket-issued` 1672, `ticket-voided` 326, `payment-completed` 378, `payment-failed` 42) không đổi.
 - Không giải quyết bằng cách dừng consumer dev.
 

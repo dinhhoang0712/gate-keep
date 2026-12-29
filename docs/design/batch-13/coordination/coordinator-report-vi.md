@@ -49,7 +49,7 @@ DEC-C01 (cách triển khai/tích hợp B09–B11) · DEC-C02 (doanh thu thật/
 
 ## 11. [ĐÃ THAY THẾ bởi §CP-01 ở cuối tệp] Prompt SESSION-DESIGN cũ
 
-> Bạn là SESSION-DESIGN của BATCH-13, repo `D:\Dev\project\reliable-event-ticketing`. Bạn chịu trách nhiệm thiết kế (IA, user flow, design system) và dựng **nền tảng** frontend dùng chung; **không** viết lại các trang nghiệp vụ.
+> Bạn là SESSION-DESIGN của BATCH-13, repo `D:\Dev\project\gate-keep`. Bạn chịu trách nhiệm thiết kế (IA, user flow, design system) và dựng **nền tảng** frontend dùng chung; **không** viết lại các trang nghiệp vụ.
 >
 > **Đọc trước:** `AGENTS.md`; `docs/design/batch-13/phase-01/*` (đặc biệt 03, 05, 07, 08); toàn bộ `docs/design/batch-13/coordination/*` (đặc biệt `frontend-ownership-matrix.md`, `backend-capability-matrix.md`, `api-contract-register.md`, `decision-register.md`).
 >
@@ -82,7 +82,7 @@ Xem `decision-register.md` §A0. Tóm tắt: DEC-C06 APPROVED (mở DESIGN, như
 ## 2. Lộ trình Wave 1 (DESIGN)
 | Bước | Nội dung | Đầu ra (`docs/design/batch-13/phase-02/`) | Cổng |
 |---|---|---|---|
-| 02A | Screen Inventory, Sitemap, Route Hierarchy, Navigation, API Mapping, thương hiệu EventHub | tài liệu | TL review |
+| 02A | Screen Inventory, Sitemap, Route Hierarchy, Navigation, API Mapping, thương hiệu Gate-Keep | tài liệu | TL review |
 | 02B | Wireframe 5 không gian (kể cả trạng thái loading/empty/error/denied/offline) | wireframe | TL review |
 | 02C | Design System (token, component spec, đo tương phản thật) → triển khai `components/ui`, shell, `AppRoutes` | tài liệu + mã | quality gate FE |
 Chưa mở PUBLIC/CHECKIN/ORGANIZER/ADMIN. Coordinator **không thể tự mở** session — Owner khởi tạo bằng prompt §5.
@@ -107,12 +107,12 @@ Chưa mở PUBLIC/CHECKIN/ORGANIZER/ADMIN. Coordinator **không thể tự mở*
 - Migration: V30 dự kiến, **chưa cấp** (`migration-register.md`).
 
 ## 5. Prompt khởi tạo SESSION-DESIGN (thay thế §11)
-> Bạn là SESSION-DESIGN của BATCH-13, repo `D:\Dev\project\reliable-event-ticketing`. TL đã duyệt bắt đầu Phase 02. **Giai đoạn này chỉ tạo tài liệu** trong `docs/design/batch-13/phase-02/`; **không sửa React/CSS/route/shell** cho tới khi TL duyệt IA + Wireframe.
+> Bạn là SESSION-DESIGN của BATCH-13, repo `D:\Dev\project\gate-keep`. TL đã duyệt bắt đầu Phase 02. **Giai đoạn này chỉ tạo tài liệu** trong `docs/design/batch-13/phase-02/`; **không sửa React/CSS/route/shell** cho tới khi TL duyệt IA + Wireframe.
 >
 > **Đọc trước:** `AGENTS.md`; `docs/design/batch-13/phase-01/*`; toàn bộ `docs/design/batch-13/coordination/*` (đặc biệt `decision-register.md` §A0/§B, `backend-gap-register.md`, `frontend-ownership-matrix.md`, `api-contract-register.md`); BA `09-Data-Screens.md`, `12-Role-Permission.md`, `docs/ROLE-PERMISSION-MATRIX-v2.1.1.md`.
 >
 > **02A — IA & User Flow:** Screen Inventory (mỗi màn: mã SCR của BA, vai trò, route, trạng thái dữ liệu, API, độ ổn định S/U/X); Sitemap; Route Hierarchy (5 không gian; ghi rõ route thiếu bảo vệ như `/my-tickets`); Navigation theo vai trò; **API Mapping** màn↔endpoint↔trường DTO (đọc DTO Java, không suy từ tài liệu; mục nào chưa đọc ghi `CHƯA XÁC MINH`); user flow cho mua vé/resume/thanh toán/vé/check-in/organizer/admin.
-> **Thương hiệu:** thống nhất **EventHub**. Hiện còn `EventPass` ở Login/Register/Forgot/Reset/Verify/Landing, `ret-fe` ở `<title>`. **Không** đổi định danh lưu trữ `eventhub-checkin`, `eventhub-device-key`.
+> **Thương hiệu:** thống nhất **Gate-Keep**. Hiện còn `EventPass` ở Login/Register/Forgot/Reset/Verify/Landing, `gate-keep-fe` ở `<title>`. **Không** đổi định danh lưu trữ `gate-keep-checkin`, `eventhub-device-key`.
 > **Ràng buộc nội dung (TL):** Audit Center thuộc Admin Center, chỉ ADMIN, dùng đúng API/quyền B12 thực có, không cấp cho Organizer. Doanh thu phải tách thật/mô phỏng theo metric dictionary B11. Checkout chỉ hiện phương thức theo `GET /api/payment/capabilities`; giữ MOCK/FREE; không hardcode VNPay. **Không** thiết kế nút "yêu cầu hoàn tiền" của người mua (BA: hoàn tiền do ADMIN). Không thiết kế danh sách "đơn đang giữ" mới — resume qua Vé của tôi. Không vị trí hàng chờ, không thông báo trong ứng dụng, không KPI tổng quan Admin.
 > **Tên sự kiện trong vé (GAP-03):** thiết kế giả định trường `event` sẽ đến từ WP-BE-02 nhưng ghi rõ "chưa có"; trạng thái thay thế là "Thông tin sự kiện không khả dụng", không tên/ảnh bịa.
 > **Sau khi 02A được duyệt:** 02B Wireframe (5 không gian × trạng thái loading/empty/error/denied/offline), rồi 02C Design System. Mỗi bước dừng chờ duyệt.

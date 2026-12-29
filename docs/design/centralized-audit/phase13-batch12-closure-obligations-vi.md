@@ -22,4 +22,4 @@ Phạm vi: Development đã duyệt. AUTH-1…AUTH-6 hoàn tất (báo cáo `pha
 Chi tiết: `docs/qa/centralized-audit/phase13/auth6-dev/inventory-stopped-and-rollback.txt`.
 
 ## 3. Bàn giao SESSION-B08
-Đã gửi: snapshot ổn định `D:/Dev/project/reliable-event-ticketing-acceptance-b12` + delta REV2 (`auth4-dev/acceptance-snapshot-rev2-delta.txt`, 14 file); không chạm đường check-in offline/AE-OFF; Dev chưa có V24–V26; B08 tự `clean verify` trong bản sao riêng.
+Đã gửi: snapshot ổn định `D:/Dev/project/gate-keep-acceptance-b12` + delta REV2 (`auth4-dev/acceptance-snapshot-rev2-delta.txt`, 14 file); không chạm đường check-in offline/AE-OFF; Dev chưa có V24–V26; B08 tự `clean verify` trong bản sao riêng.

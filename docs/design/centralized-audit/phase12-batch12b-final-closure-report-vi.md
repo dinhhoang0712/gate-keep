@@ -3,7 +3,7 @@
 Trạng thái đề xuất: **READY_FOR_TL_ACCEPTANCE_REVIEW** (chưa tự nghiệm thu BATCH-12 hay BATCH-07). Không stage/commit/tag/push. Không chạm Development dùng chung.
 
 ## 1. Baseline nghiệm thu được cô lập (ruling 5)
-- Cây nghiệm thu: bản **sao** `D:/Dev/project/reliable-event-ticketing-acceptance-b12` của working tree dùng chung (không có `.git`, `.env`, `target`), đã **gỡ phần BATCH-08** trong bản sao. Cây dùng chung và công việc của SESSION-B08 không bị sửa/xóa/revert.
+- Cây nghiệm thu: bản **sao** `D:/Dev/project/gate-keep-acceptance-b12` của working tree dùng chung (không có `.git`, `.env`, `target`), đã **gỡ phần BATCH-08** trong bản sao. Cây dùng chung và công việc của SESSION-B08 không bị sửa/xóa/revert.
 - Danh sách gỡ lấy từ manifest do chính SESSION-B08 cung cấp: 12 file production `checkin/Offline*`/`TrustBundleService`, migration V24/V25, 3 IT Batch08/MigrationV24, tài liệu/frontend/PoC của B08; khôi phục về HEAD các file toàn-hunk-B08 (GlobalExceptionHandler, PaymentRecoveryIT, GetReservationPayment*, ReservationPricingPort, CatalogReservationPricingAdapter, VnpaySyncLoadHarnessTest, Checkin.jsx/css, package.json, checkinPwa.js) và gỡ thủ công hunk khóa D-B08-18 + dòng SecurityConfig. Giữ V20/V21 (BATCH-07), V22/V23 (audit ledger).
 - Kiểm tra: không còn tham chiếu `OfflineAuthority|OfflineSync|TrustBundle|lockReservationForUsageDecision|D-B08` trong backend/frontend/docker của bản sao.
 - Snapshot: `docs/qa/centralized-audit/phase12/acceptance-snapshot-manifest.txt` (commit nền `e686de8`, 880 file có SHA-256, `tree_sha256` tổng).

@@ -1,6 +1,6 @@
 # Runbook vận hành và khôi phục
 
-Dành cho người trực hệ thống EventHub (Docker Compose). Mọi lệnh chạy ở thư mục gốc repo. Không lệnh nào dưới đây xóa volume, trừ khi ghi rõ. Không bao giờ dùng `docker compose down -v`, `docker volume prune` hay `docker system prune` trên stack có dữ liệu thật.
+Dành cho người trực hệ thống Gate-Keep (Docker Compose). Mọi lệnh chạy ở thư mục gốc repo. Không lệnh nào dưới đây xóa volume, trừ khi ghi rõ. Không bao giờ dùng `docker compose down -v`, `docker volume prune` hay `docker system prune` trên stack có dữ liệu thật.
 
 Cấu hình triển khai: [dev-deployment.md](dev-deployment.md). Cài mới và kiểm tra từ bản clone sạch: [fresh-clone-verification.md](fresh-clone-verification.md).
 

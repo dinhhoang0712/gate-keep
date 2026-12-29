@@ -19,7 +19,7 @@
 | Interface audit lead | GET /api/admin/audit/events |
 | Policy IDs | PD-13, PD-15 |
 | Applicable layers | DB, BE, API, WEB, QA |
-| Source candidate | [AuditQueryController.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java)<br>[EventFilter.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/query/EventFilter.java) |
+| Source candidate | [AuditQueryController.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditQueryController.java)<br>[EventFilter.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/query/EventFilter.java) |
 | Implementation / verification | Xem [sổ trạng thái](../29-Implementation-Status.md) |
 
 ### Acceptance scenarios
@@ -45,7 +45,7 @@
 | Interface audit lead | GET /api/admin/audit/events/{eventId}; /resources/{type}/{id}/timeline; /actors/{id}/timeline; /correlations/{correlationId} |
 | Policy IDs | PD-13, PD-15 |
 | Applicable layers | DB, BE, API, WEB, QA |
-| Source candidate | [AuditQueryController.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/query/AuditQueryController.java)<br>[SelfAuditRecorder.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/security/SelfAuditRecorder.java) |
+| Source candidate | [AuditQueryController.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditQueryController.java)<br>[SelfAuditRecorder.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/security/SelfAuditRecorder.java) |
 | Implementation / verification | Xem [sổ trạng thái](../29-Implementation-Status.md) |
 
 ### Acceptance scenarios
@@ -70,7 +70,7 @@
 | Interface audit lead | GET /api/admin/audit/export |
 | Policy IDs | PD-13, PD-15 |
 | Applicable layers | DB, BE, API, WEB, QA |
-| Source candidate | [AuditExportController.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/query/AuditExportController.java)<br>[CsvSafety.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/query/CsvSafety.java) |
+| Source candidate | [AuditExportController.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditExportController.java)<br>[CsvSafety.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/query/CsvSafety.java) |
 | Implementation / verification | Xem [sổ trạng thái](../29-Implementation-Status.md) |
 
 ### Acceptance scenarios
@@ -96,7 +96,7 @@
 | Interface audit lead | GET /api/admin/audit/ingestion-failures; /reconciliation/status\|runs\|items; POST/GET /reconciliation/items/{itemId}/reviews |
 | Policy IDs | PD-13, PD-15 |
 | Applicable layers | DB, BE, API, WEB, QA |
-| Source candidate | [AuditReviewController.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReviewController.java)<br>[Reconciler.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/reconcile/Reconciler.java) |
+| Source candidate | [AuditReviewController.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditReviewController.java)<br>[Reconciler.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/reconcile/Reconciler.java) |
 | Implementation / verification | Xem [sổ trạng thái](../29-Implementation-Status.md) |
 
 ### Acceptance scenarios
@@ -121,7 +121,7 @@
 | Interface audit lead | POST /api/admin/audit/replay |
 | Policy IDs | PD-13, PD-15 |
 | Applicable layers | DB, BE, API, WEB, QA |
-| Source candidate | [AuditReplayController.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/query/AuditReplayController.java)<br>[ReplayService.java](../../../backend/audit-service/src/main/java/com/ticketing/audit/reconcile/ReplayService.java) |
+| Source candidate | [AuditReplayController.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/query/AuditReplayController.java)<br>[ReplayService.java](../../../backend/audit-service/src/main/java/com/gatekeep/audit/reconcile/ReplayService.java) |
 | Implementation / verification | Xem [sổ trạng thái](../29-Implementation-Status.md) |
 
 ### Acceptance scenarios

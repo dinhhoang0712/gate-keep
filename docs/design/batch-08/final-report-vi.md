@@ -34,7 +34,7 @@ JWS RS256 ký bằng **khóa riêng biệt** (đề xuất D-B08-06) với `typ`
 Dùng API nền tảng, không thêm dependency. SW đăng ký với `scope: '/checkin'`; không bao giờ cache `/api/*`; điều hướng network-first có timeout 3 s; không `skipWaiting` tự động (banner "Có bản cập nhật" chỉ áp dụng khi hàng đợi đã lưu); cache có phiên bản; yêu cầu secure context (HTTPS) — cần quyết định hạ tầng D-B08-11. Khóa thiết bị vẫn **chỉ trong bộ nhớ**; lưu bền chứng thư/snapshot/hàng đợi cần Technical Lead duyệt (D-B08-05).
 
 ## 9. Mô hình IndexedDB (doc 08)
-DB mới `eventhub-gate-v2`: `meta`, `authority`, `snapshot`, `jwks`, `scans` (khóa `scanId`=idempotencyKey; chỉ mục `bySeq` duy nhất, `byState`, `byTicket`, `byFingerprint`), `outbox_batches`, `audit_local`. Bản ghi có `seq`, chuỗi băm `prevHash/hash`, `qrFp`, `clientCheckinAt` (chuỗi ISO nguyên văn để fingerprint không đổi), trạng thái đồng bộ, kết quả máy chủ. `qrPayload` chỉ giữ khi chưa ACK. Lưu giữ: không xóa bản ghi chưa ACK.
+DB mới `gate-keep-gate-v2`: `meta`, `authority`, `snapshot`, `jwks`, `scans` (khóa `scanId`=idempotencyKey; chỉ mục `bySeq` duy nhất, `byState`, `byTicket`, `byFingerprint`), `outbox_batches`, `audit_local`. Bản ghi có `seq`, chuỗi băm `prevHash/hash`, `qrFp`, `clientCheckinAt` (chuỗi ISO nguyên văn để fingerprint không đổi), trạng thái đồng bộ, kết quả máy chủ. `qrPayload` chỉ giữ khi chưa ACK. Lưu giữ: không xóa bản ghi chưa ACK.
 
 ## 10. Hàng đợi offline (doc 09)
 Ghi bền trước khi hiển thị PROVISIONAL; trùng cục bộ bị từ chối; sống sót sau reload/restart; `SENDING` về `RETRY` khi khởi động; backoff không giới hạn số lần nhưng không bao giờ bỏ; hết dung lượng ⇒ không cấp PROVISIONAL; ngắt kết nối/đăng xuất/thu hồi **không xóa** hàng đợi; Web Locks theo thiết bị; thiếu Web Locks ⇒ tắt offline.
@@ -93,7 +93,7 @@ Kích hoạt khi BATCH-07 được chấp nhận: ghi commit, tính lại SHA-25
 8. **Giới hạn nhất quán:** KHÔNG cam kết exactly-once vật lý toàn cục; thu hồi/hủy không vô hiệu hóa trình duyệt đang offline; lưu trữ trình duyệt có thể mất.
 9. **Vòng đời authority:** GRANTED→ACTIVE→TERMINATING→CLOSED_SYNCED/CLOSED_CESSATION; unique một-authority; handover chỉ sau closure (doc 25).
 10. **Clock-skew (APP-07):** neo giờ server + monotonic + high-water mark; ±30 s bình thường, 30 s-5 phút dải bảo vệ, >5 phút (hoặc >1 giờ theo TL) tắt offline; rollback/forward fail-closed (doc 25).
-11. **Hàng đợi:** `eventhub-gate-v2`, commit-before-display, state machine QUEUED→…→ACKED_TERMINAL, Web Locks đa tab (doc 27).
+11. **Hàng đợi:** `gate-keep-gate-v2`, commit-before-display, state machine QUEUED→…→ACKED_TERMINAL, Web Locks đa tab (doc 27).
 12. **Sync protocol:** endpoint bổ sung, `ackedThroughSeq` liên tục, replay theo digest, gap chặn closing, 200 không phải ACK (doc 28).
 13. **Xung đột:** bảng quyết định offline-vs-online, hai thiết bị, transfer/VOID/cancel/refund/revoke/multi-entry (doc 24 §4).
 14. **An toàn tài chính:** D-15 giữ nguyên; A7-0056 coi là chưa xong; lỗ hổng CP-B08-01 (người đã vào nhưng `EXPIRED_WINDOW` → vé vẫn hoàn được) cần TL quyết.

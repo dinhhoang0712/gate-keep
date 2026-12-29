@@ -29,7 +29,7 @@ Sources (official, read 2026-12-18): [Tailscale Serve](https://tailscale.com/kb/
 | Lecturer demo | 4 | 3 | 4 | 2 | 5 |
 | **Total (/55)** | **50** | 40 | 40 | 40 | 40 |
 
-(Scores are judgement; the *No Internet needed* and *Many devices* rows decide it: EventHub's value proposition is operating on unreliable networks, and the Hardware Acceptance plan needs ≥2 phones plus Wi-Fi/data cut-offs.)
+(Scores are judgement; the *No Internet needed* and *Many devices* rows decide it: Gate-Keep's value proposition is operating on unreliable networks, and the Hardware Acceptance plan needs ≥2 phones plus Wi-Fi/data cut-offs.)
 
 ## Decision
 

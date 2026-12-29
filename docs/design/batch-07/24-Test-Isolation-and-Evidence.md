@@ -35,7 +35,7 @@ MOCK checkout on; `FORCE_OUTCOME=false`; verified-email on; VNPay initiation/rec
 - `output/local-runtime/ticketing.log`: 0 JWT-shaped strings, 0 private-key/PGPASSWORD/`qrPayload` values, 0 device-key patterns.
 - 171 changed/untracked files (excluding `docs/design/web-redesign`, `docs/design/batch-08`, `output/`): 0 occurrences of the `.env` DB password, private-key blocks, JWTs, or the <giá trị mặc định mẫu trong .env.example> default.
 - **Incident:** when the dataset seeder's `psql` call failed once, Node printed the `docker` command line including the DB password into my tool output. Verified without printing it: the value equals the effective local `TICKETING_DB_PASSWORD` and the published default in `.env.example`; Postgres is bound to 127.0.0.1 only. Owner rotation recommended (procedure in `26-Closure-Technical-Lead-Review.md` §CLOSURE-11). The seeder now passes the password via environment only and redacts errors.
-- LAN TLS material is in `%USERPROFILE%\.eventhub-dev-tls` (outside the repo); delete it after the demo.
+- LAN TLS material is in `%USERPROFILE%\.gate-keep-dev-tls` (outside the repo); delete it after the demo.
 
 ## Not done / not claimed
 No physical-phone verification; (history page, scan-vs-transfer/void and both-order revoke/cancel races are now covered — see 26-Closure).

@@ -41,7 +41,7 @@ See `05-mobile-setup-guide.md` (Android, iOS, multi-device demo, cleanup).
 5. Hardware plan (qa/mobile-verification) executed with evidence → status MOBILE_HARDWARE_VERIFIED_PENDING_ACCEPTANCE.
 
 ## Rollback / cleanup
-`mobile-down` (containers, image, firewall rule), delete `%USERPROFILE%\.eventhub-dev-tls`, remove CA profile from phones. Nothing persists in the main stack.
+`mobile-down` (containers, image, firewall rule), delete `%USERPROFILE%\.gate-keep-dev-tls`, remove CA profile from phones. Nothing persists in the main stack.
 
 ## Decisions requested
 D-M1 approve ownership of items 1–5; D-M2 who recreates Dev containers (S-03); D-M3 is a public tunnel ever acceptable for the lecturer demo (default: no); D-M4 phone models/OS available (drives iOS vs Android scope).

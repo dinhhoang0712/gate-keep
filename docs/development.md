@@ -7,8 +7,8 @@ Dành cho người vừa kéo code về, cần chạy hệ thống bằng Docker
 Cần Git và Docker Desktop (Compose v2), khoảng 8 GB RAM. Để sửa code cần thêm Java 21 (backend) và Node 22 (web, mobile).
 
 ```bash
-git clone https://github.com/SE2026-30-2/reliable-event-ticketing.git
-cd reliable-event-ticketing
+git clone https://github.com/dinhhoang0712/gate-keep.git
+cd gate-keep
 bash scripts/init-env.sh        # PowerShell: .\scripts\init-env.ps1
 ```
 
@@ -136,4 +136,4 @@ git push -u origin fix/ten-loi
 
 Mở pull request vào `main`, đợi CI xanh và có người review.
 
-**Không** commit `.env`, khóa, mật khẩu hay file trong `.local/`. Quy tắc đầy đủ: [CONTRIBUTING.md](../CONTRIBUTING.md) và [AGENTS.md](../AGENTS.md).
+**Không** commit `.env`, khóa, mật khẩu hay file trong `.local/`. Quy tắc đầy đủ: [AGENTS.md](../AGENTS.md).

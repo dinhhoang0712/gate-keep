@@ -1,4 +1,4 @@
-# EventHub: định hướng hình ảnh (Phase 06)
+# Gate-Keep: định hướng hình ảnh (Phase 06)
 
 Tác giả: Visual Design Director. Phạm vi: tài liệu và prototype tĩnh; chưa sửa `frontend/src`. Prototype mở trực tiếp: `prototypes/index.html`. Ảnh chụp: `prototypes/shots/*-final-{1280,360}.png`.
 
@@ -14,13 +14,13 @@ Tác giả: Visual Design Director. Phạm vi: tài liệu và prototype tĩnh; 
 
 ## 2. Ý tưởng: "Giấy và Mực" (cuống vé)
 
-EventHub là một tấm vé giấy: khung giấy ấm, mực xanh hồ đậm, và **cuống vé** có đường xé đứt và hai khuyết tròn. Cảm giác: ấm, đáng tin, có chất thủ công như tấm vé thật, nhưng thao tác hiện đại và rõ ràng. Ba yếu tố nhận diện riêng của chúng ta, không sao chép thương hiệu nào:
+Gate-Keep là một tấm vé giấy: khung giấy ấm, mực xanh hồ đậm, và **cuống vé** có đường xé đứt và hai khuyết tròn. Cảm giác: ấm, đáng tin, có chất thủ công như tấm vé thật, nhưng thao tác hiện đại và rõ ràng. Ba yếu tố nhận diện riêng của chúng ta, không sao chép thương hiệu nào:
 
 1. **Cuống vé (stub)**: thẻ vé có phần chính + phần cuống ngăn bằng nét đứt, hai khuyết tròn tạo bằng `mask` (không ảnh). Dùng cho "Vé của tôi", thẻ hero, kết quả check-in. Đây là hình ký hiệu duy nhất; không lạm dụng ở thẻ thông thường.
 2. **Thẻ ngày (date tab)**: mảnh lịch xé có viền vàng nghệ phía trên, chữ số Fraunces lớn. Mọi sự kiện đều có ngày, đây là neo nhìn đầu tiên.
 3. **Đường đứt (perforation)**: `border-top: 1px dashed` ngăn vùng thông tin và vùng hành động trong thẻ, dòng tổng tiền, chân bảng.
 
-Logo: tấm vé có hai khuyết, dấu tích trắng bên trái và một hàng chấm vàng làm đường xé (`prototypes/assets/logo-mark.svg`, vẽ riêng). Tên viết `EventHub`, "Hub" màu brand (vàng nghệ trên nền tối).
+Logo: tấm vé có hai khuyết, dấu tích trắng bên trái và một hàng chấm vàng làm đường xé (`prototypes/assets/logo-mark.svg`, vẽ riêng). Tên viết `Gate-Keep`, "Hub" màu brand (vàng nghệ trên nền tối).
 
 Bầu không khí ảnh thật (sân khấu cam vàng, tranh sơn mài đỏ) hợp với nền giấy ấm và xanh hồ: xanh hồ là màu đối của cam, nên ảnh luôn nổi bật mà UI không tranh chấp.
 

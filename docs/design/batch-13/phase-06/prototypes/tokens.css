@@ -1,5 +1,5 @@
 /*
- * EventHub visual tokens — "Giấy & Mực" (paper & ink), Phase 06.
+ * Gate-Keep visual tokens — "Giấy & Mực" (paper & ink), Phase 06.
  * Drop-in candidate for the @theme block of frontend/src/index.css: every custom-property name below
  * is the same name the current theme uses (--color-brand-*, --color-ink-*, --color-success-* ...),
  * so Tailwind utilities (bg-brand-600, text-ink-700, rounded-lg, shadow-card) keep working.

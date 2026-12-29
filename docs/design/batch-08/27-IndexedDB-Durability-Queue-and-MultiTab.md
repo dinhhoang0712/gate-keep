@@ -2,9 +2,9 @@
 
 > **Phase 02 closure revision (TL review CHANGES_REQUIRED_BEFORE_POC_APPROVAL):** this document is superseded where it conflicts with docs 31-34. Known corrections: (1) decision-ID citations were mapped to the wrong Phase 01 IDs and are corrected here (see doc 34 section 1); (2) the financial exposure claim (`ticket remains refundable`) is withdrawn - see doc 32; (3) clock parameters are replaced by doc 33; (4) device-signed observations are OPTIONAL per Phase 01 D-B08-07 (defer). Original text is otherwise preserved.
 
-Status: PROPOSED. Refines doc 08/09 (`eventhub-gate-v2`). Not implemented.
+Status: PROPOSED. Refines doc 08/09 (`gate-keep-gate-v2`). Not implemented.
 
-## 1. Database `eventhub-gate-v2` (schema version 2)
+## 1. Database `gate-keep-gate-v2` (schema version 2)
 
 | Store | Key | Content | Notes |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Status: PROPOSED. Refines doc 08/09 (`eventhub-gate-v2`). Not implemented.
 | `outbox_batches` | `batchId` | `fromSeq`, `toSeq`, `digest`, `state`, `sentAt` | batch is immutable once created |
 | `audit_local` | auto | local events (clock anomaly, update deferred, storage warning) | diagnostics; not authoritative |
 
-Legacy `eventhub-checkin` v1 is **never deleted automatically**; on first open the app reads it, reports "n legacy scans found", and requires staff to resolve (import as unconfirmed or export) - AC-CHK-06-03 defensive fixture.
+Legacy `gate-keep-checkin` v1 is **never deleted automatically**; on first open the app reads it, reports "n legacy scans found", and requires staff to resolve (import as unconfirmed or export) - AC-CHK-06-03 defensive fixture.
 
 ## 2. Commit-before-display rule
 

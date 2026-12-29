@@ -21,13 +21,13 @@ Chọn địa chỉ của adapter Wi-Fi/Ethernet đang dùng (ví dụ `192.168.
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\scanner-lan-cert.ps1 -LanIp 192.168.0.105
 ```
-Tệp được ghi **ngoài repository**, tại `%USERPROFILE%\.eventhub-dev-tls\` (hiệu lực 14 ngày):
-`eventhub-dev-ca.crt` (chứng chỉ CA — công khai, cài lên điện thoại), `eventhub-dev-ca.key` và `scanner-server.key` (**khóa riêng — không chia sẻ, không commit**), `scanner-server.crt`.
+Tệp được ghi **ngoài repository**, tại `%USERPROFILE%\.gate-keep-dev-tls\` (hiệu lực 14 ngày):
+`gate-keep-dev-ca.crt` (chứng chỉ CA — công khai, cài lên điện thoại), `gate-keep-dev-ca.key` và `scanner-server.key` (**khóa riêng — không chia sẻ, không commit**), `scanner-server.crt`.
 
 ## Bước 3 — Cài CA lên điện thoại và tin cậy
-* Chuyển **chỉ** `eventhub-dev-ca.crt` sang điện thoại (cáp USB/AirDrop/chia sẻ cục bộ — không đưa lên dịch vụ công cộng).
+* Chuyển **chỉ** `gate-keep-dev-ca.crt` sang điện thoại (cáp USB/AirDrop/chia sẻ cục bộ — không đưa lên dịch vụ công cộng).
 * Android: Cài đặt → Bảo mật → Mã hóa & thông tin xác thực → Cài đặt chứng chỉ → Chứng chỉ CA. iOS: mở tệp → cài hồ sơ → Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật tin cậy.
-* Sau buổi demo: gỡ chứng chỉ khỏi điện thoại và xóa thư mục `%USERPROFILE%\.eventhub-dev-tls`.
+* Sau buổi demo: gỡ chứng chỉ khỏi điện thoại và xóa thư mục `%USERPROFILE%\.gate-keep-dev-tls`.
 
 ## Bước 4 — Chạy frontend ở chế độ LAN
 ```powershell
@@ -41,7 +41,7 @@ Lần đầu Windows có thể hỏi cho phép Node.js trên mạng riêng tư �
 Mở `https://192.168.0.105:5174/checkin` → dán khóa thiết bị → *Kết nối* → *Bật camera* → quét QR vé. Khi xong, nhấn Ctrl+C trong cửa sổ script để tắt.
 
 ## Kiểm tra nhanh trên chính PC (đã làm trong BATCH-07)
-Với `curl --ssl-no-revoke --cacert %USERPROFILE%\.eventhub-dev-tls\eventhub-dev-ca.crt --resolve 192.168.0.105:5174:127.0.0.1 https://192.168.0.105:5174/checkin` → 200 và chứng chỉ được xác thực theo SAN IP; `/api/checkin/device/session` với khóa sai → 401 JSON; `/actuator/health`, `/api/checkin/devices`, `/api/payment/requests` → trả HTML của frontend (không tới backend).
+Với `curl --ssl-no-revoke --cacert %USERPROFILE%\.gate-keep-dev-tls\gate-keep-dev-ca.crt --resolve 192.168.0.105:5174:127.0.0.1 https://192.168.0.105:5174/checkin` → 200 và chứng chỉ được xác thực theo SAN IP; `/api/checkin/device/session` với khóa sai → 401 JSON; `/actuator/health`, `/api/checkin/devices`, `/api/payment/requests` → trả HTML của frontend (không tới backend).
 
 ## Gỡ rối
 | Hiện tượng | Nguyên nhân thường gặp |
@@ -55,6 +55,6 @@ Với `curl --ssl-no-revoke --cacert %USERPROFILE%\.eventhub-dev-tls\eventhub-de
 
 1. Dừng máy chủ LAN (`scripts\scanner-lan-start.ps1` chạy ở cửa sổ riêng — đóng cửa sổ đó); kiểm tra `netstat -ano | findstr :5174` không còn dòng LISTENING.
 2. Điện thoại: gỡ chứng chỉ CA đã cài (Android: Cài đặt → Bảo mật → Thông tin xác thực → Gỡ; iOS: Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị / Tin cậy chứng chỉ → tắt/gỡ hồ sơ).
-3. Máy tính: **không** có chứng chỉ nào được thêm vào kho tin cậy của hệ điều hành bởi các script này (đã kiểm tra `Cert:\CurrentUser\Root` — không có mục `eventhub`). Nếu bạn tự thêm, gỡ bằng `certmgr.msc`.
-4. Xóa thư mục chứa khóa riêng: `Remove-Item -Recurse "$env:USERPROFILE\.eventhub-dev-tls"` (chứa `eventhub-dev-ca.key` và `scanner-server.key`; các file này nằm ngoài repository và không bao giờ được commit).
+3. Máy tính: **không** có chứng chỉ nào được thêm vào kho tin cậy của hệ điều hành bởi các script này (đã kiểm tra `Cert:\CurrentUser\Root` — không có mục `gate-keep`). Nếu bạn tự thêm, gỡ bằng `certmgr.msc`.
+4. Xóa thư mục chứa khóa riêng: `Remove-Item -Recurse "$env:USERPROFILE\.gate-keep-dev-tls"` (chứa `gate-keep-dev-ca.key` và `scanner-server.key`; các file này nằm ngoài repository và không bao giờ được commit).
 5. Thu hồi các thiết bị demo (`/admin/devices`) và không dán khóa thiết bị vào chat, ảnh chụp màn hình hay báo cáo.

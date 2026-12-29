@@ -19,7 +19,7 @@ Nguồn: `Checkin.jsx` (mô hình đã có), PD-04/05/13, BRule-012.
 
 | Mục | Nội dung |
 |---|---|
-| Entry | Mở `/checkin` (URL hoặc biểu tượng PWA "EventHub Gate") |
+| Entry | Mở `/checkin` (URL hoặc biểu tượng PWA "Gate-Keep Gate") |
 | Actor | Nhân viên cầm thiết bị; khóa do Organizer/Admin cấp (hiện **một lần**) |
 | Precondition | Có khóa thiết bị ACTIVE; trình duyệt cho phép camera (nếu dùng) |
 | Happy | Nhập/dán khóa (ô mật khẩu, không hiển thị lại) → `GET /api/checkin/device/session` → hiển thị **tên thiết bị + sự kiện/phạm vi** → chuyển chế độ Quét |
@@ -28,7 +28,7 @@ Nguồn: `Checkin.jsx` (mô hình đã có), PD-04/05/13, BRule-012.
 | Loading/Empty/Offline | Spinner ngắn; offline + chưa có khóa → "Cần mạng để kết nối lần đầu"; offline + đã kết nối → vào thẳng Quét/Offline (nếu sẵn sàng) |
 | API | `GET /api/checkin/device/session` 🟡 |
 | BR | BRule-010 (khóa một lần, hash khi lưu), PD-13 |
-| Lưu ý bảo mật | Nơi giữ khóa thô trong FE hiện tại `[CHƯA XÁC MINH]` (IndexedDB `eventhub-checkin`); Phase triển khai cần xác nhận không còn `localStorage` |
+| Lưu ý bảo mật | Nơi giữ khóa thô trong FE hiện tại `[CHƯA XÁC MINH]` (IndexedDB `gate-keep-checkin`); Phase triển khai cần xác nhận không còn `localStorage` |
 | AC | **IA-AC-K1-1** khóa không hiển thị lại sau khi nhập · **K1-2** lỗi khóa nêu là lỗi thiết bị · **K1-3** có thể dùng một tay trên 390px, vùng chạm ≥44px |
 
 ## K2. Quét trực tuyến

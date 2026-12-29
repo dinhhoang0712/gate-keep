@@ -5,7 +5,7 @@
 ## Stakeholder map
 ```mermaid
 flowchart LR
- B[Buyer] --> R[Reliable Event Ticketing]
+ B[Buyer] --> R[Gate-Keep]
  O[Organizer] --> R
  S[Check-in Staff] --> R
  A[Platform Admin] --> R

@@ -40,7 +40,7 @@ Cấu trúc mỗi luồng: **Entry · Actor/quyền · Precondition · Happy · 
 | API | `POST /api/user/register`, `login`, `GET /api/user/me`, `POST …/email/verify`, `…/email/verify/resend` ✅ |
 | BR | PD-08 (Ver chặn giữ chỗ/waitlist/payment mới, **không** chặn xem/hủy/giải quyết thanh toán hiện có); PD-18 (độ dài trường); token trong URL xử lý 1 lần |
 | Lưu ý | `email_verified` nằm trong JWT: sau xác minh phải **refresh token** để cổng mở (đã có cơ chế refresh) `[CHƯA XÁC MINH hành vi FE]` |
-| AC | FR-IDN-01, 02, 05, 06, 09 · AC-IDN-01-* (BA) · **IA-AC-C2-1** h1 của trang là hành động ("Đăng nhập/Đăng ký"), thương hiệu **EventHub** · **C2-2** biểu mẫu có `label`, lỗi gắn `aria-describedby` · **C2-3** form không bị đẩy dưới nội dung quảng bá trên 390px `[BROWSER OB-5]` |
+| AC | FR-IDN-01, 02, 05, 06, 09 · AC-IDN-01-* (BA) · **IA-AC-C2-1** h1 của trang là hành động ("Đăng nhập/Đăng ký"), thương hiệu **Gate-Keep** · **C2-2** biểu mẫu có `label`, lỗi gắn `aria-describedby` · **C2-3** form không bị đẩy dưới nội dung quảng bá trên 390px `[BROWSER OB-5]` |
 
 ### C2b. Quên / đặt lại mật khẩu
 Entry `/forgot-password` → nhập email → luôn thông báo trung tính ("Nếu email tồn tại…", API luôn 204) → email → `/reset-password?token` 🔒 → mật khẩu mới → đăng nhập. Lỗi: token sai/hết hạn (400); 429. Đặt lại thu hồi mọi refresh token và có thể **mở khóa** tài khoản (đã chứng minh quyền kiểm soát email). API ✅ `POST …/password/forgot|reset`. AC: FR-IDN-07, 08.

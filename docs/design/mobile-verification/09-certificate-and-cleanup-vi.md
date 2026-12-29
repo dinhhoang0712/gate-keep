@@ -2,7 +2,7 @@
 
 Nguyên tắc: **không xóa dữ liệu Development** nếu Owner chưa quyết định. Mọi bước dưới đây hoặc chỉ ảnh hưởng container/file của phiên Mobile, hoặc là thu hồi (revoke), không xóa.
 
-## A. Chứng chỉ (CA + server, thư mục `%USERPROFILE%\.eventhub-dev-tls`, ngoài repo)
+## A. Chứng chỉ (CA + server, thư mục `%USERPROFILE%\.gate-keep-dev-tls`, ngoài repo)
 | Tình huống | Làm gì |
 |---|---|
 | Còn hạn ≥3 ngày, SAN đúng IP | `mobile-up.ps1` tự **REUSE** — không làm gì. Kiểm tra riêng: `mobile-cert.ps1 -CheckOnly` (thoát mã 3 nếu cần cấp lại). |

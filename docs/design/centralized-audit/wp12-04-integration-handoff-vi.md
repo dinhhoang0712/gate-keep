@@ -77,8 +77,8 @@ Thay đổi Identity dự kiến nếu (b): `AdminUserApplicationService`, `Audi
 Không làm khi WP12-05 còn đang sửa Ticketing. Sau khi gộp các khác biệt đã biết (Ticketing có `PayloadAllowlist.withDelta/keysMissingFrom/keys/actions`, `EnvelopeVerifier.defaultVerifier` hợp nhất tệp delta `ticketing-payload-allowlist-delta.json`; Identity không dùng delta).
 
 **Tệp Identity dự kiến thay đổi khi trích xuất:**
-- Xoá/chuyển sang thư viện: `src/main/java/com/ticketing/identity/audit/contract/{CanonicalJson,CanonicalTimestamp,ContractException,EnvelopeVerifier,JsonNull,JsonSchemaSubset,PayloadAllowlist,StrictJsonParser}.java`.
-- Đổi import: `audit/IdentityAuditRecorder.java`, các test `src/test/java/com/ticketing/identity/audit/contract/{CanonicalizationVectorsTest,ContractFixtures,IdentityAllowlistCoverageTest}.java`, `audit/relay/AuditLedgerIT.java`, `audit/relay/AuditRelayKafkaIT.java`.
+- Xoá/chuyển sang thư viện: `src/main/java/com/gatekeep/identity/audit/contract/{CanonicalJson,CanonicalTimestamp,ContractException,EnvelopeVerifier,JsonNull,JsonSchemaSubset,PayloadAllowlist,StrictJsonParser}.java`.
+- Đổi import: `audit/IdentityAuditRecorder.java`, các test `src/test/java/com/gatekeep/identity/audit/contract/{CanonicalizationVectorsTest,ContractFixtures,IdentityAllowlistCoverageTest}.java`, `audit/relay/AuditLedgerIT.java`, `audit/relay/AuditRelayKafkaIT.java`.
 - Tài nguyên: `src/main/resources/contract/audit-event-schema.json` (nguồn sang thư viện, có kiểm byte-identical), `payload-allowlist.json` (giữ ở Identity), tệp vector `docs/qa/centralized-audit/canonicalization-vectors.json` (tham chiếu).
 - `pom.xml` (phụ thuộc mới vào thư viện, cần duyệt theo AGENTS.md) và Docker build context.
 

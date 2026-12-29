@@ -29,8 +29,8 @@ Cổng 443 chỉ cho phép đúng các đường dẫn soát vé; mọi API qu�
 ## 2. Chạy hệ thống
 
 ```bash
-git clone https://github.com/SE2026-30-2/reliable-event-ticketing.git
-cd reliable-event-ticketing
+git clone https://github.com/dinhhoang0712/gate-keep.git
+cd gate-keep
 bash scripts/init-env.sh            # PowerShell: .\scripts\init-env.ps1
 docker compose up -d --build
 ```
@@ -60,7 +60,7 @@ Sự kiện dành riêng cho buổi thử: **"Demo - Soát vé thử trên đi�
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\mobile\mobile-up.ps1 -Lan
 ```
 
-Script tự: tìm IP LAN, tạo (hoặc dùng lại) CA và chứng chỉ máy chủ trong `%USERPROFILE%\.eventhub-dev-tls` (ngoài repo, hạn 14 ngày), tạo lại **chỉ** container `frontend` kèm cổng 443, rồi chạy 26 kiểm tra tự động. Cuối cùng in ra địa chỉ cho điện thoại, ví dụ `https://192.168.1.20/checkin`.
+Script tự: tìm IP LAN, tạo (hoặc dùng lại) CA và chứng chỉ máy chủ trong `%USERPROFILE%\.gate-keep-dev-tls` (ngoài repo, hạn 14 ngày), tạo lại **chỉ** container `frontend` kèm cổng 443, rồi chạy 26 kiểm tra tự động. Cuối cùng in ra địa chỉ cho điện thoại, ví dụ `https://192.168.1.20/checkin`.
 
 - Windows có thể hiện hộp thoại tường lửa cho Docker: chọn **chỉ mạng Private**.
 - Báo `Port 443 is already in use`: tắt chương trình đang dùng 443 hoặc thêm `-Port 8443` (khi đó địa chỉ có `:8443`).
@@ -69,12 +69,12 @@ Script tự: tìm IP LAN, tạo (hoặc dùng lại) CA và chứng chỉ máy c
 
 ## 4. Cài chứng chỉ gốc (CA) lên điện thoại (một lần)
 
-File: `%USERPROFILE%\.eventhub-dev-tls\eventhub-dev-ca.crt`. **Chỉ gửi file `.crt`** (không gửi file `.key`). Gửi bằng cáp USB, AirDrop hoặc Nearby Share, không qua dịch vụ công cộng. So vân tay SHA-256 mà `mobile-cert.ps1` in ra với vân tay trong thông tin chứng chỉ trên điện thoại.
+File: `%USERPROFILE%\.gate-keep-dev-tls\gate-keep-dev-ca.crt`. **Chỉ gửi file `.crt`** (không gửi file `.key`). Gửi bằng cáp USB, AirDrop hoặc Nearby Share, không qua dịch vụ công cộng. So vân tay SHA-256 mà `mobile-cert.ps1` in ra với vân tay trong thông tin chứng chỉ trên điện thoại.
 
 **iPhone**
 1. Mở file `.crt` bằng Safari/Files → **Cho phép** tải hồ sơ.
 2. Cài đặt → **Đã tải về hồ sơ** → **Cài đặt** (nhập mật mã).
-3. Cài đặt → Cài đặt chung → Giới thiệu → **Cài đặt tin cậy chứng chỉ** → bật tin cậy hoàn toàn cho "EventHub local development CA". Bỏ qua bước này thì Safari vẫn báo chứng chỉ không an toàn.
+3. Cài đặt → Cài đặt chung → Giới thiệu → **Cài đặt tin cậy chứng chỉ** → bật tin cậy hoàn toàn cho "Gate-Keep local development CA". Bỏ qua bước này thì Safari vẫn báo chứng chỉ không an toàn.
 4. Safari mở `https://<IP>/checkin`: phải thấy ổ khóa, không cảnh báo.
 
 **Android (Chrome)**
@@ -159,7 +159,7 @@ Mở `.local\runtime\mobile\mobile-sheet.private.html` **trên màn hình máy t
 | Mail xác minh không thấy | mở Mailpit <http://localhost:8025> |
 | Chứng chỉ hết hạn | `mobile-up.ps1` tự cấp lại chứng chỉ máy chủ khi CA còn hạn; hết hạn CA thì gỡ CA khỏi điện thoại, xóa thư mục TLS, chạy lại và cài CA mới |
 
-Chắc chắn máy chủ hoạt động mà chưa xét điện thoại: chạy `node scripts\mobile\mobile-verify.mjs --url https://<IP> --ca %USERPROFILE%\.eventhub-dev-tls\eventhub-dev-ca.crt` trên máy tính (26 kiểm tra).
+Chắc chắn máy chủ hoạt động mà chưa xét điện thoại: chạy `node scripts\mobile\mobile-verify.mjs --url https://<IP> --ca %USERPROFILE%\.gate-keep-dev-tls\gate-keep-dev-ca.crt` trên máy tính (26 kiểm tra).
 
 Android không có chứng chỉ (chỉ để chẩn đoán, một máy cắm cáp): bật USB debugging, chạy frontend ở cổng HTTP loopback rồi `adb reverse tcp:<cổng> tcp:<cổng>` và mở `http://localhost:<cổng>/checkin` (localhost là ngữ cảnh an toàn). Không thay thế được bài thử Wi-Fi và dữ liệu di động thật.
 

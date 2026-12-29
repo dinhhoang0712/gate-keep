@@ -1,6 +1,6 @@
 # Kiểm tra bản clone sạch (Fresh Clone + Docker Compose + Demo Dataset)
 
-Mục tiêu: người chỉ có Git và Docker Desktop lấy code, tạo `.env`, chạy `docker compose up -d --build` và có EventHub đầy đủ, với dữ liệu demo, không phụ thuộc vào bản snapshot, image, volume, file bí mật hay đường dẫn tuyệt đối nào của máy khác.
+Mục tiêu: người chỉ có Git và Docker Desktop lấy code, tạo `.env`, chạy `docker compose up -d --build` và có Gate-Keep đầy đủ, với dữ liệu demo, không phụ thuộc vào bản snapshot, image, volume, file bí mật hay đường dẫn tuyệt đối nào của máy khác.
 
 Ngày kiểm tra: 2026-12-18, Docker Compose 5.0.2, Windows 11, Docker Desktop. Bằng chứng: [../qa/batch-15/evidence/fresh-clone/](../qa/batch-15/evidence/fresh-clone/).
 

@@ -81,7 +81,7 @@
 | Interface audit lead | GET /api/manage/events/{eventId}/notifications |
 | Policy IDs | PD-15, PD-17 |
 | Applicable layers | DB, BE, API, WEB, QA |
-| Source candidate | [NotificationStatusController.java](../../../backend/ticketing-platform/src/main/java/com/ticketing/notification/web/NotificationStatusController.java) |
+| Source candidate | [NotificationStatusController.java](../../../backend/ticketing-platform/src/main/java/com/gatekeep/notification/web/NotificationStatusController.java) |
 | Implementation / verification | Xem [sổ trạng thái](../29-Implementation-Status.md) |
 
 ### Acceptance scenarios

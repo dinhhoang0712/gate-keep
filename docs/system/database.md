@@ -1,4 +1,4 @@
-# Reliable Event Ticketing - Cơ sở dữ liệu
+# Gate-Keep - Cơ sở dữ liệu
 
 Ba database PostgreSQL 16 trong cùng một container (host port 5436), schema do Flyway quản lý; Hibernate không tạo hay sửa schema.
 

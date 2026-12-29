@@ -11,7 +11,7 @@
 
 ## 1. Original assignment scope
 
-APP-07 Reliable Event Ticketing: signed QR check-in, **simulated** ticket purchasing, intermittent-network tolerance, duplicate detection, offline queue, dashboard, audit trail, concurrency testing, clock-skew testing, load testing. The assignment already says purchases are simulated; real gateway integration is not named in it. The v2.1.1 baseline nevertheless specifies VNPay behaviour (FR-PAY-04..07, PD-12, BRule-008).
+APP-07 Gate-Keep: signed QR check-in, **simulated** ticket purchasing, intermittent-network tolerance, duplicate detection, offline queue, dashboard, audit trail, concurrency testing, clock-skew testing, load testing. The assignment already says purchases are simulated; real gateway integration is not named in it. The v2.1.1 baseline nevertheless specifies VNPay behaviour (FR-PAY-04..07, PD-12, BRule-008).
 
 ## 2. Project Owner decision (2026-12-13)
 

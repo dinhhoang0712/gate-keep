@@ -24,7 +24,7 @@ Màn hình và mã (`MKT-xx`, `PC-xx`, `ORG-xx`, `ADM-xx`, `SCN-xx`) lấy từ 
 **Wireframe MKT-03 (desktop >=1024 px)**
 ```text
 +----------------------------------------------------------------------------------+
-| EventHub   [ Tìm sự kiện...        ]            Vé của tôi   (T) Trương Văn Hùng v|
+| Gate-Keep   [ Tìm sự kiện...        ]            Vé của tôi   (T) Trương Văn Hùng v|
 +----------------------------------------------------------------------------------+
 | Khám phá > Techconnect Summit 2027                                               |
 | +-------------------------------------------------+ +--------------------------+ |
@@ -48,7 +48,7 @@ Màn hình và mã (`MKT-xx`, `PC-xx`, `ORG-xx`, `ADM-xx`, `SCN-xx`) lấy từ 
 **Wireframe MKT-03 (mobile 390 px)**
 ```text
 +------------------------------+
-| EventHub        [Tìm] (T)    |
+| Gate-Keep        [Tìm] (T)    |
 +------------------------------+
 | [        ẢNH BÌA 16:9      ] |
 | HỘI THẢO • Đang mở bán       |

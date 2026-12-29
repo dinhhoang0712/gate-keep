@@ -6,7 +6,7 @@ Nguồn sự thật là code và `docker-compose.yml`. Khi tài liệu lệch co
 
 ```mermaid
 flowchart TB
-    buyer([Người mua]) --> sys[EventHub]
+    buyer([Người mua]) --> sys[Gate-Keep]
     org([Ban tổ chức]) --> sys
     gate([Nhân viên cổng]) --> sys
     admin([Quản trị]) --> sys

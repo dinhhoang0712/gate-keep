@@ -78,7 +78,7 @@ Không sửa sổ điều phối. Mã gap dùng lại từ `coordination/backend
 | # | Tiêu chí | Trạng thái |
 |---|---|---|
 | 1 | Mỗi màn có mục đích, layout desktop + 360px, trạng thái (loading/empty/error/offline/permission), dữ liệu→API, a11y | Đã có (màn đơn giản tham chiếu S-xx; ghi rõ ở từng tệp) |
-| 2 | Không có số liệu/lời chứng thực/đối tác bịa; tên "EventHub"; `lang="vi"` | Đã có |
+| 2 | Không có số liệu/lời chứng thực/đối tác bịa; tên "Gate-Keep"; `lang="vi"` | Đã có |
 | 3 | Chỉ MOCK/FREE; nhãn "Thanh toán thử nghiệm" | Đã có (CUS-07/09, ADM-04/05, ORG-13) |
 | 4 | Audit chỉ ở Admin; không liên kết từ không gian khác | Đã có (ADM-09..12; ghi chú ở `04`) |
 | 5 | Offline luôn tạm thời, khung phân biệt không chỉ màu | Đã có (`05` §0, GATE-03) |

@@ -152,7 +152,7 @@
 | Interface audit lead | GET /api/checkin/events/{eventId}/records; GET /api/checkin/device/session; GET /api/checkin/device/records |
 | Policy IDs | PD-13, PD-15 |
 | Applicable layers | DB, BE, API, WEB, QA |
-| Source candidate | [CheckinHistoryController.java](../../../backend/ticketing-platform/src/main/java/com/ticketing/checkin/web/CheckinHistoryController.java) |
+| Source candidate | [CheckinHistoryController.java](../../../backend/ticketing-platform/src/main/java/com/gatekeep/checkin/web/CheckinHistoryController.java) |
 | Implementation / verification | Xem [sổ trạng thái](../29-Implementation-Status.md) |
 
 ### Acceptance scenarios

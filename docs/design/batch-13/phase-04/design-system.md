@@ -1,4 +1,4 @@
-# EventHub Design System (WP-DS1)
+# Gate-Keep Design System (WP-DS1)
 
 Trạng thái: bản dựng đầu tiên, chưa qua duyệt Owner. Nguồn sự thật: `frontend/src/index.css` (`@theme`), `frontend/src/components/ui/**`, `frontend/src/components/layout/**`. Không thêm thư viện, không tải font/CDN (DEC-K01).
 
@@ -43,7 +43,7 @@ Button (primary/secondary/ghost/danger/accent; sm/md/lg/xl; `loading` giữ focu
 
 ## 4. Shell (`components/layout`)
 
-PublicShell, AuthShell, AppShell (`customer` | `organizer` | `admin`; menu lọc theo vai trò trong `navigation.js`, drawer dưới lg, tab dưới ở customer), GateShell (thanh trạng thái, nút `xl` >= 56px). Thương hiệu hiển thị là EventHub; khóa IndexedDB `eventhub-checkin`/`eventhub-device-key` không đổi. Menu không có "Soát vé" hay audit (OB-9, DEC-C03).
+PublicShell, AuthShell, AppShell (`customer` | `organizer` | `admin`; menu lọc theo vai trò trong `navigation.js`, drawer dưới lg, tab dưới ở customer), GateShell (thanh trạng thái, nút `xl` >= 56px). Thương hiệu hiển thị là Gate-Keep; khóa IndexedDB `gate-keep-checkin`/`eventhub-device-key` không đổi. Menu không có "Soát vé" hay audit (OB-9, DEC-C03).
 
 Nối vào `src/routes/AppRoutes.jsx` bằng layout route với `legacy`: các trang hiện tại vẫn tự vẽ Header/Footer nên shell chỉ thêm skip link + `<main id="main-content">`. Khi một trang được chuyển sang thành phần mới, bỏ `legacy` ở nhóm route đó.
 

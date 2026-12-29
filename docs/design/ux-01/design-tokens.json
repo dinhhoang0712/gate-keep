@@ -1,5 +1,5 @@
 {
-  "$description": "EventHub design tokens - PROPOSAL (UX-01). Brand blue kept from current UI (#4353ff) pending decision D-UX-02. Contrast ratios computed with the WCAG 2.x relative-luminance formula in the generator script; they are not a substitute for manual review.",
+  "$description": "Gate-Keep design tokens - PROPOSAL (UX-01). Brand blue kept from current UI (#4353ff) pending decision D-UX-02. Contrast ratios computed with the WCAG 2.x relative-luminance formula in the generator script; they are not a substitute for manual review.",
   "$version": "0.1.0-proposal",
   "color": {
     "brand": {

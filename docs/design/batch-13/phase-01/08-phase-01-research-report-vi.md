@@ -82,7 +82,7 @@ Phạm vi thực hiện: chỉ đọc mã nguồn và tài liệu, sinh tài li�
 | ID | Người quyết định | Câu hỏi | Ảnh hưởng nếu chưa quyết |
 |---|---|---|---|
 | Q-01 | Owner | "Mobile-first" = **web responsive** (đúng CR-SCOPE-001)? | Phạm vi thiết kế |
-| Q-02 | Owner | **Một tên thương hiệu** là gì (EventHub / khác)? | Header, email, favicon |
+| Q-02 | Owner | **Một tên thương hiệu** là gì (Gate-Keep / khác)? | Header, email, favicon |
 | Q-03 | Owner/BA | Nội dung chính sách hoàn tiền/hủy để hiển thị là gì; người mua có thể yêu cầu hoàn tiền không (BRule-024 vs API ADMIN-only)? | P-04, GAP-08 |
 | Q-04 | TL | Một **nguồn hợp đồng API** nào cho UX/FE (README batch? OpenAPI `/api-docs`?) và có lập tài liệu Frontend Handoff không? | Độ chính xác thiết kế |
 | Q-05 | TL | Xác nhận B11-D01 (tách doanh thu thật/mô phỏng) | Dashboard Organizer |

@@ -1,4 +1,4 @@
-# Reliable Event Ticketing - Luồng nghiệp vụ
+# Gate-Keep - Luồng nghiệp vụ
 
 Tài liệu mô tả từng luồng từ góc nhìn người dùng và quy tắc nghiệp vụ. Cơ chế kỹ thuật: [kiến trúc](overview.md); endpoint: [api/ticketing-platform.md](../api/ticketing-platform.md); quyền: [roles-permissions.md](roles-permissions.md).
 

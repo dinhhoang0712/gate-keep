@@ -18,11 +18,11 @@ revokes refresh sessions; verification updates the user's verified flag.
 
 Evidence:
 
-- `backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java`
-- `backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataRefreshTokenJpaRepository.java`
-- `backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/SpringDataUserTokenJpaRepository.java`
-- `backend/identity-service/src/main/java/com/ticketing/identity/domain/model/RefreshToken.java`
-- `backend/identity-service/src/main/java/com/ticketing/identity/domain/model/UserToken.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/SpringDataRefreshTokenJpaRepository.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/SpringDataUserTokenJpaRepository.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/domain/model/RefreshToken.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/domain/model/UserToken.java`
 - `backend/identity-service/src/main/resources/db/migration/V1__init.sql`
 
 No PostgreSQL race reproduction was run during design.

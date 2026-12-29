@@ -17,9 +17,9 @@ attempt writes.
 
 Evidence:
 
-- `backend/identity-service/src/main/java/com/ticketing/identity/application/service/AccountLockoutRecorder.java`
-- `backend/identity-service/src/main/java/com/ticketing/identity/application/service/UserApplicationService.java`
-- `backend/identity-service/src/main/java/com/ticketing/identity/infrastructure/persistence/UserEntity.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/application/service/AccountLockoutRecorder.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/application/service/UserApplicationService.java`
+- `backend/identity-service/src/main/java/com/gatekeep/identity/infrastructure/persistence/UserEntity.java`
 - `backend/identity-service/src/main/resources/db/migration/V1__init.sql`
 
 ## Selected design

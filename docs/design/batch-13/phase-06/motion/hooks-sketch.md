@@ -14,7 +14,7 @@ API sketches only; plain React 18+, no animation library. Files suggested under 
 - `onExpire` fires once; caller must refetch (server decides). Returns `remainingMs = 0` only after expiry, never negative. Missing `expiresAt` -> `stage: null`, no timer.
 
 ## 3. `useHaptics(): { supported, enabled, setEnabled, pulse(pattern: 'admit'|'provisional'|'deny'|'duplicate'|number[]) }`
-- `enabled` persisted in localStorage (`eventhub.haptics`), default false. `pulse` no-ops if not enabled or `!('vibrate' in navigator)`; patterns per motion-spec section 13. Returns void, never throws. Companion `useAudioCue()` with same shape (`pulse` -> `play(pattern)`), lazily creating `AudioContext` on first user gesture, default off.
+- `enabled` persisted in localStorage (`gate-keep.haptics`), default false. `pulse` no-ops if not enabled or `!('vibrate' in navigator)`; patterns per motion-spec section 13. Returns void, never throws. Companion `useAudioCue()` with same shape (`pulse` -> `play(pattern)`), lazily creating `AudioContext` on first user gesture, default off.
 - a11y: settings UI is a labelled switch ("Rung khi quét", "Âm báo khi quét") with hint that iOS may not support vibration.
 
 ## 4. `<AnimatedNumber value format? duration=600 once />`

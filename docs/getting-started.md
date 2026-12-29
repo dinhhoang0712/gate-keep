@@ -62,11 +62,11 @@ Lệnh nào báo lỗi thì dừng ở đây và xem mục [Lỗi thường gặ
 Mở **Git Bash** (Windows) hoặc terminal (macOS/Linux):
 
 ```bash
-git clone https://github.com/SE2026-30-2/reliable-event-ticketing.git
-cd reliable-event-ticketing
+git clone https://github.com/dinhhoang0712/gate-keep.git
+cd gate-keep
 ```
 
-Mọi lệnh sau đây chạy trong thư mục `reliable-event-ticketing` này. Đặt thư mục ở đường dẫn **không có dấu cách hoặc ký tự đặc biệt** để tránh lỗi mount.
+Mọi lệnh sau đây chạy trong thư mục `gate-keep` này. Đặt thư mục ở đường dẫn **không có dấu cách hoặc ký tự đặc biệt** để tránh lỗi mount.
 
 ## 4. Tạo file cấu hình `.env`
 
@@ -128,7 +128,7 @@ Xong khi thấy `"result": "PASS"` rồi container thoát. Chạy lại an toàn
 
 | Việc | Cách | Kết quả đúng |
 |---|---|---|
-| Web | mở <http://localhost:5173> | thấy trang chủ EventHub |
+| Web | mở <http://localhost:5173> | thấy trang chủ Gate-Keep |
 | Sức khỏe web | `curl http://localhost:5173/healthz` | `ok` |
 | API tài khoản | <http://localhost:8087/swagger-ui.html> | giao diện Swagger |
 | API vé | <http://localhost:8091/swagger-ui.html> | giao diện Swagger |
@@ -173,7 +173,7 @@ Soát vé bằng **điện thoại thật** (camera, mất mạng, đồng bộ 
 
 > `down -v` chỉ dùng trên máy cá nhân khi muốn dựng lại từ trống. Mất khóa ký vé nghĩa là mọi QR đã phát thành không hợp lệ. Sau khi xóa, chạy lại bước 4 nếu cần (`.env` vẫn còn) và bước 5.
 
-Gỡ hẳn khỏi máy: `docker compose down -v`, rồi xóa thư mục dự án. Xóa image dự án: `docker image rm identity-service:local ticketing-platform:local audit-service:local reliable-event-ticketing-frontend:local demo-seed:local`.
+Gỡ hẳn khỏi máy: `docker compose down -v`, rồi xóa thư mục dự án. Xóa image dự án: `docker image rm identity-service:local ticketing-platform:local audit-service:local gate-keep-frontend:local demo-seed:local`.
 
 ## 9. Lỗi thường gặp
 

@@ -3,7 +3,7 @@
 **BA Baseline v2.2.0 — DECIDED_FOR_COURSE_SCOPE** · 18/12/2026. Quyết định BA được ủy quyền, không phải xác nhận của khách hàng/giảng viên.
 
 ## 1. Tóm tắt
-EventHub phân phối vé sự kiện không gán ghế và kiểm soát quyền vào cổng khi số lượng có hạn, thanh toán có thể chưa rõ kết quả và mạng ở cổng có thể mất. Đây là đồ án môn học: thanh toán mô phỏng/sandbox, dữ liệu giả lập, không vận hành thương mại.
+Gate-Keep phân phối vé sự kiện không gán ghế và kiểm soát quyền vào cổng khi số lượng có hạn, thanh toán có thể chưa rõ kết quả và mạng ở cổng có thể mất. Đây là đồ án môn học: thanh toán mô phỏng/sandbox, dữ liệu giả lập, không vận hành thương mại.
 
 ## 2. Phát biểu vấn đề
 Người mua, nhà tổ chức và nhân viên cổng cần một quy trình cấp và kiểm soát quyền tham dự chính xác. Sai sót làm mất quyền lợi người mua, vượt sức chứa hoặc gây tranh chấp tại cổng.

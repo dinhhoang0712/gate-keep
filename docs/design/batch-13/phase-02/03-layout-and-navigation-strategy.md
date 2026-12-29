@@ -7,7 +7,7 @@ Không dùng một layout cho mọi role và actor. Tài liệu này mô tả **
 ```
 AppRoot (AuthProvider, Router, ErrorBoundary, ToastRegion, OfflineBanner)
 ├── PublicShell ......... Header công khai + Footer đầy đủ          (/, /events*, /policies/*)
-├── AuthShell ........... Logo EventHub + thẻ biểu mẫu, không điều hướng chính  (/login …)
+├── AuthShell ........... Logo Gate-Keep + thẻ biểu mẫu, không điều hướng chính  (/login …)
 ├── CustomerShell ....... Header tài khoản + (mobile) thanh tab dưới          (/me*)
 │   └── TaskShell ....... Header rút gọn, không tab, có tiêu đề bước + nút thoát  (/checkout, /payment-*, tạo sự kiện, chuyển nhượng)
 ├── WorkspaceShell ...... Thanh trên + sidebar sự kiện theo GIAI ĐOẠN  (/manage*)

@@ -1,4 +1,4 @@
-/* EventHub prototype components — built only from tokens.css. Not production code; shows intended look. */
+/* Gate-Keep prototype components — built only from tokens.css. Not production code; shows intended look. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0;font-family:var(--font-sans);font-size:var(--text-base);line-height:var(--text-base--line-height);color:var(--color-ink-900);background:var(--color-surface-muted);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}

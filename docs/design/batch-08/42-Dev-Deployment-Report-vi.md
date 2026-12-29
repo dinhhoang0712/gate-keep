@@ -9,14 +9,14 @@ Trạng thái đề xuất: **ACCEPTED_WITH_DEFERRED_DEPENDENCIES** (chờ Owner
 |---|---|
 | Phase 1 — Preflight | PASS: manifest snapshot 208/208; checksum Flyway ticketing 23/23, identity 8/8, audit 4/4 khớp; chỉ V24–V26 chờ áp dụng; MOCK bật, VNPay và Force Outcome tắt; baseline nghiệp vụ/audit đã ghi. |
 | Backup | PASS: 3 CSDL (ticketing, identity, audit) sao lưu tại `D:/Dev/project-backups/batch08-pre-deploy/`, khôi phục thử thành công (số hàng từng bảng khớp). |
-| Phase 2 — Build & Deploy | PASS: build `ticketing-platform:b08`, `audit-service:b08`, `reliable-event-ticketing-frontend:b08` từ snapshot `acceptance-b08`; triển khai bằng wrapper chính thức với `up -d --no-deps`; Flyway "validated 26 migrations", áp dụng V24, V25, V26; số hàng trước/sau giữ nguyên (chỉ `flyway_schema_history` 23→26); mọi container healthy. |
+| Phase 2 — Build & Deploy | PASS: build `ticketing-platform:b08`, `audit-service:b08`, `gate-keep-frontend:b08` từ snapshot `acceptance-b08`; triển khai bằng wrapper chính thức với `up -d --no-deps`; Flyway "validated 26 migrations", áp dụng V24, V25, V26; số hàng trước/sau giữ nguyên (chỉ `flyway_schema_history` 23→26); mọi container healthy. |
 | Phase 3 — Xác minh trực tiếp | PASS (xem §3). |
 | Phase 4 — Dataset v7 | PASS: apply + validate + từ chối apply lần hai; Offline Scanner Lab `pending` + `flush` chạy trên Dev. |
 | Phase 5 — Đóng gói | Đã cập nhật progress.json, findings (F8-30), test-execution-results, traceability, manifest, validation-report. |
 
 ## 2. Thay đổi trên Dev
 
-- Image mới: `ticketing-platform:b08`, `audit-service:b08`, `reliable-event-ticketing-frontend:b08`. `identity-service` **giữ nguyên** `dev-rev2` (image `identity-service:b08` đã build nhưng chưa triển khai vì không cần).
+- Image mới: `ticketing-platform:b08`, `audit-service:b08`, `gate-keep-frontend:b08`. `identity-service` **giữ nguyên** `dev-rev2` (image `identity-service:b08` đã build nhưng chưa triển khai vì không cần).
 - Khóa ký Trust Bundle (RSA-3072) nằm ngoài git tại `D:/Dev/project-secrets/batch08/bundle-key.pem`, mount chỉ đọc vào `/run/b08-keys`; kid `dev-b08-bundle-1`. `TICKETING_CHECKIN_OFFLINE_AUDIT_ENABLED=true`.
 - `docker/dev/compose.local.yml` (git-ignored) chỉ được **thêm** cấu hình; bản trước lưu tại `D:/Dev/project-secrets/batch08/compose.local.yml.before-b08`.
 - Không xóa volume, container cũ, backup hay image rollback (`*:local`, `*:pre-auth3`, `identity-service:dev-rev2`). PostgreSQL, Kafka, ZooKeeper giữ nguyên volume; Kafka không bị reset.

@@ -20,9 +20,9 @@ Phase 02 xây dựng kiến trúc thông tin và luồng người dùng cho năm
 
 ## 3. Quyết định của TL đã áp dụng
 
-EventHub thống nhất; mobile-first = Responsive Web/PWA; checkout theo khả năng thực của backend (MOCK/FREE là nền); chính sách hoàn tiền theo BRule-024, **không** có hoàn tiền tự phục vụ cho người mua; thiết kế cho Audit/Offline Authority/Notification Status/Analytics đã có backend; không số liệu bịa, không vị trí waitlist giả, không `programDetails` rỗng.
+Gate-Keep thống nhất; mobile-first = Responsive Web/PWA; checkout theo khả năng thực của backend (MOCK/FREE là nền); chính sách hoàn tiền theo BRule-024, **không** có hoàn tiền tự phục vụ cho người mua; thiết kế cho Audit/Offline Authority/Notification Status/Analytics đã có backend; không số liệu bịa, không vị trí waitlist giả, không `programDetails` rỗng.
 
-Quy tắc từ Coordinator (nhận trong phiên): chỉ tạo tài liệu trong phase-02; giữ IndexedDB `eventhub-checkin`; không `my/reservations`; Audit Center chỉ ADMIN.
+Quy tắc từ Coordinator (nhận trong phiên): chỉ tạo tài liệu trong phase-02; giữ IndexedDB `gate-keep-checkin`; không `my/reservations`; Audit Center chỉ ADMIN.
 
 ## 4. Hiệu chỉnh so với Phase 01
 
@@ -31,7 +31,7 @@ Quyền chỉ định offline authority hiện **chỉ ADMIN** ở backend (lệ
 ## 5. Kiểm chứng trình duyệt
 
 - **Đã làm:** quan sát ẩn danh, chỉ đọc, 12 trang × 2 viewport. Mọi request không phải GET tới backend bị chặn; không đăng nhập; không thanh toán/email thật.
-- **Phát hiện chính:** `lang="en"` ở 24/24 trang; `/my-tickets` ẩn danh hiện lỗi JWT tiếng Anh cùng "Bạn chưa có vé nào"; tên "EventPass" ở các trang auth so với "EventHub" ở Header; form đăng nhập bị đẩy xuống dưới trên 390px; 404 không có header; không tràn ngang ở 390px.
+- **Phát hiện chính:** `lang="en"` ở 24/24 trang; `/my-tickets` ẩn danh hiện lỗi JWT tiếng Anh cùng "Bạn chưa có vé nào"; tên "EventPass" ở các trang auth so với "Gate-Keep" ở Header; form đăng nhập bị đẩy xuống dưới trên 390px; 404 không có header; không tràn ngang ở 390px.
 - **Chưa làm (pending):** mọi màn hình cần đăng nhập — cần tài khoản test USER/ORGANIZER/ADMIN trên Dev/Hybrid được phép dùng. Chưa chạy axe-core hay kiểm thử tự động nào.
 
 ## 6. Bàn giao Coordinator

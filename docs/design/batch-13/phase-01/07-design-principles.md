@@ -63,7 +63,7 @@
 ## Nhóm 4 — Nhận diện thương hiệu và hình ảnh
 
 ### N11. Một thương hiệu, một hệ thiết kế
-- **Vì sao:** ba tên (EventHub, EventPass, ret-fe), ba hệ style, màu `#4353ff` viết cứng.
+- **Vì sao:** ba tên (Gate-Keep, EventPass, gate-keep-fe), ba hệ style, màu `#4353ff` viết cứng.
 - **Quy tắc:** Owner chốt **một tên** sản phẩm; một hệ token (màu ngữ nghĩa: thông tin/thành công/cảnh báo/lỗi/tạm thời/mô phỏng; chữ; khoảng cách; bo góc; độ nổi; chuyển động) dùng cho cả 5 không gian; màu sắc *mang nghĩa nghiệp vụ* nhất quán (ví dụ "tạm thời" không dùng chung màu "thành công"). Hiện đại, chuyên nghiệp: ít trang trí (bỏ chữ viết tay, emoji làm icon, hiệu ứng ping không cần thiết), nhiều khoảng trắng, hình ảnh sự kiện là nhân vật chính.
 - **Kiểm tra:** không còn màu viết cứng ngoài token; cùng trạng thái → cùng nhãn/màu ở mọi không gian.
 
@@ -107,7 +107,7 @@
 | Tự suy luận quyền thao tác từ `status` vé | N3 |
 | `window.confirm`/`alert` cho hành động có hệ quả | F-22 |
 | Ảnh hotlink bên ngoài làm nội dung | F-06 |
-| Tên sản phẩm khác nhau giữa các màn | `03` §1 (EventHub / EventPass / ret-fe) |
+| Tên sản phẩm khác nhau giữa các màn | `03` §1 (Gate-Keep / EventPass / gate-keep-fe) |
 
 ## Tiêu chí chấp nhận cấp thiết kế (dự thảo — để duyệt)
 
