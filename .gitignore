@@ -1,3 +1,9 @@
+# Keep repository rules and backend source uploadable, including when local
+# .git/info/exclude contains a broad backend/ rule. Do not unignore backend/**:
+# generated files and credentials below must remain excluded.
+!/.gitignore
+!/backend/
+
 # Maven
 target/
 pom.xml.tag
@@ -8,8 +14,6 @@ release.properties
 dependency-reduced-pom.xml
 buildNumber.properties
 .mvn/timing.properties
-.mvn/wrapper/maven-wrapper.jar
-.mvn/wrapper/maven-wrapper.properties
 
 # Gradle
 .gradle/
@@ -40,13 +44,14 @@ bin/
 /.nb-gradle/
 
 # VS Code
-.vscode/
+.vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 
 # Package Files
+*.class
 *.jar
 *.war
 *.nar
@@ -55,26 +60,29 @@ bin/
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Wrapper binaries/configuration are required for reproducible builds.
+!**/.mvn/wrapper/maven-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.properties
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# virtual machine crash logs
 hs_err_pid*
 replay_pid*
+*.hprof
 
 # Log files
 *.log
+logs/
 
-# Environment files
+# Environment files (keep sanitized templates)
 .env
-.env.local
-.env.development
-.env.test
-.env.production
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
 
-# Application properties overrides - none of the 9 backend services actually use the
-# application-<profile>.properties naming convention today (each only has a single
-# src/main/resources/application.properties with demo-only local-dev defaults, checked in on
-# purpose - see docs/setup.md). This rule exists so that if you create a local override file
-# (e.g. application-local.properties) to hold real, non-demo credentials, it's excluded by
-# default instead of accidentally being tracked.
+# Application properties overrides
 application-*.properties
 !application-example.properties
 
@@ -83,7 +91,6 @@ application-*.properties
 *.0
 *.1
 *.2
-*.lock
 mongod.lock
 /data/db/
 
@@ -109,16 +116,14 @@ $RECYCLE.BIN/
 # Linux specific
 *~
 
-# Kubernetes - scoped to k8s/ only; an unscoped "*.yaml" here would silently ignore every .yaml
-# file in the whole repo, not just k8s manifests (harmless today since the repo only uses .yml,
-# but would drop future non-k8s .yaml files without anyone noticing).
+# Kubernetes
 k8s/
 k8s/*.yaml
 !k8s/example-*.yaml
 
 # Docker
 .docker/
-*.dockerignore
+!**/.dockerignore
 !docker-compose*.yml
 
 # Maven wrapper
@@ -135,7 +140,7 @@ k8s/*.yaml
 **/target/surefire-reports/
 **/target/failsafe-reports/
 
-# IDE specific files that might be generated on the fly, configuration files.
+# IDE specific files
 .apt_generated/
 .factorypath
 .springBeans
@@ -144,9 +149,7 @@ k8s/*.yaml
 # Local development environment files
 .local-*
 
-# Credentials and sensitive data (same rationale as the "Application properties overrides"
-# rule above - kept here too since this block also covers keystores/certs, which the rule
-# above doesn't)
+# Credentials and sensitive data
 **/src/main/resources/application-*.properties
 !**/src/main/resources/application-example.properties
 **/src/main/resources/*.jks
@@ -156,18 +159,156 @@ k8s/*.yaml
 
 # Application specific
 tmp/
+temp/
 
-# Docker volume data (runtime data, must not be versioned)
+# Docker volume data
 volume-data/
 backend/product-service/data/
-backend/inventory-service/docker/postgres/data/
-backend/order-service/postgres-data/
+backend/identity-service/docker/postgres/data/
+backend/ticketing-platform/postgres-data/
 
-# Environment variables
-.env
+# Locally generated QR/JWT signing keys
+**/keys/
+*.pem
+*.key
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+.aws/
 
 # Keep empty directories
 !.gitkeep
 
-# Locally generated QR/JWT signing keys (ticketing-platform, user-service) - never commit
-**/keys/
+# Node modules
+node_modules/
+
+# Bundles, dependency caches and generated Expo files
+dist/
+dist-ssr/
+web-build/
+.expo/
+expo-env.d.ts
+.cache/
+.npm/
+.vite/
+.parcel-cache/
+*.tsbuildinfo
+.metro-health-check*
+.kotlin/
+
+# Test output (keep test source and runner configuration)
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local Python helpers and editor/assistant state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.claude/
+.codex/
+*.swp
+*.swo
+*.bak
+*.orig
+
+# Archived frontend; the maintained application is frontend/.
+/frontend_old/
+
+# Keep dependency lockfiles even if a local exclude contains *.lock.
+!package-lock.json
+!yarn.lock
+!pnpm-lock.yaml
+!bun.lock
+!bun.lockb
+!gradle.lockfile
+
+# Local dev SMTP capture output (contains verification/reset links)
+# Local runtime files: captured mail, keys, logs, seed outputs
+/.local/
+
+# BATCH-02 sanitized QA evidence. '*.1' above matches the 'ba-v2.1' directory name, so re-include only the
+# BATCH-02 path chain and then allow-list file types. Anything else placed there (raw traces, logs, dumps,
+# mail captures, archives, unknown files) stays ignored by default.
+!/docs/qa/ba-v2.1/
+/docs/qa/ba-v2.1/*
+!/docs/qa/ba-v2.1/remediation/
+/docs/qa/ba-v2.1/remediation/*
+!/docs/qa/ba-v2.1/remediation/BATCH-02/
+/docs/qa/ba-v2.1/remediation/BATCH-02/*
+!/docs/qa/ba-v2.1/remediation/BATCH-02/*.md
+!/docs/qa/ba-v2.1/remediation/BATCH-02/*.json
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/
+/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/*
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/*.csv
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/*.json
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/build_matrix.py
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/screenshots/
+/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/screenshots/*
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/screenshots/*.png
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/screenshots/screenshot-manifest.json
+!/docs/qa/ba-v2.1/remediation/BATCH-02/evidence/screenshots/index.html
+
+# BATCH-03 Standard Dataset v2.0: raw AI-generated source images (large) and the obsolete procedural placeholder set stay local; the curated 1600x900 banners in assets/banners/ are tracked.
+/docs/design/batch-03/standard-dataset-v2/assets/incoming/*.png
+/docs/design/batch-03/standard-dataset-v2/assets/banners-procedural-backup/
+
+# BATCH-03 sanitized QA evidence and approved tooling (narrow re-includes; no dumps, logs, traces, secrets or raw images).
+!/docs/qa/ba-v2.1/remediation/BATCH-03/
+/docs/qa/ba-v2.1/remediation/BATCH-03/*
+!/docs/qa/ba-v2.1/remediation/BATCH-03/*.md
+!/docs/qa/ba-v2.1/remediation/BATCH-03/progress.json
+!/docs/qa/ba-v2.1/remediation/BATCH-03/tools/
+/docs/qa/ba-v2.1/remediation/BATCH-03/tools/*
+!/docs/qa/ba-v2.1/remediation/BATCH-03/tools/*.py
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/
+/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/*
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/*.json
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/*.md
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/*.csv
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/ba-integrity/
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/dataset/
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/migration/
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/preflight/
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/contention/
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/screenshots/
+/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/screenshots/*
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/screenshots/*.png
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/screenshots/screenshot-manifest.json
+!/docs/qa/ba-v2.1/remediation/BATCH-03/evidence/screenshots/index.html
+
+# BATCH-04 sanitized QA evidence and approved tooling (narrow re-includes; no dumps, logs, traces, secrets or raw images).
+!/docs/qa/ba-v2.1/remediation/BATCH-04/
+/docs/qa/ba-v2.1/remediation/BATCH-04/*
+!/docs/qa/ba-v2.1/remediation/BATCH-04/*.md
+!/docs/qa/ba-v2.1/remediation/BATCH-04/tools/
+/docs/qa/ba-v2.1/remediation/BATCH-04/tools/*
+!/docs/qa/ba-v2.1/remediation/BATCH-04/tools/*.py
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/
+/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/*
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/*.json
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/*.txt
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/dataset/
+/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/dataset/*
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/dataset/*.json
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/screenshots/
+/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/screenshots/*
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/screenshots/*.png
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/screenshots/screenshot-manifest.json
+!/docs/qa/ba-v2.1/remediation/BATCH-04/evidence/screenshots/index.html
+
+# Machine-specific Development override (existing data volumes / local image tags); template is docker/dev/compose.local.example.yml
+docker/dev/compose.local.yml
+
+# Non-secret Spring profile needed by tests and the historical audit import
+!**/src/main/resources/application-backfill.properties
+
+# Local evidence screenshots and reports
+output/

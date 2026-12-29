@@ -1,0 +1,4 @@
+backend/**/mvnw text eol=lf
+backend/**/*.cmd text eol=crlf
+# Shell scripts run inside Git Bash/Linux/containers: a CRLF checkout (core.autocrlf=true on Windows) breaks them with "\r: command not found".
+*.sh text eol=lf
