@@ -4,27 +4,128 @@ logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Dependencies
 node_modules
-
-# Build output
 dist
 dist-ssr
 *.local
+
+# Generated build caches, reports and local helper files
+.vite/
+.cache/
 *.tsbuildinfo
+/tmp/
+/temp/
+/coverage/
+/.nyc_output/
+/playwright-report/
+/blob-report/
+/test-results/
+/playwright/.cache/
 
-# Env files (never commit local secrets/overrides)
-.env
-.env.local
-.env.*.local
-
-# Editor
+# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
+.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Local documentation and tests are excluded from the runtime source upload.
+/docs/
+/SCREEN*.md
+/tests/
+/playwright*.config.*
+
+# Keep the login regression test and its standalone runner reviewable.
+!/playwright.auth.config.mjs
+!/tests/
+/tests/*
+!/tests/auth-login.spec.mjs
+
+# Keep the device administration regression suite reviewable.
+!/playwright.screen17.config.mjs
+!/tests/screen17.spec.mjs
+
+# Keep the payment administration regression suite reviewable.
+!/playwright.screen18.config.mjs
+!/tests/screen18.spec.mjs
+!/playwright.permissions.config.mjs
+!/tests/permissions.spec.mjs
+
+# Keep comprehensive QA runners and regression coverage reproducible.
+!/playwright.regression.config.mjs
+!/playwright.live.config.mjs
+!/playwright.screen13.config.mjs
+!/playwright.screen16.config.mjs
+!/playwright.config.mjs
+!/tests/authService.test.mjs
+!/tests/screen13.spec.mjs
+!/tests/screen13.test.mjs
+!/tests/screen14.spec.mjs
+!/tests/screen15.spec.mjs
+!/tests/screen15.test.mjs
+!/tests/screen16.spec.mjs
+!/tests/live-backend.spec.mjs
+!/tests/live-cleanup.mjs
+!/tests/navigation.spec.mjs
+!/tests/buyerServices.test.mjs
+!/tests/buyer-flow.spec.mjs
+!/playwright.buyer.config.mjs
+
+# Keep the completed event management workflow and its integration checks reviewable.
+!/playwright.screens13-15.config.mjs
+!/tests/screens13-15.live.mjs
+
+pnpm-lock.yaml
+
+# BATCH-02 reproducible regression suite (live Web/API/PostgreSQL checks). Playwright traces,
+# test-results and local credentials remain ignored by the rules above and by the root .gitignore.
+!/playwright.batch02.config.mjs
+!/tests/batch02-*.live.spec.mjs
+!/tests/accountDate.test.mjs
+!/tests/helpers/
+
+# Keep the BATCH-03 live acceptance suite and its unit tests reproducible.
+!/playwright.batch03.config.mjs
+!/tests/batch03-web.live.spec.mjs
+!/tests/helpers/
+/tests/helpers/*
+!/tests/helpers/batch03Live.mjs
+!/tests/eventManagement.test.mjs
+!/tests/eventPresentation.test.mjs
+
+# BATCH-04 approved Playwright specs/helpers (narrow re-includes)
+!/playwright.batch04.config.mjs
+!/tests/batch04-web.live.spec.mjs
+!/tests/batch04-bundle.live.spec.mjs
+!/tests/batch04-journey.live.spec.mjs
+!/tests/helpers/batch04Shots.mjs
+
+# BATCH-06 ticket lifecycle verification sources (reports, results, traces and auth state stay ignored via /tmp/ and test-results).
+!/playwright.batch06.config.mjs
+!/tests/batch06-tickets.live.spec.mjs
+!/tests/batch06-live-transfer.live.spec.mjs
+
+# BATCH-08 offline check-in: keep the actual test sources and Playwright configurations reviewable (TL Phase 05 ruling).
+# Generated reports, results, browser profiles, recordings and build output stay ignored (tmp/, test-results/, playwright-report/, dist/).
+!/tests/offline.test.mjs
+!/tests/offlineFixtures.mjs
+!/tests/offlineSession.test.mjs
+!/tests/checkinPwa.test.mjs
+!/tests/batch08-offline-scanner.spec.mjs
+!/tests/batch08-live.live.spec.mjs
+!/tests/poc-batch08/
+!/tests/poc-batch08/**
+!/playwright.batch08.config.mjs
+!/playwright.b08-live.config.mjs
+!/playwright.poc-batch08.config.mjs
+
+# Keep regression unit and browser tests for post-rebuild audit fixes reviewable.
+!/tests/auditFixes.test.mjs
+!/tests/audit-fixes.spec.mjs
