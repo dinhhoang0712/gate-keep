@@ -1,0 +1,5 @@
+*
+!scripts/demo/seed-demo.mjs
+!docs/design/batch-03/standard-dataset-v2/ticketing-roster.json
+!docs/design/batch-03/standard-dataset-v2/ticketing-content.json
+!docs/design/batch-03/standard-dataset-v2/assets/banners/*.jpg
